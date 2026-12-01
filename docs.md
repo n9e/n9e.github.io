@@ -1,4 +1,4 @@
-NIGHTINGALE DOCSv9.3.0
+NIGHTINGALE DOCSv9.4.0
 
 # Nightingale docs
 

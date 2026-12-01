@@ -144,9 +144,9 @@ The last item is the one most often skipped. Every check above runs inside the s
 
 [Edit this page](https://github.com/n9e/n9e.github.io/edit/main/blog/2026-11-01-prometheus-high-availability/index.md)[Report a problem](https://github.com/n9e/n9e.github.io/issues/new?title=Docs%20feedback%3A%20%2Fblog%2Fprometheus-high-availability\&body=Page%3A%20https%3A%2F%2Fn9e.io%2Fblog%2Fprometheus-high-availability%0A%0A)
 
-[Newer post](https://n9e.io/blog/mcp-server-for-alerting.md)
+[Newer post](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
-[MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
+[kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
 [Older post](https://n9e.io/blog/symptom-based-alerting.md)
 

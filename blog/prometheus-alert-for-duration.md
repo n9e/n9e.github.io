@@ -155,6 +155,6 @@ Every rule in the [alert rule library](https://n9e.io/alert-rules.md) shows its 
 
 [SQL query alerting: monitor failed orders in MySQL](https://n9e.io/blog/sql-query-alerting-mysql.md)
 
-[Older post](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
+[Older post](https://n9e.io/blog/mcp-server-for-alerting.md)
 
-[kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
+[MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)

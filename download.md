@@ -4,7 +4,7 @@ DOWNLOAD
 
 Every package here is built from a tagged release and published on GitHub. Say what you are trying to do and the page shows only the commands for that path.
 
-**v9.3.0**released<!-- --> <!-- -->2026-10-21[Release notes<!-- --> →](https://github.com/ccfos/nightingale/releases/tag/v9.3.0)
+**v9.4.0**released<!-- --> <!-- -->2026-11-27[Release notes<!-- --> →](https://github.com/ccfos/nightingale/releases/tag/v9.4.0)
 
 ## What do you want to do?
 
@@ -32,16 +32,16 @@ Five containers: n9e, MySQL, Redis, VictoriaMetrics, and Categraf collecting the
 
 ## Categraf, the collector
 
-**v0.5.23**released<!-- --> <!-- -->2026-11-13[Release notes<!-- --> →](https://github.com/flashcatcloud/categraf/releases/tag/v0.5.23)
+**v0.5.25**released<!-- --> <!-- -->2026-12-01[Release notes<!-- --> →](https://github.com/flashcatcloud/categraf/releases/tag/v0.5.25)
 
 One agent per host for operating systems, middleware, databases and Kubernetes, writing over Prometheus Remote Write. Install it wherever Nightingale should see data.
 
 | Platform                      | Size  | SHA256              |                                                                                                                     |
 | ----------------------------- | ----- | ------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Linux<!-- --> <!-- -->amd64   | 56 MB | `ecec97f3070087c9…` | [Download](https://github.com/flashcatcloud/categraf/releases/download/v0.5.23/categraf-v0.5.23-linux-amd64.tar.gz) |
-| Linux<!-- --> <!-- -->arm64   | 50 MB | `40a3138226f99b36…` | [Download](https://github.com/flashcatcloud/categraf/releases/download/v0.5.23/categraf-v0.5.23-linux-arm64.tar.gz) |
-| Windows<!-- --> <!-- -->amd64 | 56 MB | `276e64ebe6f82fbd…` | [Download](https://github.com/flashcatcloud/categraf/releases/download/v0.5.23/categraf-v0.5.23-windows-amd64.zip)  |
-| Windows<!-- --> <!-- -->arm64 | 50 MB | `e1795ae23dfd51a8…` | [Download](https://github.com/flashcatcloud/categraf/releases/download/v0.5.23/categraf-v0.5.23-windows-arm64.zip)  |
+| Linux<!-- --> <!-- -->amd64   | 57 MB | `d7eef55929101214…` | [Download](https://github.com/flashcatcloud/categraf/releases/download/v0.5.25/categraf-v0.5.25-linux-amd64.tar.gz) |
+| Linux<!-- --> <!-- -->arm64   | 51 MB | `b3134028cead5c51…` | [Download](https://github.com/flashcatcloud/categraf/releases/download/v0.5.25/categraf-v0.5.25-linux-arm64.tar.gz) |
+| Windows<!-- --> <!-- -->amd64 | 58 MB | `3a2a99babb9cfe17…` | [Download](https://github.com/flashcatcloud/categraf/releases/download/v0.5.25/categraf-v0.5.25-windows-amd64.zip)  |
+| Windows<!-- --> <!-- -->arm64 | 51 MB | `916b998c7650e8c4…` | [Download](https://github.com/flashcatcloud/categraf/releases/download/v0.5.25/categraf-v0.5.25-windows-arm64.zip)  |
 
 A slim build with metrics collection only, and one with the NVIDIA DCGM plugin, are on the release page.<!-- --> [All Categraf builds<!-- --> →](https://github.com/flashcatcloud/categraf/releases/latest)
 

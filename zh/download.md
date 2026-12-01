@@ -4,7 +4,7 @@ DOWNLOAD
 
 这里的每个包都来自打了标签的正式发布，发布在 GitHub 上。先说你要做什么，页面只给这条路上用得到的命令。
 
-**v9.3.0**发布于<!-- --> <!-- -->2026-10-21[发布说明<!-- --> →](https://github.com/ccfos/nightingale/releases/tag/v9.3.0)
+**v9.4.0**发布于<!-- --> <!-- -->2026-11-27[发布说明<!-- --> →](https://github.com/ccfos/nightingale/releases/tag/v9.4.0)
 
 ## 你要做什么
 
@@ -32,16 +32,16 @@ DOWNLOAD
 
 ## 采集器 Categraf
 
-**v0.5.23**发布于<!-- --> <!-- -->2026-11-13[发布说明<!-- --> →](https://github.com/flashcatcloud/categraf/releases/tag/v0.5.23)
+**v0.5.25**发布于<!-- --> <!-- -->2026-12-01[发布说明<!-- --> →](https://github.com/flashcatcloud/categraf/releases/tag/v0.5.25)
 
 一台主机一个 agent，覆盖操作系统、中间件、数据库和 Kubernetes，用 Prometheus Remote Write 写入。哪里的数据要让夜莺看到，就装在哪里。
 
 | 平台                          | 大小  | SHA256              |                                                                                                                 |
 | ----------------------------- | ----- | ------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Linux<!-- --> <!-- -->amd64   | 56 MB | `ecec97f3070087c9…` | [下载](https://github.com/flashcatcloud/categraf/releases/download/v0.5.23/categraf-v0.5.23-linux-amd64.tar.gz) |
-| Linux<!-- --> <!-- -->arm64   | 50 MB | `40a3138226f99b36…` | [下载](https://github.com/flashcatcloud/categraf/releases/download/v0.5.23/categraf-v0.5.23-linux-arm64.tar.gz) |
-| Windows<!-- --> <!-- -->amd64 | 56 MB | `276e64ebe6f82fbd…` | [下载](https://github.com/flashcatcloud/categraf/releases/download/v0.5.23/categraf-v0.5.23-windows-amd64.zip)  |
-| Windows<!-- --> <!-- -->arm64 | 50 MB | `e1795ae23dfd51a8…` | [下载](https://github.com/flashcatcloud/categraf/releases/download/v0.5.23/categraf-v0.5.23-windows-arm64.zip)  |
+| Linux<!-- --> <!-- -->amd64   | 57 MB | `d7eef55929101214…` | [下载](https://github.com/flashcatcloud/categraf/releases/download/v0.5.25/categraf-v0.5.25-linux-amd64.tar.gz) |
+| Linux<!-- --> <!-- -->arm64   | 51 MB | `b3134028cead5c51…` | [下载](https://github.com/flashcatcloud/categraf/releases/download/v0.5.25/categraf-v0.5.25-linux-arm64.tar.gz) |
+| Windows<!-- --> <!-- -->amd64 | 58 MB | `3a2a99babb9cfe17…` | [下载](https://github.com/flashcatcloud/categraf/releases/download/v0.5.25/categraf-v0.5.25-windows-amd64.zip)  |
+| Windows<!-- --> <!-- -->arm64 | 51 MB | `916b998c7650e8c4…` | [下载](https://github.com/flashcatcloud/categraf/releases/download/v0.5.25/categraf-v0.5.25-windows-arm64.zip)  |
 
 只采指标的精简版，以及带 NVIDIA DCGM 插件的构建，在发布页上。<!-- --> [Categraf 全部构建<!-- --> →](https://github.com/flashcatcloud/categraf/releases/latest)
 
