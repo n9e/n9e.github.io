@@ -1,99 +1,99 @@
 {
-  "fetchedAt": "2026-10-13",
+  "fetchedAt": "2026-12-01",
   "nightingale": {
-    "tag": "v9.2.0",
-    "publishedAt": "2026-10-11",
-    "notesUrl": "https://github.com/ccfos/nightingale/releases/tag/v9.2.0",
-    "checksumsUrl": "https://github.com/ccfos/nightingale/releases/download/v9.2.0/checksums.txt",
+    "tag": "v9.4.0",
+    "publishedAt": "2026-11-27",
+    "notesUrl": "https://github.com/ccfos/nightingale/releases/tag/v9.4.0",
+    "checksumsUrl": "https://github.com/ccfos/nightingale/releases/download/v9.4.0/checksums.txt",
     "assets": [
       {
-        "name": "n9e-v9.2.0-linux-amd64.tar.gz",
+        "name": "n9e-v9.4.0-linux-amd64.tar.gz",
         "os": "linux",
         "arch": "amd64",
         "variant": "default",
-        "size": 294022506,
-        "url": "https://github.com/ccfos/nightingale/releases/download/v9.2.0/n9e-v9.2.0-linux-amd64.tar.gz",
-        "sha256": "a6c59a63fe428693364a5878d059c4d54c2b56e8eaacf494400cdc66acb0c20b"
+        "size": 305090468,
+        "url": "https://github.com/ccfos/nightingale/releases/download/v9.4.0/n9e-v9.4.0-linux-amd64.tar.gz",
+        "sha256": "185053ddc6f9be1ee4ca8afb4b0ad774b87b5c2e64ab4bfba4e2eaacc89816d7"
       },
       {
-        "name": "n9e-v9.2.0-linux-arm64.tar.gz",
+        "name": "n9e-v9.4.0-linux-arm64.tar.gz",
         "os": "linux",
         "arch": "arm64",
         "variant": "default",
-        "size": 287675328,
-        "url": "https://github.com/ccfos/nightingale/releases/download/v9.2.0/n9e-v9.2.0-linux-arm64.tar.gz",
-        "sha256": "d9d71b2c5c73b684904b6361eb2b2ba401320441bec22cac4640609a9d240070"
+        "size": 298683713,
+        "url": "https://github.com/ccfos/nightingale/releases/download/v9.4.0/n9e-v9.4.0-linux-arm64.tar.gz",
+        "sha256": "d1c60150e9154e311db241f84e084f8dbd05a8daab169d6f677979330cd7737c"
       }
     ]
   },
   "categraf": {
-    "tag": "v0.5.18",
-    "publishedAt": "2026-08-31",
-    "notesUrl": "https://github.com/flashcatcloud/categraf/releases/tag/v0.5.18",
-    "checksumsUrl": "https://github.com/flashcatcloud/categraf/releases/download/v0.5.18/checksums.txt",
+    "tag": "v0.5.25",
+    "publishedAt": "2026-12-01",
+    "notesUrl": "https://github.com/flashcatcloud/categraf/releases/tag/v0.5.25",
+    "checksumsUrl": "https://github.com/flashcatcloud/categraf/releases/download/v0.5.25/checksums.txt",
     "assets": [
       {
-        "name": "categraf-slim-v0.5.18-linux-amd64.tar.gz",
+        "name": "categraf-slim-v0.5.25-linux-amd64.tar.gz",
         "os": "linux",
         "arch": "amd64",
         "variant": "slim",
-        "size": 57198243,
-        "url": "https://github.com/flashcatcloud/categraf/releases/download/v0.5.18/categraf-slim-v0.5.18-linux-amd64.tar.gz",
-        "sha256": "740a0c2afa9162a2d57ee178f14414d11de038931832896d3a9418b4a87ab838"
+        "size": 59096219,
+        "url": "https://github.com/flashcatcloud/categraf/releases/download/v0.5.25/categraf-slim-v0.5.25-linux-amd64.tar.gz",
+        "sha256": "103c7d6011a845982967d4a6051fe9c9be3a3f089795910d6a3ba7d3c40f5b63"
       },
       {
-        "name": "categraf-slim-v0.5.18-linux-arm64.tar.gz",
+        "name": "categraf-slim-v0.5.25-linux-arm64.tar.gz",
         "os": "linux",
         "arch": "arm64",
         "variant": "slim",
-        "size": 51344332,
-        "url": "https://github.com/flashcatcloud/categraf/releases/download/v0.5.18/categraf-slim-v0.5.18-linux-arm64.tar.gz",
-        "sha256": "7bb8b6c9a3836f596da1131bc77dbecbd8d6f56a44e00f6587a3cd640ca048da"
+        "size": 52841595,
+        "url": "https://github.com/flashcatcloud/categraf/releases/download/v0.5.25/categraf-slim-v0.5.25-linux-arm64.tar.gz",
+        "sha256": "8a5ba4958f16f236152baa4da5e8d0c60b62eaa1c64ba518182ffede7bc327ad"
       },
       {
-        "name": "categraf-v0.5.18-linux-amd64-with-cgo-plugin.tar.gz",
+        "name": "categraf-v0.5.25-linux-amd64-with-cgo-plugin.tar.gz",
         "os": "linux",
         "arch": "amd64",
         "variant": "cgo",
-        "size": 57833880,
-        "url": "https://github.com/flashcatcloud/categraf/releases/download/v0.5.18/categraf-v0.5.18-linux-amd64-with-cgo-plugin.tar.gz",
-        "sha256": "7716f1ab2d632bdab93311af7b431cb8c79a304257124bf76f58bfe691885f25"
+        "size": 59906447,
+        "url": "https://github.com/flashcatcloud/categraf/releases/download/v0.5.25/categraf-v0.5.25-linux-amd64-with-cgo-plugin.tar.gz",
+        "sha256": "44800340aba2432b128d3c765f90c64a174e3fe896fd730c3d611b391450cb4c"
       },
       {
-        "name": "categraf-v0.5.18-linux-amd64.tar.gz",
+        "name": "categraf-v0.5.25-linux-amd64.tar.gz",
         "os": "linux",
         "arch": "amd64",
         "variant": "default",
-        "size": 57600023,
-        "url": "https://github.com/flashcatcloud/categraf/releases/download/v0.5.18/categraf-v0.5.18-linux-amd64.tar.gz",
-        "sha256": "d8e1a69d4262a4c9cafa940b2bf4ccd415a295bc3cd3428cfc6b4e8d635f9217"
+        "size": 59676911,
+        "url": "https://github.com/flashcatcloud/categraf/releases/download/v0.5.25/categraf-v0.5.25-linux-amd64.tar.gz",
+        "sha256": "d7eef559291012146e063af0e4ed4fe5dd3c3a801a5164c21dc78ab386740843"
       },
       {
-        "name": "categraf-v0.5.18-linux-arm64.tar.gz",
+        "name": "categraf-v0.5.25-linux-arm64.tar.gz",
         "os": "linux",
         "arch": "arm64",
         "variant": "default",
-        "size": 51696494,
-        "url": "https://github.com/flashcatcloud/categraf/releases/download/v0.5.18/categraf-v0.5.18-linux-arm64.tar.gz",
-        "sha256": "5d98d263348ec5b0996b57177c3cb4f3cbae8e83bea8f59a32384bb5162bbc3e"
+        "size": 53379468,
+        "url": "https://github.com/flashcatcloud/categraf/releases/download/v0.5.25/categraf-v0.5.25-linux-arm64.tar.gz",
+        "sha256": "b3134028cead5c519869835feeb25efa3384a513711724dd2208e13ef8cf5655"
       },
       {
-        "name": "categraf-v0.5.18-windows-amd64.zip",
+        "name": "categraf-v0.5.25-windows-amd64.zip",
         "os": "windows",
         "arch": "amd64",
         "variant": "default",
-        "size": 58198480,
-        "url": "https://github.com/flashcatcloud/categraf/releases/download/v0.5.18/categraf-v0.5.18-windows-amd64.zip",
-        "sha256": "a45e3625340b9a7dbe521137761e076b52e0f984ef52dcdfe8ac7c2d31d4d46e"
+        "size": 60318131,
+        "url": "https://github.com/flashcatcloud/categraf/releases/download/v0.5.25/categraf-v0.5.25-windows-amd64.zip",
+        "sha256": "3a2a99babb9cfe17ff2b8d726faf518c08ba96f1bb55666e4651c383c6ecf7dc"
       },
       {
-        "name": "categraf-v0.5.18-windows-arm64.zip",
+        "name": "categraf-v0.5.25-windows-arm64.zip",
         "os": "windows",
         "arch": "arm64",
         "variant": "default",
-        "size": 51275760,
-        "url": "https://github.com/flashcatcloud/categraf/releases/download/v0.5.18/categraf-v0.5.18-windows-arm64.zip",
-        "sha256": "ea2850040a10adbda66a190dd8b6302d4a5ee01f8210b53110bbc96434d90374"
+        "size": 52957957,
+        "url": "https://github.com/flashcatcloud/categraf/releases/download/v0.5.25/categraf-v0.5.25-windows-arm64.zip",
+        "sha256": "916b998c7650e8c4032f067508bf97a8efeaef70434e88fa0d73f50b23515494"
       }
     ]
   }
