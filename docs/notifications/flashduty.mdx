@@ -20,7 +20,7 @@ You should have a complete URL including an `integration_key`. The key is part o
 
 ## Configure the media type and rule {#configure-nightingale}
 
-1. In Nightingale, go to **Notifications → Media types**, open the built-in **Flashduty** media type, paste the full Push URL into **URL**, and save. If your instance has a production Flashduty configuration, create a separate media type for the test.
+1. In Nightingale, go to **Alerting → Media types**, open the built-in **Flashduty** media type, paste the full Push URL into **URL**, and save. If your instance has a production Flashduty configuration, create a separate media type for the test.
 2. Add a notification rule using that media type. Leave **Channels** empty to use the default route you set in Flashduty, or select your test channel. Include the test alert's severity and current time in the rule.
 3. Bind the notification rule to a rule in a test business group and enable recovery notifications. The test alert and its recovery should go to the same channel.
 
