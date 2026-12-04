@@ -1,8 +1,27 @@
-# 6 posts tagged with "Prometheus"
+# 7 posts tagged with "Prometheus"
 
 Prometheus metrics, rules and operations.
 
 [View all tags](https://n9e.io/blog/tags.md)
+
+## [From a Categraf CPU metric to an on-call alert in Flashduty](https://n9e.io/blog/categraf-nightingale-flashduty.md)
+
+December 4, 2026 ·
+
+<!-- -->
+
+2 min read
+
+Eric Qin
+
+A monitoring stack can show healthy dashboards while its route to the on-call engineer is broken. You can check that route with one test host, a short-lived Nightingale rule, and a Flashduty channel reserved for testing.
+
+**Tags:**
+
+* [Prometheus](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")
+* [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
+
+[**Read more**](https://n9e.io/blog/categraf-nightingale-flashduty.md)
 
 ## [Grafana Alerting vs Alertmanager: rules, routing and coexistence](https://n9e.io/blog/grafana-alerting-vs-alertmanager.md)
 

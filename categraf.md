@@ -193,3 +193,13 @@ Nightingale does not require Categraf. Telegraf, the Datadog Agent and standard 
 <!-- -->
 
 [ →](https://github.com/flashcatcloud/categraf)
+
+### From host metrics to the on-call engineer
+
+Collect CPU metrics with Categraf, trigger a test alert in Nightingale, and confirm that it reaches Flashduty On-call.
+
+[Send your first alert](https://n9e.io/docs/notifications/flashduty.md?from=categraf-page#categraf-example)
+
+<!-- -->
+
+[ →](https://n9e.io/docs/notifications/flashduty.md?from=categraf-page#categraf-example)

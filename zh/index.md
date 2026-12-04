@@ -42,7 +42,7 @@ S1CPU 使用率持续高于 90%
 
 已送达![钉钉](https://n9e.io/zh/img/logos/dingtalk.png)![飞书](https://n9e.io/zh/img/logos/feishu.png)![Slack](https://n9e.io/zh/img/logos/slack.png)
 
-13,530GitHub Stars
+13,546GitHub Stars
 
 10+数据源类型
 
@@ -92,6 +92,8 @@ event
 
 * 钉钉、飞书、企业微信、电话、短信、Slack 等 20 种内置媒介
 * 事件 Pipeline：改写标签、按条件路由
+
+[需要值班排班、认领和升级？将告警交给 Flashduty On-call](https://n9e.io/zh/docs/notifications/flashduty.md?from=homepage-workflow)
 
 ![夜莺告警事件聚合视图](https://n9e.io/zh/img/step-automate.webp)
 
@@ -172,33 +174,33 @@ INTEGRATIONS
 
 DATA SOURCES<!-- --> · <!-- -->数据源
 
-* ![Prometheus logo](https://n9e.io/zh/img/logos/prometheus.png)Prometheus
-* ![VictoriaMetrics logo](https://n9e.io/zh/img/logos/victoriametrics.png)VictoriaMetrics
-* ![ElasticSearch logo](https://n9e.io/zh/img/logos/elasticsearch.png)ElasticSearch
-* ![ClickHouse logo](https://n9e.io/zh/img/logos/ck.png)ClickHouse
-* ![Loki logo](https://n9e.io/zh/img/logos/loki.png)Loki
-* ![VictoriaLogs logo](https://n9e.io/zh/img/logos/victorialogs.png)VictoriaLogs
-* ![MySQL logo](https://n9e.io/zh/img/logos/mysql.png)MySQL
-* ![PostgreSQL logo](https://n9e.io/zh/img/logos/pgsql.png)PostgreSQL
-* ![TDengine logo](https://n9e.io/zh/img/logos/tdengine.png)TDengine
-* ![OpenSearch logo](https://n9e.io/zh/img/logos/opensearch.png)OpenSearch
-* ![Doris logo](https://n9e.io/zh/img/logos/doris.png)Doris
-* ![IoTDB logo](https://n9e.io/zh/img/logos/iotdb.png)IoTDB
+* ![](https://n9e.io/zh/img/logos/prometheus.png)Prometheus
+* ![](https://n9e.io/zh/img/logos/victoriametrics.png)VictoriaMetrics
+* ![](https://n9e.io/zh/img/logos/elasticsearch.png)ElasticSearch
+* ![](https://n9e.io/zh/img/logos/ck.png)ClickHouse
+* ![](https://n9e.io/zh/img/logos/loki.png)Loki
+* ![](https://n9e.io/zh/img/logos/victorialogs.png)VictoriaLogs
+* ![](https://n9e.io/zh/img/logos/mysql.png)MySQL
+* ![](https://n9e.io/zh/img/logos/pgsql.png)PostgreSQL
+* ![](https://n9e.io/zh/img/logos/tdengine.png)TDengine
+* ![](https://n9e.io/zh/img/logos/opensearch.png)OpenSearch
+* ![](https://n9e.io/zh/img/logos/doris.png)Doris
+* ![](https://n9e.io/zh/img/logos/iotdb.png)IoTDB
 
 NOTIFICATIONS<!-- --> · <!-- -->通知媒介
 
-* ![钉钉 logo](https://n9e.io/zh/img/logos/dingtalk.png)钉钉
-* ![飞书 logo](https://n9e.io/zh/img/logos/feishu.png)飞书
-* ![企业微信 logo](https://n9e.io/zh/img/logos/wecom.png)企业微信
+* ![](https://n9e.io/zh/img/logos/dingtalk.png)钉钉
+* ![](https://n9e.io/zh/img/logos/feishu.png)飞书
+* ![](https://n9e.io/zh/img/logos/wecom.png)企业微信
 * 电话 / 短信
 * 邮件
-* ![Slack logo](https://n9e.io/zh/img/logos/slack.png)Slack
-* ![Telegram logo](https://n9e.io/zh/img/logos/telegram.png)Telegram
-* ![Discord logo](https://n9e.io/zh/img/logos/discord.png)Discord
-* ![Mattermost logo](https://n9e.io/zh/img/logos/mattermost.png)Mattermost
-* ![PagerDuty logo](https://n9e.io/zh/img/logos/pagerduty.png)PagerDuty
-* ![FlashDuty logo](https://n9e.io/zh/img/logos/flashduty.png)FlashDuty
-* ![Jira logo](https://n9e.io/zh/img/logos/jira.png)Jira
+* ![](https://n9e.io/zh/img/logos/slack.png)Slack
+* ![](https://n9e.io/zh/img/logos/telegram.png)Telegram
+* ![](https://n9e.io/zh/img/logos/discord.png)Discord
+* ![](https://n9e.io/zh/img/logos/mattermost.png)Mattermost
+* ![](https://n9e.io/zh/img/logos/pagerduty.png)PagerDuty
+* [![](https://n9e.io/zh/img/logos/flashduty.png)Flashduty](https://n9e.io/zh/docs/notifications/flashduty.md?from=homepage-integrations)
+* ![](https://n9e.io/zh/img/logos/jira.png)Jira
 
 [查看全部集成<!-- --> →](https://n9e.io/zh/integrations.md)
 

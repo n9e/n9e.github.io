@@ -88,5 +88,6 @@ region = "shanghai"
 ## 下一步[​](#下一步 "下一步的直接链接")
 
 * 让告警送到人：[通知](https://n9e.io/zh/docs/notifications/overview.md)
+* 把一条 CPU 测试告警发给值班人员：[Categraf、夜莺与 Flashduty](https://n9e.io/zh/docs/notifications/flashduty.md#categraf-example)
 * 采集别的东西（MySQL、Redis、Nginx…）：模板中心里有 80 多个组件包
 * 生产环境的采集器怎么部署：[Categraf](https://n9e.io/zh/docs/data/categraf/install.md)

@@ -140,6 +140,10 @@ For the wider choice, the [open-source alerting platform guide](https://n9e.io/c
 
 [Edit this page](https://github.com/n9e/n9e.github.io/edit/main/blog/2026-11-05-grafana-alerting-vs-alertmanager/index.md)[Report a problem](https://github.com/n9e/n9e.github.io/issues/new?title=Docs%20feedback%3A%20%2Fblog%2Fgrafana-alerting-vs-alertmanager\&body=Page%3A%20https%3A%2F%2Fn9e.io%2Fblog%2Fgrafana-alerting-vs-alertmanager%0A%0A)
 
+[Newer post](https://n9e.io/blog/categraf-nightingale-flashduty.md)
+
+[From a Categraf CPU metric to an on-call alert in Flashduty](https://n9e.io/blog/categraf-nightingale-flashduty.md)
+
 [Older post](https://n9e.io/blog/sql-query-alerting-mysql.md)
 
 [SQL query alerting: monitor failed orders in MySQL](https://n9e.io/blog/sql-query-alerting-mysql.md)

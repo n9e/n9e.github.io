@@ -34,6 +34,10 @@
 
 [把事件交给值班平台或开工单，附各家要求的字段映射。](https://n9e.io/zh/docs/notifications/oncall-ticketing.md)
 
+## [Flashduty 值班](https://n9e.io/zh/docs/notifications/flashduty.md)
+
+[用夜莺内置的 Flashduty 通知媒介发送测试告警，验证认领和恢复。](https://n9e.io/zh/docs/notifications/flashduty.md)
+
 ## [Callback（通用 Webhook）](https://n9e.io/zh/docs/notifications/callback.md)
 
 [把事件 POST 到任意 HTTP 接口：URL、请求头、请求体模板，模板里能用哪些变量，以及什么情况才算发送成功。](https://n9e.io/zh/docs/notifications/callback.md)

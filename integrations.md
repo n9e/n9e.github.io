@@ -52,18 +52,18 @@ NOTIFICATIONS
 
 DingTalk, WeCom, Feishu, email and phone/SMS work out of the box. Slack, Telegram, Discord, PagerDuty and Jira come with built-in message templates — create the media type and send. Anything else goes through a webhook with a custom body.
 
-* ![Slack logo](https://n9e.io/img/logos/slack.png)Slack
-* ![PagerDuty logo](https://n9e.io/img/logos/pagerduty.png)PagerDuty
+* ![](https://n9e.io/img/logos/slack.png)Slack
+* ![](https://n9e.io/img/logos/pagerduty.png)PagerDuty
 * Email
-* ![Telegram logo](https://n9e.io/img/logos/telegram.png)Telegram
-* ![Discord logo](https://n9e.io/img/logos/discord.png)Discord
-* ![Jira logo](https://n9e.io/img/logos/jira.png)Jira
-* ![Mattermost logo](https://n9e.io/img/logos/mattermost.png)Mattermost
+* ![](https://n9e.io/img/logos/telegram.png)Telegram
+* ![](https://n9e.io/img/logos/discord.png)Discord
+* ![](https://n9e.io/img/logos/jira.png)Jira
+* ![](https://n9e.io/img/logos/mattermost.png)Mattermost
 * Phone / SMS
-* ![FlashDuty logo](https://n9e.io/img/logos/flashduty.png)FlashDuty
-* ![DingTalk logo](https://n9e.io/img/logos/dingtalk.png)DingTalk
-* ![Feishu logo](https://n9e.io/img/logos/feishu.png)Feishu
-* ![WeCom logo](https://n9e.io/img/logos/wecom.png)WeCom
+* [![](https://n9e.io/img/logos/flashduty.png)Flashduty](https://n9e.io/docs/notifications/flashduty.md?from=integration-directory)
+* ![](https://n9e.io/img/logos/dingtalk.png)DingTalk
+* ![](https://n9e.io/img/logos/feishu.png)Feishu
+* ![](https://n9e.io/img/logos/wecom.png)WeCom
 
 [Notification docs<!-- --> →](https://n9e.io/docs/notifications/overview.md)
 
@@ -165,7 +165,7 @@ Show all 83 templates
 
 ↓
 
-[Browse every template on GitHub<!-- --> →](https://github.com/ccfos/nightingale/tree/main/integrations)2026-12-01
+[Browse every template on GitHub<!-- --> →](https://github.com/ccfos/nightingale/tree/main/integrations)2026-12-04
 
 COLLECTORS
 

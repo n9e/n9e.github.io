@@ -88,5 +88,6 @@ Details in [Why does a Categraf target show as offline?](https://n9e.io/docs/tro
 ## Next[​](#next "Direct link to Next")
 
 * Get alerts to a person: [Notifications](https://n9e.io/docs/notifications/overview.md)
+* Send a test CPU alert to the on-call engineer: [Categraf, Nightingale and Flashduty](https://n9e.io/docs/notifications/flashduty.md#categraf-example)
 * Collect other things (MySQL, Redis, Nginx…): 80+ component packs under Components
 * Running the collector in production: [Categraf](https://n9e.io/docs/data/categraf/install.md)

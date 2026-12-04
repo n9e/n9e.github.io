@@ -20,6 +20,12 @@ Archive
 
 - [Authors](https://n9e.io/blog/authors.md)
 
+### categraf-nightingale-flashduty
+
+Follow a single CPU alert from Categraf collection through Nightingale evaluation to acknowledgment and recovery in Flashduty On-call.
+
+- [From a Categraf CPU metric to an on-call alert in Flashduty](https://n9e.io/blog/categraf-nightingale-flashduty.md): Follow a single CPU alert from Categraf collection through Nightingale evaluation to acknowledgment and recovery in Flashduty On-call.
+
 ### grafana-alerting-vs-alertmanager
 
 Compare Grafana Alerting with Prometheus and Alertmanager: rule ownership, data sources, notification routing, coexistence and a practical way to choose.
@@ -72,13 +78,13 @@ Symptom-based vs cause-based alerting with real Prometheus rules: error ratio, l
 
 - [Tags](https://n9e.io/blog/tags.md)
 - [One post tagged with "AI and MCP"](https://n9e.io/blog/tags/ai.md): AI assistants, MCP servers and how they touch production systems.
-- [8 posts tagged with "Alerting"](https://n9e.io/blog/tags/alerting.md): Designing alert rules that page for the right reasons.
+- [9 posts tagged with "Alerting"](https://n9e.io/blog/tags/alerting.md): Designing alert rules that page for the right reasons.
 - [One post tagged with "Data"](https://n9e.io/blog/tags/data.md): Posts built on numbers from Nightingale's own templates and rule library.
 - [One post tagged with "Grafana"](https://n9e.io/blog/tags/grafana.md): Grafana Alerting, data sources and notification workflows.
 - [One post tagged with "High availability"](https://n9e.io/blog/tags/high-availability.md): Keeping monitoring and alerting up when parts of it fail.
 - [One post tagged with "Kubernetes"](https://n9e.io/blog/tags/kubernetes.md): Monitoring and alerting on Kubernetes clusters.
 - [One post tagged with "Migration"](https://n9e.io/blog/tags/migration.md): Moving between monitoring and alerting systems.
-- [6 posts tagged with "Prometheus"](https://n9e.io/blog/tags/prometheus.md): Prometheus metrics, rules and operations.
+- [7 posts tagged with "Prometheus"](https://n9e.io/blog/tags/prometheus.md): Prometheus metrics, rules and operations.
 - [One post tagged with "SQL"](https://n9e.io/blog/tags/sql.md): Alerting on business data with SQL queries.
 
 ## categraf
@@ -699,6 +705,7 @@ Coming from another alerting stack, or from Nightingale v8: what maps to what, a
 - [Retries and delivery status](https://n9e.io/docs/notifications/delivery.md): Failed sends are retried only for connection failures, with parameters per send type; the outcome of every message is in the notification log, kept for seven days.
 - [DingTalk / Feishu / WeCom](https://n9e.io/docs/notifications/dingtalk-feishu-wecom.md): Robot webhooks and card messages for the three major Chinese workplace apps.
 - [Email / Phone / SMS](https://n9e.io/docs/notifications/email-phone-sms.md): SMTP settings, and voice and SMS through Aliyun and Tencent Cloud.
+- [Send Nightingale alerts to Flashduty](https://n9e.io/docs/notifications/flashduty.md): Use Nightingale's built-in Flashduty media type to deliver a test alert, acknowledge it, and check recovery.
 - [PagerDuty / FlashDuty / Jira](https://n9e.io/docs/notifications/oncall-ticketing.md): Hand events to an on-call platform or open a ticket, with the field mapping each one expects.
 - [Notifications](https://n9e.io/docs/notifications/overview.md): How an event reaches a person — media types, message templates and notification rules, and which of them ship configured.
 - [Notification rules](https://n9e.io/docs/notifications/rules.md): Match events by label and severity, then pick the media type, the template and the recipients.

@@ -19,6 +19,8 @@ What the first two have in common: **deduplication, scheduling and escalation ha
 
 ## FlashDuty: shipped with the open-source edition[​](#flashduty-shipped-with-the-open-source-edition "Direct link to FlashDuty: shipped with the open-source edition")
 
+For a first setup, see [Send Nightingale alerts to Flashduty](https://n9e.io/docs/notifications/flashduty.md) and verify that an alert and its recovery arrive.
+
 **Alerts & Notifications → Media types**, and edit the built-in `FlashDuty`.
 
 First, in the FlashDuty console's integration centre, create an alert-event integration of type "Nightingale". You get a push URL shaped like `https://api.flashcat.cloud/event/push/alert/n9e?integration_key=<key>`.

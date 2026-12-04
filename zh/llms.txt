@@ -627,6 +627,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 - [重试与投递状态](https://n9e.io/zh/docs/notifications/delivery.md): 通知发送失败只对「连不上」自动重试，参数按发送类型各不相同；每条消息的投递结果在通知记录里可查，记录保留 7 天。
 - [钉钉 / 飞书 / 企业微信](https://n9e.io/zh/docs/notifications/dingtalk-feishu-wecom.md): 三大国内办公应用的机器人 Webhook 与卡片消息。
 - [邮件 / 电话 / 短信](https://n9e.io/zh/docs/notifications/email-phone-sms.md): SMTP 设置，以及通过阿里云、腾讯云发电话和短信。
+- [将夜莺告警接入 Flashduty](https://n9e.io/zh/docs/notifications/flashduty.md): 用夜莺内置的 Flashduty 通知媒介发送测试告警，验证认领和恢复。
 - [PagerDuty / FlashDuty / Jira](https://n9e.io/zh/docs/notifications/oncall-ticketing.md): 把事件交给值班平台或开工单，附各家要求的字段映射。
 - [通知](https://n9e.io/zh/docs/notifications/overview.md): 事件怎么送到人手里——通知媒介、消息模板、通知规则，以及哪些是开箱就有的。
 - [通知规则](https://n9e.io/zh/docs/notifications/rules.md): 按标签和级别匹配事件，再决定走哪个媒介、用哪份模板、发给谁。

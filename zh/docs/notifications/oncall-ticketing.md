@@ -19,6 +19,8 @@
 
 ## FlashDuty：开源版内置[​](#flashduty开源版内置 "FlashDuty：开源版内置的直接链接")
 
+首次配置可以按[将夜莺告警接入 Flashduty](https://n9e.io/zh/docs/notifications/flashduty.md)操作，验证告警和恢复事件都能送达。
+
 **告警通知 → 通知媒介**，编辑内置的 `FlashDuty`。
 
 先去 FlashDuty 控制台的集成中心创建一个「夜莺」类型的告警事件集成， 拿到形如 `https://api.flashcat.cloud/event/push/alert/n9e?integration_key=<key>` 的推送地址。

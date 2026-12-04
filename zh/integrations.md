@@ -52,18 +52,18 @@ NOTIFICATIONS
 
 钉钉、企业微信、飞书、邮件、电话短信开箱即用；Slack、Telegram、Discord、PagerDuty、Jira 这些有内置消息模板，建一个媒介就能发；剩下的走 Webhook 自定义 body。
 
-* ![钉钉 logo](https://n9e.io/zh/img/logos/dingtalk.png)钉钉
-* ![飞书 logo](https://n9e.io/zh/img/logos/feishu.png)飞书
-* ![企业微信 logo](https://n9e.io/zh/img/logos/wecom.png)企业微信
+* ![](https://n9e.io/zh/img/logos/dingtalk.png)钉钉
+* ![](https://n9e.io/zh/img/logos/feishu.png)飞书
+* ![](https://n9e.io/zh/img/logos/wecom.png)企业微信
 * 电话 / 短信
 * 邮件
-* ![Slack logo](https://n9e.io/zh/img/logos/slack.png)Slack
-* ![Telegram logo](https://n9e.io/zh/img/logos/telegram.png)Telegram
-* ![Discord logo](https://n9e.io/zh/img/logos/discord.png)Discord
-* ![Mattermost logo](https://n9e.io/zh/img/logos/mattermost.png)Mattermost
-* ![PagerDuty logo](https://n9e.io/zh/img/logos/pagerduty.png)PagerDuty
-* ![FlashDuty logo](https://n9e.io/zh/img/logos/flashduty.png)FlashDuty
-* ![Jira logo](https://n9e.io/zh/img/logos/jira.png)Jira
+* ![](https://n9e.io/zh/img/logos/slack.png)Slack
+* ![](https://n9e.io/zh/img/logos/telegram.png)Telegram
+* ![](https://n9e.io/zh/img/logos/discord.png)Discord
+* ![](https://n9e.io/zh/img/logos/mattermost.png)Mattermost
+* ![](https://n9e.io/zh/img/logos/pagerduty.png)PagerDuty
+* [![](https://n9e.io/zh/img/logos/flashduty.png)Flashduty](https://n9e.io/zh/docs/notifications/flashduty.md?from=integration-directory)
+* ![](https://n9e.io/zh/img/logos/jira.png)Jira
 
 [通知媒介文档<!-- --> →](https://n9e.io/zh/docs/notifications/overview.md)
 
@@ -165,7 +165,7 @@ BUILT-IN TEMPLATES
 
 ↓
 
-[在 GitHub 查看全部模板<!-- --> →](https://github.com/ccfos/nightingale/tree/main/integrations)2026-12-01
+[在 GitHub 查看全部模板<!-- --> →](https://github.com/ccfos/nightingale/tree/main/integrations)2026-12-04
 
 COLLECTORS
 

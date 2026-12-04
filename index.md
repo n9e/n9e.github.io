@@ -43,7 +43,7 @@ Fired
 
 Delivered![Slack](https://n9e.io/img/logos/slack.png)![PagerDuty](https://n9e.io/img/logos/pagerduty.png)![Telegram](https://n9e.io/img/logos/telegram.png)
 
-13,530GitHub stars
+13,546GitHub stars
 
 10+Data source types
 
@@ -93,6 +93,8 @@ Storms collapse into an aggregated view by business group and severity. Mute rul
 
 * DingTalk, Feishu, WeCom, phone, SMS, Slack and 15 more
 * Event pipelines rewrite labels and route conditionally
+
+[Send alerts to Flashduty On-call for scheduling, acknowledgment and escalation](https://n9e.io/docs/notifications/flashduty.md?from=homepage-workflow)
 
 ![Nightingale aggregated alert events](https://n9e.io/img/step-automate-en.webp)
 
@@ -173,33 +175,33 @@ Nightingale never asks you to replace what works. Data sources, collectors and n
 
 DATA SOURCES<!-- --> · <!-- -->Data sources
 
-* ![Prometheus logo](https://n9e.io/img/logos/prometheus.png)Prometheus
-* ![VictoriaMetrics logo](https://n9e.io/img/logos/victoriametrics.png)VictoriaMetrics
-* ![ElasticSearch logo](https://n9e.io/img/logos/elasticsearch.png)ElasticSearch
-* ![ClickHouse logo](https://n9e.io/img/logos/ck.png)ClickHouse
-* ![Loki logo](https://n9e.io/img/logos/loki.png)Loki
-* ![VictoriaLogs logo](https://n9e.io/img/logos/victorialogs.png)VictoriaLogs
-* ![MySQL logo](https://n9e.io/img/logos/mysql.png)MySQL
-* ![PostgreSQL logo](https://n9e.io/img/logos/pgsql.png)PostgreSQL
-* ![TDengine logo](https://n9e.io/img/logos/tdengine.png)TDengine
-* ![OpenSearch logo](https://n9e.io/img/logos/opensearch.png)OpenSearch
-* ![Doris logo](https://n9e.io/img/logos/doris.png)Doris
-* ![IoTDB logo](https://n9e.io/img/logos/iotdb.png)IoTDB
+* ![](https://n9e.io/img/logos/prometheus.png)Prometheus
+* ![](https://n9e.io/img/logos/victoriametrics.png)VictoriaMetrics
+* ![](https://n9e.io/img/logos/elasticsearch.png)ElasticSearch
+* ![](https://n9e.io/img/logos/ck.png)ClickHouse
+* ![](https://n9e.io/img/logos/loki.png)Loki
+* ![](https://n9e.io/img/logos/victorialogs.png)VictoriaLogs
+* ![](https://n9e.io/img/logos/mysql.png)MySQL
+* ![](https://n9e.io/img/logos/pgsql.png)PostgreSQL
+* ![](https://n9e.io/img/logos/tdengine.png)TDengine
+* ![](https://n9e.io/img/logos/opensearch.png)OpenSearch
+* ![](https://n9e.io/img/logos/doris.png)Doris
+* ![](https://n9e.io/img/logos/iotdb.png)IoTDB
 
 NOTIFICATIONS<!-- --> · <!-- -->Notification channels
 
-* ![Slack logo](https://n9e.io/img/logos/slack.png)Slack
-* ![PagerDuty logo](https://n9e.io/img/logos/pagerduty.png)PagerDuty
+* ![](https://n9e.io/img/logos/slack.png)Slack
+* ![](https://n9e.io/img/logos/pagerduty.png)PagerDuty
 * Email
-* ![Telegram logo](https://n9e.io/img/logos/telegram.png)Telegram
-* ![Discord logo](https://n9e.io/img/logos/discord.png)Discord
-* ![Jira logo](https://n9e.io/img/logos/jira.png)Jira
-* ![Mattermost logo](https://n9e.io/img/logos/mattermost.png)Mattermost
+* ![](https://n9e.io/img/logos/telegram.png)Telegram
+* ![](https://n9e.io/img/logos/discord.png)Discord
+* ![](https://n9e.io/img/logos/jira.png)Jira
+* ![](https://n9e.io/img/logos/mattermost.png)Mattermost
 * Phone / SMS
-* ![FlashDuty logo](https://n9e.io/img/logos/flashduty.png)FlashDuty
-* ![DingTalk logo](https://n9e.io/img/logos/dingtalk.png)DingTalk
-* ![Feishu logo](https://n9e.io/img/logos/feishu.png)Feishu
-* ![WeCom logo](https://n9e.io/img/logos/wecom.png)WeCom
+* [![](https://n9e.io/img/logos/flashduty.png)Flashduty](https://n9e.io/docs/notifications/flashduty.md?from=homepage-integrations)
+* ![](https://n9e.io/img/logos/dingtalk.png)DingTalk
+* ![](https://n9e.io/img/logos/feishu.png)Feishu
+* ![](https://n9e.io/img/logos/wecom.png)WeCom
 
 [See every integration<!-- --> →](https://n9e.io/integrations.md)
 

@@ -193,3 +193,13 @@ Categraf 走 Prometheus Remote Write 协议推送，因此可以写入夜莺、P
 <!-- -->
 
 [ →](https://github.com/flashcatcloud/categraf)
+
+### 从主机采集到值班响应
+
+用 Categraf 采集 CPU 指标，在夜莺触发一条测试告警，再到 Flashduty On-call 确认当班人员收到通知。
+
+[跑通第一条告警](https://n9e.io/zh/docs/notifications/flashduty.md?from=categraf-page#categraf-example)
+
+<!-- -->
+
+[ →](https://n9e.io/zh/docs/notifications/flashduty.md?from=categraf-page#categraf-example)

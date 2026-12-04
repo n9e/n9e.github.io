@@ -34,6 +34,10 @@ Six media types ship configured and enabled — FlashDuty, Callback, Email, Ding
 
 [Hand events to an on-call platform or open a ticket, with the field mapping each one expects.](https://n9e.io/docs/notifications/oncall-ticketing.md)
 
+## [Flashduty On-call](https://n9e.io/docs/notifications/flashduty.md)
+
+[Use Nightingale's built-in Flashduty media type to deliver a test alert, acknowledge it, and check recovery.](https://n9e.io/docs/notifications/flashduty.md)
+
 ## [Callback (generic webhook)](https://n9e.io/docs/notifications/callback.md)
 
 [POST events to any HTTP endpoint: the URL, headers and body template, the variables they can use, and when a call counts as delivered.](https://n9e.io/docs/notifications/callback.md)

@@ -22,6 +22,8 @@ Open **`http://localhost:17000`** and sign in as `root` / `root.2020`.
 2. **Write one alert rule** against that source, scoped to a business group and graded S1 / S2 / S3.
 3. **Add a notification channel** so the event reaches somebody.
 
+For on-call schedules, acknowledgment and escalation, [send alerts to Flashduty](https://n9e.io/docs/notifications/flashduty.md).
+
 Nothing collecting yet? [Categraf](https://n9e.io/categraf.md) covers operating systems, middleware, databases, network gear and Kubernetes with a single agent.
 
 Next: [Installation](https://n9e.io/docs/install/overview.md) for production deployments.
