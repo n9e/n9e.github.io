@@ -35,6 +35,10 @@
     "message": "Integrations",
     "description": "The label of footer link with label=集成生态 linking to /integrations"
   },
+  "link.item.label.Flashduty 值班集成": {
+    "message": "Flashduty On-call integration",
+    "description": "The label of the footer link to the Flashduty setup guide"
+  },
   "link.item.label.产品对比": {
     "message": "Comparisons",
     "description": "The label of footer link with label=产品对比 linking to /comparisons"

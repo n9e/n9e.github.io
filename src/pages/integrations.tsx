@@ -7,7 +7,8 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import { useCopy } from '@site/src/content';
 import type { IntegrationCategoryId, Plural } from '@site/src/content/types';
-import ChannelIcon from '@site/src/components/home/ChannelIcon';
+import IntegrationTile from '@site/src/components/home/IntegrationTile';
+import { FLASHDUTY_GUIDE } from '@site/src/data/site';
 import catalog from '@site/src/data/integrations.json';
 import pages from '@site/src/data/integration-pages/index.json';
 import homeStyles from '@site/src/components/home/home.module.css';
@@ -285,14 +286,12 @@ export default function IntegrationsPage(): React.ReactElement {
               </div>
               <ul className={clsx(homeStyles.intgGrid, styles.tiles)}>
                 {visibleChannels.map((item) => (
-                  <li key={item.name} className={homeStyles.intgItem}>
-                    {item.logo ? (
-                      <img src={withBaseUrl(item.logo)} alt={`${item.name} logo`} loading="lazy" />
-                    ) : (
-                      item.icon && <ChannelIcon name={item.icon} className={homeStyles.intgIcon} />
-                    )}
-                    <span>{item.name}</span>
-                  </li>
+                  <IntegrationTile
+                    key={item.name}
+                    item={item.href?.startsWith(FLASHDUTY_GUIDE)
+                      ? { ...item, href: `${FLASHDUTY_GUIDE}?from=integration-directory` }
+                      : item}
+                  />
                 ))}
               </ul>
               <p className={styles.sourceLink}>

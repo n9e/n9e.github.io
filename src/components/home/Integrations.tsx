@@ -1,13 +1,11 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
-import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import { useCopy } from '@site/src/content';
-import ChannelIcon from './ChannelIcon';
+import IntegrationTile from './IntegrationTile';
 import styles from './home.module.css';
 
 export default function Integrations(): React.ReactElement {
   const { integrations } = useCopy();
-  const { withBaseUrl } = useBaseUrlUtils();
 
   return (
     <section className="n9e-section" id="integrations">
@@ -25,14 +23,7 @@ export default function Integrations(): React.ReactElement {
             </p>
             <ul className={styles.intgGrid}>
               {group.items.map((item) => (
-                <li key={item.name} className={styles.intgItem}>
-                  {item.logo ? (
-                    <img src={withBaseUrl(item.logo)} alt={`${item.name} logo`} loading="lazy" />
-                  ) : (
-                    item.icon && <ChannelIcon name={item.icon} className={styles.intgIcon} />
-                  )}
-                  <span>{item.name}</span>
-                </li>
+                <IntegrationTile key={item.name} item={item} />
               ))}
             </ul>
           </div>

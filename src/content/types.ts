@@ -80,6 +80,7 @@ export interface PipelineStep {
   title: string;
   body: string;
   points: string[];
+  link?: LinkItem;
   shot?: string;
   shotAlt?: string;
   /** 图片原始像素尺寸，写进 <img width/height>，页面不会在图加载时跳动 */
@@ -128,6 +129,7 @@ export interface IntegrationItem {
   name: string;
   logo?: string;
   icon?: IntegrationIcon;
+  href?: string;
 }
 
 export interface IntegrationGroup {

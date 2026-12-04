@@ -1,7 +1,7 @@
 import type { SiteCopy } from './types';
 import stats from '../data/stats.json';
 import { figures } from '../data/figures';
-import { SLACK_INVITE } from '../data/site';
+import { FLASHDUTY_GUIDE, SLACK_INVITE } from '../data/site';
 
 /**
  * English copy. Phase 1 runs the curated-subset strategy (plan §4.4):
@@ -104,6 +104,10 @@ export const en: SiteCopy = {
           'DingTalk, Feishu, WeCom, phone, SMS, Slack and 15 more',
           'Event pipelines rewrite labels and route conditionally',
         ],
+        link: {
+          label: 'Send alerts to Flashduty On-call for scheduling, acknowledgment and escalation',
+          href: `${FLASHDUTY_GUIDE}?from=homepage-workflow`,
+        },
         shot: 'img/step-automate-en.webp',
         shotSize: [1600, 830],
         shotAlt: 'Nightingale aggregated alert events',
@@ -208,7 +212,7 @@ export const en: SiteCopy = {
           { name: 'Jira', logo: 'img/logos/jira.png' },
           { name: 'Mattermost', logo: 'img/logos/mattermost.png' },
           { name: 'Phone / SMS', icon: 'phone' },
-          { name: 'FlashDuty', logo: 'img/logos/flashduty.png' },
+          { name: 'Flashduty', logo: 'img/logos/flashduty.png', href: `${FLASHDUTY_GUIDE}?from=homepage-integrations` },
           { name: 'DingTalk', logo: 'img/logos/dingtalk.png' },
           { name: 'Feishu', logo: 'img/logos/feishu.png' },
           { name: 'WeCom', logo: 'img/logos/wecom.png' },
@@ -1235,6 +1239,11 @@ export const en: SiteCopy = {
         title: 'Not the only option',
         body: 'Nightingale does not require Categraf. Telegraf, the Datadog Agent and standard Prometheus exporters write in the same way, and a Prometheus that already scrapes your targets can stay exactly as it is.',
         link: { label: 'Categraf source and releases', href: 'https://github.com/flashcatcloud/categraf' },
+      },
+      {
+        title: 'From host metrics to the on-call engineer',
+        body: 'Collect CPU metrics with Categraf, trigger a test alert in Nightingale, and confirm that it reaches Flashduty On-call.',
+        link: { label: 'Send your first alert', href: `${FLASHDUTY_GUIDE}?from=categraf-page#categraf-example` },
       },
     ],
   },

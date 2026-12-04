@@ -23,6 +23,8 @@ they are.
 
 ## FlashDuty: shipped with the open-source edition
 
+For a first setup, see [Send Nightingale alerts to Flashduty](./flashduty.mdx) and verify that an alert and its recovery arrive.
+
 **Alerts & Notifications → Media types**, and edit the built-in `FlashDuty`.
 
 First, in the FlashDuty console's integration centre, create an alert-event integration of type

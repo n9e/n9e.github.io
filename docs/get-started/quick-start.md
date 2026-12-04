@@ -23,6 +23,8 @@ Open **`http://localhost:17000`** and sign in as `root` / `root.2020`.
 2. **Write one alert rule** against that source, scoped to a business group and graded S1 / S2 / S3.
 3. **Add a notification channel** so the event reaches somebody.
 
+For on-call schedules, acknowledgment and escalation, [send alerts to Flashduty](../notifications/flashduty.mdx).
+
 Nothing collecting yet? [Categraf](/categraf) covers operating systems, middleware, databases,
 network gear and Kubernetes with a single agent.
 

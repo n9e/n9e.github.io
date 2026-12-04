@@ -22,6 +22,8 @@ docker compose up -d
 2. **写第一条告警规则**，挂在某个业务组下，定好 S1 / S2 / S3 级别。
 3. **配一个通知媒介**，让事件真的能送到人。
 
+需要值班排班、认领和升级时，可以[将告警接入 Flashduty](../notifications/flashduty.mdx)。
+
 还没有采集？[Categraf](/categraf) 一个 agent 覆盖操作系统、中间件、数据库、网络设备与 Kubernetes。
 
 下一步：[安装部署](../install/overview.mdx)，面向生产环境。

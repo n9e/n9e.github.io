@@ -1,7 +1,7 @@
 import type { SiteCopy } from './types';
 import stats from '../data/stats.json';
 import { figures } from '../data/figures';
-import { SLACK_INVITE } from '../data/site';
+import { FLASHDUTY_GUIDE, SLACK_INVITE } from '../data/site';
 
 /**
  * 站点文案（中文为 source of truth，方案 §4.2）。
@@ -100,6 +100,10 @@ export const zh: SiteCopy = {
           '钉钉、飞书、企业微信、电话、短信、Slack 等 20 种内置媒介',
           '事件 Pipeline：改写标签、按条件路由',
         ],
+        link: {
+          label: '需要值班排班、认领和升级？将告警交给 Flashduty On-call',
+          href: `${FLASHDUTY_GUIDE}?from=homepage-workflow`,
+        },
         shot: 'img/step-automate.webp',
         shotSize: [1600, 654],
         shotAlt: '夜莺告警事件聚合视图',
@@ -202,7 +206,7 @@ export const zh: SiteCopy = {
           { name: 'Discord', logo: 'img/logos/discord.png' },
           { name: 'Mattermost', logo: 'img/logos/mattermost.png' },
           { name: 'PagerDuty', logo: 'img/logos/pagerduty.png' },
-          { name: 'FlashDuty', logo: 'img/logos/flashduty.png' },
+          { name: 'Flashduty', logo: 'img/logos/flashduty.png', href: `${FLASHDUTY_GUIDE}?from=homepage-integrations` },
           { name: 'Jira', logo: 'img/logos/jira.png' },
         ],
       },
@@ -1183,6 +1187,11 @@ export const zh: SiteCopy = {
         title: '并非唯一选择',
         body: '夜莺不绑定 Categraf。Telegraf、Datadog Agent 以及标准的 Prometheus exporter 都以同样方式写入；已经在抓取目标的 Prometheus 也可以原样保留。',
         link: { label: 'Categraf 源码与发布', href: 'https://github.com/flashcatcloud/categraf' },
+      },
+      {
+        title: '从主机采集到值班响应',
+        body: '用 Categraf 采集 CPU 指标，在夜莺触发一条测试告警，再到 Flashduty On-call 确认当班人员收到通知。',
+        link: { label: '跑通第一条告警', href: `${FLASHDUTY_GUIDE}?from=categraf-page#categraf-example` },
       },
     ],
   },

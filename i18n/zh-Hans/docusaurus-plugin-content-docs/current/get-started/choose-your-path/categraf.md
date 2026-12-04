@@ -83,5 +83,6 @@ region = "shanghai"
 ## 下一步
 
 - 让告警送到人：[通知](../../notifications/overview.mdx)
+- 把一条 CPU 测试告警发给值班人员：[Categraf、夜莺与 Flashduty](../../notifications/flashduty.mdx#categraf-example)
 - 采集别的东西（MySQL、Redis、Nginx…）：模板中心里有 80 多个组件包
 - 生产环境的采集器怎么部署：[Categraf](../../data/categraf/install.md)

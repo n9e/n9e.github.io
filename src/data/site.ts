@@ -27,3 +27,5 @@ export const SLACK_INVITE =
  * docs/get-started/live-demo.md（中英两份）里写死了同一个地址，换域名时要一起改。
  */
 export const DEMO_URL = 'https://play.n9e.io/api/n9e/auth/demo-login';
+
+export const FLASHDUTY_GUIDE = '/docs/notifications/flashduty';

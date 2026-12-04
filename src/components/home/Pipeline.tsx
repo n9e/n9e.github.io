@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from '@docusaurus/Link';
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import { useCopy } from '@site/src/content';
 import styles from './home.module.css';
@@ -48,6 +49,11 @@ export default function Pipeline(): React.ReactElement {
                       <li key={point}>{point}</li>
                     ))}
                   </ul>
+                  {step.link && (
+                    <p className={styles.stepLink}>
+                      <Link to={step.link.href}>{step.link.label}</Link>
+                    </p>
+                  )}
                 </div>
 
                 {step.shot && (

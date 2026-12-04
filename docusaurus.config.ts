@@ -1,7 +1,7 @@
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import { themes as prismThemes } from 'prism-react-renderer';
-import { SLACK_INVITE, DEMO_URL } from './src/data/site';
+import { SLACK_INVITE, DEMO_URL, FLASHDUTY_GUIDE } from './src/data/site';
 import { starCount } from './src/lib/format';
 import repo from './src/data/stats.json';
 import { redirectsForLocale } from './scripts/legacy-doc-urls.mjs';
@@ -418,6 +418,7 @@ const config: Config = {
           title: '资源',
           items: [
             { label: '集成生态', to: '/integrations' },
+            { label: 'Flashduty 值班集成', to: `${FLASHDUTY_GUIDE}?from=footer` },
             { label: '告警规则库', to: '/alert-rules' },
             { label: '产品对比', to: '/comparisons' },
             ...(isEn ? [{ label: 'Blog', to: '/blog' }] : []),

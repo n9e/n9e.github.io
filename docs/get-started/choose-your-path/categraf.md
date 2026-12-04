@@ -86,5 +86,6 @@ import them into a business group instead of drawing panels and writing rules fr
 ## Next
 
 - Get alerts to a person: [Notifications](../../notifications/overview.mdx)
+- Send a test CPU alert to the on-call engineer: [Categraf, Nightingale and Flashduty](../../notifications/flashduty.mdx#categraf-example)
 - Collect other things (MySQL, Redis, Nginx…): 80+ component packs under Components
 - Running the collector in production: [Categraf](../../data/categraf/install.md)

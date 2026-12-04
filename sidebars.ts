@@ -262,6 +262,7 @@ const sidebars: SidebarsConfig = {
         'notifications/email-phone-sms',
         'notifications/chat',
         'notifications/oncall-ticketing',
+        'notifications/flashduty',
         'notifications/callback',
         'notifications/script',
         'notifications/delivery',

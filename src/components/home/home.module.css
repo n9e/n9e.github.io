@@ -913,8 +913,21 @@ html[lang='en'] .title {
   transition: border-color 0.16s ease;
 }
 
-.intgItem:hover {
+.intgItem:hover,
+.intgItem:focus-visible {
   border-color: var(--n9e-violet);
+}
+
+.intgLink {
+  height: 100%;
+}
+
+.intgLink:hover {
+  color: var(--n9e-ink);
+}
+
+.stepLink {
+  margin: 0.8rem 0 0;
 }
 
 .intgItem img {

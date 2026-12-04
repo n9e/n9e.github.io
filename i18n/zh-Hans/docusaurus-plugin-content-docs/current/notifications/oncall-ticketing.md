@@ -22,6 +22,8 @@ last_reviewed: 2026-10-10
 
 ## FlashDuty：开源版内置
 
+首次配置可以按[将夜莺告警接入 Flashduty](./flashduty.mdx)操作，验证告警和恢复事件都能送达。
+
 **告警通知 → 通知媒介**，编辑内置的 `FlashDuty`。
 
 先去 FlashDuty 控制台的集成中心创建一个「夜莺」类型的告警事件集成，
