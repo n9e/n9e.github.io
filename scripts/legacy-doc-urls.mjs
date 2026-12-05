@@ -19,7 +19,7 @@ export const legacyDocUrls = [
   entry('prologue/architecture', 'redirect', 'Architecture, including the edge-mode anchor.', 'concepts/architecture'),
   entry('prologue/prometheus', 'redirect', 'Relationship to existing monitoring components.', 'get-started/where-it-fits'),
   entry('prologue/pre-knowledge', 'restore', 'Prerequisites, PromQL and troubleshooting skills.'),
-  entry('prologue/videos', 'restore', 'Preserve the video catalogue and its version context.'),
+  entry('prologue/videos', 'retire', 'The video tutorials are outdated.'),
   entry('prologue/flashcat', 'explain', 'Commercial-edition copy was intentionally removed; old links get a short notice pointing at the introduction instead of a bare 404.', 'get-started/introduction'),
   entry('install', 'redirect', 'Installation overview.', 'install/overview', { source: 'install/_index.md' }),
   entry('install/pre-intro', 'redirect', 'Deployment choices and dependencies.', 'install/overview'),

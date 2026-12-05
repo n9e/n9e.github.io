@@ -22,7 +22,6 @@ const sidebars: SidebarsConfig = {
       items: [
         'get-started/introduction',
         'prologue/pre-knowledge',
-        'prologue/videos',
         'get-started/where-it-fits',
         {
           type: 'category',

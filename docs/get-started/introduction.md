@@ -1,13 +1,13 @@
 ---
 sidebar_label: Introduction
 title: What Nightingale (n9e) is
-description: "Nightingale (n9e, 夜莺) is an open-source alerting engine for existing data sources, with an embedded TSDB for small, single-Center deployments."
+description: "Nightingale (n9e) is an open-source alerting engine for existing data sources, with an embedded TSDB for small, single-Center deployments."
 last_reviewed: 2026-10-15
 ---
 
 import { figures } from '@site/src/data/figures';
 
-Nightingale (夜莺, also known as **n9e**) is an open-source alerting engine, hosted by the China
+Nightingale (**n9e**) is an open-source alerting engine, hosted by the China
 Computer Federation's open-source committee (CCF ODTC) and developed on
 [GitHub](https://github.com/ccfos/nightingale) under Apache-2.0. It queries your existing Prometheus,
 log stores and databases to evaluate alert rules, reduce noise and deliver notifications. You can

@@ -99,7 +99,6 @@ export const tree = [
   category('get-started', ['Get started', ''], ['开始使用', ''], [
     doc('get-started/introduction', ['What Nightingale is', ''], ['夜莺是什么', ''], { existing: true }),
     doc('prologue/pre-knowledge', ['Prerequisites', ''], ['前置知识', ''], { existing: true }),
-    doc('prologue/videos', ['Video tutorials', ''], ['视频教程', ''], { existing: true }),
     doc('get-started/where-it-fits',
       ['Where it fits in the observability stack',
         'Which layers Nightingale owns (rules, noise reduction, routing, delivery) and which it deliberately leaves to Prometheus, VictoriaMetrics, Grafana and your collectors.'],
