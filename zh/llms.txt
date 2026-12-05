@@ -671,7 +671,6 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 #### prologue
 
 - [学习夜莺的前置知识](https://n9e.io/zh/docs/prologue/pre-knowledge.md): 先掌握日志、进程、时序数据、PromQL 与采集链路，再按现象定位采集、存储、告警和通知问题。
-- [入门视频教程](https://n9e.io/zh/docs/prologue/videos.md): 保留改版前的视频教程目录，并将每个视频关联到当前版本的项目、部署、采集和通知说明。
 
 #### query
 

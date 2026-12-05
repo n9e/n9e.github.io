@@ -4,7 +4,7 @@ BLOG
 
 Notes on alerting, Prometheus and Kubernetes monitoring from the Nightingale maintainers: data from our rule library, migration guides and design write-ups.
 
-[Alerting](https://n9e.io/blog/tags/alerting.md)[Prometheus](https://n9e.io/blog/tags/prometheus.md)[Grafana](https://n9e.io/blog/tags/grafana.md)[SQL](https://n9e.io/blog/tags/sql.md)[Data](https://n9e.io/blog/tags/data.md)[Kubernetes](https://n9e.io/blog/tags/kubernetes.md)[AI and MCP](https://n9e.io/blog/tags/ai.md)[High availability](https://n9e.io/blog/tags/high-availability.md)[Migration](https://n9e.io/blog/tags/migration.md)
+[Alerting](https://n9e.io/blog/tags/alerting.md)[Prometheus](https://n9e.io/blog/tags/prometheus.md)[Grafana](https://n9e.io/blog/tags/grafana.md)[SQL](https://n9e.io/blog/tags/sql.md)[Data](https://n9e.io/blog/tags/data.md)[AI and MCP](https://n9e.io/blog/tags/ai.md)[Kubernetes](https://n9e.io/blog/tags/kubernetes.md)[High availability](https://n9e.io/blog/tags/high-availability.md)[Migration](https://n9e.io/blog/tags/migration.md)
 
 [![](https://n9e.io/img/og-en.png)](https://n9e.io/blog/categraf-nightingale-flashduty.md)
 
@@ -68,6 +68,21 @@ min read
 * [Prometheus](https://n9e.io/blog/tags/prometheus.md)
 * [Data](https://n9e.io/blog/tags/data.md)
 
+[![](https://n9e.io/img/blog/mcp-server-design.webp)](https://n9e.io/blog/mcp-server-for-alerting.md)
+
+## [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
+
+How Nightingale's built-in MCP server handles permissions, write access and audit: RBAC inherited from the token, write tools unregistered by default, no delete tools, and one caveat.
+
+Nov 1, 2026·7
+
+<!-- -->
+
+min read
+
+* [AI and MCP](https://n9e.io/blog/tags/ai.md)
+* [Alerting](https://n9e.io/blog/tags/alerting.md)
+
 [![](https://n9e.io/img/blog/kubernetes-metrics-sources.webp)](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
 ## [kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
@@ -82,21 +97,6 @@ min read
 
 * [Kubernetes](https://n9e.io/blog/tags/kubernetes.md)
 * [Prometheus](https://n9e.io/blog/tags/prometheus.md)
-* [Alerting](https://n9e.io/blog/tags/alerting.md)
-
-[![](https://n9e.io/img/blog/mcp-server-design.webp)](https://n9e.io/blog/mcp-server-for-alerting.md)
-
-## [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
-
-How Nightingale's built-in MCP server handles permissions, write access and audit: RBAC inherited from the token, write tools unregistered by default, no delete tools, and one caveat.
-
-Nov 1, 2026·7
-
-<!-- -->
-
-min read
-
-* [AI and MCP](https://n9e.io/blog/tags/ai.md)
 * [Alerting](https://n9e.io/blog/tags/alerting.md)
 
 [![](https://n9e.io/img/blog/prometheus-high-availability.webp)](https://n9e.io/blog/prometheus-high-availability.md)

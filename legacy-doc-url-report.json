@@ -43,10 +43,8 @@
   },
   {
     "from": "/docs/prologue/videos",
-    "action": "restore",
-    "to": "/docs/prologue/videos",
-    "canonical": "https://n9e.io/docs/prologue/videos",
-    "expectedStatus": 200
+    "action": "retire",
+    "expectedStatus": 404
   },
   {
     "from": "/docs/prologue/flashcat",
@@ -420,10 +418,8 @@
   },
   {
     "from": "/zh/docs/prologue/videos",
-    "action": "restore",
-    "to": "/zh/docs/prologue/videos",
-    "canonical": "https://n9e.io/zh/docs/prologue/videos",
-    "expectedStatus": 200
+    "action": "retire",
+    "expectedStatus": 404
   },
   {
     "from": "/zh/docs/prologue/flashcat",
