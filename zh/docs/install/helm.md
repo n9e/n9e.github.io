@@ -2,7 +2,7 @@
 
 社区维护的 Helm chart 在 Kubernetes 里拉起夜莺连同 MySQL、Redis、Prometheus 和 Categraf；values 可改为指向集群外数据库。
 
-最后校对于 2026-10-10
+最后校对于 2026-12-04
 
 社区维护着一个 Helm chart，能在 Kubernetes 里把夜莺连同 MySQL、Redis、Prometheus、 Categraf 一起拉起来。装之前有两件事要先想清楚。
 
@@ -14,25 +14,27 @@
 
 ## chart 的版本状况[​](#chart-的版本状况 "chart 的版本状况的直接链接")
 
-chart 在 [flashcatcloud/n9e-helm](https://github.com/flashcatcloud/n9e-helm)，和夜莺主仓库分开维护。 从 chart `0.4.0` 起，master 分支已经跟到 v9：
+社区维护的 Chart 发布在公开 Helm 仓库。下方的搜索命令会列出 Chart 版本（`CHART VERSION`）和对应的默认夜莺镜像版本（`APP VERSION`）。 添加仓库后，用 `helm show values flashcatcloud/nightingale --version <chart-version>` 查看指定 Chart 版本的内置组件和存储默认值。 [Helm 索引](https://flashcatcloud.github.io/n9e-helm/index.yaml) · [Chart 源码](https://github.com/flashcatcloud/n9e-helm)
 
-* `Chart.yaml` 里 chart 版本 `0.4.0`，`appVersion: 9.1.1`；
-* `values.yaml` 里镜像默认 `flashcatcloud/nightingale:9.1.1`；
-* 渲染出来的 `config.toml` 是 v9 的：带 `[EmbeddedTSDB]` 段但**默认关闭**——chart 自带 Prometheus 当时序库， 而内置时序库只适合单副本的 `n9e`；同时打开了 `[HTTP.TokenAuth]`（`/mcp`、`/a2a` 要用）， 匿名访问 PromQL 查询和告警详情默认关闭，和上游默认一致。
+v9 Chart 默认用 Prometheus 存储时序数据，关闭 `[EmbeddedTSDB]`。Chart 为 `/mcp` 和 `/a2a` 启用 `[HTTP.TokenAuth]`，并关闭 PromQL 查询和告警详情的匿名访问。
 
-**打包发布还没跟上**：Helm 仓库 `https://flashcatcloud.github.io/n9e-helm` 里最新的仍是 v8 的 `v8.0.0-beta12`，`helm repo add` 之后装到的是 v8。要装 v9，用 clone 下来的 master 目录装（见下一节）。
-
-从旧版 chart 升级上来的，换成新 chart 后 `helm upgrade` 即可，表结构由 `n9e` 启动时的 AutoMigrate 补齐。 升级前的注意事项见[升级](https://n9e.io/zh/docs/install/upgrade.md)。
+已有安装可用 `helm upgrade` 升级，夜莺启动时会执行 AutoMigrate。操作前请查阅[升级说明](https://n9e.io/zh/docs/install/upgrade.md)。
 
 ## 装[​](#装 "装的直接链接")
 
 需要 Kubernetes 1.20+ 和 Helm v3.2.0+。
 
 ```
-git clone https://github.com/flashcatcloud/n9e-helm.git
+helm repo add flashcatcloud https://flashcatcloud.github.io/n9e-helm
 
-helm install nightingale ./n9e-helm -n n9e --create-namespace
+helm repo update
+
+helm search repo flashcatcloud/nightingale --versions
+
+helm install nightingale flashcatcloud/nightingale -n n9e --create-namespace
 ```
+
+上述命令安装最新稳定版。要固定版本，可以从列表中选一个 Chart 版本，用 `--version <chart-version>` 指定。
 
 **预期结果**：`kubectl get pod -n n9e` 里 nginx、database、redis、prometheus、n9e、 categraf 的 Pod 陆续 Running；按你选的暴露方式访问，`root` / `root.2020` 能登录。
 
