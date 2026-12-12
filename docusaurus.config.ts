@@ -54,14 +54,16 @@ const RUM_HEAD_TAGS = RUM_INIT_CONFIG
 
 // 产品前端用 iframe 抽屉嵌入文档：地址后面带 `/?onlyContent&theme=dark|light`。
 // 1) trailingSlash 为 false，除了两个语言根路径，没有合法页面以 / 结尾；前端拼出的 `/xxx/` 在静态托管上
-//    是 404，这里换成不带斜杠的地址重新加载。
+//    如果未命中静态别名页，会落到 404.html。在 404.html 上绝对不能再做去尾斜杠跳转——否则当路径对应
+//    真实目录且目录内无 index.html 时，GitHub Pages 会把 `/dir` 301 回 `/dir/`，形成无限刷新循环并狂刷 GA PV。
 // 2) 带 onlyContent 时给 <html> 打上 data-n9e-embed，CSS 据此只留正文；theme 翻译成 Docusaurus 自带的
 //    docusaurus-theme 参数——它只影响本次渲染，不写 localStorage，不会改掉用户直接访问官网时的主题偏好。
 // 3) iframe 里点链接跳到别的文档时 URL 上已经没有参数了，用 sessionStorage 记住「这个标签页里是嵌入态」。
 const EMBED_INLINE_SCRIPT = `(function () {
   try {
     var l = window.location, p = l.pathname;
-    if (p.length > 1 && p.charAt(p.length - 1) === '/' && p !== '${BASE_URL}zh/') {
+    var is404 = !!document.querySelector('link[rel="canonical"][href$="/404.html"]');
+    if (!is404 && p.length > 1 && p.charAt(p.length - 1) === '/' && p !== '${BASE_URL}zh/') {
       l.replace(p.replace(/\\/+$/, '') + l.search + l.hash);
       return;
     }
@@ -104,7 +106,24 @@ const isEn = process.env.DOCUSAURUS_CURRENT_LOCALE !== 'zh-Hans';
 const LOCALE_BASE_URL = isEn ? BASE_URL : '/zh/';
 // 历史文档地址的别名表；带斜杠的历史别名已在里面，createRedirects 不再重复生成。
 const legacyRedirects = redirectsForLocale(isEn ? 'en' : 'zh-Hans');
-const legacyFroms = new Set(legacyRedirects.map((r) => r.from));
+// 一级文档目录本身没有 index 文档，在 GitHub Pages 上访问 `/docs/<section>` 会被 301 到 `/docs/<section>/`
+// 后落到 404。统一跳转到各分类的概览/入口页（中英双语自动生效），构建后由 finalize-slash-aliases.mjs
+// 同步补齐无斜杠 .html 和绝对 canonical，避免额外 301 或 404。
+const DOC_SECTION_REDIRECTS = [
+  { from: '/docs/ai', to: '/docs/ai/overview' },
+  { from: '/docs/alerting', to: '/docs/alerting/overview' },
+  { from: '/docs/data', to: '/docs/data/overview' },
+  { from: '/docs/events', to: '/docs/events/overview' },
+  { from: '/docs/get-started', to: '/docs/get-started/introduction' },
+  { from: '/docs/help', to: '/docs/help/release-notes' },
+  { from: '/docs/notifications', to: '/docs/notifications/overview' },
+  { from: '/docs/reference', to: '/docs/reference/overview' },
+];
+const allRedirects = [...legacyRedirects, ...DOC_SECTION_REDIRECTS];
+const explicitFroms = new Set([
+  ...legacyRedirects.map((r) => r.from),
+  ...DOC_SECTION_REDIRECTS.flatMap((r) => [r.from, `${r.from}/`]),
+]);
 
 const config: Config = {
   // 站点标题会进每一页的 <title> 后缀和 og:title，英文站不能带中文；英文 tagline 与首页 hero 标题一致
@@ -256,14 +275,14 @@ const config: Config = {
     [
       '@docusaurus/plugin-client-redirects',
       {
-        redirects: legacyRedirects,
+        redirects: allRedirects,
         // trailingSlash 为 false，只有 /docs/x.html 这一份文件；外链或手输 /docs/x/ 时
         // GitHub Pages 会去找 docs/x/index.html，没有就 404。给每个页面补一个带斜杠的
         // 跳转别名（scripts/finalize-slash-aliases.mjs 构建后再把它收拾成和历史别名一样的形态）。
         createRedirects: (existingPath) => {
           if (existingPath === '/' || existingPath.endsWith('/') || existingPath.endsWith('.html')) return [];
           const withSlash = `${existingPath}/`;
-          return legacyFroms.has(withSlash) ? [] : [withSlash];
+          return explicitFroms.has(withSlash) ? [] : [withSlash];
         },
       },
     ],
