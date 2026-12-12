@@ -2,13 +2,14 @@
 
 What the KubeContainerWaiting Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
 
-Last reviewed 2026-12-05
+Last reviewed 2026-12-12
 
 A container has been in the `Waiting` state for more than an hour: it is neither running nor terminated. The waiting reason tells you which step it is stuck on, from pulling the image to mounting volumes to the back-off between crash restarts.
 
 * **Severity**: Warning (`warning`)
 * **Fires after**: 60m
-* Part of the [Kubernetes alert rules](https://n9e.io/alert-rules/kubernetes.md) (`kubernetes.yml`)
+* Part of the [Kubernetes alert rules](https://n9e.io/alert-rules/kubernetes.md)
+* **Download & import**: [`kubernetes.yml`](https://n9e.io/alert-rules/kubernetes.yml) (all Kubernetes rules in Prometheus YAML) · [Import in Nightingale](https://n9e.io/docs/data/integrations/import.md) · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 
 ## The rule[​](#the-rule "Direct link to The rule")
 

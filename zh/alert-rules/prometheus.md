@@ -2,7 +2,7 @@
 
 30 条开箱可用的 Prometheus 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 Prometheus's own /metrics, Prometheus Operator。可下载为 Prometheus 规则文件，或导入夜莺。
 
-最后校对于 2026-12-05
+最后校对于 2026-12-12
 
 盯 Prometheus 自身的规则：配置重载失败、规则评估失败或漏评、通知队列积压、连不上 Alertmanager、Remote Write 落后、TSDB 压缩或重载失败、触及采集与标签上限，以及 Prometheus Operator 调和失败。这类告警一响，你依赖的其它告警可能已经悄悄失效，所以应该发给维护监控系统的人，而不是业务团队。
 
@@ -11,6 +11,7 @@
 * **30 条规则**，每条都有 PromQL 触发条件、级别、持续时间（`for`）和处置步骤
 * **指标来源**：Prometheus's own /metrics, Prometheus Operator
 * **下载**：[`prometheus.yml`](https://n9e.io/zh/alert-rules/prometheus.yml)，标准 Prometheus 规则文件（`groups:` 格式），已用 `promtool check rules` 校验
+* **在夜莺中使用**：在集成中心[一键导入业务组](https://n9e.io/zh/docs/data/integrations/import.md)（告警自动附带处置步骤）· [夜莺 GitHub](https://github.com/ccfos/nightingale)
 * 阈值只是起点，启用前请按自己的环境调整。
 
 ## 规则一览[​](#规则一览 "规则一览的直接链接")
@@ -48,7 +49,7 @@
 | PrometheusTSDBCompactionsFailing                                                                                           | 警告 | 240 分钟 |
 | PrometheusTSDBReloadsFailing                                                                                               | 警告 | 240 分钟 |
 
-## Prometheus 自监控（30）[​](#prometheus-自监控30 "Prometheus 自监控（30）的直接链接")
+## Prometheus 自监控（30）[​](#prometheus-自�监控30 "Prometheus 自监控（30）的直接链接")
 
 ### ConfigReloaderSidecarErrors[​](#configreloadersidecarerrors "ConfigReloaderSidecarErrors的直接链接")
 

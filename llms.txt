@@ -522,9 +522,9 @@ Categraf reports the same metric names on Windows as on Linux, so host dashboard
 
 ### prometheus
 
-30 ready-to-use Prometheus alert rules in PromQL, each with severity, duration and runbook steps. Metrics from Prometheus's own /metrics, Prometheus Operator. Download as a Prometheus rules file or import into Nightingale.
+30 ready-to-use Prometheus self-monitoring alert rules in PromQL, each with severity, duration and runbook steps. Metrics from Prometheus's own /metrics, Prometheus Operator. Download as a Prometheus rules file or import into Nightingale.
 
-- [Prometheus alert rules for Prometheus: 30 rules with runbooks](https://n9e.io/alert-rules/prometheus.md): 30 ready-to-use Prometheus alert rules in PromQL, each with severity, duration and runbook steps. Metrics from Prometheus's own /metrics, Prometheus Operator. Download as a Prometheus rules file or import into Nightingale.
+- [30 Prometheus Self-Monitoring Alert Rules with Runbooks](https://n9e.io/alert-rules/prometheus.md): 30 ready-to-use Prometheus self-monitoring alert rules in PromQL, each with severity, duration and runbook steps. Metrics from Prometheus's own /metrics, Prometheus Operator. Download as a Prometheus rules file or import into Nightingale.
 - [PrometheusBadConfig alert: what it means and how to fix it](https://n9e.io/alert-rules/prometheus/prometheusbadconfig.md): What the PrometheusBadConfig Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
 - [PrometheusNotConnectedToAlertmanagers alert: what it means and how to fix it](https://n9e.io/alert-rules/prometheus/prometheusnotconnectedtoalertmanagers.md): What the PrometheusNotConnectedToAlertmanagers Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
 - [PrometheusOperatorRejectedResources alert: what it means and how to fix it](https://n9e.io/alert-rules/prometheus/prometheusoperatorrejectedresources.md): What the PrometheusOperatorRejectedResources Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
@@ -564,7 +564,7 @@ Start here. Find the task you are trying to finish — connecting a data source,
 - [Configure an LLM provider](https://n9e.io/docs/ai/llm-provider.md): Point Nightingale at OpenAI-compatible, Anthropic or self-hosted models; keys, base URLs and model selection.
 - [Connect Claude Code / Cursor / other clients](https://n9e.io/docs/ai/mcp-clients.md): Claude Code, Cursor and other MCP clients connect with just the /mcp URL and a token; one read-only prompt confirms the connection works.
 - [Enable the MCP endpoint](https://n9e.io/docs/ai/mcp-endpoint.md): The /mcp endpoint is built into the n9e process and on by default; list its tools with curl to confirm it is up, and restrict which toolsets it exposes in config.
-- [Nightingale AI overview](https://n9e.io/docs/ai/nightingale-ai.md): Nightingale AI is the built-in assistant: it answers questions about alerts, metrics and configuration, drafts changes, and sees only what the asking user can see.
+- [Nightingale AI: Built-in Assistant for Monitoring & Alert Investigation](https://n9e.io/docs/ai/nightingale-ai.md): Nightingale AI is the built-in monitoring and alert investigation assistant in Nightingale (n9e): it answers questions about alerts, metrics, logs and configuration, drafts changes safely, and enforces user permissions.
 - [OAuth 2.1 and external identity providers](https://n9e.io/docs/ai/oauth.md): Nightingale as authorization server for hosted clients, or as resource server in front of Keycloak, Entra ID or Okta.
 - [AI and MCP](https://n9e.io/docs/ai/overview.md): The built-in assistant, the Skills marketplace, and an MCP endpoint that lets Claude Code or Cursor drive Nightingale with exactly your permissions.
 - [Permission inheritance and RBAC](https://n9e.io/docs/ai/permissions.md): Every MCP tool call is an internal API call made as the token's user, so a client never sees or changes more than that user; business groups apply unchanged.

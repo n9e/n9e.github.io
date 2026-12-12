@@ -2,13 +2,14 @@
 
 What the PrometheusRuleFailures Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
 
-Last reviewed 2026-12-05
+Last reviewed 2026-12-12
 
 Prometheus failed to evaluate one or more alerting or recording rules in the last 5 minutes. A rule that fails to evaluate produces no result, so an alert that should be firing stays silent, and recording rules leave gaps that other rules and dashboards then read.
 
 * **Severity**: Critical (`critical`)
 * **Fires after**: 15m
-* Part of the [Prometheus alert rules](https://n9e.io/alert-rules/prometheus.md) (`prometheus.yml`)
+* Part of the [Prometheus alert rules](https://n9e.io/alert-rules/prometheus.md)
+* **Download & import**: [`prometheus.yml`](https://n9e.io/alert-rules/prometheus.yml) (all Prometheus rules in Prometheus YAML) · [Import in Nightingale](https://n9e.io/docs/data/integrations/import.md) · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 
 ## The rule[​](#the-rule "Direct link to The rule")
 

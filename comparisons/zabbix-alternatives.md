@@ -12,7 +12,15 @@ Searching for "Zabbix alternatives" returns ten-item lists with two sentences pe
 | Product teams configure rules in a UI, permissions by business group, phone and SMS | Nightingale                                    | Those are the things it is built around                       |
 | Unified APM with traces, metrics and logs                                           | SigNoz                                         | OpenTelemetry-native                                          |
 | A few dozen hosts, want charts right after install                                  | Netdata; or Nightingale with its embedded TSDB | Zero-config start                                             |
-| Traditional IT, just want a nicer interface                                         | Checkmk Raw                                    | Same model family as Zabbix, lowest concept migration cost    |
+| Traditional IT, just want a nicer interface                                         | Checkmk Community (formerly Checkmk Raw)       | Same model family as Zabbix, lowest concept migration cost    |
+
+## 30-minute pilot checklist before you switch[​](#30-minute-pilot-checklist-before-you-switch "Direct link to 30-minute pilot checklist before you switch")
+
+Before committing to a full migration, run one parallel check that matches your workload while Zabbix stays untouched:
+
+* **Network gear & SNMP estate**: point the candidate at 5 representative switches or routers and verify SNMP discovery, interface naming, and trap/OID template coverage. If discovery or templates fall short, keep Zabbix or LibreNMS on network gear and split cloud workloads out.
+* **Prometheus & Kubernetes stack**: pick one noisy production rule from your Prometheus `rule_files`, run it in parallel in Nightingale or Grafana Alerting to a dedicated test channel for 48 hours, and compare firing timing, recovery behavior, and label payloads against Zabbix.
+* **Traditional hosts & maintenance windows**: install the new agent (such as Categraf or the Checkmk agent) alongside the existing Zabbix agent on 2–3 non-critical hosts, confirm core checks (disk, memory, process, port) plus one recurring mute window, and verify that rollback is a single bulk disable. See [From Zabbix](https://n9e.io/docs/migration/from-zabbix.md) and [Coexistence and rollback plan](https://n9e.io/docs/migration/coexistence.md).
 
 ## Why people leave Zabbix[​](#why-people-leave-zabbix "Direct link to Why people leave Zabbix")
 
@@ -44,9 +52,9 @@ An open-source alerting engine hosted by the China Computer Federation's open-so
 
 Grafana's built-in unified alerting: rules across many data sources, an Alertmanager-style notification policy tree, contact points for the main chat tools. If the team already lives in Grafana it is the one-system-fewer option. Watch the OSS permission granularity (fine-grained RBAC is Enterprise), the lack of phone and SMS contact points, and the fact that Grafana OnCall OSS was archived in March 2026 with on-call living in Grafana Cloud. See [Nightingale vs Grafana Alerting](https://n9e.io/comparisons/grafana-alerting.md).
 
-### Checkmk Raw Edition (GPL-2.0)[​](#checkmk-raw-edition-gpl-20 "Direct link to Checkmk Raw Edition (GPL-2.0)")
+### Checkmk Community (formerly Checkmk Raw, GPL-2.0)[​](#checkmk-community-formerly-checkmk-raw-gpl-20 "Direct link to Checkmk Community (formerly Checkmk Raw, GPL-2.0)")
 
-The same generation of model as Zabbix: agents plus automatic service discovery, thousands of check plugins, complete SNMP and traditional-IT coverage, and a more modern interface. It is the lowest-cost move when what you want is "a nicer Zabbix". Raw is the open-source edition; the CMC core and several features are commercial.
+The same generation of model as Zabbix: agents plus automatic service discovery, thousands of check plugins, complete SNMP and traditional-IT coverage, and a more modern interface. It is the lowest-cost move when what you want is "a nicer Zabbix". Checkmk renamed the open-source Raw Edition to **Checkmk Community** in 2.5 ([Checkmk 2.5 release notes](https://checkmk.com/product/release-notes/2-5-0)); the [Checkmk Micro Core (CMC)](https://docs.checkmk.com/latest/en/cmc.html) and several enterprise features remain commercial.
 
 ### Netdata (GPL-3.0)[​](#netdata-gpl-30 "Direct link to Netdata (GPL-3.0)")
 
@@ -84,11 +92,13 @@ Yes. Zabbix 7.0 moved from GPL-2.0 to AGPL-3.0. Nothing changes for internal dep
 
 ***
 
-Based on each project's public documentation and open-source edition as of October 2026; a guide, not a verdict. Nightingale figures come from build-time data. If something here is out of date, open an issue on [GitHub](https://github.com/n9e/n9e.github.io/issues).
+Based on each project's public documentation and open-source edition (originally compiled October 2026; Checkmk naming updated December 2026); a guide, not a verdict. Nightingale figures come from build-time data. If something here is out of date, open an issue on [GitHub](https://github.com/n9e/n9e.github.io/issues).
 
 On this page
 
 * [Choose by scenario](#choose-by-scenario)
+
+* [30-minute pilot checklist before you switch](#30-minute-pilot-checklist-before-you-switch)
 
 * [Why people leave Zabbix](#why-people-leave-zabbix)
 
@@ -99,7 +109,7 @@ On this page
   * [Prometheus + Alertmanager (Apache-2.0)](#prometheus--alertmanager-apache-20)
   * [Nightingale (Apache-2.0)](#nightingale-apache-20)
   * [Grafana Alerting (AGPL-3.0)](#grafana-alerting-agpl-30)
-  * [Checkmk Raw Edition (GPL-2.0)](#checkmk-raw-edition-gpl-20)
+  * [Checkmk Community (formerly Checkmk Raw, GPL-2.0)](#checkmk-community-formerly-checkmk-raw-gpl-20)
   * [Netdata (GPL-3.0)](#netdata-gpl-30)
   * [LibreNMS (GPL-3.0)](#librenms-gpl-30)
   * [SigNoz (Apache-2.0)](#signoz-apache-20)

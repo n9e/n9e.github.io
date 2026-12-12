@@ -2,13 +2,14 @@
 
 Prometheus 告警 KubeHpaMaxedOut 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-05
+最后校对于 2026-12-12
 
 一个 HorizontalPodAutoscaler 已经在 `maxReplicas` 上运行了 15 分钟。它不能再加副本，如果负载继续上涨，压力会摊到每个副本身上，延迟和错误率随之上升。
 
 * **级别**：警告（`warning`）
 * **持续**：15 分钟
-* 属于 [Kubernetes 告警规则](https://n9e.io/zh/alert-rules/kubernetes.md)（`kubernetes.yml`）
+* 属于 [Kubernetes 告警规则](https://n9e.io/zh/alert-rules/kubernetes.md)
+* **下载与导入**：[`kubernetes.yml`](https://n9e.io/zh/alert-rules/kubernetes.yml)（全部 Kubernetes Prometheus 规则）· [导入夜莺](https://n9e.io/zh/docs/data/integrations/import.md) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
 
 ## 规则[​](#规则 "规则的直接链接")
 
@@ -35,6 +36,42 @@ kube_horizontalpodautoscaler_spec_max_replicas{job="kube-state-metrics"}
 2. 确认集群是否还有资源支撑更多副本（节点余量）；
 3. 有余量的调大 maxReplicas；没余量的先扩容节点；
 4. 同时评估单副本的处理能力是否偏低，优化应用比无限扩副本更有效。
+
+## 排查触及上限的 HPA[​](#排查触及上限的-hpa "排查触及上限的 HPA的直接链接")
+
+按告警标签填写命名空间和 HPA 名称。以下命令只读取当前状态：
+
+```
+ns=default
+
+hpa=checkout-api
+
+kubectl get hpa "$hpa" -n "$ns" -o wide
+
+kubectl describe hpa "$hpa" -n "$ns"
+
+kubectl get pods -n "$ns"
+```
+
+在 `kubectl describe hpa` 输出里先看三处：
+
+* **Metrics（当前值 / 目标值）与 Replicas（`current` / `desired` / `maxReplicas`）**：确认指标超出目标多少，以及已有副本是否全部 `Ready`。
+* **Conditions**：`ScalingLimited=True` 且原因为 `TooManyReplicas` 说明确实被 `maxReplicas` 顶住；如果出现 `ScalingActive=False` 或 `AbleToScale=False`，先排查 metrics-server / 自定义指标管道或目标负载引用，不要急着改上限。
+* **Pod 调度与 requests**：如果存在 `Pending` Pod，说明节点资源吃紧或集群自动扩缩容受限，单纯提高 `maxReplicas` 无效。如果 `kubectl top pods -n "$ns"` 显示实际核数不高但 CPU 利用率居高不下，检查容器的 CPU `requests`（HPA 百分比按 `requests` 而非 `limits` 计算）。
+
+按定位结果选择处置方式：
+
+* **真实业务增长且集群有余量**：确认下游数据库或接口能承受更高并发后，在 GitOps 配置或 HPA 规格里调大 `spec.maxReplicas`。
+* **集群无余量**：先扩节点或调高集群自动扩缩容上限，再调大 `maxReplicas`。
+* **单副本性能退化**：排查近期发布、慢查询或下游依赖耗时，不要靠无限扩副本兜底。
+
+调整后持续观察 HPA 状态：
+
+```
+kubectl get hpa "$hpa" -n "$ns" -w
+```
+
+预期结果：新增副本就绪，当前指标回落到目标值以下（或 `currentReplicas < maxReplicas`），同等负载下接口延迟和错误率恢复正常。HPA 脱离 `maxReplicas` 后，等待下一次规则评估告警即会恢复。参考 [Kubernetes HPA 演练指南](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/)。
 
 ## 补充说明[​](#补充说明 "补充说明的直接链接")
 

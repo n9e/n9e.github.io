@@ -2,7 +2,7 @@
 
 11 ready-to-use Elasticsearch alert rules in PromQL, each with severity, duration and runbook steps. Metrics from elasticsearch\_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
 
-Last reviewed 2026-12-05
+Last reviewed 2026-12-12
 
 Elasticsearch alert rules for cluster health turning yellow or red, JVM heap usage climbing, disk space running low or out, unassigned, initializing and relocating shards, pending cluster tasks, and an index that has stopped receiving new documents. The exporter group uses prometheus-community/elasticsearch\_exporter metric names; the Categraf group runs the same checks on Categraf-collected metrics.
 
@@ -11,6 +11,7 @@ Elasticsearch alert rules for cluster health turning yellow or red, JVM heap usa
 * **11 rules**, each with a PromQL condition, a severity, a `for` duration and runbook steps
 * **Metrics from**: elasticsearch\_exporter, Categraf
 * **Download**: [`elasticsearch.yml`](https://n9e.io/alert-rules/elasticsearch.yml), a standard Prometheus rules file (`groups:` format), checked with `promtool check rules`
+* **Use with Nightingale**: [import this template into a business group](https://n9e.io/docs/data/integrations/import.md) so alerts carry runbooks automatically · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 * Thresholds are starting points. Adjust them to your environment before enabling the rules.
 
 ## Rule list[​](#rule-list "Direct link to Rule list")

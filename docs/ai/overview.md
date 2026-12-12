@@ -54,7 +54,7 @@ The built-in assistant and its Skills marketplace ship with the product.
 
 ## [Nightingale AI overview](https://n9e.io/docs/ai/nightingale-ai.md)
 
-[Nightingale AI is the built-in assistant: it answers questions about alerts, metrics and configuration, drafts changes, and sees only what the asking user can see.](https://n9e.io/docs/ai/nightingale-ai.md)
+[Nightingale AI is the built-in monitoring and alert investigation assistant in Nightingale (n9e): it answers questions about alerts, metrics, logs and configuration, drafts changes safely, and enforces user permissions.](https://n9e.io/docs/ai/nightingale-ai.md)
 
 ## [Configure an LLM provider](https://n9e.io/docs/ai/llm-provider.md)
 

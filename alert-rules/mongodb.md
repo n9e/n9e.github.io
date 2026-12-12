@@ -2,7 +2,7 @@
 
 8 ready-to-use MongoDB alert rules in PromQL, each with severity, duration and runbook steps. Metrics from mongodb\_exporter. Download as a Prometheus rules file or import into Nightingale.
 
-Last reviewed 2026-12-05
+Last reviewed 2026-12-12
 
 MongoDB alert rules for an instance that has crashed or just restarted, connections approaching the limit, high average operation latency, assertion errors, cursor timeouts, page faults and replica-set lag. They use mongodb\_exporter metric names.
 
@@ -11,6 +11,7 @@ MongoDB alert rules for an instance that has crashed or just restarted, connecti
 * **8 rules**, each with a PromQL condition, a severity, a `for` duration and runbook steps
 * **Metrics from**: mongodb\_exporter
 * **Download**: [`mongodb.yml`](https://n9e.io/alert-rules/mongodb.yml), a standard Prometheus rules file (`groups:` format), checked with `promtool check rules`
+* **Use with Nightingale**: [import this template into a business group](https://n9e.io/docs/data/integrations/import.md) so alerts carry runbooks automatically · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 * Thresholds are starting points. Adjust them to your environment before enabling the rules.
 
 ## Rule list[​](#rule-list "Direct link to Rule list")

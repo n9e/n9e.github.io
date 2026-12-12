@@ -4,7 +4,7 @@ November 5, 2026 ·
 
 <!-- -->
 
-7 min read
+8 min read
 
 Eric Qin
 
@@ -62,7 +62,13 @@ For each data source, verify the evaluator's credentials and network access. A d
 
 ### 3. Grafana evaluates rules and sends them to an external Alertmanager[​](#3-grafana-evaluates-rules-and-sends-them-to-an-external-alertmanager "Direct link to 3. Grafana evaluates rules and sends them to an external Alertmanager")
 
-This is a useful coexistence model:
+To forward Grafana-managed alerts to an external Alertmanager, follow three steps:
+
+1. **Add the Alertmanager data source** under **Connections → Data sources → Alertmanager**, set its URL, and select the matching implementation (Prometheus, Mimir, or Cortex).
+2. **Enable alert forwarding** in one of two ways: turn on **Receive Grafana Alerts** on that Alertmanager data source (or configure **Alerting → Admin → External Alertmanagers**) to forward *all* Grafana-managed alerts, **or** create an **Alertmanager contact point** and route only selected notification policies to it. Adding the data source alone does not start forwarding.
+3. **Align routing labels** (`team`, `env`, `severity`) and test with one non-critical rule so your existing Alertmanager `route` matchers pick it up without duplicating an active Prometheus rule.
+
+This gives you a clean coexistence model:
 
 ```
 Prometheus rules ─┐
@@ -72,7 +78,7 @@ Prometheus rules ─┐
 Grafana rules ────┘
 ```
 
-It lets a team keep its established routes and receivers while adding Grafana-managed evaluation. Grafana documents two ways to configure this: [forward all Grafana-managed alerts to an enabled Alertmanager, or use an Alertmanager contact point for selected alerts](https://grafana.com/docs/grafana/latest/alerting/set-up/configure-alertmanager/). Adding the data source alone does not enable forwarding.
+It lets a team keep its established routes and receivers while adding Grafana-managed evaluation. See [Grafana's external Alertmanager configuration docs](https://grafana.com/docs/grafana/latest/alerting/set-up/configure-alertmanager/) for implementation-specific flags.
 
 Keep the route labels consistent. For example, both evaluators might attach `team="payments"` and `env="prod"`, so an existing payments route can match either source. The alert names should still describe the conditions distinctly.
 

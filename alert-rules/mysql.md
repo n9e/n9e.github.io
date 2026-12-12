@@ -2,7 +2,7 @@
 
 11 ready-to-use MySQL alert rules in PromQL, each with severity, duration and runbook steps. Metrics from mysqld\_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
 
-Last reviewed 2026-12-05
+Last reviewed 2026-12-12
 
 MySQL alert rules for the failures that page people in practice: an instance that is down or has just restarted, slow queries piling up, connections approaching max\_connections, too many running threads, InnoDB log waits, open files nearing the limit, and replication problems (IO or SQL thread stopped, replica lag). The exporter group uses mysqld\_exporter metric names (`mysql_global_status_*`, `mysql_slave_status_*`); each rule comes with the first commands to run, such as SHOW FULL PROCESSLIST and pt-query-digest, when it fires.
 
@@ -11,6 +11,7 @@ MySQL alert rules for the failures that page people in practice: an instance tha
 * **11 rules**, each with a PromQL condition, a severity, a `for` duration and runbook steps
 * **Metrics from**: mysqld\_exporter, Categraf
 * **Download**: [`mysql.yml`](https://n9e.io/alert-rules/mysql.yml), a standard Prometheus rules file (`groups:` format), checked with `promtool check rules`
+* **Use with Nightingale**: [import this template into a business group](https://n9e.io/docs/data/integrations/import.md) so alerts carry runbooks automatically · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 * Thresholds are starting points. Adjust them to your environment before enabling the rules.
 
 ## Rule list[​](#rule-list "Direct link to Rule list")

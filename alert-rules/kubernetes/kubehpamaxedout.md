@@ -2,13 +2,14 @@
 
 What the KubeHpaMaxedOut Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
 
-Last reviewed 2026-12-05
+Last reviewed 2026-12-12
 
 A HorizontalPodAutoscaler has been running at `maxReplicas` for 15 minutes. It cannot add more replicas, so if load keeps rising, each replica takes more of it and latency or error rates follow.
 
 * **Severity**: Warning (`warning`)
 * **Fires after**: 15m
-* Part of the [Kubernetes alert rules](https://n9e.io/alert-rules/kubernetes.md) (`kubernetes.yml`)
+* Part of the [Kubernetes alert rules](https://n9e.io/alert-rules/kubernetes.md)
+* **Download & import**: [`kubernetes.yml`](https://n9e.io/alert-rules/kubernetes.yml) (all Kubernetes rules in Prometheus YAML) · [Import in Nightingale](https://n9e.io/docs/data/integrations/import.md) · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 
 ## The rule[​](#the-rule "Direct link to The rule")
 
@@ -35,6 +36,42 @@ Alert message: `HPA {{ $labels.namespace }}/{{ $labels.horizontalpodautoscaler }
 2. Confirm the cluster still has resources for more replicas (node headroom);
 3. With headroom, raise maxReplicas; without it, add nodes first;
 4. Also assess whether per-replica capacity is too low — optimising the application beats scaling replicas indefinitely.
+
+## Diagnose the maxed-out HPA[​](#diagnose-the-maxed-out-hpa "Direct link to Diagnose the maxed-out HPA")
+
+Set these values from the alert labels. The commands only read the HPA and workload state:
+
+```
+ns=default
+
+hpa=checkout-api
+
+kubectl get hpa "$hpa" -n "$ns" -o wide
+
+kubectl describe hpa "$hpa" -n "$ns"
+
+kubectl get pods -n "$ns"
+```
+
+In `kubectl describe hpa`, read three sections first:
+
+* **Metrics (current / target)** and **Replicas (`current` / `desired` / `maxReplicas`)**: confirm how far above target the metric sits and whether all desired replicas are actually `Ready`.
+* **Conditions**: `ScalingLimited=True` with `Reason: TooManyReplicas` confirms the HPA is capped by `maxReplicas`. If `ScalingActive=False` or `AbleToScale=False`, fix the metrics pipeline (metrics-server / custom metrics adapter) or target reference before touching replica limits.
+* **Pod scheduling and requests**: if Pods are `Pending`, check node capacity or the cluster autoscaler before raising `maxReplicas`. If CPU utilization looks pinned near 100% while actual core usage is low (check `kubectl top pods -n "$ns"`), review the container's CPU `requests`, because HPA percentage targets are calculated against `requests`, not `limits`.
+
+Choose the fix that matches what you found:
+
+* **Real load growth with cluster headroom**: raise `spec.maxReplicas` in your workload manifest or HPA spec after confirming downstream databases and APIs can take the extra concurrency.
+* **Cluster out of headroom**: add nodes (or raise cluster autoscaler limits) before increasing `maxReplicas`.
+* **Per-replica regression**: inspect recent deploys, latency profiles and slow dependencies rather than scaling out indefinitely.
+
+After applying the change, watch the HPA stabilize:
+
+```
+kubectl get hpa "$hpa" -n "$ns" -w
+```
+
+Expected result: new replicas become `Ready`, the observed metric settles below target (or `currentReplicas < maxReplicas`), and request latency and error rate recover under the same load. The alert clears once the HPA stays below `maxReplicas` on the next evaluation. See [Kubernetes HPA walkthrough](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/).
 
 ## Notes[​](#notes "Direct link to Notes")
 

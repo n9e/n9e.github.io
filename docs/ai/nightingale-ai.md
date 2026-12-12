@@ -1,10 +1,10 @@
-# Nightingale AI overview
+# Nightingale AI: Built-in Assistant for Monitoring & Alert Investigation
 
-Nightingale AI is the built-in assistant: it answers questions about alerts, metrics and configuration, drafts changes, and sees only what the asking user can see.
+Nightingale AI is the built-in monitoring and alert investigation assistant in Nightingale (n9e): it answers questions about alerts, metrics, logs and configuration, drafts changes safely, and enforces user permissions.
 
 Last reviewed 2026-10-10
 
-Where this page ends: you know which questions the built-in assistant can actually answer, where it can be reached from, and why it can never see more than the person asking.
+Where this page ends: you know which monitoring and alert investigation questions Nightingale's built-in assistant can actually answer, where it can be reached from, and why it can never see more than the person asking.
 
 ## Before you start[​](#before-you-start "Direct link to Before you start")
 

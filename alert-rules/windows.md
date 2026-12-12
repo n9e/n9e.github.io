@@ -2,7 +2,7 @@
 
 13 ready-to-use Windows alert rules in PromQL, each with severity, duration and runbook steps. Metrics from windows\_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
 
-Last reviewed 2026-12-05
+Last reviewed 2026-12-12
 
 Windows Server alert rules for high CPU and memory usage, disks that are full or predicted to fill within 4 hours, busy disk IO, inbound and outbound packet loss, an unexpected reboot, and a host whose collector has gone silent. The exporter group uses prometheus-community/windows\_exporter metric names (`windows_*`); the Categraf group covers hosts collected by Categraf on Windows.
 
@@ -11,6 +11,7 @@ Windows Server alert rules for high CPU and memory usage, disks that are full or
 * **13 rules**, each with a PromQL condition, a severity, a `for` duration and runbook steps
 * **Metrics from**: windows\_exporter, Categraf
 * **Download**: [`windows.yml`](https://n9e.io/alert-rules/windows.yml), a standard Prometheus rules file (`groups:` format), checked with `promtool check rules`
+* **Use with Nightingale**: [import this template into a business group](https://n9e.io/docs/data/integrations/import.md) so alerts carry runbooks automatically · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 * Thresholds are starting points. Adjust them to your environment before enabling the rules.
 
 ## Rule list[​](#rule-list "Direct link to Rule list")

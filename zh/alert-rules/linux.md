@@ -2,7 +2,7 @@
 
 76 条开箱可用的 Linux 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 node\_exporter, Categraf, Telegraf。可下载为 Prometheus 规则文件，或导入夜莺。
 
-最后校对于 2026-12-05
+最后校对于 2026-12-12
 
 Linux 服务器与 Kubernetes 节点的主机级告警规则：内存耗尽与内存压力、磁盘和 inode 将满（含「24 小时内将写满」的预测）、磁盘延迟、网络错误、丢包与带宽打满、CPU 负载与被宿主机抢占、OOM Kill、conntrack 表与文件句柄耗尽、时钟偏移、系统服务崩溃、进程消失，以及 PING、端口、HTTP 探测失败。node\_exporter 一组用的是标准 `node_*` 指标名；Categraf 和 Telegraf 两组针对用这两种 agent 采集的主机，覆盖同样的问题。
 
@@ -11,6 +11,7 @@ Linux 服务器与 Kubernetes 节点的主机级告警规则：内存耗尽与�
 * **76 条规则**，每条都有 PromQL 触发条件、级别、持续时间（`for`）和处置步骤
 * **指标来源**：node\_exporter, Categraf, Telegraf
 * **下载**：[`linux.yml`](https://n9e.io/zh/alert-rules/linux.yml)，标准 Prometheus 规则文件（`groups:` 格式），已用 `promtool check rules` 校验
+* **在夜莺中使用**：在集成中心[一键导入业务组](https://n9e.io/zh/docs/data/integrations/import.md)（告警自动附带处置步骤）· [夜莺 GitHub](https://github.com/ccfos/nightingale)
 * 阈值只是起点，启用前请按自己的环境调整。
 
 ## 规则一览[​](#规则一览 "规则一览的直接链接")
@@ -266,7 +267,7 @@ node_filesystem_files_free{mountpoint ="/rootfs"} / node_filesystem_files{mountp
 3. K8s 节点常见是容器层与日志碎片，清理无用镜像通常能释放大量 inode；
 4. 长期可提高 inode 密度或把小文件业务隔离到独立分区。
 
-### 主机磁盘读取延迟异常[​](#主机磁盘读取延迟异常 "主机磁盘读取延迟异常的直接链接")
+### 主机磁盘读取延迟异常[​](#主机磁盘读取延迟异�常 "主机磁盘读取延迟异常的直接链接")
 
 主机异常磁盘读取延迟 (instance {{ $labels.instance }})
 
@@ -1091,7 +1092,7 @@ netstat_tcp_time_wait > 20000
 3. 根因通常是短连接过多——在应用侧改用长连接或连接池，这是最有效的手段；
 4. 应急可开启 net.ipv4.tcp\_tw\_reuse=1 并调大 net.ipv4.ip\_local\_port\_range（不要开 tcp\_tw\_recycle，NAT 环境下会丢包）。
 
-### 内存利用率比较高[​](#内存利用率比较高 "内存利用率比较高的直�接链接")
+### 内存利用率比较高[​](#内存利用率比较高 "内存利用率比较高的直接链接")
 
 提醒 · 1 分钟 · 触发条件:
 

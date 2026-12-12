@@ -20,15 +20,23 @@
 
 ## 按场景选[​](#按场景选 "按场景选的直接链接")
 
-| 你的情况                                             | 更合适的                           | 为什么                                 |
-| ---------------------------------------------------- | ---------------------------------- | -------------------------------------- |
-| 网络设备、SNMP、IPMI 为主                            | 继续 Zabbix；纯网络可看 LibreNMS   | 自动发现和设备模板库是它们的主场       |
-| 指标已在 Prometheus / VictoriaMetrics，Kubernetes 多 | 夜莺，或 Prometheus + Alertmanager | 直接在已有存储上告警，不建第二套采集   |
-| 团队已经在 Grafana 里，告警量不大                    | Grafana Alerting                   | 少一个系统                             |
-| 业务团队要在页面上配规则、按业务组分权限、要电话短信 | 夜莺                               | 这几件事是它做厚的地方                 |
-| 要指标、日志、链路追踪一体化的 APM                   | SigNoz                             | OpenTelemetry 原生                     |
-| 几十台机器，想装完就有图                             | Netdata；或夜莺的内置时序库        | 零配置起步                             |
-| 传统 IT，只是想换个更顺手的界面                      | Checkmk Raw                        | 和 Zabbix 同一类模型，概念迁移成本最低 |
+| 你的情况                                             | 更合适的                            | 为什么                                 |
+| ---------------------------------------------------- | ----------------------------------- | -------------------------------------- |
+| 网络设备、SNMP、IPMI 为主                            | 继续 Zabbix；纯网络可看 LibreNMS    | 自动发现和设备模板库是它们的主场       |
+| 指标已在 Prometheus / VictoriaMetrics，Kubernetes 多 | 夜莺，或 Prometheus + Alertmanager  | 直接在已有存储上告警，不建第二套采集   |
+| 团队已经在 Grafana 里，告警量不大                    | Grafana Alerting                    | 少一个系统                             |
+| 业务团队要在页面上配规则、按业务组分权限、要电话短信 | 夜莺                                | 这几件事是它做厚的地方                 |
+| 要指标、日志、链路追踪一体化的 APM                   | SigNoz                              | OpenTelemetry 原生                     |
+| 几十台机器，想装完就有图                             | Netdata；或夜莺的内置时序库         | 零配置起步                             |
+| 传统 IT，只是想换个更顺手的界面                      | Checkmk Community（原 Checkmk Raw） | 和 Zabbix 同一类模型，概念迁移成本最低 |
+
+## 切换前先做 30 分钟并行试点[​](#切换前先做-30-分钟并行试点 "切换前先做 30 分钟并行试点的直接链接")
+
+正式迁移前，保持 Zabbix 不停，按自己的场景挑一项做小范围并行验证：
+
+* **网络设备与 SNMP 为主**：选 5 台典型交换机或路由器实测 SNMP 自动发现、接口命名与 OID/Trap 模板覆盖率；一旦发现缺口，保留 Zabbix 或 LibreNMS 管网络设备，把云原生和应用层拆出来。
+* **已有 Prometheus 与 Kubernetes**：挑一条线上高频触发的 Prometheus 规则，在夜莺或 Grafana Alerting 里并行跑到独立测试通道 48 小时，对比触发时间、恢复表现和标签内容。
+* **传统主机与维护窗口**：在 2–3 台非核心主机上与现有 Zabbix Agent 并存安装新采集器（如 Categraf 或 Checkmk Agent），核对磁盘、内存、进程、端口等核心检查项以及一条周期屏蔽窗口，确认回退只需批量禁用规则。逐步说明见[从 Zabbix 迁移](https://n9e.io/zh/docs/migration/from-zabbix.md)与[并行运行与回退方案](https://n9e.io/zh/docs/migration/coexistence.md)。
 
 ## 七个候选，逐个说清楚[​](#七个候选逐个说清楚 "七个候选，逐个说清楚的直接链接")
 
@@ -44,9 +52,9 @@
 
 Grafana 自带的统一告警：规则可以跨多种数据源，通知策略是一棵 Alertmanager 式的路由树，联系点覆盖主流 IM。如果团队已经住在 Grafana 里，它是少一个系统的选择。要注意的是开源版的权限粒度（细粒度 RBAC 在企业版）、没有电话短信联系点，以及 Grafana OnCall 开源版已于 2026 年 3 月归档，值班能力在 Cloud。见[夜莺 vs Grafana Alerting](https://n9e.io/zh/comparisons/grafana-alerting.md)。
 
-### Checkmk Raw Edition（GPL-2.0）[​](#checkmk-raw-editiongpl-20 "Checkmk Raw Edition（GPL-2.0）的直接链接")
+### Checkmk Community（原 Checkmk Raw，GPL-2.0）[​](#checkmk-community原-checkmk-rawgpl-20 "Checkmk Community（原 Checkmk Raw，GPL-2.0）的直接链接")
 
-和 Zabbix 同一代的模型：agent 加服务自动发现，几千个检查插件，SNMP 和传统 IT 覆盖完整，界面比 Zabbix 现代。它是「想换个更顺手的 Zabbix」时概念迁移成本最低的选项。Raw 是开源版，核心的 CMC 引擎和若干功能在商业版。
+和 Zabbix 同一代的模型：agent 加服务自动发现，几千个检查插件，SNMP 和传统 IT 覆盖完整，界面比 Zabbix 现代。它是「想换个更顺手的 Zabbix」时概念迁移成本最低的选项。Checkmk 从 2.5 起将开源版更名为 **Checkmk Community**（见 [Checkmk 2.5 发布说明](https://checkmk.com/product/release-notes/2-5-0)），核心的 [CMC 引擎](https://docs.checkmk.com/latest/en/cmc.html)和若干企业级功能仍在商业版。
 
 ### Netdata（GPL-3.0）[​](#netdatagpl-30 "Netdata（GPL-3.0）的直接链接")
 
@@ -84,7 +92,7 @@ OpenTelemetry 原生的可观测平台，链路、指标、日志放在 ClickHou
 
 ***
 
-本页基于各项目 2026 年 10 月的公开文档和开源版本，只作选型参考。数字来自夜莺的构建时数据。发现过时或不准确的描述，请在 [GitHub](https://github.com/n9e/n9e.github.io/issues) 提 issue。
+本页基于各项目公开文档与开源版本（2026 年 10 月整理，2026 年 12 月更新 Checkmk 命名），只作选型参考。数字来自夜莺的构建时数据。发现过时或不准确的描述，请在 [GitHub](https://github.com/n9e/n9e.github.io/issues) 提 issue。
 
 本页目录
 
@@ -94,12 +102,14 @@ OpenTelemetry 原生的可观测平台，链路、指标、日志放在 ClickHou
 
 * [按场景选](#按场景选)
 
+* [切换前先做 30 分钟并行试点](#切换前先做-30-分钟并行试点)
+
 * [七个候选，逐个说清楚](#七个候选逐个说清楚)
 
   * [Prometheus + Alertmanager（Apache-2.0）](#prometheus--alertmanagerapache-20)
   * [夜莺监控 Nightingale（Apache-2.0）](#夜莺监控-nightingaleapache-20)
   * [Grafana Alerting（AGPL-3.0）](#grafana-alertingagpl-30)
-  * [Checkmk Raw Edition（GPL-2.0）](#checkmk-raw-editiongpl-20)
+  * [Checkmk Community（原 Checkmk Raw，GPL-2.0）](#checkmk-community原-checkmk-rawgpl-20)
   * [Netdata（GPL-3.0）](#netdatagpl-30)
   * [LibreNMS（GPL-3.0）](#librenmsgpl-30)
   * [SigNoz（Apache-2.0）](#signozapache-20)

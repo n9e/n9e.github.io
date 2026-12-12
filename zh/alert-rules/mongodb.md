@@ -2,7 +2,7 @@
 
 8 条开箱可用的 MongoDB 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 mongodb\_exporter。可下载为 Prometheus 规则文件，或导入夜莺。
 
-最后校对于 2026-12-05
+最后校对于 2026-12-12
 
 MongoDB 告警规则：实例宕机或刚重启、连接数逼近上限、平均操作延迟过高、Assert 错误、游标超时、缺页中断、副本集主从延迟。使用 mongodb\_exporter 的指标名。
 
@@ -11,6 +11,7 @@ MongoDB 告警规则：实例宕机或刚重启、连接数逼近上限、平均
 * **8 条规则**，每条都有 PromQL 触发条件、级别、持续时间（`for`）和处置步骤
 * **指标来源**：mongodb\_exporter
 * **下载**：[`mongodb.yml`](https://n9e.io/zh/alert-rules/mongodb.yml)，标准 Prometheus 规则文件（`groups:` 格式），已用 `promtool check rules` 校验
+* **在夜莺中使用**：在集成中心[一键导入业务组](https://n9e.io/zh/docs/data/integrations/import.md)（告警自动附带处置步骤）· [夜莺 GitHub](https://github.com/ccfos/nightingale)
 * 阈值只是起点，启用前请按自己的环境调整。
 
 ## 规则一览[​](#规则一览 "规则一览的直接链接")

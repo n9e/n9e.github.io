@@ -2,7 +2,7 @@
 
 76 ready-to-use Linux alert rules in PromQL, each with severity, duration and runbook steps. Metrics from node\_exporter, Categraf, Telegraf. Download as a Prometheus rules file or import into Nightingale.
 
-Last reviewed 2026-12-05
+Last reviewed 2026-12-12
 
 Host-level alert rules for Linux servers and Kubernetes nodes: memory exhaustion and pressure, disks and inodes running out (including "will fill up within 24 hours" predictions), disk latency, network errors, packet loss and saturation, CPU load and steal, OOM kills, conntrack and file-handle exhaustion, clock skew, crashed system services, missing processes, and failed PING, port and HTTP probes. The node\_exporter group uses standard `node_*` metric names; the Categraf and Telegraf groups cover the same ground for hosts collected by those agents.
 
@@ -11,6 +11,7 @@ Host-level alert rules for Linux servers and Kubernetes nodes: memory exhaustion
 * **76 rules**, each with a PromQL condition, a severity, a `for` duration and runbook steps
 * **Metrics from**: node\_exporter, Categraf, Telegraf
 * **Download**: [`linux.yml`](https://n9e.io/alert-rules/linux.yml), a standard Prometheus rules file (`groups:` format), checked with `promtool check rules`
+* **Use with Nightingale**: [import this template into a business group](https://n9e.io/docs/data/integrations/import.md) so alerts carry runbooks automatically · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 * Thresholds are starting points. Adjust them to your environment before enabling the rules.
 
 ## Rule list[​](#rule-list "Direct link to Rule list")

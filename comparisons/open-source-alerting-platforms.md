@@ -16,18 +16,24 @@ Step one is deciding which layer you lack. Data with no alerts yet: an engine. T
 
 In the Alertmanager world, rules are Prometheus YAML managed by reload and GitOps, with no UI editing and no permission model. Grafana Alerting and Nightingale both configure in the UI and both export and import. Ownership differs: Grafana uses folders and org roles, with fine-grained RBAC in Enterprise; Nightingale uses business groups, which are also the permission boundary and decide who can see, who can edit and where mutes apply. If only SREs maintain rules, files plus GitOps are the leanest option; if product teams configure their own, a UI and a permission boundary are hard requirements.
 
-## Looking for an Alertmanager UI?[​](#looking-for-an-alertmanager-ui "Direct link to Looking for an Alertmanager UI?")
+## Alertmanager alternatives: UI add-on vs replacing the alerting layer[​](#alertmanager-alternatives-ui-add-on-vs-replacing-the-alerting-layer "Direct link to Alertmanager alternatives: UI add-on vs replacing the alerting layer")
 
-Most people who search for an Alertmanager UI want one of two things, and they have different answers.
+Most people searching for an Alertmanager UI or an Alertmanager alternative want one of two things, and they lead to different architectures.
 
-* **A better view of firing alerts.** Alertmanager's built-in web UI (port 9093) lists alerts and lets you create silences. [karma](https://github.com/prymitive/karma) adds grouping and a dashboard across several Alertmanagers, and Grafana can add Alertmanager as a data source to browse alerts and manage silences. All of these sit on top of Alertmanager and leave it unchanged.
-* **Editing rules and routing without touching YAML.** None of the tools above do this: Prometheus rules and `alertmanager.yml` stay files. To manage rules, routing and mutes in a UI with per-team permissions, the alerting layer itself has to move. Grafana Alerting does that inside Grafana; Nightingale does it as a standalone engine that queries Prometheus directly, and [Migrating from Prometheus + Alertmanager](https://n9e.io/docs/migration/from-alertmanager.md) shows how `alertmanager.yml` maps onto it. Nightingale does not receive alerts from Alertmanager, so it replaces that layer rather than sitting on top of it.
+* **A better view of firing alerts (keep Alertmanager).** Alertmanager's built-in web UI (port 9093) lists alerts and lets you create silences. [karma](https://github.com/prymitive/karma) adds grouping and a dashboard across several Alertmanagers, and Grafana can add Alertmanager as a data source to browse alerts and manage silences. All of these sit on top of Alertmanager and keep your existing YAML files, `group_by` rules and `inhibit_rules` intact.
+
+* **Editing rules, routing and mutes in a UI with team permissions (replace Alertmanager).** None of the dashboards above edit Prometheus rule files or `alertmanager.yml`. To move authoring and access control into a UI, replace the alerting layer itself:
+
+  <!-- -->
+
+  * **Grafana Alerting** works well as an Alertmanager alternative if your team already lives in Grafana, needs multi-source rules, and org/folder permissions plus standard chat contact points are enough.
+  * **Nightingale (n9e)** fits when multiple product teams need business-group RBAC, rules across Prometheus, logs and SQL databases, built-in phone/SMS/IM delivery, or AI-assisted investigation. It queries Prometheus directly and replaces Alertmanager rather than receiving alerts from it — see [Nightingale vs Prometheus + Alertmanager](https://n9e.io/comparisons/prometheus-alertmanager.md) and [Migrating from Prometheus + Alertmanager](https://n9e.io/docs/migration/from-alertmanager.md).
 
 ## Is the data in one place or several?[​](#is-the-data-in-one-place-or-several "Direct link to Is the data in one place or several?")
 
 For the evaluation and delivery choices within the Prometheus ecosystem, see [Grafana Alerting vs Alertmanager](https://n9e.io/blog/grafana-alerting-vs-alertmanager.md), including a setup where both evaluators share an external Alertmanager.
 
-Alertmanager only handles alerts evaluated by Prometheus (Loki alerts go through its own ruler). Grafana Alerting spans any data source it supports alerting on. Nightingale registers Prometheus, VictoriaMetrics, Elasticsearch, Loki, ClickHouse, MySQL and others, <!-- -->10+<!-- --> types, so metric, log and SQL rules all live in one place. Keep and Alerta do not query data; they only receive alerts.
+Prometheus evaluates PromQL rules and sends firing alerts to Alertmanager; Grafana-managed rules and Loki or Mimir rulers can also forward alerts into a configured external Alertmanager for unified grouping and routing (see [Grafana's external Alertmanager configuration](https://grafana.com/docs/grafana/latest/alerting/set-up/configure-alertmanager/)). Alertmanager itself does not query any data source. Grafana Alerting spans any data source it supports alerting on. Nightingale registers Prometheus, VictoriaMetrics, Elasticsearch, Loki, ClickHouse, MySQL and others, <!-- -->10+<!-- --> types, so metric, log and SQL rules all live in one place. Keep and Alerta do not query data; they only receive alerts.
 
 For a concrete business-database example, [SQL query alerting with MySQL](https://n9e.io/blog/sql-query-alerting-mysql.md) covers counting failed orders, preserving zero values and checking recovery.
 
@@ -50,23 +56,25 @@ Among the open-source engines only Nightingale ships phone and SMS media types, 
 
 Alertmanager and Prometheus have no authentication or permissions; isolation happens at the deployment level. Grafana OSS has org roles and folder permissions. Nightingale has users, teams and business groups; rules, mutes, subscriptions and targets belong to a business group, and data sources can be granted per group. When several product teams share one alerting platform, this question usually decides.
 
+For example, a payments team and a checkout team each hold write permission on their own business group so neither can edit or silence the other's rules, while a shared SRE or on-call team gets cross-group read-only access to review firing alerts and runbooks. See [Business group authorization](https://n9e.io/docs/security/business-groups.md) for the setup steps.
+
 ## What can AI do here?[​](#what-can-ai-do-here "Direct link to What can AI do here?")
 
 Alertmanager has no built-in AI. Grafana Assistant is Cloud-only; OSS relies on the LLM plugin and a separate MCP server. Nightingale runs an AI assistant and <!-- -->74<!-- --> MCP tools in-process across <!-- -->13<!-- --> toolsets, read tools on by default, write tools off, no delete tools; clients such as Claude Code and Cursor connect to the `/mcp` endpoint directly and inherit the user's token permissions. Keep applies AI to alert correlation.
 
 ## One table[​](#one-table "Direct link to One table")
 
-| Dimension                 | Prometheus + Alertmanager | Grafana Alerting            | Nightingale                           | Keep                                   | Alerta            |
-| ------------------------- | ------------------------- | --------------------------- | ------------------------------------- | -------------------------------------- | ----------------- |
-| Kind                      | Engine                    | Engine                      | Engine                                | Aggregation                            | Aggregation       |
-| Where rules live          | YAML files                | UI + provisioning           | UI + import/export                    | Does not evaluate                      | Does not evaluate |
-| Data sources              | Prometheus                | Any alerting-capable source | 10+<!-- --> types: metrics, logs, SQL | Receives alerts                        | Receives alerts   |
-| Grouping into one message | Yes                       | Yes                         | No                                    | Correlation                            | Correlation       |
-| Cross-rule inhibition     | Yes                       | No                          | Pipeline rewrite                      | Correlation rules                      | Correlation rules |
-| Phone and SMS             | Third party               | Third party                 | Built in                              | Third party                            | Third party       |
-| Permission model          | None                      | Roles + folders             | Business-group RBAC                   | Yes                                    | Yes               |
-| Built-in AI               | None                      | Cloud only                  | Assistant + MCP                       | Alert correlation                      | None              |
-| License                   | Apache-2.0                | AGPL-3.0                    | Apache-2.0                            | Open core with an enterprise directory | Apache-2.0        |
+| Dimension                 | Prometheus + Alertmanager                                               | Grafana Alerting            | Nightingale                           | Keep                                   | Alerta            |
+| ------------------------- | ----------------------------------------------------------------------- | --------------------------- | ------------------------------------- | -------------------------------------- | ----------------- |
+| Kind                      | Engine                                                                  | Engine                      | Engine                                | Aggregation                            | Aggregation       |
+| Where rules live          | YAML files                                                              | UI + provisioning           | UI + import/export                    | Does not evaluate                      | Does not evaluate |
+| Data sources              | Prometheus (external Alertmanager can also receive from Grafana / Loki) | Any alerting-capable source | 10+<!-- --> types: metrics, logs, SQL | Receives alerts                        | Receives alerts   |
+| Grouping into one message | Yes                                                                     | Yes                         | No                                    | Correlation                            | Correlation       |
+| Cross-rule inhibition     | Yes                                                                     | No                          | Pipeline rewrite                      | Correlation rules                      | Correlation rules |
+| Phone and SMS             | Third party                                                             | Third party                 | Built in                              | Third party                            | Third party       |
+| Permission model          | None                                                                    | Roles + folders             | Business-group RBAC                   | Yes                                    | Yes               |
+| Built-in AI               | None                                                                    | Cloud only                  | Assistant + MCP                       | Alert correlation                      | None              |
+| License                   | Apache-2.0                                                              | AGPL-3.0                    | Apache-2.0                            | Open core with an enterprise directory | Apache-2.0        |
 
 ## Recommendations by team profile[​](#recommendations-by-team-profile "Direct link to Recommendations by team profile")
 
@@ -102,7 +110,7 @@ On this page
 
 * [Three kinds of tool](#three-kinds-of-tool)
 * [Do rules live in files or in a UI?](#do-rules-live-in-files-or-in-a-ui)
-* [Looking for an Alertmanager UI?](#looking-for-an-alertmanager-ui)
+* [Alertmanager alternatives: UI add-on vs replacing the alerting layer](#alertmanager-alternatives-ui-add-on-vs-replacing-the-alerting-layer)
 * [Is the data in one place or several?](#is-the-data-in-one-place-or-several)
 * [What cuts the noise: grouping, inhibition, mutes, subscriptions](#what-cuts-the-noise-grouping-inhibition-mutes-subscriptions)
 * [How does the on-call person get woken up?](#how-does-the-on-call-person-get-woken-up)

@@ -1,8 +1,8 @@
-# Prometheus alert rules for Prometheus: 30 rules with runbooks
+# 30 Prometheus Self-Monitoring Alert Rules with Runbooks
 
-30 ready-to-use Prometheus alert rules in PromQL, each with severity, duration and runbook steps. Metrics from Prometheus's own /metrics, Prometheus Operator. Download as a Prometheus rules file or import into Nightingale.
+30 ready-to-use Prometheus self-monitoring alert rules in PromQL, each with severity, duration and runbook steps. Metrics from Prometheus's own /metrics, Prometheus Operator. Download as a Prometheus rules file or import into Nightingale.
 
-Last reviewed 2026-12-05
+Last reviewed 2026-12-12
 
 Rules that watch Prometheus itself: a bad configuration reload, failing or missed rule evaluations, a notification queue backing up, no connection to Alertmanager, remote write falling behind, TSDB compactions or reloads failing, scrape and label limits being hit, and the Prometheus Operator failing to reconcile. When these fire, every other alert you rely on may be silently missing, so they are worth routing to the people who own the monitoring stack rather than to application teams.
 
@@ -11,6 +11,7 @@ Rules that watch Prometheus itself: a bad configuration reload, failing or misse
 * **30 rules**, each with a PromQL condition, a severity, a `for` duration and runbook steps
 * **Metrics from**: Prometheus's own /metrics, Prometheus Operator
 * **Download**: [`prometheus.yml`](https://n9e.io/alert-rules/prometheus.yml), a standard Prometheus rules file (`groups:` format), checked with `promtool check rules`
+* **Use with Nightingale**: [import this template into a business group](https://n9e.io/docs/data/integrations/import.md) so alerts carry runbooks automatically · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 * Thresholds are starting points. Adjust them to your environment before enabling the rules.
 
 ## Rule list[​](#rule-list "Direct link to Rule list")
@@ -567,5 +568,6 @@ Many rule expressions are adapted from [kube-prometheus](https://github.com/prom
 ## Related[​](#related "Direct link to Related")
 
 * [Monitor Kubernetes with Nightingale](https://n9e.io/integrations/kubernetes.md): collector config, dashboards and metric reference
+* [How long should a Prometheus alert wait? Data from 692 rules](https://n9e.io/blog/prometheus-alert-for-duration.md)
 * [Write a metric rule in Nightingale](https://n9e.io/docs/alerting/metric-rules.md)
 * [All alert rules](https://n9e.io/alert-rules.md)

@@ -2,7 +2,7 @@
 
 11 条开箱可用的 MySQL 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 mysqld\_exporter, Categraf。可下载为 Prometheus 规则文件，或导入夜莺。
 
-最后校对于 2026-12-05
+最后校对于 2026-12-12
 
 MySQL 告警规则，覆盖实际最常把人叫起来的几类问题：实例宕机或刚重启、慢查询堆积、连接数逼近 max\_connections、运行线程过多、InnoDB 日志等待、打开文件数逼近上限，以及复制异常（IO / SQL 线程停止、主从延迟）。exporter 一组使用 mysqld\_exporter 的指标名（`mysql_global_status_*`、`mysql_slave_status_*`）；每条规则都附了告警后第一时间该执行的命令，比如 SHOW FULL PROCESSLIST、pt-query-digest。
 
@@ -11,6 +11,7 @@ MySQL 告警规则，覆盖实际最常把人叫起来的几类问题：实例�
 * **11 条规则**，每条都有 PromQL 触发条件、级别、持续时间（`for`）和处置步骤
 * **指标来源**：mysqld\_exporter, Categraf
 * **下载**：[`mysql.yml`](https://n9e.io/zh/alert-rules/mysql.yml)，标准 Prometheus 规则文件（`groups:` 格式），已用 `promtool check rules` 校验
+* **在夜莺中使用**：在集成中心[一键导入业务组](https://n9e.io/zh/docs/data/integrations/import.md)（告警自动附带处置步骤）· [夜莺 GitHub](https://github.com/ccfos/nightingale)
 * 阈值只是起点，启用前请按自己的环境调整。
 
 ## 规则一览[​](#规则一览 "规则一览的直接链接")
@@ -29,7 +30,7 @@ MySQL 告警规则，覆盖实际最常把人叫起来的几类问题：实例�
 | The MySQL instance is down                                                  | 紧急 | —      |
 | Mysql has opened a large number of file handles. Please be aware - categraf | 警告 | 2 分钟 |
 
-## Prometheus exporter（10）[​](#prometheus-exporter10 "Prometheus exporter（10）的直接�链接")
+## Prometheus exporter（10）[​](#prometheus-exporter10 "Prometheus exporter（10）的直接链接")
 
 本组 10 条中有 9 条规则对用 Categraf 采集的实例同样适用，指标名完全一致。
 
