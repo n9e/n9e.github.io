@@ -37,13 +37,19 @@ const ALERTS_SOURCE = 'https://github.com/n9e/n9e.github.io/blob/main/scripts/al
 
 const T = {
   en: {
-    title: (s, n) => `${s.name} alert rules for Prometheus: ${n} rules with runbooks`,
+    title: (s, n) =>
+      s.slug === 'prometheus'
+        ? `${n} Prometheus Self-Monitoring Alert Rules with Runbooks`
+        : `${s.name} alert rules for Prometheus: ${n} rules with runbooks`,
     description: (s, n) =>
-      `${n} ready-to-use ${s.name} alert rules in PromQL, each with severity, duration and runbook steps. Metrics from ${s.exporter}. Download as a Prometheus rules file or import into Nightingale.`,
+      s.slug === 'prometheus'
+        ? `${n} ready-to-use Prometheus self-monitoring alert rules in PromQL, each with severity, duration and runbook steps. Metrics from ${s.exporter}. Download as a Prometheus rules file or import into Nightingale.`
+        : `${n} ready-to-use ${s.name} alert rules in PromQL, each with severity, duration and runbook steps. Metrics from ${s.exporter}. Download as a Prometheus rules file or import into Nightingale.`,
     glance: 'At a glance',
     gRules: (n) => `**${n} rules**, each with a PromQL condition, a severity, a \`for\` duration and runbook steps`,
     gMetrics: (e) => `**Metrics from**: ${e}`,
     gYaml: (slug) => `**Download**: [\`${slug}.yml\`](pathname:///alert-rules/${slug}.yml), a standard Prometheus rules file (\`groups:\` format), checked with \`promtool check rules\``,
+    gImport: '**Use with Nightingale**: [import this template into a business group](/docs/data/integrations/import) so alerts carry runbooks automatically · [Nightingale on GitHub](https://github.com/ccfos/nightingale)',
     gTune: 'Thresholds are starting points. Adjust them to your environment before enabling the rules.',
     listHead: 'Rule list',
     listCols: ['Rule', 'Severity', 'For'],
@@ -77,7 +83,9 @@ const T = {
     alertDescription: (n) => `What the ${n} Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.`,
     aSeverity: 'Severity',
     aFor: 'Fires after',
-    aService: (s) => `Part of the [${s.name} alert rules](/alert-rules/${s.slug}) (\`${s.slug}.yml\`)`,
+    aService: (s) => `Part of the [${s.name} alert rules](/alert-rules/${s.slug})`,
+    aQuickUse: (s) =>
+      `**Download & import**: [\`${s.slug}.yml\`](pathname:///alert-rules/${s.slug}.yml) (all ${s.name} rules in Prometheus YAML) · [Import in Nightingale](/docs/data/integrations/import) · [Nightingale on GitHub](https://github.com/ccfos/nightingale)`,
     aMeaning: 'What it means',
     aRule: 'The rule',
     aMessage: 'Alert message',
@@ -99,6 +107,7 @@ const T = {
     hubByNameLead: 'These standard alert names, used by kubernetes-mixin and kube-prometheus, each have their own page with the meaning, common causes, the rule and the runbook.',
     relIntegration: (n, slug) => `[Monitor ${n} with Nightingale](/integrations/${slug}): collector config, dashboards and metric reference`,
     relWrite: '[Write a metric rule in Nightingale](/docs/alerting/metric-rules)',
+    relForDuration: '[How long should a Prometheus alert wait? Data from 692 rules](/blog/prometheus-alert-for-duration)',
     // ---------- 目录页 ----------
     hubTitle: 'Prometheus alert rules with runbooks',
     hubDescription: (n, k) =>
@@ -128,6 +137,7 @@ const T = {
     gRules: (n) => `**${n} 条规则**，每条都有 PromQL 触发条件、级别、持续时间（\`for\`）和处置步骤`,
     gMetrics: (e) => `**指标来源**：${e}`,
     gYaml: (slug) => `**下载**：[\`${slug}.yml\`](pathname:///alert-rules/${slug}.yml)，标准 Prometheus 规则文件（\`groups:\` 格式），已用 \`promtool check rules\` 校验`,
+    gImport: '**在夜莺中使用**：在集成中心[一键导入业务组](/docs/data/integrations/import)（告警自动附带处置步骤）· [夜莺 GitHub](https://github.com/ccfos/nightingale)',
     gTune: '阈值只是起点，启用前请按自己的环境调整。',
     listHead: '规则一览',
     listCols: ['规则', '级别', '持续'],
@@ -160,7 +170,9 @@ const T = {
     alertDescription: (n) => `Prometheus 告警 ${n} 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。`,
     aSeverity: '级别',
     aFor: '持续',
-    aService: (s) => `属于 [${s.name} 告警规则](/alert-rules/${s.slug})（\`${s.slug}.yml\`）`,
+    aService: (s) => `属于 [${s.name} 告警规则](/alert-rules/${s.slug})`,
+    aQuickUse: (s) =>
+      `**下载与导入**：[\`${s.slug}.yml\`](pathname:///alert-rules/${s.slug}.yml)（全部 ${s.name} Prometheus 规则）· [导入夜莺](/docs/data/integrations/import) · [夜莺 GitHub](https://github.com/ccfos/nightingale)`,
     aMeaning: '含义',
     aRule: '规则',
     aMessage: '告警信息',
@@ -284,7 +296,7 @@ function renderService(lang, s, rules, position, fetchedAt) {
   out.push(s.intro[lang], '');
 
   out.push(`## ${t.glance}`, '');
-  out.push(`- ${t.gRules(n)}`, `- ${t.gMetrics(s.exporter)}`, `- ${t.gYaml(s.slug)}`, `- ${t.gTune}`, '');
+  out.push(`- ${t.gRules(n)}`, `- ${t.gMetrics(s.exporter)}`, `- ${t.gYaml(s.slug)}`, `- ${t.gImport}`, `- ${t.gTune}`, '');
 
   const groups = groupBySource(rules);
   out.push(`## ${t.listHead}`, '');
@@ -328,6 +340,7 @@ function renderService(lang, s, rules, position, fetchedAt) {
 
   out.push(`## ${t.related}`, '');
   for (const i of idents) out.push(`- ${t.relIntegration(i, integrationSlug(i))}`);
+  if (lang === 'en' && s.slug === 'prometheus' && t.relForDuration) out.push(`- ${t.relForDuration}`);
   out.push(`- ${t.relWrite}`, `- ${t.relHub}`, '');
   return out.join('\n').replace(/\n{3,}/g, '\n\n');
 }
@@ -495,7 +508,8 @@ function renderAlert(lang, s, group, position, fetchedAt, findRule) {
     out.push(`- **${t.aSeverity}**${t.colon}${t.severity[r.severity] ?? ''}${t.paren(`\`${PROM_SEVERITY[r.severity] ?? 'warning'}\``)}`);
     out.push(`- **${t.aFor}**${t.colon}${t.forDuration(r.for)}`);
   }
-  out.push(`- ${t.aService(s)}`, '');
+  out.push(`- ${t.aService(s)}`);
+  out.push(`- ${t.aQuickUse(s)}`, '');
 
   out.push(`## ${t.aRule}`, '');
   if (group.length === 1) out.push(fence(exprs.join('\n\n'), 'promql'), '');

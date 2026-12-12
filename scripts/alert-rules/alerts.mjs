@@ -430,6 +430,37 @@ CronJob 后续生成的 Job 成功，不会移除旧的失败 Job。先核对各
         'The target is too low for the metric. For CPU, utilization is measured against requests, so a container with small requests looks busy all the time.',
         'The application slowed down (a slow dependency, a regression), so each replica handles less and the HPA keeps scaling out.',
       ],
+      diagnostics: `## Diagnose the maxed-out HPA
+
+Set these values from the alert labels. The commands only read the HPA and workload state:
+
+\`\`\`bash
+ns=default
+hpa=checkout-api
+kubectl get hpa "$hpa" -n "$ns" -o wide
+kubectl describe hpa "$hpa" -n "$ns"
+kubectl get pods -n "$ns"
+\`\`\`
+
+In \`kubectl describe hpa\`, read three sections first:
+
+- **Metrics (current / target)** and **Replicas (\`current\` / \`desired\` / \`maxReplicas\`)**: confirm how far above target the metric sits and whether all desired replicas are actually \`Ready\`.
+- **Conditions**: \`ScalingLimited=True\` with \`Reason: TooManyReplicas\` confirms the HPA is capped by \`maxReplicas\`. If \`ScalingActive=False\` or \`AbleToScale=False\`, fix the metrics pipeline (metrics-server / custom metrics adapter) or target reference before touching replica limits.
+- **Pod scheduling and requests**: if Pods are \`Pending\`, check node capacity or the cluster autoscaler before raising \`maxReplicas\`. If CPU utilization looks pinned near 100% while actual core usage is low (check \`kubectl top pods -n "$ns"\`), review the container's CPU \`requests\`, because HPA percentage targets are calculated against \`requests\`, not \`limits\`.
+
+Choose the fix that matches what you found:
+
+- **Real load growth with cluster headroom**: raise \`spec.maxReplicas\` in your workload manifest or HPA spec after confirming downstream databases and APIs can take the extra concurrency.
+- **Cluster out of headroom**: add nodes (or raise cluster autoscaler limits) before increasing \`maxReplicas\`.
+- **Per-replica regression**: inspect recent deploys, latency profiles and slow dependencies rather than scaling out indefinitely.
+
+After applying the change, watch the HPA stabilize:
+
+\`\`\`bash
+kubectl get hpa "$hpa" -n "$ns" -w
+\`\`\`
+
+Expected result: new replicas become \`Ready\`, the observed metric settles below target (or \`currentReplicas < maxReplicas\`), and request latency and error rate recover under the same load. The alert clears once the HPA stays below \`maxReplicas\` on the next evaluation. See [Kubernetes HPA walkthrough](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/).`,
       notes: [
         'Raising `maxReplicas` only helps if the cluster has room for the extra Pods. Check KubeCPUOvercommit and KubeMemoryOvercommit, or the cluster autoscaler, before you raise it.',
       ],
@@ -443,6 +474,37 @@ CronJob 后续生成的 Job 成功，不会移除旧的失败 Job。先核对各
         '目标值相对指标设得太低。CPU 利用率是按 requests 计算的，requests 设得很小的容器会一直显得很忙。',
         '应用变慢了（依赖变慢、版本回归），每个副本处理得更少，HPA 只能不停扩容。',
       ],
+      diagnostics: `## 排查触及上限的 HPA
+
+按告警标签填写命名空间和 HPA 名称。以下命令只读取当前状态：
+
+\`\`\`bash
+ns=default
+hpa=checkout-api
+kubectl get hpa "$hpa" -n "$ns" -o wide
+kubectl describe hpa "$hpa" -n "$ns"
+kubectl get pods -n "$ns"
+\`\`\`
+
+在 \`kubectl describe hpa\` 输出里先看三处：
+
+- **Metrics（当前值 / 目标值）与 Replicas（\`current\` / \`desired\` / \`maxReplicas\`）**：确认指标超出目标多少，以及已有副本是否全部 \`Ready\`。
+- **Conditions**：\`ScalingLimited=True\` 且原因为 \`TooManyReplicas\` 说明确实被 \`maxReplicas\` 顶住；如果出现 \`ScalingActive=False\` 或 \`AbleToScale=False\`，先排查 metrics-server / 自定义指标管道或目标负载引用，不要急着改上限。
+- **Pod 调度与 requests**：如果存在 \`Pending\` Pod，说明节点资源吃紧或集群自动扩缩容受限，单纯提高 \`maxReplicas\` 无效。如果 \`kubectl top pods -n "$ns"\` 显示实际核数不高但 CPU 利用率居高不下，检查容器的 CPU \`requests\`（HPA 百分比按 \`requests\` 而非 \`limits\` 计算）。
+
+按定位结果选择处置方式：
+
+- **真实业务增长且集群有余量**：确认下游数据库或接口能承受更高并发后，在 GitOps 配置或 HPA 规格里调大 \`spec.maxReplicas\`。
+- **集群无余量**：先扩节点或调高集群自动扩缩容上限，再调大 \`maxReplicas\`。
+- **单副本性能退化**：排查近期发布、慢查询或下游依赖耗时，不要靠无限扩副本兜底。
+
+调整后持续观察 HPA 状态：
+
+\`\`\`bash
+kubectl get hpa "$hpa" -n "$ns" -w
+\`\`\`
+
+预期结果：新增副本就绪，当前指标回落到目标值以下（或 \`currentReplicas < maxReplicas\`），同等负载下接口延迟和错误率恢复正常。HPA 脱离 \`maxReplicas\` 后，等待下一次规则评估告警即会恢复。参考 [Kubernetes HPA 演练指南](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/)。`,
       notes: [
         '只有集群还放得下更多 Pod，调大 `maxReplicas` 才有用。调之前先看 KubeCPUOvercommit、KubeMemoryOvercommit，或者集群自动扩缩容的状态。',
       ],

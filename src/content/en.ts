@@ -559,6 +559,11 @@ export const en: SiteCopy = {
           { label: 'AI / MCP', us: { level: 'full', text: `Built-in assistant and ${figures.mcpTools} MCP tools` }, them: { level: 'none', text: 'None' } },
           { label: 'License', us: { level: 'full', text: 'Apache-2.0' }, them: { level: 'full', text: 'Apache-2.0, CNCF graduated' } },
         ],
+        relatedNote: {
+          before: 'Still deciding between Grafana and Alertmanager for rule evaluation and notification routing? Read ',
+          link: { label: 'Grafana Alerting vs Alertmanager', href: '/blog/grafana-alerting-vs-alertmanager' },
+          after: '.',
+        },
         migration: {
           lead: 'Take a rules.yml and an alertmanager.yml apart, and here is where each piece lands. The entry-by-entry mapping, the method for flattening the routing tree and the four asymmetries are in the migration guide.',
           fromLabel: 'Prometheus / Alertmanager',

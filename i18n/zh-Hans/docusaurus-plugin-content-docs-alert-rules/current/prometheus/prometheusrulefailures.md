@@ -14,7 +14,8 @@ Prometheus 在过去 5 分钟里有告警规则或 recording rule 求值失败�
 
 - **级别**：紧急（`critical`）
 - **持续**：15 分钟
-- 属于 [Prometheus 告警规则](/alert-rules/prometheus)（`prometheus.yml`）
+- 属于 [Prometheus 告警规则](/alert-rules/prometheus)
+- **下载与导入**：[`prometheus.yml`](pathname:///alert-rules/prometheus.yml)（全部 Prometheus Prometheus 规则）· [导入夜莺](/docs/data/integrations/import) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
 
 ## 规则
 

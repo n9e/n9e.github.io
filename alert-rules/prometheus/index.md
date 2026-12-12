@@ -1,8 +1,8 @@
 ---
-title: "Prometheus alert rules for Prometheus: 30 rules with runbooks"
+title: "30 Prometheus Self-Monitoring Alert Rules with Runbooks"
 sidebar_label: "Prometheus"
 sidebar_position: 2
-description: "30 ready-to-use Prometheus alert rules in PromQL, each with severity, duration and runbook steps. Metrics from Prometheus's own /metrics, Prometheus Operator. Download as a Prometheus rules file or import into Nightingale."
+description: "30 ready-to-use Prometheus self-monitoring alert rules in PromQL, each with severity, duration and runbook steps. Metrics from Prometheus's own /metrics, Prometheus Operator. Download as a Prometheus rules file or import into Nightingale."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Kubernetes
 toc_max_heading_level: 2
@@ -17,6 +17,7 @@ Rules that watch Prometheus itself: a bad configuration reload, failing or misse
 - **30 rules**, each with a PromQL condition, a severity, a `for` duration and runbook steps
 - **Metrics from**: Prometheus's own /metrics, Prometheus Operator
 - **Download**: [`prometheus.yml`](pathname:///alert-rules/prometheus.yml), a standard Prometheus rules file (`groups:` format), checked with `promtool check rules`
+- **Use with Nightingale**: [import this template into a business group](/docs/data/integrations/import) so alerts carry runbooks automatically · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 - Thresholds are starting points. Adjust them to your environment before enabling the rules.
 
 ## Rule list
@@ -538,5 +539,6 @@ Many rule expressions are adapted from [kube-prometheus](https://github.com/prom
 ## Related
 
 - [Monitor Kubernetes with Nightingale](/integrations/kubernetes): collector config, dashboards and metric reference
+- [How long should a Prometheus alert wait? Data from 692 rules](/blog/prometheus-alert-for-duration)
 - [Write a metric rule in Nightingale](/docs/alerting/metric-rules)
 - [All alert rules](/alert-rules)

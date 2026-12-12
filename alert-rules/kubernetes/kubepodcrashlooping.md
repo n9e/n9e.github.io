@@ -14,7 +14,8 @@ A container keeps exiting and the kubelet is restarting it with a growing back-o
 
 - **Severity**: Warning (`warning`)
 - **Fires after**: 15m
-- Part of the [Kubernetes alert rules](/alert-rules/kubernetes) (`kubernetes.yml`)
+- Part of the [Kubernetes alert rules](/alert-rules/kubernetes)
+- **Download & import**: [`kubernetes.yml`](pathname:///alert-rules/kubernetes.yml) (all Kubernetes rules in Prometheus YAML) · [Import in Nightingale](/docs/data/integrations/import) · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 
 ## The rule
 

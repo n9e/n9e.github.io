@@ -17,6 +17,7 @@ Redis alert rules for high memory usage, a rising eviction rate, rejected connec
 - **12 rules**, each with a PromQL condition, a severity, a `for` duration and runbook steps
 - **Metrics from**: redis_exporter, Categraf
 - **Download**: [`redis.yml`](pathname:///alert-rules/redis.yml), a standard Prometheus rules file (`groups:` format), checked with `promtool check rules`
+- **Use with Nightingale**: [import this template into a business group](/docs/data/integrations/import) so alerts carry runbooks automatically · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 - Thresholds are starting points. Adjust them to your environment before enabling the rules.
 
 ## Rule list

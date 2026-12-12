@@ -14,7 +14,8 @@ Prometheus 里没有任何一个 kubelet 目标处于 `up == 1`。规则把整�
 
 - **级别**：紧急（`critical`）
 - **持续**：15 分钟
-- 属于 [Kubernetes 告警规则](/alert-rules/kubernetes)（`kubernetes.yml`）
+- 属于 [Kubernetes 告警规则](/alert-rules/kubernetes)
+- **下载与导入**：[`kubernetes.yml`](pathname:///alert-rules/kubernetes.yml)（全部 Kubernetes Prometheus 规则）· [导入夜莺](/docs/data/integrations/import) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
 
 ## 规则
 

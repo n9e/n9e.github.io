@@ -14,7 +14,8 @@ A container has been in the `Waiting` state for more than an hour: it is neither
 
 - **Severity**: Warning (`warning`)
 - **Fires after**: 60m
-- Part of the [Kubernetes alert rules](/alert-rules/kubernetes) (`kubernetes.yml`)
+- Part of the [Kubernetes alert rules](/alert-rules/kubernetes)
+- **Download & import**: [`kubernetes.yml`](pathname:///alert-rules/kubernetes.yml) (all Kubernetes rules in Prometheus YAML) · [Import in Nightingale](/docs/data/integrations/import) · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 
 ## The rule
 

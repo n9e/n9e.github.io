@@ -12,7 +12,8 @@ mdx:
 
 过去 5 分钟里客户端向 API Server 出示的证书中，至少有 1% 会在 7 天内（警告）或 24 小时内（紧急）过期。规则取的是剩余有效期的第 1 百分位。过期后这些客户端会收到 `401 Unauthorized`。如果它们属于 kubelet、控制器或调度器，节点会变成 NotReady，或者控制面停止调和。
 
-- 属于 [Kubernetes 告警规则](/alert-rules/kubernetes)（`kubernetes.yml`）
+- 属于 [Kubernetes 告警规则](/alert-rules/kubernetes)
+- **下载与导入**：[`kubernetes.yml`](pathname:///alert-rules/kubernetes.yml)（全部 Kubernetes Prometheus 规则）· [导入夜莺](/docs/data/integrations/import) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
 
 ## 规则
 

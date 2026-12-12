@@ -17,6 +17,7 @@ MongoDB alert rules for an instance that has crashed or just restarted, connecti
 - **8 rules**, each with a PromQL condition, a severity, a `for` duration and runbook steps
 - **Metrics from**: mongodb_exporter
 - **Download**: [`mongodb.yml`](pathname:///alert-rules/mongodb.yml), a standard Prometheus rules file (`groups:` format), checked with `promtool check rules`
+- **Use with Nightingale**: [import this template into a business group](/docs/data/integrations/import) so alerts carry runbooks automatically · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 - Thresholds are starting points. Adjust them to your environment before enabling the rules.
 
 ## Rule list

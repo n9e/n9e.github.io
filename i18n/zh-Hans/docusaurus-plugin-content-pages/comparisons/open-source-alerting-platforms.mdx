@@ -43,16 +43,18 @@ export const faq = [
 
 Alertmanager 的世界里规则是 Prometheus 的 YAML，靠 reload 和 GitOps 管理，没有页面编辑，也没有权限模型。Grafana Alerting 和夜莺都在页面上配，也都能导出导入。区别在于归属：Grafana 按文件夹和组织角色，细粒度 RBAC 在企业版；夜莺按业务组，业务组同时是权限边界，谁能看、谁能改、屏蔽作用在哪，都由它决定。如果只有 SRE 维护规则，文件加 GitOps 最省；如果业务团队要自己配，页面和权限边界是硬需求。
 
-## 想给 Alertmanager 找个图形界面？
+## 想找 Alertmanager 替代方案或图形界面？
 
-搜「Alertmanager UI」的人通常想要两种东西之一，答案不一样。
+搜「Alertmanager UI」或「Alertmanager 替代」的人通常想要两种东西之一，对应的架构选择完全不同。
 
-- **更好地查看正在触发的告警。** Alertmanager 自带 Web 界面（9093 端口），能列出告警、创建静默。[karma](https://github.com/prymitive/karma) 提供分组展示和跨多个 Alertmanager 的看板；Grafana 可以把 Alertmanager 加为数据源来浏览告警、管理静默。这些工具都叠在 Alertmanager 之上，不改变它本身。
-- **不碰 YAML 就能改规则和路由。** 上面这些工具都做不到：Prometheus 规则和 `alertmanager.yml` 仍然是文件。想在页面上管理规则、路由和屏蔽，并按团队划分权限，就得换掉告警这一层。Grafana Alerting 在 Grafana 内部做到这一点；夜莺是独立的告警引擎，直接查询 Prometheus，[从 Prometheus + Alertmanager 迁移](/docs/migration/from-alertmanager)说明了 `alertmanager.yml` 如何对应到夜莺。夜莺不接收 Alertmanager 发来的告警，所以它是替换这一层，而不是叠在上面。
+- **更好地查看正在触发的告警（继续用 Alertmanager）。** Alertmanager 自带 Web 界面（9093 端口），能列出告警、创建静默；[karma](https://github.com/prymitive/karma) 提供分组展示和跨多个 Alertmanager 的看板；Grafana 可以把 Alertmanager 加为数据源来浏览告警、管理静默。这些工具叠在 Alertmanager 之上，保留原有的 YAML、`group_by` 分组与 `inhibit_rules` 抑制规则。
+- **不碰 YAML、在页面里按团队权限管规则和路由（替换 Alertmanager 这一层）。** 上面这些看板都改不了 Prometheus 规则和 `alertmanager.yml`。想把规则配置和权限边界搬到页面上，就需要替换告警层：
+  - **Grafana Alerting**：团队已经在 Grafana 里、需要跨数据源告警，且文件夹权限与常规 IM 联系点够用时最省事。
+  - **夜莺（Nightingale）**：多个业务团队需要按业务组隔离权限，规则横跨 Prometheus、日志和 SQL 数据库，并需要内置电话/短信/国内 IM 或 AI 排查时更合适。夜莺直接查询 Prometheus，替代 Alertmanager 而非接收其转发告警——见[夜莺 vs Prometheus + Alertmanager](/comparisons/prometheus-alertmanager)与[从 Prometheus + Alertmanager 迁移](/docs/migration/from-alertmanager)。
 
 ## 数据在一个地方还是好几个地方？
 
-Alertmanager 只处理 Prometheus 判定出来的告警（Loki 的告警走它自己的 ruler）。Grafana Alerting 能跨它支持告警的任何数据源。夜莺把 Prometheus、VictoriaMetrics、Elasticsearch、Loki、ClickHouse、MySQL 等 {figures.datasourceTypes} 种数据源注册进来，指标、日志、SQL 都能写规则。Keep 和 Alerta 不查数据，它们只接收告警。
+Prometheus 负责对 PromQL 规则求值并把告警发给 Alertmanager；配置好外部接收端后，Grafana 托管规则以及 Loki / Mimir ruler 同样可以把告警转发到同一个外部 Alertmanager 统一分组与路由。Alertmanager 本身不查询任何数据源。Grafana Alerting 能跨它支持告警的任何数据源。夜莺把 Prometheus、VictoriaMetrics、Elasticsearch、Loki、ClickHouse、MySQL 等 {figures.datasourceTypes} 种数据源注册进来，指标、日志、SQL 都能写规则。Keep 和 Alerta 不查数据，它们只接收告警。
 
 ## 降噪靠什么：分组、抑制、屏蔽、订阅
 
@@ -73,6 +75,8 @@ Alertmanager 只处理 Prometheus 判定出来的告警（Loki 的告警走它�
 
 Alertmanager 和 Prometheus 没有认证和权限，靠部署层面隔离。Grafana 开源版有组织角色和文件夹权限。夜莺有用户、团队、业务组三层，规则、屏蔽、订阅、设备都归属业务组，数据源可以按业务组授权。多个业务团队共用一套告警平台时，这一条往往是决定性的。
 
+例如支付团队和订单团队各自只对自己的业务组拥有写权限（互不干扰规则和屏蔽），公共 SRE 或值班团队按需获得跨业务组只读权限查看告警和处置记录。具体配置见[业务组授权](/docs/security/business-groups)。
+
 ## AI 能帮上什么忙？
 
 Alertmanager 没有内置 AI。Grafana 的 Assistant 只在 Cloud 版，开源版靠 LLM 插件和独立的 MCP server。夜莺进程内置 AI 助手和 {figures.mcpTools} 个 MCP 工具，分 {figures.mcpToolsets} 个工具集，读工具默认开、写工具默认关、没有删除工具；Claude Code、Cursor 这类客户端直接连 `/mcp` 端点，权限跟着用户的 token 走。Keep 把 AI 用在告警关联上。
@@ -83,7 +87,7 @@ Alertmanager 没有内置 AI。Grafana 的 Assistant 只在 Cloud 版，开源�
 |---|---|---|---|---|---|
 | 类别 | 引擎 | 引擎 | 引擎 | 聚合层 | 聚合层 |
 | 规则在哪配 | YAML 文件 | 页面 + provisioning | 页面 + 导入导出 | 不判定 | 不判定 |
-| 数据源 | Prometheus | 支持告警的任意数据源 | {figures.datasourceTypes} 种，指标日志 SQL | 接收告警 | 接收告警 |
+| 数据源 | Prometheus（外部 Alertmanager 也可接收 Grafana / Loki 转发） | 支持告警的任意数据源 | {figures.datasourceTypes} 种，指标日志 SQL | 接收告警 | 接收告警 |
 | 分组成一条消息 | 有 | 有 | 无 | 关联 | 关联 |
 | 跨规则抑制 | 有 | 无 | Pipeline 改写 | 关联规则 | 关联规则 |
 | 电话短信 | 第三方 | 第三方 | 内置 | 第三方 | 第三方 |

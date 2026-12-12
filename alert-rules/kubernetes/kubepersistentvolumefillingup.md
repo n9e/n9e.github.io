@@ -14,7 +14,8 @@ A PersistentVolume has less than 3% of its space left, as reported by the kubele
 
 - **Severity**: Critical (`critical`)
 - **Fires after**: 1m
-- Part of the [Kubernetes alert rules](/alert-rules/kubernetes) (`kubernetes.yml`)
+- Part of the [Kubernetes alert rules](/alert-rules/kubernetes)
+- **Download & import**: [`kubernetes.yml`](pathname:///alert-rules/kubernetes.yml) (all Kubernetes rules in Prometheus YAML) · [Import in Nightingale](/docs/data/integrations/import) · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 
 ## The rule
 

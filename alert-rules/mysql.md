@@ -17,6 +17,7 @@ MySQL alert rules for the failures that page people in practice: an instance tha
 - **11 rules**, each with a PromQL condition, a severity, a `for` duration and runbook steps
 - **Metrics from**: mysqld_exporter, Categraf
 - **Download**: [`mysql.yml`](pathname:///alert-rules/mysql.yml), a standard Prometheus rules file (`groups:` format), checked with `promtool check rules`
+- **Use with Nightingale**: [import this template into a business group](/docs/data/integrations/import) so alerts carry runbooks automatically · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 - Thresholds are starting points. Adjust them to your environment before enabling the rules.
 
 ## Rule list

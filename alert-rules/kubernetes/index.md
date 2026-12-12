@@ -17,6 +17,7 @@ Alert rules for Kubernetes clusters built on the metrics every cluster already e
 - **77 rules**, each with a PromQL condition, a severity, a `for` duration and runbook steps
 - **Metrics from**: kube-state-metrics, cAdvisor (kubelet), apiserver
 - **Download**: [`kubernetes.yml`](pathname:///alert-rules/kubernetes.yml), a standard Prometheus rules file (`groups:` format), checked with `promtool check rules`
+- **Use with Nightingale**: [import this template into a business group](/docs/data/integrations/import) so alerts carry runbooks automatically · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 - Thresholds are starting points. Adjust them to your environment before enabling the rules.
 
 ## Rule list

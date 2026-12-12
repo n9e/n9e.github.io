@@ -17,6 +17,7 @@ MongoDB 告警规则：实例宕机或刚重启、连接数逼近上限、平均
 - **8 条规则**，每条都有 PromQL 触发条件、级别、持续时间（`for`）和处置步骤
 - **指标来源**：mongodb_exporter
 - **下载**：[`mongodb.yml`](pathname:///alert-rules/mongodb.yml)，标准 Prometheus 规则文件（`groups:` 格式），已用 `promtool check rules` 校验
+- **在夜莺中使用**：在集成中心[一键导入业务组](/docs/data/integrations/import)（告警自动附带处置步骤）· [夜莺 GitHub](https://github.com/ccfos/nightingale)
 - 阈值只是起点，启用前请按自己的环境调整。
 
 ## 规则一览

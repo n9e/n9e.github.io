@@ -14,7 +14,8 @@ Prometheus failed to evaluate one or more alerting or recording rules in the las
 
 - **Severity**: Critical (`critical`)
 - **Fires after**: 15m
-- Part of the [Prometheus alert rules](/alert-rules/prometheus) (`prometheus.yml`)
+- Part of the [Prometheus alert rules](/alert-rules/prometheus)
+- **Download & import**: [`prometheus.yml`](pathname:///alert-rules/prometheus.yml) (all Prometheus rules in Prometheus YAML) · [Import in Nightingale](/docs/data/integrations/import) · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 
 ## The rule
 

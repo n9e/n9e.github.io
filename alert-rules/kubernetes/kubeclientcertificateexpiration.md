@@ -12,7 +12,8 @@ mdx:
 
 Of the client certificates presented to the API server over the last 5 minutes, at least 1% expire within 7 days (warning) or within 24 hours (critical). The rules take the 1st percentile of their remaining lifetime. When they expire, those clients get `401 Unauthorized`. If they belong to a kubelet, a controller or the scheduler, nodes go NotReady or the control plane stops reconciling.
 
-- Part of the [Kubernetes alert rules](/alert-rules/kubernetes) (`kubernetes.yml`)
+- Part of the [Kubernetes alert rules](/alert-rules/kubernetes)
+- **Download & import**: [`kubernetes.yml`](pathname:///alert-rules/kubernetes.yml) (all Kubernetes rules in Prometheus YAML) · [Import in Nightingale](/docs/data/integrations/import) · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 
 ## The rule
 

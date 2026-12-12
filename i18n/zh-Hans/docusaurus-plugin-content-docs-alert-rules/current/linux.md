@@ -17,6 +17,7 @@ Linux 服务器与 Kubernetes 节点的主机级告警规则：内存耗尽与�
 - **76 条规则**，每条都有 PromQL 触发条件、级别、持续时间（`for`）和处置步骤
 - **指标来源**：node_exporter, Categraf, Telegraf
 - **下载**：[`linux.yml`](pathname:///alert-rules/linux.yml)，标准 Prometheus 规则文件（`groups:` 格式），已用 `promtool check rules` 校验
+- **在夜莺中使用**：在集成中心[一键导入业务组](/docs/data/integrations/import)（告警自动附带处置步骤）· [夜莺 GitHub](https://github.com/ccfos/nightingale)
 - 阈值只是起点，启用前请按自己的环境调整。
 
 ## 规则一览

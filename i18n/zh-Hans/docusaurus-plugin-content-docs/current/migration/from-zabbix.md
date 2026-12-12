@@ -8,7 +8,8 @@ last_reviewed: 2026-10-10
 import { figures } from '@site/src/data/figures';
 
 看完这页，你能把 Zabbix 的对象逐个对到夜莺上，知道哪几样**根本没有对应物**，
-并按一个 Zabbix 全程不停机的顺序把监控搬过来。
+并按一个 Zabbix 全程不停机的顺序把监控搬过来。如果还在评估换哪个工具更合适，可以先看
+[Zabbix 开源替代方案对比](/comparisons/zabbix-alternatives)或[夜莺 vs Zabbix](/comparisons/zabbix)。
 
 ## 先认清一件事：这不是迁移，是重建
 

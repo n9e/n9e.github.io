@@ -14,7 +14,8 @@ mdx:
 
 - **级别**：警告（`warning`）
 - **持续**：5 分钟
-- 属于 [Kubernetes 告警规则](/alert-rules/kubernetes)（`kubernetes.yml`）
+- 属于 [Kubernetes 告警规则](/alert-rules/kubernetes)
+- **下载与导入**：[`kubernetes.yml`](pathname:///alert-rules/kubernetes.yml)（全部 Kubernetes Prometheus 规则）· [导入夜莺](/docs/data/integrations/import) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
 
 ## 规则
 

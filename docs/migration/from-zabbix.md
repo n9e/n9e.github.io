@@ -8,7 +8,10 @@ last_reviewed: 2026-10-10
 import { figures } from '@site/src/data/figures';
 
 Where this page ends: every Zabbix object placed on a Nightingale one, a clear list of what has
-**no equivalent at all**, and an order of work that never takes Zabbix down.
+**no equivalent at all**, and an order of work that never takes Zabbix down. Still deciding whether
+Nightingale or another tool fits your stack? Start with
+[7 open-source Zabbix alternatives](/comparisons/zabbix-alternatives) or
+[Nightingale vs Zabbix](/comparisons/zabbix).
 
 ## Accept this first: it is a rebuild, not a migration
 

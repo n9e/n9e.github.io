@@ -194,6 +194,13 @@ export default function DetailPage({ slug }: { slug: string }): React.ReactEleme
               ))}
             </ul>
             <p className={styles.matrixNote}>{page.matrixNote}</p>
+            {detail.relatedNote && (
+              <p className={styles.matrixNote}>
+                {detail.relatedNote.before}
+                <Link to={detail.relatedNote.link.href}>{detail.relatedNote.link.label}</Link>
+                {detail.relatedNote.after ?? ''}
+              </p>
+            )}
           </div>
         </section>
 

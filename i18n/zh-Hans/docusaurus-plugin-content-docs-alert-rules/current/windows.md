@@ -17,6 +17,7 @@ Windows Server 告警规则：CPU 与内存使用率过高、磁盘已满或预�
 - **13 条规则**，每条都有 PromQL 触发条件、级别、持续时间（`for`）和处置步骤
 - **指标来源**：windows_exporter, Categraf
 - **下载**：[`windows.yml`](pathname:///alert-rules/windows.yml)，标准 Prometheus 规则文件（`groups:` 格式），已用 `promtool check rules` 校验
+- **在夜莺中使用**：在集成中心[一键导入业务组](/docs/data/integrations/import)（告警自动附带处置步骤）· [夜莺 GitHub](https://github.com/ccfos/nightingale)
 - 阈值只是起点，启用前请按自己的环境调整。
 
 ## 规则一览

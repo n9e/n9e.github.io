@@ -17,6 +17,7 @@ Windows Server alert rules for high CPU and memory usage, disks that are full or
 - **13 rules**, each with a PromQL condition, a severity, a `for` duration and runbook steps
 - **Metrics from**: windows_exporter, Categraf
 - **Download**: [`windows.yml`](pathname:///alert-rules/windows.yml), a standard Prometheus rules file (`groups:` format), checked with `promtool check rules`
+- **Use with Nightingale**: [import this template into a business group](/docs/data/integrations/import) so alerts carry runbooks automatically · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
 - Thresholds are starting points. Adjust them to your environment before enabling the rules.
 
 ## Rule list
