@@ -46,7 +46,7 @@ labels = { job = "minio", instance = "minio-01:9000" }
 1. 在夜莺「集成中心」里找到 MinIO，把仪表盘和告警规则[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)。
 2. 导入的告警规则默认是停用的。先[确认指标已经入库](https://n9e.io/zh/docs/data/integrations/verify.md)，再按自己环境的阈值逐条启用。
 
-## 内置仪表盘[​](#内置仪表盘 "内置仪表盘的直接链接")
+## 内置仪表盘[​](#内置仪��表盘 "内置仪表盘的直接链接")
 
 | 仪表盘                      | 面板数 |
 | --------------------------- | ------ |

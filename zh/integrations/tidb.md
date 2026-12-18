@@ -315,7 +315,7 @@ increase( tidb_server_critical_error_total[5m] ) > 0
 3. 确认下游数据是否已缺失，必要时用工具做数据校验与补齐；
 4. 修复 binlog 链路后持续观察，确认不再跳过。
 
-### TiDB-tidb 最近十分钟加载 schema 失败大于 10 次[​](#tidb-tidb-最近十分钟加载-schema-失败大于-10-次 "TiDB-tidb 最近十分钟加载 schema 失败大于 10 次的直接链接")
+### TiDB-tidb 最近十分钟加载 schema 失败大于 10 次[​](#tidb-tidb-最近十分钟加载-schema-失败大于-10-次 "TiDB-tidb 最近十分钟��加载 schema 失败大于 10 次的直接链接")
 
 TiDB(中控)
 

@@ -4,6 +4,8 @@ What the KubeJobFailed Prometheus alert means, its common causes, the PromQL rul
 
 Last reviewed 2026-12-18
 
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 A Job has been marked `Failed` (`kube_job_failed > 0`): it used up its `backoffLimit` (6 retries by default) or ran past `activeDeadlineSeconds`, and the batch work it was meant to do (a backup, a report, a data sync) did not happen.
 
 * **Severity**: Warning (`warning`)

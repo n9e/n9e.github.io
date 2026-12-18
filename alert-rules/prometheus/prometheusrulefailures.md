@@ -4,6 +4,8 @@ What the PrometheusRuleFailures Prometheus alert means, its common causes, the P
 
 Last reviewed 2026-12-18
 
+[↓ Download prometheus.yml](https://n9e.io/alert-rules/prometheus.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 Prometheus failed to evaluate one or more alerting or recording rules in the last 5 minutes. A rule that fails to evaluate produces no result, so an alert that should be firing stays silent, and recording rules leave gaps that other rules and dashboards then read.
 
 * **Severity**: Critical (`critical`)

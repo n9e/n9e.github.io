@@ -4,6 +4,8 @@ What the KubePersistentVolumeFillingUp Prometheus alert means, its common causes
 
 Last reviewed 2026-12-18
 
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 A PersistentVolume has less than 3% of its space left, as reported by the kubelet on the node that mounts it. Databases, queues and other stateful services usually stop accepting writes or crash once the volume is full, so this one is critical.
 
 * **Severity**: Critical (`critical`)

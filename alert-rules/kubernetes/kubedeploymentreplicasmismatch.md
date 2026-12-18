@@ -4,6 +4,8 @@ What the KubeDeploymentReplicasMismatch Prometheus alert means, its common cause
 
 Last reviewed 2026-12-18
 
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 A Deployment has had fewer available replicas than it asks for, for 15 minutes, while no rollout is in progress: the number of updated replicas has not changed in the last 10 minutes. Some replicas are missing or unready, so the service runs below its planned capacity.
 
 * **Severity**: Warning (`warning`)

@@ -266,7 +266,7 @@ delta(kafka_brokers[10m]) < 0
 3. 拉起后用 kafka-topics.sh --describe --under-replicated-partitions 确认副本已追平；
 4. 若节点短期修不好，用 kafka-reassign-partitions.sh 把其上的分区迁走以恢复冗余。
 
-#### kafka 消费组积压超过 1 万条[​](#kafka-消费组�积压超过-1-万条 "kafka 消费组积压超过 1 万条的直接链接")
+#### kafka 消费组积压超过 1 万条[​](#kafka-消费组积压超过-1-万条 "kafka 消费组积压超过 1 万条的直接链接")
 
 S2 警告 · 持续 1 分钟 · 触发条件:
 

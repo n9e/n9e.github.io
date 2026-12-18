@@ -544,7 +544,7 @@ snmp_interface_admin_status{ifname!~'^(vlan|Vlanif|VLAN|V|irb|gr-).*'} == 1 and 
 3. 对端设备侧同步确认接口状态，双方都 down 才能定位是链路还是单侧问题；
 4. 确认是否有冗余链路已接管，无冗余的优先恢复。
 
-#### Juniper设备 CPU使用率大于70%[​](#juniper设备-cpu使用率大于70 "Juniper设备 CPU使用率大于70%的直接链接")
+#### Juniper设备 CPU使用率大于70%[​](#juniper设备-cpu使用率大于70 "Juniper设备 CPU使用率大于70%的��直接链接")
 
 连续10分钟cpu利用率大于70%
 

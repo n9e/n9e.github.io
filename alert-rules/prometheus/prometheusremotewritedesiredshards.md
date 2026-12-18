@@ -4,6 +4,8 @@ What the PrometheusRemoteWriteDesiredShards Prometheus alert means, its common c
 
 Last reviewed 2026-12-18
 
+[↓ Download prometheus.yml](https://n9e.io/alert-rules/prometheus.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 Remote write calculates how many parallel shards it needs to keep up with the incoming samples. This alert fires when that number has been above the configured `max_shards` for 15 minutes. Remote write cannot add the shards it needs, so it will fall behind (PrometheusRemoteWriteBehind) unless something changes.
 
 * **Severity**: Warning (`warning`)

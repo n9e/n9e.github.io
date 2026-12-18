@@ -4,6 +4,8 @@ What the PrometheusTargetLimitHit Prometheus alert means, its common causes, the
 
 Last reviewed 2026-12-18
 
+[↓ Download prometheus.yml](https://n9e.io/alert-rules/prometheus.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 A scrape job discovered more targets than its `target_limit` allows. Prometheus does not scrape just the first N in that case: it marks every target of that scrape pool as failed and scrapes none of them. A whole job goes dark at once, and its `up` series turn to 0.
 
 * **Severity**: Warning (`warning`)

@@ -4,6 +4,8 @@
 
 Last reviewed 2026-12-18
 
+[↓ Download redis.yml](https://n9e.io/alert-rules/redis.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 Redis alert rules for high memory usage, a rising eviction rate, rejected connections, too many client connections, a falling cache hit ratio, high command or ping latency, and an instance that has just restarted. The exporter group uses oliver006/redis\_exporter metric names; the Categraf group covers the same checks for instances collected by Categraf.
 
 ## At a glance[​](#at-a-glance "Direct link to At a glance")

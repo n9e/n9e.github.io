@@ -192,7 +192,7 @@ docker_container_health_status == 2
 3. 按健康检查命令手工复现（docker exec <容器名> <健康检查命令>）确认是应用故障还是检查命令本身写错；
 4. 应用故障且短期修不好时，先把该实例从上游负载均衡摘除再排查。
 
-### Docker 容器被 OOM Kill[​](#docker-容��器被-oom-kill "Docker 容器被 OOM Kill的直接链接")
+### Docker 容器被 OOM Kill[​](#docker-容器被-oom-kill "Docker 容器被 OOM Kill的直接链接")
 
 S1 紧急 · 触发条件:
 

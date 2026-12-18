@@ -4,6 +4,8 @@
 
 Last reviewed 2026-12-18
 
+[↓ Download elasticsearch.yml](https://n9e.io/alert-rules/elasticsearch.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 Elasticsearch alert rules for cluster health turning yellow or red, JVM heap usage climbing, disk space running low or out, unassigned, initializing and relocating shards, pending cluster tasks, and an index that has stopped receiving new documents. The exporter group uses prometheus-community/elasticsearch\_exporter metric names; the Categraf group runs the same checks on Categraf-collected metrics.
 
 ## At a glance[​](#at-a-glance "Direct link to At a glance")

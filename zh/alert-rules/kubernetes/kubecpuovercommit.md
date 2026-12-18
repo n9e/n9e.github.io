@@ -4,6 +4,8 @@ Prometheus 告警 KubeCPUOvercommit 是什么意思、常见原因有哪些、Pr
 
 最后校对于 2026-12-18
 
+[↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login)
+
 集群里所有 Pod 申请的 CPU，已经超过「去掉最大那台节点后」集群能提供的量。换句话说，集群扛不住任何一台节点宕机：那台节点上的 Pod 将无处可调度。这是容量预警，不是故障；它看的是 requests，不是实际 CPU 用量。
 
 * **级别**：警告（`warning`）

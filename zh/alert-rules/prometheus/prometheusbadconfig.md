@@ -4,6 +4,8 @@ Prometheus 告警 PrometheusBadConfig 是什么意思、常见原因有哪些、
 
 最后校对于 2026-12-18
 
+[↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login)
+
 最近一次重载 Prometheus 配置失败。Prometheus 会继续用旧配置运行，所以不会立刻出问题；但此后的所有改动（新的采集目标、新的规则文件、新的 Alertmanager 配置）都没有生效。如果配置文件一直是坏的，下次重启时 Prometheus 可能起不来。
 
 * **级别**：紧急（`critical`）
@@ -30,7 +32,7 @@ max_over_time(prometheus_config_last_reload_successful{job="prometheus-k8s",name
 * 引用的文件（TLS 证书、密码文件、file\_sd 目标列表）不存在或不可读。
 * 在 Kubernetes 上，某个 ServiceMonitor、PodMonitor 或 PrometheusRule 被 Operator 生成成了无效配置。
 
-## 处置步骤[​](#处置步骤 "处�置步骤的直接链接")
+## 处置步骤[​](#处置步骤 "处置步骤的直接链接")
 
 1. kubectl logs 或实例日志里找配置解析报错的具体行；
 2. 用 promtool check config prometheus.yml 本地校验；

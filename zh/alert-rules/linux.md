@@ -4,6 +4,8 @@
 
 最后校对于 2026-12-18
 
+[↓ 下载 linux.yml](https://n9e.io/zh/alert-rules/linux.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login)
+
 Linux 服务器与 Kubernetes 节点的主机级告警规则：内存耗尽与内存压力、磁盘和 inode 将满（含「24 小时内将写满」的预测）、磁盘延迟、网络错误、丢包与带宽打满、CPU 负载与被宿主机抢占、OOM Kill、conntrack 表与文件句柄耗尽、时钟偏移、系统服务崩溃、进程消失，以及 PING、端口、HTTP 探测失败。node\_exporter 一组用的是标准 `node_*` 指标名；Categraf 和 Telegraf 两组针对用这两种 agent 采集的主机，覆盖同样的问题。
 
 ## 概览[​](#概览 "概览的直接链接")
@@ -148,7 +150,7 @@ sum by (instance) (rate(node_network_receive_bytes_total[2m])) / 1024 / 1024 > 1
 3. 确认是否已跑满网卡带宽，是则限流或错峰；
 4. 异常流量的排查是否有配置错误导致的流量环路。
 
-### 主机出口网络吞吐量异常[​](#主机出口网络吞吐量异常 "主机出口网络吞吐量异常的直接链接")
+### 主机出口网络吞吐量异常[​](#主机出口网络吞吐量异常 "主机出�口网络吞吐量异常的直接链接")
 
 主机异常网络吞吐量 出 (instance {{ $labels.instance }})
 
@@ -267,7 +269,7 @@ node_filesystem_files_free{mountpoint ="/rootfs"} / node_filesystem_files{mountp
 3. K8s 节点常见是容器层与日志碎片，清理无用镜像通常能释放大量 inode；
 4. 长期可提高 inode 密度或把小文件业务隔离到独立分区。
 
-### 主机磁盘读取延迟异常[​](#主机磁盘读取延迟异�常 "主机磁盘读取延迟异常的直接链接")
+### 主机磁盘读取延迟异常[​](#主机磁盘读取延迟异常 "主机磁盘读取延迟异常的直接链接")
 
 主机异常磁盘读取延迟 (instance {{ $labels.instance }})
 
@@ -1047,7 +1049,7 @@ rate(diskio_io_time[1m])/10 > 99
 3. 常见元凶是数据库大查询、备份任务、日志刷盘——把可延后的任务错峰执行；
 4. 若是持续高负载而非突发，考虑换 SSD 或把热数据分散到多块盘。
 
-### NTP时间偏移太大[​](#ntp时间偏移太大 "NTP时间偏移太大的直接链接")
+### NTP时间偏移太大[​](#ntp时�间偏移太大 "NTP时间偏移太大的直接链接")
 
 警告 · 1 分钟 · 触发条件:
 

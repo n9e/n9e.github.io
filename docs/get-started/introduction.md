@@ -4,6 +4,8 @@ Nightingale (n9e) is an open-source alerting engine for existing data sources, w
 
 Last reviewed 2026-10-15
 
+[Download & install](https://n9e.io/download.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 Nightingale (**n9e**) is an open-source alerting engine, hosted by the China Computer Federation's open-source committee (CCF ODTC) and developed on [GitHub](https://github.com/ccfos/nightingale) under Apache-2.0. It queries your existing Prometheus, log stores and databases to evaluate alert rules, reduce noise and deliver notifications. You can keep your data and collectors in place.
 
 Without an external time series store, small, single-Center deployments can use the embedded TSDB. Multi-Center or larger deployments should use an external TSDB. See [Embedded TSDB and external storage](https://n9e.io/docs/concepts/storage.md) for the limits and migration path.

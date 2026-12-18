@@ -4,6 +4,8 @@
 
 Last reviewed 2026-12-18
 
+[↓ Download windows.yml](https://n9e.io/alert-rules/windows.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 Windows Server alert rules for high CPU and memory usage, disks that are full or predicted to fill within 4 hours, busy disk IO, inbound and outbound packet loss, an unexpected reboot, and a host whose collector has gone silent. The exporter group uses prometheus-community/windows\_exporter metric names (`windows_*`); the Categraf group covers hosts collected by Categraf on Windows.
 
 ## At a glance[​](#at-a-glance "Direct link to At a glance")

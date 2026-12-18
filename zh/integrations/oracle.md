@@ -14,7 +14,7 @@ Oracle 插件连接实例并执行 `metric.toml` 里定义的一组 SQL：会话
 * **5 条告警规则**，每条附处置步骤
 * **Categraf 采集配置**：`input.oracle`
 
-## 怎么接入[​](#怎么接入 "怎么接入的直接链接")
+## 怎么接入[​](#怎么接入 "怎�么接入的直接链接")
 
 1. [安装 Categraf](https://n9e.io/zh/docs/data/categraf/install.md)，按需启用下面的插件。每个配置放到对应的 `conf/input.<插件名>/` 目录，改好地址和凭据后重启 Categraf。
 

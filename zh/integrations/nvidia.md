@@ -15,7 +15,7 @@ NVIDIA GPU 有两种采集方式。`nvidia_smi` 插件执行本机的 `nvidia-sm
 * **38 条指标说明**
 * **Categraf 采集配置**：`input.dcgm`、`input.nvidia_smi`
 
-## 怎么接入[​](#怎么接入 "怎么接入的直接链接")
+## 怎么接入[​](#怎么接入 "怎么�接入的直接链接")
 
 1. [安装 Categraf](https://n9e.io/zh/docs/data/categraf/install.md)，按需启用下面的插件。每个配置放到对应的 `conf/input.<插件名>/` 目录，改好地址和凭据后重启 Categraf。
 

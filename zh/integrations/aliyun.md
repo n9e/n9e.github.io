@@ -569,7 +569,7 @@ aliyun_acs_polardb_cluster_replica_lag_average > 1
 3. 只读节点自身负载高的，减少打到它的查询或升配；
 4. 延迟持续扩大时先把读流量切回主节点。
 
-### PolarDB内存使用率大于80%[​](#polardb内存使用�率大于80 "PolarDB内存使用率大于80%的直接链接")
+### PolarDB内存使用率大于80%[​](#polardb内存使用率大于80 "PolarDB内存使用率大于80%的直接链接")
 
 S2 警告 · 持续 1 分钟 · 触发条件:
 

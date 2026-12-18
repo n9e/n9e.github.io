@@ -4,6 +4,8 @@ Prometheus 告警 KubeDeploymentReplicasMismatch 是什么意思、常见原因�
 
 最后校对于 2026-12-18
 
+[↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login)
+
 一个 Deployment 的可用副本数已经 15 分钟低于期望值，并且当前没有在发布（最近 10 分钟内已更新副本数没有变化）。有副本缺失或未就绪，服务在低于计划容量的状态下运行。
 
 * **级别**：警告（`warning`）

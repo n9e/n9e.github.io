@@ -4,6 +4,8 @@ The ways to run Nightingale — Compose, Docker image, binaries, Helm, n9e-edge 
 
 Last reviewed 2026-10-10
 
+[Download & install](https://n9e.io/download.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 | Method         | When to use it                                                          |
 | -------------- | ----------------------------------------------------------------------- |
 | Docker Compose | Evaluation and small production setups — brings up its own dependencies |

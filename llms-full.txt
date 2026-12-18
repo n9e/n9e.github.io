@@ -843,7 +843,7 @@ BLOG
 
 Notes on alerting, Prometheus and Kubernetes monitoring from the Nightingale maintainers: data from our rule library, migration guides and design write-ups.
 
-[Alerting](https://n9e.io/blog/tags/alerting.md)[Prometheus](https://n9e.io/blog/tags/prometheus.md)[Grafana](https://n9e.io/blog/tags/grafana.md)[SQL](https://n9e.io/blog/tags/sql.md)[Data](https://n9e.io/blog/tags/data.md)[Kubernetes](https://n9e.io/blog/tags/kubernetes.md)[AI and MCP](https://n9e.io/blog/tags/ai.md)[High availability](https://n9e.io/blog/tags/high-availability.md)[Migration](https://n9e.io/blog/tags/migration.md)
+[Alerting](https://n9e.io/blog/tags/alerting.md)[Prometheus](https://n9e.io/blog/tags/prometheus.md)[Grafana](https://n9e.io/blog/tags/grafana.md)[SQL](https://n9e.io/blog/tags/sql.md)[Data](https://n9e.io/blog/tags/data.md)[AI and MCP](https://n9e.io/blog/tags/ai.md)[Kubernetes](https://n9e.io/blog/tags/kubernetes.md)[High availability](https://n9e.io/blog/tags/high-availability.md)[Migration](https://n9e.io/blog/tags/migration.md)
 
 [![](https://n9e.io/img/og-en.png)](https://n9e.io/blog/categraf-nightingale-flashduty.md)
 
@@ -907,6 +907,21 @@ min read
 * [Prometheus](https://n9e.io/blog/tags/prometheus.md)
 * [Data](https://n9e.io/blog/tags/data.md)
 
+[![](https://n9e.io/img/blog/mcp-server-design.webp)](https://n9e.io/blog/mcp-server-for-alerting.md)
+
+## [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
+
+How Nightingale's built-in MCP server handles permissions, write access and audit: RBAC inherited from the token, write tools unregistered by default, no delete tools, and one caveat.
+
+Nov 1, 2026·7
+
+<!-- -->
+
+min read
+
+* [AI and MCP](https://n9e.io/blog/tags/ai.md)
+* [Alerting](https://n9e.io/blog/tags/alerting.md)
+
 [![](https://n9e.io/img/blog/kubernetes-metrics-sources.webp)](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
 ## [kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
@@ -921,21 +936,6 @@ min read
 
 * [Kubernetes](https://n9e.io/blog/tags/kubernetes.md)
 * [Prometheus](https://n9e.io/blog/tags/prometheus.md)
-* [Alerting](https://n9e.io/blog/tags/alerting.md)
-
-[![](https://n9e.io/img/blog/mcp-server-design.webp)](https://n9e.io/blog/mcp-server-for-alerting.md)
-
-## [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
-
-How Nightingale's built-in MCP server handles permissions, write access and audit: RBAC inherited from the token, write tools unregistered by default, no delete tools, and one caveat.
-
-Nov 1, 2026·7
-
-<!-- -->
-
-min read
-
-* [AI and MCP](https://n9e.io/blog/tags/ai.md)
 * [Alerting](https://n9e.io/blog/tags/alerting.md)
 
 [![](https://n9e.io/img/blog/prometheus-high-availability.webp)](https://n9e.io/blog/prometheus-high-availability.md)
@@ -1005,16 +1005,16 @@ min read
   [ - ](https://n9e.io/blog/prometheus-high-availability.md)
   <!-- -->
   [Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md)
-* [November 1](https://n9e.io/blog/mcp-server-for-alerting.md)
-  <!-- -->
-  [ - ](https://n9e.io/blog/mcp-server-for-alerting.md)
-  <!-- -->
-  [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
 * [November 1](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
   <!-- -->
   [ - ](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
   <!-- -->
   [kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
+* [November 1](https://n9e.io/blog/mcp-server-for-alerting.md)
+  <!-- -->
+  [ - ](https://n9e.io/blog/mcp-server-for-alerting.md)
+  <!-- -->
+  [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
 * [November 1](https://n9e.io/blog/prometheus-alert-for-duration.md)
   <!-- -->
   [ - ](https://n9e.io/blog/prometheus-alert-for-duration.md)
@@ -1415,13 +1415,13 @@ Nightingale does not replace any of these four components. It queries the store 
 
 [Edit this page](https://github.com/n9e/n9e.github.io/edit/main/blog/2026-11-01-kubernetes-metrics-sources/index.md)[Report a problem](https://github.com/n9e/n9e.github.io/issues/new?title=Docs%20feedback%3A%20%2Fblog%2Fkube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter\&body=Page%3A%20https%3A%2F%2Fn9e.io%2Fblog%2Fkube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter%0A%0A)
 
-[Newer post](https://n9e.io/blog/prometheus-alert-for-duration.md)
-
-[How long should a Prometheus alert wait? Data from 692 rules](https://n9e.io/blog/prometheus-alert-for-duration.md)
-
-[Older post](https://n9e.io/blog/mcp-server-for-alerting.md)
+[Newer post](https://n9e.io/blog/mcp-server-for-alerting.md)
 
 [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
+
+[Older post](https://n9e.io/blog/prometheus-high-availability.md)
+
+[Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md)
 
 
 ---
@@ -1576,13 +1576,13 @@ More detail is in the docs: [Enable the MCP endpoint](https://n9e.io/docs/ai/mcp
 
 [Edit this page](https://github.com/n9e/n9e.github.io/edit/main/blog/2026-11-01-mcp-server-design/index.md)[Report a problem](https://github.com/n9e/n9e.github.io/issues/new?title=Docs%20feedback%3A%20%2Fblog%2Fmcp-server-for-alerting\&body=Page%3A%20https%3A%2F%2Fn9e.io%2Fblog%2Fmcp-server-for-alerting%0A%0A)
 
-[Newer post](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
+[Newer post](https://n9e.io/blog/prometheus-alert-for-duration.md)
+
+[How long should a Prometheus alert wait? Data from 692 rules](https://n9e.io/blog/prometheus-alert-for-duration.md)
+
+[Older post](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
 [kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
-
-[Older post](https://n9e.io/blog/prometheus-high-availability.md)
-
-[Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md)
 
 
 ---
@@ -1880,9 +1880,9 @@ Every rule in the [alert rule library](https://n9e.io/alert-rules.md) shows its 
 
 [SQL query alerting: monitor failed orders in MySQL](https://n9e.io/blog/sql-query-alerting-mysql.md)
 
-[Older post](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
+[Older post](https://n9e.io/blog/mcp-server-for-alerting.md)
 
-[kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
+[MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
 
 
 ---
@@ -2033,9 +2033,9 @@ The last item is the one most often skipped. Every check above runs inside the s
 
 [Edit this page](https://github.com/n9e/n9e.github.io/edit/main/blog/2026-11-01-prometheus-high-availability/index.md)[Report a problem](https://github.com/n9e/n9e.github.io/issues/new?title=Docs%20feedback%3A%20%2Fblog%2Fprometheus-high-availability\&body=Page%3A%20https%3A%2F%2Fn9e.io%2Fblog%2Fprometheus-high-availability%0A%0A)
 
-[Newer post](https://n9e.io/blog/mcp-server-for-alerting.md)
+[Newer post](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
-[MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
+[kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
 [Older post](https://n9e.io/blog/symptom-based-alerting.md)
 
@@ -2560,6 +2560,29 @@ We wanted to know how often that happens, so we counted. Nightingale ships alert
 
 [**Read more**](https://n9e.io/blog/prometheus-alert-for-duration.md)
 
+## [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
+
+November 1, 2026 ·
+
+<!-- -->
+
+7 min read
+
+Eric Qin
+
+![An AI client asking which alerts are firing, connected with a user\&#39;s token to Nightingale\&#39;s MCP endpoint](https://n9e.io/assets/images/mcp-server-design-c8e30bb02b115a796a5092ccdd548d47.webp)
+
+Since v9, the Nightingale process is also an MCP server. Claude Code, Cursor or any other MCP client can connect to `/mcp` and ask which alerts are firing, which rules are noisiest, or what a metric did over the last hour.
+
+The tool list was the easy part. The hard questions were about trust. Whose permissions does the AI client have? What can it change? How do you find out afterwards what it did? This post walks through the six decisions we made, and one caveat we haven't solved.
+
+**Tags:**
+
+* [AI and MCP](https://n9e.io/blog/tags/ai.md "AI assistants, MCP servers and how they touch production systems.")
+* [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
+
+[**Read more**](https://n9e.io/blog/mcp-server-for-alerting.md)
+
 ## [kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
 November 1, 2026 ·
@@ -2583,29 +2606,6 @@ For a full monitoring setup, add the other two sources: cAdvisor for container r
 * [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
 
 [**Read more**](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
-
-## [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
-
-November 1, 2026 ·
-
-<!-- -->
-
-7 min read
-
-Eric Qin
-
-![An AI client asking which alerts are firing, connected with a user\&#39;s token to Nightingale\&#39;s MCP endpoint](https://n9e.io/assets/images/mcp-server-design-c8e30bb02b115a796a5092ccdd548d47.webp)
-
-Since v9, the Nightingale process is also an MCP server. Claude Code, Cursor or any other MCP client can connect to `/mcp` and ask which alerts are firing, which rules are noisiest, or what a metric did over the last hour.
-
-The tool list was the easy part. The hard questions were about trust. Whose permissions does the AI client have? What can it change? How do you find out afterwards what it did? This post walks through the six decisions we made, and one caveat we haven't solved.
-
-**Tags:**
-
-* [AI and MCP](https://n9e.io/blog/tags/ai.md "AI assistants, MCP servers and how they touch production systems.")
-* [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
-
-[**Read more**](https://n9e.io/blog/mcp-server-for-alerting.md)
 
 ## [Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md)
 
@@ -4621,6 +4621,8 @@ Rule expressions are partly adapted from community collections: [kubernetes-mixi
 
 Last reviewed 2026-12-18
 
+[↓ Download elasticsearch.yml](https://n9e.io/alert-rules/elasticsearch.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 Elasticsearch alert rules for cluster health turning yellow or red, JVM heap usage climbing, disk space running low or out, unassigned, initializing and relocating shards, pending cluster tasks, and an index that has stopped receiving new documents. The exporter group uses prometheus-community/elasticsearch\_exporter metric names; the Categraf group runs the same checks on Categraf-collected metrics.
 
 ## At a glance[​](#at-a-glance "Direct link to At a glance")
@@ -4839,6 +4841,8 @@ The runbook steps and the remaining rules come from Nightingale's integration te
 77 ready-to-use Kubernetes alert rules in PromQL, each with severity, duration and runbook steps. Metrics from kube-state-metrics, cAdvisor (kubelet), apiserver. Download as a Prometheus rules file or import into Nightingale.
 
 Last reviewed 2026-12-18
+
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
 
 Alert rules for Kubernetes clusters built on the metrics every cluster already exposes: kube-state-metrics for object state, cAdvisor through the kubelet for container resources, and the apiserver, kubelet, scheduler and controller-manager endpoints for the control plane. They cover crash-looping and unready pods, stuck rollouts, replica mismatches, failed jobs, resource overcommit, quota pressure, certificate expiry and control-plane outages. Most rules keep the alert names used by kubernetes-mixin and kube-prometheus (KubePodCrashLooping, KubeNodeNotReady, KubeAPIErrorBudgetBurn…), so they match the names you already see in Alertmanager.
 
@@ -6176,6 +6180,8 @@ What the KubeAggregatedAPIDown Prometheus alert means, its common causes, the Pr
 
 Last reviewed 2026-12-18
 
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 An aggregated API, an APIService that the Kubernetes API server proxies to another service, has been available less than 85% of the time over the last 10 minutes. The most common one is `v1beta1.metrics.k8s.io` from metrics-server; others come from prometheus-adapter, custom metrics adapters and various operators.
 
 * **Severity**: Warning (`warning`)
@@ -6258,6 +6264,8 @@ The rule expression is adapted from [kubernetes-mixin](https://github.com/kubern
 What the KubeAPIErrorBudgetBurn Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
 
 Last reviewed 2026-12-18
+
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
 
 The Kubernetes API server is failing or slowing down requests fast enough to use up its error budget early. The rules use the multi-window burn-rate method from the Google SRE workbook against a 99% availability target. Each pairs a long and a short window, and both must exceed the threshold: 14.4 over 1h and 5m, and 6 over 6h and 30m, are critical; 3 over 1d and 2h, and 1 over 3d and 6h, are warnings. At a burn rate of 14.4 a 30-day error budget is gone in about two days. Controllers, kubectl and CI pipelines all go through the API server, so its errors spread everywhere.
 
@@ -6462,6 +6470,8 @@ What the KubeClientCertificateExpiration Prometheus alert means, its common caus
 
 Last reviewed 2026-12-18
 
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 Of the client certificates presented to the API server over the last 5 minutes, at least 1% expire within 7 days (warning) or within 24 hours (critical). The rules take the 1st percentile of their remaining lifetime. When they expire, those clients get `401 Unauthorized`. If they belong to a kubelet, a controller or the scheduler, nodes go NotReady or the control plane stops reconciling.
 
 * Part of the [Kubernetes alert rules](https://n9e.io/alert-rules/kubernetes.md)
@@ -6572,6 +6582,8 @@ What the KubeContainerWaiting Prometheus alert means, its common causes, the Pro
 
 Last reviewed 2026-12-18
 
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 A container has been in the `Waiting` state for more than an hour: it is neither running nor terminated. The waiting reason tells you which step it is stuck on, from pulling the image to mounting volumes to the back-off between crash restarts.
 
 * **Severity**: Warning (`warning`)
@@ -6654,6 +6666,8 @@ The rule expression is adapted from [kubernetes-mixin](https://github.com/kubern
 What the KubeCPUOvercommit Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
 
 Last reviewed 2026-12-18
+
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
 
 The CPU requested by all Pods in the cluster is more than the cluster could provide if its largest node went away. In other words, the cluster cannot survive losing one node: the Pods from that node would have nowhere to be rescheduled. It is a capacity warning, not an outage, and it is about requests, not actual CPU usage.
 
@@ -6747,6 +6761,8 @@ What the KubeDaemonSetMisScheduled Prometheus alert means, its common causes, th
 
 Last reviewed 2026-12-18
 
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 Some of a DaemonSet's Pods are running on nodes where, according to the DaemonSet's current node selector, affinity and the node's taints, they should not run. It rarely breaks anything by itself, but it means the DaemonSet's placement and the cluster's node layout disagree.
 
 * **Severity**: Warning (`warning`)
@@ -6827,6 +6843,8 @@ The rule expression is adapted from [kubernetes-mixin](https://github.com/kubern
 What the KubeDeploymentReplicasMismatch Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
 
 Last reviewed 2026-12-18
+
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
 
 A Deployment has had fewer available replicas than it asks for, for 15 minutes, while no rollout is in progress: the number of updated replicas has not changed in the last 10 minutes. Some replicas are missing or unready, so the service runs below its planned capacity.
 
@@ -6947,6 +6965,8 @@ What the KubeDeploymentRolloutStuck Prometheus alert means, its common causes, t
 
 Last reviewed 2026-12-18
 
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 A Deployment's `Progressing` condition is `False`. Kubernetes sets this, with reason `ProgressDeadlineExceeded`, when a rollout has not made progress within `progressDeadlineSeconds` (600 seconds by default). Kubernetes does not roll back on its own: old and new ReplicaSets stay as they are, so you may be running a mix of versions until someone acts.
 
 * **Severity**: Warning (`warning`)
@@ -7033,6 +7053,8 @@ The rule expression is adapted from [kubernetes-mixin](https://github.com/kubern
 What the KubeHpaMaxedOut Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
 
 Last reviewed 2026-12-18
+
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
 
 A HorizontalPodAutoscaler has been running at `maxReplicas` for 15 minutes. It cannot add more replicas, so if load keeps rising, each replica takes more of it and latency or error rates follow.
 
@@ -7163,6 +7185,8 @@ What the KubeJobFailed Prometheus alert means, its common causes, the PromQL rul
 
 Last reviewed 2026-12-18
 
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 A Job has been marked `Failed` (`kube_job_failed > 0`): it used up its `backoffLimit` (6 retries by default) or ran past `activeDeadlineSeconds`, and the batch work it was meant to do (a backup, a report, a data sync) did not happen.
 
 * **Severity**: Warning (`warning`)
@@ -7269,6 +7293,8 @@ What the KubeletDown Prometheus alert means, its common causes, the PromQL rule 
 
 Last reviewed 2026-12-18
 
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 Prometheus has no kubelet target reporting `up == 1`. Because the rule wraps the whole selector in `absent()`, it only fires when every kubelet is missing or failing to scrape. One broken node does not trigger it. When it fires you lose kubelet and cAdvisor metrics (container CPU and memory, volume usage) for the whole cluster, and any rule built on them goes quiet.
 
 * **Severity**: Critical (`critical`)
@@ -7349,6 +7375,8 @@ The rule expression is adapted from [kubernetes-mixin](https://github.com/kubern
 What the KubeletTooManyPods Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
 
 Last reviewed 2026-12-18
+
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
 
 A node is running more than 95% of the Pods it can hold, as set by the kubelet's `maxPods` (110 by default). When it reaches the limit, new Pods that would land there stay Pending, and a crowded node is more likely to show kubelet slowness.
 
@@ -7458,6 +7486,8 @@ What the KubeMemoryOvercommit Prometheus alert means, its common causes, the Pro
 
 Last reviewed 2026-12-18
 
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 The memory requested by all Pods in the cluster is more than the cluster could provide if its largest node went away, so a single node failure would leave Pods unschedulable. Like its CPU twin it is about requests, not usage, but memory is less forgiving: Pods that do not fit stay Pending instead of running slower.
 
 * **Severity**: Warning (`warning`)
@@ -7550,6 +7580,8 @@ What the KubeNodeNotReady Prometheus alert means, its common causes, the PromQL 
 
 Last reviewed 2026-12-18
 
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 A node's `Ready` condition has not been `True` for 15 minutes; it is either `False` (the kubelet reports a problem) or `Unknown` (the kubelet has stopped reporting). New Pods are not scheduled there, and Pods already on it are evicted once the not-ready or unreachable taint outlasts their toleration, which is 300 seconds by default.
 
 * **Severity**: Warning (`warning`)
@@ -7633,6 +7665,8 @@ The rule expression is adapted from [kubernetes-mixin](https://github.com/kubern
 What the KubePersistentVolumeFillingUp Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
 
 Last reviewed 2026-12-18
+
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
 
 A PersistentVolume has less than 3% of its space left, as reported by the kubelet on the node that mounts it. Databases, queues and other stateful services usually stop accepting writes or crash once the volume is full, so this one is critical.
 
@@ -7762,6 +7796,8 @@ What the KubePodCrashLooping Prometheus alert means, its common causes, the Prom
 
 Last reviewed 2026-12-18
 
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 A container keeps exiting and the kubelet is restarting it with a growing back-off delay (from 10 seconds up to 5 minutes), so its waiting reason reads `CrashLoopBackOff`. The rule fires when kube-state-metrics has reported that reason at any point in the last 5 minutes, for 15 minutes in a row. While the loop lasts the container serves nothing; if every replica is looping, the workload is down.
 
 * **Severity**: Warning (`warning`)
@@ -7874,6 +7910,8 @@ What the KubePodNotReady Prometheus alert means, its common causes, the PromQL r
 
 Last reviewed 2026-12-18
 
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 A Pod that is not owned by a Job has been in the `Pending`, `Unknown` or `Failed` phase for 15 minutes. A Pending Pod has not started all its containers (often it has not even been scheduled), an Unknown Pod usually sits on a node that has stopped reporting, and a Failed Pod has terminated for good. Either way the Pod is not serving, and the workload is running with fewer replicas than it asked for.
 
 * **Severity**: Warning (`warning`)
@@ -7985,6 +8023,8 @@ What the KubeQuotaAlmostFull Prometheus alert means, its common causes, the Prom
 
 Last reviewed 2026-12-18
 
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 A namespace is using between 90% and 100% of one of its ResourceQuota limits (CPU, memory, Pod count, storage and so on). Nothing is broken yet. Once the quota is full, the API server rejects new Pods and objects in that namespace, which typically shows up as a failed rollout or a scale-out that never happens.
 
 * **Severity**: Info (`info`)
@@ -8079,6 +8119,8 @@ The rule expression is adapted from [kubernetes-mixin](https://github.com/kubern
 What the KubeStatefulSetReplicasMismatch Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
 
 Last reviewed 2026-12-18
+
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
 
 A StatefulSet has had a different number of ready replicas than it runs, for 15 minutes, with no update in progress. Stateful services are often quorum-based (etcd, ZooKeeper, Kafka, databases), so one missing replica can mean reduced redundancy, and two can mean an outage.
 
@@ -8197,6 +8239,8 @@ The rule expression is adapted from [kubernetes-mixin](https://github.com/kubern
 76 ready-to-use Linux alert rules in PromQL, each with severity, duration and runbook steps. Metrics from node\_exporter, Categraf, Telegraf. Download as a Prometheus rules file or import into Nightingale.
 
 Last reviewed 2026-12-18
+
+[↓ Download linux.yml](https://n9e.io/alert-rules/linux.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
 
 Host-level alert rules for Linux servers and Kubernetes nodes: memory exhaustion and pressure, disks and inodes running out (including "will fill up within 24 hours" predictions), disk latency, network errors, packet loss and saturation, CPU load and steal, OOM kills, conntrack and file-handle exhaustion, clock skew, crashed system services, missing processes, and failed PING, port and HTTP probes. The node\_exporter group uses standard `node_*` metric names; the Categraf and Telegraf groups cover the same ground for hosts collected by those agents.
 
@@ -9654,6 +9698,8 @@ Many rule expressions are adapted from [awesome-prometheus-alerts](https://githu
 
 Last reviewed 2026-12-18
 
+[↓ Download mongodb.yml](https://n9e.io/alert-rules/mongodb.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 MongoDB alert rules for an instance that has crashed or just restarted, connections approaching the limit, high average operation latency, assertion errors, cursor timeouts, page faults and replica-set lag. They use mongodb\_exporter metric names.
 
 ## At a glance[​](#at-a-glance "Direct link to At a glance")
@@ -9822,6 +9868,8 @@ The runbook steps and the remaining rules come from Nightingale's integration te
 11 ready-to-use MySQL alert rules in PromQL, each with severity, duration and runbook steps. Metrics from mysqld\_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
 
 Last reviewed 2026-12-18
+
+[↓ Download mysql.yml](https://n9e.io/alert-rules/mysql.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
 
 MySQL alert rules for the failures that page people in practice: an instance that is down or has just restarted, slow queries piling up, connections approaching max\_connections, too many running threads, InnoDB log waits, open files nearing the limit, and replication problems (IO or SQL thread stopped, replica lag). The exporter group uses mysqld\_exporter metric names (`mysql_global_status_*`, `mysql_slave_status_*`); each rule comes with the first commands to run, such as SHOW FULL PROCESSLIST and pt-query-digest, when it fires.
 
@@ -10061,6 +10109,8 @@ The runbook steps and the remaining rules come from Nightingale's integration te
 30 ready-to-use Prometheus self-monitoring alert rules in PromQL, each with severity, duration and runbook steps. Metrics from Prometheus's own /metrics, Prometheus Operator. Download as a Prometheus rules file or import into Nightingale.
 
 Last reviewed 2026-12-18
+
+[↓ Download prometheus.yml](https://n9e.io/alert-rules/prometheus.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
 
 Rules that watch Prometheus itself: a bad configuration reload, failing or missed rule evaluations, a notification queue backing up, no connection to Alertmanager, remote write falling behind, TSDB compactions or reloads failing, scrape and label limits being hit, and the Prometheus Operator failing to reconcile. When these fire, every other alert you rely on may be silently missing, so they are worth routing to the people who own the monitoring stack rather than to application teams.
 
@@ -10639,6 +10689,8 @@ What the PrometheusBadConfig Prometheus alert means, its common causes, the Prom
 
 Last reviewed 2026-12-18
 
+[↓ Download prometheus.yml](https://n9e.io/alert-rules/prometheus.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 The last attempt to reload the Prometheus configuration failed. Prometheus keeps running with the previous configuration, so nothing breaks at once. But every change made since then (new scrape targets, new rule files, new Alertmanager settings) is not in effect, and the next restart may not come back up if the file stays broken.
 
 * **Severity**: Critical (`critical`)
@@ -10729,6 +10781,8 @@ The rule expression is adapted from [kube-prometheus](https://github.com/prometh
 What the PrometheusNotConnectedToAlertmanagers Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
 
 Last reviewed 2026-12-18
+
+[↓ Download prometheus.yml](https://n9e.io/alert-rules/prometheus.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
 
 Prometheus has discovered no Alertmanager to send alerts to. Rules are still evaluated and alerts still show as firing on the Prometheus `/alerts` page, but no notifications go out. Everything is silent and nothing looks wrong, which is why this alert should be routed through a channel that does not depend on the same Alertmanager.
 
@@ -10821,6 +10875,8 @@ What the PrometheusOperatorRejectedResources Prometheus alert means, its common 
 
 Last reviewed 2026-12-18
 
+[↓ Download prometheus.yml](https://n9e.io/alert-rules/prometheus.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 The Prometheus Operator rejected one or more monitoring resources (ServiceMonitor, PodMonitor, Probe, PrometheusRule, AlertmanagerConfig) and left them out of the generated configuration. The resources still exist in the cluster and `kubectl apply` succeeded, but the targets they describe are not scraped and the rules they contain are not loaded. Nothing else tells you this has happened.
 
 * **Severity**: Warning (`warning`)
@@ -10903,6 +10959,8 @@ The rule expression is adapted from [kube-prometheus](https://github.com/prometh
 What the PrometheusRemoteWriteBehind Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
 
 Last reviewed 2026-12-18
+
+[↓ Download prometheus.yml](https://n9e.io/alert-rules/prometheus.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
 
 Remote write is more than 2 minutes behind: the newest sample Prometheus has ingested is more than 120 seconds newer than the newest sample it has sent to a remote endpoint. Dashboards and alerts that read from the remote store (VictoriaMetrics, Thanos Receive, Mimir, a managed service) see stale data. If the lag keeps growing, samples can be dropped before they are sent.
 
@@ -11015,6 +11073,8 @@ What the PrometheusRemoteWriteDesiredShards Prometheus alert means, its common c
 
 Last reviewed 2026-12-18
 
+[↓ Download prometheus.yml](https://n9e.io/alert-rules/prometheus.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 Remote write calculates how many parallel shards it needs to keep up with the incoming samples. This alert fires when that number has been above the configured `max_shards` for 15 minutes. Remote write cannot add the shards it needs, so it will fall behind (PrometheusRemoteWriteBehind) unless something changes.
 
 * **Severity**: Warning (`warning`)
@@ -11121,6 +11181,8 @@ What the PrometheusRuleFailures Prometheus alert means, its common causes, the P
 
 Last reviewed 2026-12-18
 
+[↓ Download prometheus.yml](https://n9e.io/alert-rules/prometheus.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 Prometheus failed to evaluate one or more alerting or recording rules in the last 5 minutes. A rule that fails to evaluate produces no result, so an alert that should be firing stays silent, and recording rules leave gaps that other rules and dashboards then read.
 
 * **Severity**: Critical (`critical`)
@@ -11204,6 +11266,8 @@ What the PrometheusTargetLimitHit Prometheus alert means, its common causes, the
 
 Last reviewed 2026-12-18
 
+[↓ Download prometheus.yml](https://n9e.io/alert-rules/prometheus.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 A scrape job discovered more targets than its `target_limit` allows. Prometheus does not scrape just the first N in that case: it marks every target of that scrape pool as failed and scrapes none of them. A whole job goes dark at once, and its `up` series turn to 0.
 
 * **Severity**: Warning (`warning`)
@@ -11286,6 +11350,8 @@ The rule expression is adapted from [kube-prometheus](https://github.com/prometh
 12 ready-to-use Redis alert rules in PromQL, each with severity, duration and runbook steps. Metrics from redis\_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
 
 Last reviewed 2026-12-18
+
+[↓ Download redis.yml](https://n9e.io/alert-rules/redis.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
 
 Redis alert rules for high memory usage, a rising eviction rate, rejected connections, too many client connections, a falling cache hit ratio, high command or ping latency, and an instance that has just restarted. The exporter group uses oliver006/redis\_exporter metric names; the Categraf group covers the same checks for instances collected by Categraf.
 
@@ -11537,6 +11603,8 @@ The runbook steps and the remaining rules come from Nightingale's integration te
 13 ready-to-use Windows alert rules in PromQL, each with severity, duration and runbook steps. Metrics from windows\_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
 
 Last reviewed 2026-12-18
+
+[↓ Download windows.yml](https://n9e.io/alert-rules/windows.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
 
 Windows Server alert rules for high CPU and memory usage, disks that are full or predicted to fill within 4 hours, busy disk IO, inbound and outbound packet loss, an unexpected reboot, and a host whose collector has gone silent. The exporter group uses prometheus-community/windows\_exporter metric names (`windows_*`); the Categraf group covers hosts collected by Categraf on Windows.
 
@@ -19801,6 +19869,8 @@ Nightingale (n9e) is an open-source alerting engine for existing data sources, w
 
 Last reviewed 2026-10-15
 
+[Download & install](https://n9e.io/download.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+
 Nightingale (**n9e**) is an open-source alerting engine, hosted by the China Computer Federation's open-source committee (CCF ODTC) and developed on [GitHub](https://github.com/ccfos/nightingale) under Apache-2.0. It queries your existing Prometheus, log stores and databases to evaluate alert rules, reduce noise and deliver notifications. You can keep your data and collectors in place.
 
 Without an external time series store, small, single-Center deployments can use the embedded TSDB. Multi-Center or larger deployments should use an external TSDB. See [Embedded TSDB and external storage](https://n9e.io/docs/concepts/storage.md) for the limits and migration path.
@@ -19985,6 +20055,8 @@ Database passwords, channel tokens and LLM API keys do not belong hard-coded in 
 One docker compose up -d brings up Nightingale with its dependencies; sign in on port 17000 as root, then register a data source, write a rule and add a channel.
 
 Last reviewed 2026-10-10
+
+[Download & install](https://n9e.io/download.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
 
 The compose bundle starts Nightingale together with the database and time-series store it needs, so there is nothing to prepare beforehand.
 
@@ -21247,6 +21319,8 @@ At startup the process also detects its outbound IP to build its instance identi
 The ways to run Nightingale — Compose, Docker image, binaries, Helm, n9e-edge — and which fits which situation.
 
 Last reviewed 2026-10-10
+
+[Download & install](https://n9e.io/download.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
 
 | Method         | When to use it                                                          |
 | -------------- | ----------------------------------------------------------------------- |

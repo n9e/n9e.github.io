@@ -4,6 +4,8 @@ Prometheus 告警 KubeDaemonSetMisScheduled 是什么意思、常见原因有哪
 
 最后校对于 2026-12-18
 
+[↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login)
+
 DaemonSet 有一部分 Pod 运行在按它当前的节点选择器、亲和性和节点污点来看「不该运行」的节点上。这本身很少直接造成故障，但说明 DaemonSet 的部署范围和集群的节点布局对不上了。
 
 * **级别**：警告（`warning`）

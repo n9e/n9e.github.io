@@ -4,6 +4,8 @@
 
 最后校对于 2026-12-18
 
+[↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login)
+
 盯 Prometheus 自身的规则：配置重载失败、规则评估失败或漏评、通知队列积压、连不上 Alertmanager、Remote Write 落后、TSDB 压缩或重载失败、触及采集与标签上限，以及 Prometheus Operator 调和失败。这类告警一响，你依赖的其它告警可能已经悄悄失效，所以应该发给维护监控系统的人，而不是业务团队。
 
 ## 概览[​](#概览 "概览的直接链接")
@@ -49,7 +51,7 @@
 | PrometheusTSDBCompactionsFailing                                                                                           | 警告 | 240 分钟 |
 | PrometheusTSDBReloadsFailing                                                                                               | 警告 | 240 分钟 |
 
-## Prometheus 自监控（30）[​](#prometheus-自�监控30 "Prometheus 自监控（30）的直接链接")
+## Prometheus 自监控（30）[​](#prometheus-自监控30 "Prometheus 自监控（30）的直接链接")
 
 ### ConfigReloaderSidecarErrors[​](#configreloadersidecarerrors "ConfigReloaderSidecarErrors的直接链接")
 

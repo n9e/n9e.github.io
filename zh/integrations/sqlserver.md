@@ -282,7 +282,7 @@ sqlserver_volume_space_available_space_bytes / (sqlserver_volume_space_total_spa
 3. 数据文件确实需要这么大的，清理历史分区或归档冷数据；
 4. 应急可先把 tempdb 或备份文件迁到其他卷腾出空间，长期需要扩容磁盘。
 
-### SQL Server 事务日志使用率过高[​](#sql-server-事务日志使用率过高 "SQL Server 事务日志使用率过��高的直接链接")
+### SQL Server 事务日志使用率过高[​](#sql-server-事务日志使用率过高 "SQL Server 事务日志使用率过高的直接链接")
 
 S1 紧急 · 持续 5 分钟 · 触发条件:
 
@@ -342,7 +342,7 @@ sqlserver_performance_value{counter="Processes blocked"} > 5
 3. 确认是失控的长事务后执行 KILL \<spid> 先止血；
 4. 事后检查该事务是否缺少索引导致锁范围过大，或应用侧忘记提交事务，必要时评估启用 READ\_COMMITTED\_SNAPSHOT 降低读写互斥。
 
-### SQL Server 发生死锁[​](#sql-server-发生死锁 "SQL Server 发生死锁的直�接链接")
+### SQL Server 发生死锁[​](#sql-server-发生死锁 "SQL Server 发生死锁的直接链接")
 
 S2 警告 · 持续 1 分钟 · 触发条件:
 

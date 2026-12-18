@@ -103,7 +103,7 @@ rate(apache_duration_ms_total[5m]) / (rate(apache_accesses_total[5m]) > 0) > 100
 3. 若慢在静态资源，检查磁盘 IO 与是否误关了 sendfile/缓存；
 4. 排查期间可对该 URL 临时加 mod\_ratelimit 或降级，避免 worker 被持续占满。
 
-### Apache 近期发生过重启[​](#apache-近期发生过重启 "Apache 近期发生过�重启的直接链接")
+### Apache 近期发生过重启[​](#apache-近期发生过重启 "Apache 近期发生过重启的直接链接")
 
 S3 提醒 · 持续 1 分钟 · 触发条件:
 
