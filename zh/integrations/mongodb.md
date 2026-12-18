@@ -1,8 +1,8 @@
-# 用夜莺监控 MongoDB
+# MongoDB 监控：Categraf 采集配置、仪表盘与告警规则
 
 内置 mongodb\_exporter 的采集逻辑，覆盖连接、操作计数、复制集与分片状态；仪表盘要求开启兼容模式的指标名。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 MongoDB 插件由 percona 的 mongodb\_exporter 封装而来，通过 `serverStatus`、`replSetGetStatus` 等命令采集连接数、操作计数、队列、WiredTiger 缓存、复制集成员状态和 oplog 窗口。分片集群用 `mongodb_cluster` 插件从 mongos 侧采集。
 
@@ -275,6 +275,7 @@ MongoDB 插件由 percona 的 mongodb\_exporter 封装而来，通过 `serverSta
 
 * \[MongoDB 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/MongoDB）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/MongoDB%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `mongodb` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/mongodb)：完整配置项和指标列表。
+* 同类集成（数据库与存储）：[MySQL](https://n9e.io/zh/integrations/mysql.md)、[PostgreSQL](https://n9e.io/zh/integrations/postgresql.md)、[Redis](https://n9e.io/zh/integrations/redis.md)、[Oracle](https://n9e.io/zh/integrations/oracle.md)、[SQLServer](https://n9e.io/zh/integrations/sqlserver.md)、[Elasticsearch](https://n9e.io/zh/integrations/elasticsearch.md)、[ClickHouse](https://n9e.io/zh/integrations/clickhouse.md)、[Doris](https://n9e.io/zh/integrations/doris.md)、[TiDB](https://n9e.io/zh/integrations/tidb.md)、[VictoriaMetrics](https://n9e.io/zh/integrations/victoriametrics.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

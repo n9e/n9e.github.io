@@ -1,8 +1,8 @@
-# 用夜莺监控 Docker
+# Docker 监控：Categraf 采集配置、仪表盘与告警规则
 
 通过 Docker API 采集每个容器的 CPU、内存、块设备和网络 IO 以及守护进程状态，仪表盘按 docker\_\* 指标编写并经过真实验证。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 Docker 插件基于 Telegraf 的 docker 插件，连接 Docker 守护进程的 socket（`unix:///var/run/docker.sock`）或 TCP 端点，采集引擎层面的容器数量与状态、镜像数、存储驱动信息，以及每个容器的 CPU、内存、blkio 和网络 IO。可选采集 Swarm service 和扩展内存统计。
 
@@ -192,7 +192,7 @@ docker_container_health_status == 2
 3. 按健康检查命令手工复现（docker exec <容器名> <健康检查命令>）确认是应用故障还是检查命令本身写错；
 4. 应用故障且短期修不好时，先把该实例从上游负载均衡摘除再排查。
 
-### Docker 容器被 OOM Kill[​](#docker-容器被-oom-kill "Docker 容器被 OOM Kill的直接链接")
+### Docker 容器被 OOM Kill[​](#docker-容��器被-oom-kill "Docker 容器被 OOM Kill的直接链接")
 
 S1 紧急 · 触发条件:
 
@@ -256,6 +256,7 @@ rate(docker_container_cpu_throttling_throttled_periods[5m]) / rate(docker_contai
 
 * \[Docker 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/Docker）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/Docker%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `docker` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/docker)：完整配置项和指标列表。
+* 同类集成（容器与云原生）：[Kubernetes](https://n9e.io/zh/integrations/kubernetes.md)、[cAdvisor](https://n9e.io/zh/integrations/cadvisor.md)、[Ceph](https://n9e.io/zh/integrations/ceph.md)、[MinIO](https://n9e.io/zh/integrations/minio.md)、[OpenStack](https://n9e.io/zh/integrations/openstack.md)、[vSphere](https://n9e.io/zh/integrations/vsphere.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

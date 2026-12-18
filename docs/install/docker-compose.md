@@ -1,4 +1,4 @@
-# Docker Compose
+# Run Nightingale with Docker Compose (One-Command Stack)
 
 Bring up Nightingale with its database and time-series store in one command; what the bundle contains and how to change it.
 

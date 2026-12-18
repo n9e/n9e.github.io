@@ -1,8 +1,8 @@
-# Monitor GitLab with Nightingale
+# GitLab Monitoring: Built-in Dashboards & Alert Rules
 
 The GitLab package bundles several exporters for the host, Rails/Sidekiq, Gitaly, Workhorse, PostgreSQL, Redis and NGINX; the template ships five dashboards.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The GitLab Linux Package comes with a full set of exporters: node\_exporter (host), gitlab\_exporter (Rails and Sidekiq), Gitaly, Workhorse, postgres\_exporter, redis\_exporter and NGINX VTS. The five dashboards (overview, machine performance, NGINX, PostgreSQL, Redis) each use part of that set, so scrape all of these endpoints rather than a single `/metrics`.
 
@@ -232,6 +232,7 @@ Runbook:
 ## Related[​](#related "Direct link to Related")
 
 * [Gitlab template source](https://github.com/ccfos/nightingale/tree/main/integrations/Gitlab): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+* Related component integrations: [Linux](https://n9e.io/integrations/linux.md), [Nginx](https://n9e.io/integrations/nginx.md), [PostgreSQL](https://n9e.io/integrations/postgresql.md), [Redis](https://n9e.io/integrations/redis.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

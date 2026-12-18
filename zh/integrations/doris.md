@@ -1,14 +1,14 @@
-# 用夜莺监控 Doris
+# Doris 监控：Categraf 采集配置、仪表盘与告警规则
 
 FE 和 BE 都自带 Prometheus 格式的 /metrics，用 Categraf 的 prometheus 插件抓取即可，模板覆盖查询、导入、Compaction 和节点状态。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 Doris 的 FE（默认 8030）和 BE（默认 8040）进程都通过 `/metrics` 暴露 Prometheus 协议的监控数据，不需要专门插件。给每类节点打上 `group` 和 `job` 标签，仪表盘按这两个标签区分 FE/BE 和集群。
 
 模板覆盖查询 QPS 与延迟、导入任务、Compaction 积压、Tablet 状态、BE 磁盘与内存、节点存活。
 
-## 模板里有什么[​](#模板里有什么 "模板里有什么的直接链接")
+## 模板里有什么[​](#模板里有什么 "模板里有什么的直接链��接")
 
 * **1 张仪表盘**，共 91 个面板
 * **21 条告警规则**，每条附处置步骤
@@ -95,7 +95,7 @@ sum by (ident) (jvm_heap_size_bytes{type="used"}) / sum by (ident) (jvm_heap_siz
 3. 调大 FE 的 JAVA\_OPTS -Xmx 并重启（滚动重启避免影响）；
 4. 根因侧收敛分区数、清理无用表，Doris 元数据全在内存里，规模控制是长期功课。
 
-### Doris\_BE 1 分钟新增tcp包接收错误的次数[​](#doris_be-1-分�钟新增tcp包接收错误的次数 "Doris_BE 1 分钟新增tcp包接收错误的次数的直接链接")
+### Doris\_BE 1 分钟新增tcp包接收错误的次数[​](#doris_be-1-分钟新增tcp包接收错误的次数 "Doris_BE 1 分钟新增tcp包接收错误的次数的直接链接")
 
 S2 警告 · 持续 1 分钟 · 触发条件:
 
@@ -140,7 +140,7 @@ S2 警告 · 持续 1 分钟 · 触发条件:
 3. 确认是否有 compaction 在占用大量 CPU（BE 日志里搜 compaction）；
 4. 查询量确实增长的则扩容 BE 节点。
 
-### Doris\_BE OlapScanner 线程池积压[​](#doris_be-olapscanner-线程池积压 "Doris_BE OlapScanner 线程池积压的直�接链接")
+### Doris\_BE OlapScanner 线程池积压[​](#doris_be-olapscanner-线程池积压 "Doris_BE OlapScanner 线程池积压的直接链接")
 
 S2 警告 · 持续 1 分钟 · 触发条件:
 
@@ -400,6 +400,7 @@ increase(doris_fe_txn_counter{type="reject"}[5m]) > 0
 * \[Doris 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/Doris）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/Doris%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `prometheus` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/prometheus)：完整配置项和指标列表。
 * [把 Doris 接成数据源](https://n9e.io/zh/docs/data/clickhouse-doris-iotdb.md)
+* 同类集成（数据库与存储）：[MySQL](https://n9e.io/zh/integrations/mysql.md)、[PostgreSQL](https://n9e.io/zh/integrations/postgresql.md)、[Redis](https://n9e.io/zh/integrations/redis.md)、[MongoDB](https://n9e.io/zh/integrations/mongodb.md)、[Oracle](https://n9e.io/zh/integrations/oracle.md)、[SQLServer](https://n9e.io/zh/integrations/sqlserver.md)、[Elasticsearch](https://n9e.io/zh/integrations/elasticsearch.md)、[ClickHouse](https://n9e.io/zh/integrations/clickhouse.md)、[TiDB](https://n9e.io/zh/integrations/tidb.md)、[VictoriaMetrics](https://n9e.io/zh/integrations/victoriametrics.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

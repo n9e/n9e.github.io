@@ -8,7 +8,7 @@ The recommended collector: one agent, 100+ input plugins, pushing over Prometheu
 
 ## [Install and register](https://n9e.io/docs/data/categraf/install.md)
 
-[Install the agent, set the Nightingale write URL, and confirm the host shows up under Targets.](https://n9e.io/docs/data/categraf/install.md)
+[Install the Categraf collector on Linux or Windows, configure the Nightingale Remote Write URL, and verify the host appears under Infrastructure → Hosts.](https://n9e.io/docs/data/categraf/install.md)
 
 ## [Input plugins](https://n9e.io/docs/data/categraf/plugins.md)
 

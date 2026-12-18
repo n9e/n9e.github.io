@@ -1,8 +1,8 @@
-# 用夜莺监控 vSphere
+# vSphere 监控：Categraf 采集配置、仪表盘与告警规则
 
 通过 vCenter API 采集 ESXi 主机、虚拟机、数据存储和集群的 CPU、内存、磁盘与网络性能计数器。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 vSphere 插件通过 vCenter Server 的 API 拉取性能数据，覆盖数据中心、集群、ESXi 主机、虚拟机和数据存储五个层级：CPU 就绪时间与使用率、内存活跃与 ballooning、磁盘延迟与 IOPS、网络吞吐、数据存储容量。监控 vSphere 必须有 vCenter，直接连 ESXi 不行。
 
@@ -439,7 +439,7 @@ vSphere 插件通过 vCenter Server 的 API 拉取性能数据，覆盖数据中
 
 共 5 条。每条给出触发条件（PromQL）和告警后的处置步骤，导入后可以直接改阈值。
 
-### ESXi实例CPU使用率大于70%[​](#esxi实例cpu使用率大于70 "ESXi实例CPU使用率大于70%的直接链接")
+### ESXi实例CPU使用率大于70%[​](#esxi实例cpu使用率大于70 "ESXi��实例CPU使用率大于70%的直接链接")
 
 S2 警告 · 持续 1 分钟 · 触发条件:
 
@@ -484,7 +484,7 @@ S2 警告 · 持续 1 分钟 · 触发条件:
 3. 在 vCenter 看该虚机的 CPU Ready 值——高说明是宿主机争抢而非虚机自身不够；
 4. 确认后按需给虚机加 vCPU，或把它迁到负载更低的宿主机。
 
-### VM虚拟机内存使用率大于70%[​](#vm虚拟机内存使用率大于70 "VM虚拟机内存使用率大于70%的直接链接")
+### VM虚拟机内存使用率大于70%[​](#vm虚拟机内存使用率大于70 "VM虚拟机内存使�用率大于70%的直接链接")
 
 S2 警告 · 持续 1 分钟 · 触发条件:
 
@@ -518,6 +518,7 @@ sum(vsphere_datastore_disk_used_latest{vcenter=~".+"}/vsphere_datastore_disk_cap
 
 * \[vSphere 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/vSphere）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/vSphere%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `vsphere` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/vsphere)：完整配置项和指标列表。
+* 同类集成（容器与云原生）：[Kubernetes](https://n9e.io/zh/integrations/kubernetes.md)、[Docker](https://n9e.io/zh/integrations/docker.md)、[cAdvisor](https://n9e.io/zh/integrations/cadvisor.md)、[Ceph](https://n9e.io/zh/integrations/ceph.md)、[MinIO](https://n9e.io/zh/integrations/minio.md)、[OpenStack](https://n9e.io/zh/integrations/openstack.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

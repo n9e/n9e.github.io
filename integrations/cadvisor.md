@@ -1,8 +1,8 @@
-# Monitor cAdvisor with Nightingale
+# cAdvisor Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Scrapes the cAdvisor built into kubelet or a standalone one for per-container CPU, memory, filesystem and network metrics; in kubelet mode it can attach Pod labels and annotations.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The cAdvisor input collects the `container_*` metrics that cAdvisor exposes: per-container CPU usage and throttling, memory working set and OOM events, filesystem reads and writes, network traffic and drops. Two ways to connect: `type = "kubelet"` scrapes the kubelet's `/metrics/cadvisor` (port 10250, authenticated) and can attach Pod labels and annotations to the metrics; `type = "cadvisor"` scrapes a standalone cAdvisor (port 8080 by default).
 
@@ -233,6 +233,7 @@ Runbook:
 
 * [cAdvisor template source](https://github.com/ccfos/nightingale/tree/main/integrations/cAdvisor): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `cadvisor` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/cadvisor): every config option and the full metric list.
+* More in Containers & cloud native: [Kubernetes](https://n9e.io/integrations/kubernetes.md), [Docker](https://n9e.io/integrations/docker.md), [Ceph](https://n9e.io/integrations/ceph.md), [MinIO](https://n9e.io/integrations/minio.md), [OpenStack](https://n9e.io/integrations/openstack.md), [vSphere](https://n9e.io/integrations/vsphere.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

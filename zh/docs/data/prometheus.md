@@ -1,4 +1,4 @@
-# Prometheus
+# 接入 Prometheus、Thanos 与 Mimir 数据源
 
 注册 Prometheus 或 Thanos 地址，设置认证与超时，用一条查询验证。
 

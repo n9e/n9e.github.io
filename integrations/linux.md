@@ -1,8 +1,8 @@
-# Monitor Linux with Nightingale
+# Linux Monitoring: Categraf Config, Dashboards & Alert Rules
 
 CPU, memory, disk, network, processes and kernel parameters out of the box; templates cover Categraf, node\_exporter and Telegraf metric names.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 Linux hosts are where most monitoring starts. Categraf's cpu, mem, disk, diskio, net, netstat, kernel and processes inputs are enabled by default and report as soon as the agent starts. The configs listed below are the plugins that have options worth tuning.
 
@@ -938,6 +938,7 @@ Runbook:
 * [Categraf `processes` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/processes): every config option and the full metric list.
 * [Categraf `supervisor` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/supervisor): every config option and the full metric list.
 * [Walkthrough: monitor Linux hosts](https://n9e.io/docs/practice/linux.md)
+* More in Hosts & hardware: [Windows](https://n9e.io/integrations/windows.md), [Systemd](https://n9e.io/integrations/systemd.md), [SMART](https://n9e.io/integrations/smart.md), [IPMI](https://n9e.io/integrations/ipmi.md), [NVIDIA](https://n9e.io/integrations/nvidia.md), [AMD ROCm SMI](https://n9e.io/integrations/amd-rocm-smi.md), [Exec](https://n9e.io/integrations/exec.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

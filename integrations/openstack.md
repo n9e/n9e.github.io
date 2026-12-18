@@ -1,8 +1,8 @@
-# Monitor OpenStack with Nightingale
+# OpenStack Monitoring: Categraf Config & Alert Rules
 
 Collects resources and quotas from Nova, Neutron, Cinder, Glance, Keystone and Heat through the OpenStack API, plus the state of every instance.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The OpenStack input calls each service's API with a read-capable account: Nova instances, hypervisors and quotas; Neutron networks, subnets, ports, floating IPs and security groups; Cinder volumes and snapshots; Glance images; Keystone projects and users; Heat stacks. Every instance's state, project and flavor is reported as a metric too.
 
@@ -399,6 +399,7 @@ Runbook:
 ## Related[​](#related "Direct link to Related")
 
 * [OpenStack template source](https://github.com/ccfos/nightingale/tree/main/integrations/OpenStack): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+* More in Containers & cloud native: [Kubernetes](https://n9e.io/integrations/kubernetes.md), [Docker](https://n9e.io/integrations/docker.md), [cAdvisor](https://n9e.io/integrations/cadvisor.md), [Ceph](https://n9e.io/integrations/ceph.md), [MinIO](https://n9e.io/integrations/minio.md), [vSphere](https://n9e.io/integrations/vsphere.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

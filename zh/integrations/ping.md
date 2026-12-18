@@ -1,8 +1,8 @@
-# 用夜莺做 Ping 探测
+# Ping 存活与延迟探测：Categraf 配置、仪表盘与告警规则
 
 从 Categraf 所在机器 ping 一批目标，得到丢包率、往返延迟和抖动，是判断机器存活最简单的手段。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 ping 插件向 `targets` 里的地址发 ICMP 探测，上报丢包率、最小/平均/最大/标准差 RTT 和 TTL。只要目标没禁 ping，这就是最省事的存活探测；也可以在多个机房各部署一个 Categraf，互相 ping 来观察链路质量。
 
@@ -155,6 +155,7 @@ ping_result_code != 0
 * \[Ping 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/Ping）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/Ping%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `ping` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/ping)：完整配置项和指标列表。
 * [实践：端口与连通性探测](https://n9e.io/zh/docs/practice/port.md)
+* 同类集成（网络与探测）：[SNMP 网络设备](https://n9e.io/zh/integrations/snmp.md)、[Switch (legacy)](https://n9e.io/zh/integrations/switch-legacy.md)、[Net Response](https://n9e.io/zh/integrations/net-response.md)、[DNS Query](https://n9e.io/zh/integrations/dns-query.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

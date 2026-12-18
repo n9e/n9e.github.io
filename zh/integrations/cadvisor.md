@@ -1,8 +1,8 @@
-# 用夜莺监控 cAdvisor
+# cAdvisor 监控：Categraf 采集配置、仪表盘与告警规则
 
 抓 kubelet 内置或独立部署的 cAdvisor，拿到每个容器的 CPU、内存、文件系统和网络指标，kubelet 模式下还能附加 Pod 的 label 和 annotation。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 cAdvisor 插件采集 cAdvisor 暴露的 `container_*` 指标：容器级的 CPU 使用与限流、内存工作集与 OOM、文件系统读写、网络收发与丢包。两种接法：`type = "kubelet"` 抓 kubelet 的 `/metrics/cadvisor`（10250 端口，需要鉴权），并且可以把 Pod 的 label 和 annotation 附加到指标上；`type = "cadvisor"` 直接抓独立部署的 cAdvisor（默认 8080）。
 
@@ -233,6 +233,7 @@ rate(container_network_receive_packets_dropped_total{name!=""}[5m]) > 1
 
 * \[cAdvisor 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/cAdvisor）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/cAdvisor%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `cadvisor` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/cadvisor)：完整配置项和指标列表。
+* 同类集成（容器与云原生）：[Kubernetes](https://n9e.io/zh/integrations/kubernetes.md)、[Docker](https://n9e.io/zh/integrations/docker.md)、[Ceph](https://n9e.io/zh/integrations/ceph.md)、[MinIO](https://n9e.io/zh/integrations/minio.md)、[OpenStack](https://n9e.io/zh/integrations/openstack.md)、[vSphere](https://n9e.io/zh/integrations/vsphere.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

@@ -1,8 +1,8 @@
-# Monitor Tomcat with Nightingale
+# Tomcat Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Reads the /manager/status/all endpoint of the Manager app for JVM memory, per-connector threads and requests, traffic and errors; needs the manager-gui role.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The Tomcat input calls the Manager app's `/manager/status/all` endpoint and parses JVM heap and memory pool usage, thread pool size and busy count per connector (HTTP, AJP), request counts, processing time, errors and bytes sent and received.
 
@@ -189,6 +189,7 @@ Runbook:
 * [Tomcat template source](https://github.com/ccfos/nightingale/tree/main/integrations/Tomcat): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `tomcat` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/tomcat): every config option and the full metric list.
 * [Walkthrough: monitor Java applications](https://n9e.io/docs/practice/java.md)
+* More in Web & middleware: [Nginx](https://n9e.io/integrations/nginx.md), [Apache](https://n9e.io/integrations/apache.md), [HAProxy](https://n9e.io/integrations/haproxy.md), [Java](https://n9e.io/integrations/java.md), [SpringBoot](https://n9e.io/integrations/springboot.md), [PHP](https://n9e.io/integrations/php.md), [Consul](https://n9e.io/integrations/consul.md), [Ldap](https://n9e.io/integrations/ldap.md), [Bind](https://n9e.io/integrations/bind.md), [Logstash](https://n9e.io/integrations/logstash.md), [Mtail](https://n9e.io/integrations/mtail.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

@@ -1,8 +1,8 @@
-# Monitor Tencent Cloud with Nightingale
+# Tencent Cloud Monitoring: Built-in Dashboards & Setup
 
 Scrape Cloud Monitor metrics converted to Prometheus format by the tencentcloud-exporter; templates cover CVM, CKafka, PostgreSQL, Redis, TDSQL-C and load balancers.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 Tencent Cloud metrics come from its Cloud Monitor service. The `tencentcloud-exporter` maintained by Tencent Cloud converts them per product into Prometheus metrics named `qce_<product>_<metric>`, which the Categraf `prometheus` input scrapes.
 
@@ -48,6 +48,7 @@ labels = { job = "tencentcloud" }
 ## Related[​](#related "Direct link to Related")
 
 * [Tencent Cloud template source](https://github.com/ccfos/nightingale/tree/main/integrations/Tencent): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+* More in Cloud providers & CDN: [Alibaba Cloud](https://n9e.io/integrations/aliyun.md), [Huawei Cloud](https://n9e.io/integrations/huawei.md), [CloudWatch](https://n9e.io/integrations/cloudwatch.md), [Azure](https://n9e.io/integrations/azure.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

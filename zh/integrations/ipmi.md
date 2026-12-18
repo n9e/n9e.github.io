@@ -1,8 +1,8 @@
-# 用夜莺监控 IPMI
+# IPMI 监控：Categraf 采集配置、仪表盘与告警规则
 
 通过 IPMI 读取服务器带外的温度、风扇、电压、电源和传感器状态，本地或远程 BMC 都能采。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 IPMI 插件从 ipmi\_exporter 移植而来，原理是执行 FreeIPMI 的一系列命令并把输出转换成指标：温度、风扇转速、电压、功耗、各传感器的健康状态，以及机箱电源状态。这些数据来自 BMC，操作系统挂了也能读到。
 
@@ -193,6 +193,7 @@ ipmi_system_temp > 90 or ipmi_pch_temp > 90
 
 * \[IPMI 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/IPMI）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/IPMI%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `ipmi` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/ipmi)：完整配置项和指标列表。
+* 同类集成（主机与硬件）：[Linux](https://n9e.io/zh/integrations/linux.md)、[Windows](https://n9e.io/zh/integrations/windows.md)、[Systemd](https://n9e.io/zh/integrations/systemd.md)、[SMART](https://n9e.io/zh/integrations/smart.md)、[NVIDIA](https://n9e.io/zh/integrations/nvidia.md)、[AMD ROCm SMI](https://n9e.io/zh/integrations/amd-rocm-smi.md)、[Exec](https://n9e.io/zh/integrations/exec.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

@@ -1,8 +1,8 @@
-# 用夜莺监控 AutoMQ
+# AutoMQ 监控：Categraf 采集配置、仪表盘与告警规则
 
 AutoMQ 通过 OTel Collector 或自身的 Prometheus 端点暴露指标，模板覆盖集群总览、Broker、Topic、消费组和明细。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 AutoMQ 是存算分离的 Kafka 兼容消息系统。它把指标发给 OTel Collector 的 Prometheus exporter，或直接在自己的端点（实测用的是 8890）暴露 Prometheus 格式数据，用 Categraf 的 `prometheus` 插件抓取即可，端口按部署配置为准。
 
@@ -168,7 +168,7 @@ sum(rate(kafka_request_count_total{type="Produce"}[1m])) by (job, instance) > 10
 3. 确认是否有生产者未开启压缩（compression.type）；
 4. 结合 broker CPU 判断是否需要扩容。
 
-### Kafka 消费延迟较高[​](#kafka-消费延迟较高 "Kafka 消�费延迟较高的直接链接")
+### Kafka 消费延迟较高[​](#kafka-消费延迟较高 "Kafka 消费延迟较高的直接链接")
 
 S2 警告 · 持续 1 分钟 · 触发条件:
 
@@ -236,7 +236,7 @@ sum(rate(kafka_broker_network_io_bytes_total{direction="in"}[1m])) by (job) > 20
 3. 生产端未开压缩的开启 compression.type=lz4/zstd，通常能立竿见影降低带宽；
 4. 确认后按需扩容 broker 或提升网卡带宽。
 
-### Kafka 集群出向网络流量较高[​](#kafka-集群出向网络流量较高 "Kafka 集��群出向网络流量较高的直接链接")
+### Kafka 集群出向网络流量较高[​](#kafka-集群出向网络流量较高 "Kafka 集群出向网络流量较高的直接链接")
 
 S2 警告 · 持续 1 分钟 · 触发条件:
 
@@ -325,6 +325,7 @@ sum(rate(kafka_broker_network_io_bytes_total{direction="out"}[1m])) by (job) > 2
 
 * \[AutoMQ 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/AutoMQ）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/AutoMQ%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `prometheus` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/prometheus)：完整配置项和指标列表。
+* 同类集成（消息队列）：[Kafka](https://n9e.io/zh/integrations/kafka.md)、[RabbitMQ](https://n9e.io/zh/integrations/rabbitmq.md)、[NSQ](https://n9e.io/zh/integrations/nsq.md)、[EMQX](https://n9e.io/zh/integrations/emqx.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

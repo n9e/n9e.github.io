@@ -1,8 +1,8 @@
-# Monitor RabbitMQ with Nightingale
+# RabbitMQ Monitoring: Categraf Config, Dashboards & Alert Rules
 
 On 3.8+ scrape the built-in Prometheus plugin on port 15692; older versions go through the management API. Templates are split by version; rules watch queue backlog, unacked messages and node state.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 RabbitMQ 3.8 and later ship the `rabbitmq_prometheus` plugin: run `rabbitmq-plugins enable rabbitmq_prometheus` and `/metrics` appears on port 15692, which the Categraf `prometheus` input scrapes. Versions below 3.8 enable `rabbitmq_management` instead and use the Categraf `rabbitmq` input against the management API on 15672.
 
@@ -415,6 +415,7 @@ Runbook:
 
 * [RabbitMQ template source](https://github.com/ccfos/nightingale/tree/main/integrations/RabbitMQ): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `rabbitmq` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/rabbitmq): every config option and the full metric list.
+* More in Message queues: [Kafka](https://n9e.io/integrations/kafka.md), [NSQ](https://n9e.io/integrations/nsq.md), [EMQX](https://n9e.io/integrations/emqx.md), [AutoMQ](https://n9e.io/integrations/automq.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

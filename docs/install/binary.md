@@ -1,4 +1,4 @@
-# Binary packages
+# Install Nightingale from Linux Binary Packages (systemd)
 
 Download the Linux amd64 / arm64 tarball from GitHub releases, verify the checksum, point it at your MySQL and Redis, and run n9e under systemd.
 

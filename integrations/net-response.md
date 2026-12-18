@@ -1,8 +1,8 @@
-# TCP/UDP port probes with Nightingale
+# TCP/UDP Port Probes (net\_response): Categraf Config, Dashboards & Rules
 
 Checks whether a local or remote port accepts connections and responds as expected; result codes 0 to 4 mean success, timeout, connection failure, read failure and content mismatch.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The net\_response input opens a TCP connection or exchanges a UDP packet with each `host:port` in `targets`, optionally sending a payload and matching the reply against `expect`. The outcome is reported as `net_response_result_code`: 0 success, 1 timeout, 2 connection failed, 3 read failed, 4 response mismatch, along with the connect time.
 
@@ -141,6 +141,7 @@ Runbook:
 * [Net Response template source](https://github.com/ccfos/nightingale/tree/main/integrations/Net_Response): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `net_response` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/net_response): every config option and the full metric list.
 * [Walkthrough: port and connectivity probes](https://n9e.io/docs/practice/port.md)
+* More in Network & probes: [SNMP](https://n9e.io/integrations/snmp.md), [Switch (legacy)](https://n9e.io/integrations/switch-legacy.md), [Ping](https://n9e.io/integrations/ping.md), [DNS Query](https://n9e.io/integrations/dns-query.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

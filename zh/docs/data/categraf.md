@@ -8,7 +8,7 @@
 
 ## [安装与注册](https://n9e.io/zh/docs/data/categraf/install.md)
 
-[安装 agent、填夜莺的写入地址、确认主机出现在对象列表里。](https://n9e.io/zh/docs/data/categraf/install.md)
+[在 Linux 或 Windows 上安装 Categraf 采集器，配置夜莺写入地址并确认主机注册到设备列表。](https://n9e.io/zh/docs/data/categraf/install.md)
 
 ## [输入插件](https://n9e.io/zh/docs/data/categraf/plugins.md)
 

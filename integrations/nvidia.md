@@ -1,8 +1,8 @@
-# Monitor NVIDIA with Nightingale
+# NVIDIA Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Two ways to collect NVIDIA GPUs: nvidia-smi is light and usually enough, DCGM gives more; dashboards cover a fleet overview, single cards and training jobs.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 There are two collection paths for NVIDIA GPUs. The `nvidia_smi` input runs the local `nvidia-smi` command and parses its output, so nothing else needs installing; utilization, memory, temperature, power and clocks are all there, and remote hosts can be reached over SSH. The `dcgm` input talks to NVIDIA DCGM for finer metrics such as SM activity, NVLink traffic and XID errors, but needs the with-cgo-plugin build of Categraf and DCGM on the host.
 
@@ -243,6 +243,7 @@ Runbook:
 * [NVIDIA template source](https://github.com/ccfos/nightingale/tree/main/integrations/NVIDIA): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `dcgm` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/dcgm): every config option and the full metric list.
 * [Categraf `nvidia_smi` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/nvidia_smi): every config option and the full metric list.
+* More in Hosts & hardware: [Linux](https://n9e.io/integrations/linux.md), [Windows](https://n9e.io/integrations/windows.md), [Systemd](https://n9e.io/integrations/systemd.md), [SMART](https://n9e.io/integrations/smart.md), [IPMI](https://n9e.io/integrations/ipmi.md), [AMD ROCm SMI](https://n9e.io/integrations/amd-rocm-smi.md), [Exec](https://n9e.io/integrations/exec.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

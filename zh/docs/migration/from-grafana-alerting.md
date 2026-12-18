@@ -1,4 +1,4 @@
-# 从 Grafana Alerting 迁移
+# 从 Grafana Alerting 迁移到夜莺监控
 
 Grafana 仪表盘留着；搬告警规则和联系点，以及统一告警的状态怎么处理。
 

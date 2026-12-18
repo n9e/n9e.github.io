@@ -1,8 +1,8 @@
-# Monitor Systemd with Nightingale
+# Systemd Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Reads systemd unit state, restart counts and startup time over D-Bus, so failed or flapping services page you right away.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The systemd input talks to systemd over D-Bus and collects each unit's active state, enabled flag, restart count, task count and startup time. Unlike a plain process check, it tells "the service exists but is failed" apart from "the service keeps getting restarted".
 
@@ -150,6 +150,7 @@ Runbook:
 * [Systemd template source](https://github.com/ccfos/nightingale/tree/main/integrations/Systemd): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `systemd` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/systemd): every config option and the full metric list.
 * [Walkthrough: processes and ports](https://n9e.io/docs/practice/proc.md)
+* More in Hosts & hardware: [Linux](https://n9e.io/integrations/linux.md), [Windows](https://n9e.io/integrations/windows.md), [SMART](https://n9e.io/integrations/smart.md), [IPMI](https://n9e.io/integrations/ipmi.md), [NVIDIA](https://n9e.io/integrations/nvidia.md), [AMD ROCm SMI](https://n9e.io/integrations/amd-rocm-smi.md), [Exec](https://n9e.io/integrations/exec.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

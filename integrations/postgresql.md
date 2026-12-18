@@ -1,8 +1,8 @@
-# Monitor PostgreSQL with Nightingale
+# PostgreSQL Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Collects connections, transactions, cache hit ratio, locks and replication state with a read-only pg\_monitor account; custom queries against business tables are supported.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The PostgreSQL input connects as a client and reads the `pg_stat_*` monitoring views: connections per database, commits and rollbacks, cache hit ratio, deadlocks, temp files and replication lag. Custom queries can turn numbers from your own tables into metrics as well.
 
@@ -221,6 +221,7 @@ Runbook:
 
 * [PostgreSQL template source](https://github.com/ccfos/nightingale/tree/main/integrations/PostgreSQL): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `postgresql` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/postgresql): every config option and the full metric list.
+* More in Databases & storage: [MySQL](https://n9e.io/integrations/mysql.md), [Redis](https://n9e.io/integrations/redis.md), [MongoDB](https://n9e.io/integrations/mongodb.md), [Oracle](https://n9e.io/integrations/oracle.md), [SQLServer](https://n9e.io/integrations/sqlserver.md), [Elasticsearch](https://n9e.io/integrations/elasticsearch.md), [ClickHouse](https://n9e.io/integrations/clickhouse.md), [Doris](https://n9e.io/integrations/doris.md), [TiDB](https://n9e.io/integrations/tidb.md), [VictoriaMetrics](https://n9e.io/integrations/victoriametrics.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

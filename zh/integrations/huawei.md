@@ -1,8 +1,8 @@
-# 用夜莺监控华为云
+# 华为云监控：内置仪表盘与告警规则
 
 用华为云 cloudeye-exporter 把云监控（CES）指标转成 Prometheus 格式后抓取，模板覆盖 ECS、RDS、DCS、ELB、Kafka、RocketMQ、CSS 和 WAF。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 华为云的指标来自云监控服务（Cloud Eye）。华为云官方维护的 `cloudeye-exporter` 会按产品 namespace 把 CES 指标转成 `huaweicloud_sys_<service>_<metric>` 形式的 Prometheus 指标，用 Categraf 的 `prometheus` 插件抓取即可。
 
@@ -150,7 +150,7 @@ huaweicloud_sys_agt_mem_available < 20
 3. 泄漏的在应用侧抓堆定位，不能只靠重启；
 4. 业务增长的在控制台变更为更大内存规格。
 
-### 华为云ecs 发送丢包率大于50%[​](#华为云ecs-发送丢包率大于50 "华为云ecs �发送丢包率大于50%的直接链接")
+### 华为云ecs 发送丢包率大于50%[​](#华为云ecs-发送丢包率大于50 "华为云ecs 发送丢包率大于50%的直接链接")
 
 S2 警告 · 持续 1 分钟 · 触发条件:
 
@@ -315,7 +315,7 @@ huaweicloud_sys_elb_l4_ncps_usage > 80
 3. 后端正常的按业务增长在控制台升级 ELB 规格；
 4. 检查客户端是否未复用连接。
 
-### 华为云负载均衡7层入带宽使用率大于80%[​](#华为云负载均��衡7层入带宽使用率大于80 "华为云负载均衡7层入带宽使用率大于80%的直接链接")
+### 华为云负载均衡7层入带宽使用率大于80%[​](#华为云负载均衡7层入带宽使用率大于80 "华为云负载均衡7层入带宽使用率大于80%的直接链接")
 
 S2 警告 · 持续 2 分钟 · 触发条件:
 
@@ -360,7 +360,7 @@ huaweicloud_sys_elb_l7_con_usage > 80
 3. 后端正常的按业务增长在控制台升级 ELB 规格；
 4. 检查客户端是否未复用连接。
 
-### 华为云负载均衡7层新建连接数使用率大于80%[​](#华�为云负载均衡7层新建连接数使用率大于80 "华为云负载均衡7层新建连接数使用率大于80%的直接链接")
+### 华为云负载均衡7层新建连接数使用率大于80%[​](#华为云负载均衡7层新建连接数使用率大于80 "华为云负载均衡7层新建连接数使用率大于80%的直接链接")
 
 S2 警告 · 持续 2 分钟 · 触发条件:
 
@@ -405,7 +405,7 @@ huaweicloud_sys_elb_l7_qps_usage > 80
 3. 正常增长的在控制台调整 ELB 规格或带宽上限；
 4. 异常流量的配合 WAF/DDoS 防护做限流或封禁。
 
-### 华为云RedisCPU平均使用率大于80%[​](#华为云rediscpu平均使用率大于80 "华为云RedisCPU平均使用率大于80%的直接链接")
+### 华为云RedisCPU平均使用率大于80%[​](#华为云rediscpu平均使�用率大于80 "华为云RedisCPU平均使用率大于80%的直接链接")
 
 该指标对于统计周期内的测量对象的CPU使用率进行多次采样，表示多次采样的平均值。仅单机/主备/读写分离实例支持。
 
@@ -893,6 +893,7 @@ huaweicloud_sys_dms_broker_memory_usage > 85
 ## 相关链接[​](#相关链接 "相关链接的直接链接")
 
 * \[Huawei Cloud 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/Huawei）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/Huawei%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
+* 同类集成（云厂商与 CDN）：[阿里云](https://n9e.io/zh/integrations/aliyun.md)、[腾讯云](https://n9e.io/zh/integrations/tencent.md)、[CloudWatch](https://n9e.io/zh/integrations/cloudwatch.md)、[Azure](https://n9e.io/zh/integrations/azure.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

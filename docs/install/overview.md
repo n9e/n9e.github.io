@@ -1,4 +1,4 @@
-# Installation and deployment
+# Install Nightingale: Docker, Binary, Helm & Edge Options
 
 The ways to run Nightingale — Compose, Docker image, binaries, Helm, n9e-edge — and which fits which situation.
 

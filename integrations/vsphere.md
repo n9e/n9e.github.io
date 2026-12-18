@@ -1,8 +1,8 @@
-# Monitor vSphere with Nightingale
+# vSphere Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Pulls CPU, memory, disk and network performance counters for ESXi hosts, virtual machines, datastores and clusters through the vCenter API.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The vSphere input pulls performance data through the vCenter Server API across five levels: datacenter, cluster, ESXi host, virtual machine and datastore. That includes CPU ready time and usage, active memory and ballooning, disk latency and IOPS, network throughput and datastore capacity. A vCenter is required; connecting to a bare ESXi host does not work.
 
@@ -518,6 +518,7 @@ Runbook:
 
 * [vSphere template source](https://github.com/ccfos/nightingale/tree/main/integrations/vSphere): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `vsphere` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/vsphere): every config option and the full metric list.
+* More in Containers & cloud native: [Kubernetes](https://n9e.io/integrations/kubernetes.md), [Docker](https://n9e.io/integrations/docker.md), [cAdvisor](https://n9e.io/integrations/cadvisor.md), [Ceph](https://n9e.io/integrations/ceph.md), [MinIO](https://n9e.io/integrations/minio.md), [OpenStack](https://n9e.io/integrations/openstack.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

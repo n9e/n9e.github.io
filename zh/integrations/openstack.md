@@ -1,8 +1,8 @@
-# 用夜莺监控 OpenStack
+# OpenStack 监控：Categraf 采集配置与告警规则
 
 通过 OpenStack API 采集 Nova、Neutron、Cinder、Glance、Keystone 和 Heat 的资源与配额，以及每台实例的状态。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 OpenStack 插件以一个有读取权限的账号调用各服务的 API：Nova 的实例、hypervisor 与配额，Neutron 的网络、子网、端口、浮动 IP 与安全组，Cinder 的卷与快照，Glance 的镜像，Keystone 的项目与用户，Heat 的栈。每台实例的状态、所属项目和 flavor 也会作为指标上报。
 
@@ -399,6 +399,7 @@ openstack_hypervisor_local_gb_used / (openstack_hypervisor_local_gb > 0) * 100 >
 ## 相关链接[​](#相关链接 "相关链接的直接链接")
 
 * \[OpenStack 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/OpenStack）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/OpenStack%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
+* 同类集成（容器与云原生）：[Kubernetes](https://n9e.io/zh/integrations/kubernetes.md)、[Docker](https://n9e.io/zh/integrations/docker.md)、[cAdvisor](https://n9e.io/zh/integrations/cadvisor.md)、[Ceph](https://n9e.io/zh/integrations/ceph.md)、[MinIO](https://n9e.io/zh/integrations/minio.md)、[vSphere](https://n9e.io/zh/integrations/vsphere.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

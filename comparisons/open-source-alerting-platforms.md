@@ -1,6 +1,6 @@
 # How to choose an open-source alerting platform
 
-"Alerting platform" means the last layer of monitoring: once the data exists, **who evaluates it, how noise is cut, and who gets told**. Collection and storage are out of scope here, and so is visualization. The open-source choices at this layer are few, but they differ a lot. First the tools are sorted into three kinds, then six questions are asked of each.
+"Alerting platform" — often searched as **open-source alert management** or **Alertmanager alternatives** — means the last layer of monitoring: once the data exists, **who evaluates it, how noise is cut, and who gets told**. Collection and storage are out of scope here, and so is visualization. The open-source choices at this layer are few, but they differ a lot. First the tools are sorted into three kinds, then six questions are asked of each.
 
 ## Three kinds of tool[​](#three-kinds-of-tool "Direct link to Three kinds of tool")
 

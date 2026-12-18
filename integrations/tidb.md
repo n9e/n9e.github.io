@@ -1,8 +1,8 @@
-# Monitor TiDB with Nightingale
+# TiDB Monitoring: Built-in Dashboards & Alert Rules
 
 TiDB, PD and TiKV all expose Prometheus metrics on /metrics; the templates cover SQL latency, Region scheduling, storage and node health.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 Every TiDB component ships a Prometheus endpoint: TiDB Server on 10080, PD on 2379, TiKV on 20180, with TiFlash and TiCDC on whatever ports they are configured with. Scrape them with the Categraf `prometheus` input, or add the Prometheus that TiUP deploys as a Nightingale data source.
 
@@ -539,6 +539,7 @@ Runbook:
 ## Related[​](#related "Direct link to Related")
 
 * [TiDB template source](https://github.com/ccfos/nightingale/tree/main/integrations/TiDB): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+* More in Databases & storage: [MySQL](https://n9e.io/integrations/mysql.md), [PostgreSQL](https://n9e.io/integrations/postgresql.md), [Redis](https://n9e.io/integrations/redis.md), [MongoDB](https://n9e.io/integrations/mongodb.md), [Oracle](https://n9e.io/integrations/oracle.md), [SQLServer](https://n9e.io/integrations/sqlserver.md), [Elasticsearch](https://n9e.io/integrations/elasticsearch.md), [ClickHouse](https://n9e.io/integrations/clickhouse.md), [Doris](https://n9e.io/integrations/doris.md), [VictoriaMetrics](https://n9e.io/integrations/victoriametrics.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

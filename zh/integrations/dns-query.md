@@ -1,8 +1,8 @@
-# 用夜莺监控 DNS 解析质量
+# DNS 解析质量监控（dns\_query）：Categraf 采集配置与告警规则
 
 用本机或指定的 DNS 服务器查询一组域名，上报解析耗时、返回码和记录数，第一时间发现解析慢或解析失败。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 dns\_query 插件向指定的 DNS 服务器（可以是本机配置的，也可以是外部的公共 DNS）查询 `domains` 里的域名，支持 A、AAAA、CNAME、MX、TXT 等记录类型，上报查询耗时、rcode、返回的记录数和结果值。
 
@@ -107,7 +107,7 @@ dns_query_rcode_value != 0
 3. 自建 DNS 的检查服务进程、上游转发配置与网络连通性；
 4. 确认探测配置里的域名、记录类型、超时设置是否合理，避免配置导致误报。
 
-### DNS查询响应时间大于5秒[​](#dns查询响应时间大于5秒 "DNS查询响应时间大于5秒的直接��链接")
+### DNS查询响应时间大于5秒[​](#dns查询响应时间大于5秒 "DNS查询响应时间大于5秒的直接链接")
 
 S2 警告 · 持续 1 分钟 · 触发条件:
 
@@ -168,6 +168,7 @@ dns_query_result_value == 2
 
 * \[DNS Query 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/Dns\_Query）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/Dns_Query%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `dns_query` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/dns_query)：完整配置项和指标列表。
+* 同类集成（网络与探测）：[SNMP 网络设备](https://n9e.io/zh/integrations/snmp.md)、[Switch (legacy)](https://n9e.io/zh/integrations/switch-legacy.md)、[Ping](https://n9e.io/zh/integrations/ping.md)、[Net Response](https://n9e.io/zh/integrations/net-response.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

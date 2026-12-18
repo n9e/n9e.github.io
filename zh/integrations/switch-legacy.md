@@ -1,8 +1,8 @@
-# 用夜莺零配置监控交换机（Switch Legacy）
+# 交换机零配置监控（Switch Legacy）：Categraf 配置、仪表盘与告警规则
 
 给一组 IP 就能自动识别设备型号，采 CPU、内存和每个端口的流量、错包与状态，只支持 SNMP v2c。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 switch\_legacy 插件 fork 自 swcollector，面向「只想把交换机快速接进来」的场景：配置里给 IP 列表（单个、网段或范围），插件自动探测设备型号，用通用 OID 采集 CPU、内存使用率以及每个网口的流量、包数、错包、丢包和 up/down 状态，不用自己写 OID。
 
@@ -188,7 +188,7 @@ switch\_legacy 插件 fork 自 swcollector，面向「只想把交换机快速�
 | ---------- | ------ |
 | 网络交换机 | 14     |
 
-## 内置告警规则[​](#内置告警规则 "内置告警规则的直��接链接")
+## 内置告警规则[​](#内置告警规则 "内置告警规则的直接链接")
 
 共 7 条。每条给出触发条件（PromQL）和告警后的处置步骤，导入后可以直接改阈值。
 
@@ -302,6 +302,7 @@ switch_legacy_if_out_speed_percent > 80
 * \[Switch (legacy) 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/Switch\_Legacy）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/Switch_Legacy%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `switch_legacy` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/switch_legacy)：完整配置项和指标列表。
 * [SNMP：按 OID 自定义采集](https://n9e.io/zh/integrations/snmp.md)
+* 同类集成（网络与探测）：[Ping](https://n9e.io/zh/integrations/ping.md)、[Net Response](https://n9e.io/zh/integrations/net-response.md)、[DNS Query](https://n9e.io/zh/integrations/dns-query.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

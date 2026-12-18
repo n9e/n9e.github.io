@@ -1,8 +1,8 @@
-# 用夜莺做 TCP/UDP 端口探测
+# TCP/UDP 端口连通性探测：Categraf 配置、仪表盘与告警规则
 
 探测本机或远端的端口是否可连、响应是否符合预期，结果码 0 到 4 分别表示成功、超时、连接失败、读失败和内容不匹配。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 net\_response 插件对 `targets` 里的 `host:port` 做 TCP 连接或 UDP 收发探测，可选发送一段数据并用 `expect` 匹配响应。结果上报为 `net_response_result_code`：0 成功、1 超时、2 连接失败、3 读失败、4 响应内容不匹配，同时上报连接耗时。
 
@@ -101,7 +101,7 @@ net\_response 插件对 `targets` 里的 `host:port` 做 TCP 连接或 UDP 收�
 
 3. 导入的告警规则默认是停用的。先[确认指标已经入库](https://n9e.io/zh/docs/data/integrations/verify.md)，再按自己环境的阈值逐条启用。
 
-## 内置仪表盘[​](#内置仪表盘 "内置仪表盘的直接链接")
+## 内置仪表盘[​](#内置仪表盘 "内置仪表�盘的直接链接")
 
 | 仪表盘                    | 面板数 |
 | ------------------------- | ------ |
@@ -141,6 +141,7 @@ net_response_result_code != 0
 * \[Net Response 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/Net\_Response）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/Net_Response%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `net_response` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/net_response)：完整配置项和指标列表。
 * [实践：端口与连通性探测](https://n9e.io/zh/docs/practice/port.md)
+* 同类集成（网络与探测）：[SNMP 网络设备](https://n9e.io/zh/integrations/snmp.md)、[Switch (legacy)](https://n9e.io/zh/integrations/switch-legacy.md)、[Ping](https://n9e.io/zh/integrations/ping.md)、[DNS Query](https://n9e.io/zh/integrations/dns-query.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

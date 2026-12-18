@@ -1,8 +1,8 @@
-# Monitor Oracle with Nightingale
+# Oracle Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Runs a customizable set of SQL queries with a read-only account to collect sessions, tablespaces, wait events and cache hit ratios; a Linux Categraf can monitor Oracle on Windows remotely.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The Oracle input connects to the instance and runs the queries defined in `metric.toml`: session counts, active sessions, tablespace usage, wait events, SGA and PGA, cache hit ratios, archive logs and more. Every query can be edited or extended. Connection settings and query definitions live in separate files so they can be trimmed per version and environment.
 
@@ -456,6 +456,7 @@ Runbook:
 * [Oracle template source](https://github.com/ccfos/nightingale/tree/main/integrations/Oracle): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `oracle` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/oracle): every config option and the full metric list.
 * [Walkthrough: monitor Oracle](https://n9e.io/docs/practice/oracle.md)
+* More in Databases & storage: [MySQL](https://n9e.io/integrations/mysql.md), [PostgreSQL](https://n9e.io/integrations/postgresql.md), [Redis](https://n9e.io/integrations/redis.md), [MongoDB](https://n9e.io/integrations/mongodb.md), [SQLServer](https://n9e.io/integrations/sqlserver.md), [Elasticsearch](https://n9e.io/integrations/elasticsearch.md), [ClickHouse](https://n9e.io/integrations/clickhouse.md), [Doris](https://n9e.io/integrations/doris.md), [TiDB](https://n9e.io/integrations/tidb.md), [VictoriaMetrics](https://n9e.io/integrations/victoriametrics.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

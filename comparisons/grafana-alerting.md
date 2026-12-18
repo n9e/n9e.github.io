@@ -88,6 +88,8 @@ Chart in Grafana, alert in Nightingale
 
 Based on the publicly documented capabilities of each project’s open-source edition as of August 2026. We try to state what the other tools are good at — advice you cannot trust is worth nothing to a community.
 
+Comparing Grafana-managed rules with Prometheus and Alertmanager instead? Read [Grafana Alerting vs Alertmanager](https://n9e.io/blog/grafana-alerting-vs-alertmanager.md) for rule ownership, routing and how to forward Grafana alerts to an external Alertmanager.
+
 ## How the objects map
 
 Where each part of Grafana unified alerting lands once it is taken apart. Dashboards, panels and variables are not touched.

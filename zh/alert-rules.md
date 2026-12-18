@@ -1,8 +1,8 @@
-# Prometheus 告警规则库：附处置步骤
+# 238 条 Prometheus 告警规则库（附处置步骤与 YAML 下载）
 
 8 个服务的 238 条 Prometheus 告警规则，涵盖 Kubernetes、Linux、MySQL、Redis 等。每条都有 PromQL 触发条件、级别、持续时间和处置步骤，可免费下载为 Prometheus 规则文件。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 告警规则只做了一半的事：凌晨三点响起来的时候，值班的人还得知道先查什么。这个规则库收录了夜莺集成模板里的 238 条 PromQL 告警规则，每一条都附有写给值班人的处置步骤。规则使用标准 exporter 的指标名（node\_exporter、kube-state-metrics、mysqld\_exporter 等），所以既能用在夜莺里，也能直接给 Prometheus 使用。
 
@@ -30,7 +30,7 @@
 * 每个 `.yml` 文件都是标准 Prometheus 规则文件，并通过了 `promtool check rules`。级别写在 `severity` 标签（critical / warning / info），摘要在 `annotations.summary`，`annotations.runbook_url` 指向对应的规则页。
 * 阈值只是起点，不是对所有环境都合适的推荐值。启用前请逐条确认。
 
-## 为什么要附处置步骤[​](#为什么要附处置��步骤 "为什么要附处置步骤的直接链接")
+## 为什么要附处置步骤[​](#为什么要附处置步骤 "为什么要附处置步骤的直接链接")
 
 没有处置步骤的规则，等于把排查工作整个丢给值班的人。这里的步骤写明了先看什么（上次重启前的日志、退出码、慢查询列表、复制线程状态）以及通常怎么修，让告警自带第一步响应。
 

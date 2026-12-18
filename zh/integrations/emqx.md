@@ -1,14 +1,14 @@
-# 用夜莺监控 EMQX
+# EMQX 监控：Categraf 采集配置与告警规则
 
 通过 EMQX Dashboard API 采集节点状态、连接数、订阅、消息收发与丢弃，支持 v3、v4、v5 三代版本。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 EMQX 插件调用 Dashboard API（默认 18083）采集：先从 `/nodes` 拿到每个节点的版本、运行状态、连接数、进程与内存，再采集集群级的订阅数、路由、消息收发与丢弃计数、会话与保留消息。一个集群写多个节点地址会随机挑一个可用的连，多个集群拆成多个 `[[instances]]`。
 
 配置里的 `version` 要和 EMQX 的大版本对应（v3/v4/v5），API 需要 Dashboard 账号。规则覆盖节点离线、连接数突降、消息丢弃升高和进程数逼近上限。
 
-## 模板里有什么[​](#模板里有什么 "模板里有什么的直接链接")
+## 模板里有什么[​](#��模板里有什么 "模板里有什么的直接链接")
 
 * **9 条告警规则**，每条附处置步骤
 * **Categraf 采集配置**：`input.emqx`
@@ -165,7 +165,7 @@ rate(emqx_actions_failure[5m]) / ((rate(emqx_actions_success[5m]) + rate(emqx_ac
 3. 下游不可达的先修下游并确认桥接的连接池与超时配置合理；
 4. 数据格式问题的检查规则 SQL 的字段映射，修改后用 Dashboard 的测试功能验证再发布。
 
-### EMQX 节点近期发生过重启[​](#emqx-节点近期发生过重启 "EMQX 节点近期发生过重启的直接链接")
+### EMQX 节点近期发生过重启[​](#emqx-节�点近期发生过重启 "EMQX 节点近期发生过重启的直接链接")
 
 S3 提醒 · 持续 1 分钟 · 触发条件:
 
@@ -183,6 +183,7 @@ emqx_node_uptime_seconds < 300
 ## 相关链接[​](#相关链接 "相关链接的直接链接")
 
 * \[EMQX 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/EMQX）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/EMQX%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
+* 同类集成（消息队列）：[Kafka](https://n9e.io/zh/integrations/kafka.md)、[RabbitMQ](https://n9e.io/zh/integrations/rabbitmq.md)、[NSQ](https://n9e.io/zh/integrations/nsq.md)、[AutoMQ](https://n9e.io/zh/integrations/automq.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

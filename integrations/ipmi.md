@@ -1,8 +1,8 @@
-# Monitor IPMI with Nightingale
+# IPMI Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Reads out-of-band temperature, fan, voltage, power and sensor state over IPMI, from the local BMC or remote ones.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The IPMI input is ported from ipmi\_exporter. It runs a set of FreeIPMI commands and turns the output into metrics: temperatures, fan speeds, voltages, power draw, the health of every sensor and the chassis power state. The data comes from the BMC, so it is still available when the operating system is down.
 
@@ -193,6 +193,7 @@ Runbook:
 
 * [IPMI template source](https://github.com/ccfos/nightingale/tree/main/integrations/IPMI): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `ipmi` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/ipmi): every config option and the full metric list.
+* More in Hosts & hardware: [Linux](https://n9e.io/integrations/linux.md), [Windows](https://n9e.io/integrations/windows.md), [Systemd](https://n9e.io/integrations/systemd.md), [SMART](https://n9e.io/integrations/smart.md), [NVIDIA](https://n9e.io/integrations/nvidia.md), [AMD ROCm SMI](https://n9e.io/integrations/amd-rocm-smi.md), [Exec](https://n9e.io/integrations/exec.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

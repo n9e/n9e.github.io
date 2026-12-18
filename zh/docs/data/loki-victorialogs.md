@@ -1,4 +1,4 @@
-# Loki / VictoriaLogs
+# 接入 Loki 与 VictoriaLogs 做日志查询和告警
 
 注册日志存储，写 LogQL 或 LogsQL 查询，按条数或匹配结果告警。
 

@@ -1,8 +1,8 @@
-# Monitor switches with zero config (Switch Legacy) in Nightingale
+# Zero-Config Switch Monitoring (Switch Legacy): Config, Dashboards & Rules
 
 Give it a list of IPs and it detects the device model and collects CPU, memory and per-port traffic, errors and state; SNMP v2c only.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The switch\_legacy input is forked from swcollector and targets the "just get the switches in quickly" case. List IPs in the config (single addresses, subnets or ranges), and the input detects the device model and uses generic OIDs to collect CPU and memory usage plus traffic, packets, errors, discards and up/down state for every port. No OIDs to write.
 
@@ -302,6 +302,7 @@ Runbook:
 * [Switch (legacy) template source](https://github.com/ccfos/nightingale/tree/main/integrations/Switch_Legacy): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `switch_legacy` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/switch_legacy): every config option and the full metric list.
 * [SNMP: custom collection by OID](https://n9e.io/integrations/snmp.md)
+* More in Network & probes: [Ping](https://n9e.io/integrations/ping.md), [Net Response](https://n9e.io/integrations/net-response.md), [DNS Query](https://n9e.io/integrations/dns-query.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

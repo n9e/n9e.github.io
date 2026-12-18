@@ -1,8 +1,8 @@
-# Turn logs into Nightingale metrics with mtail
+# Extract Metrics from Logs with mtail: Categraf Config
 
 Categraf embeds mtail: extract counters, gauges and histograms from log files with regular expressions and expressions, without shipping the logs to a log system first.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The mtail input turns logs into metrics. Input is a log file, output is a set of counters, gauges and histograms defined in mtail syntax; underneath it is Go regular expressions plus expression evaluation. It suits cases such as status-code distribution from Nginx access logs or error counts from application logs, with no need to ship the logs into Elasticsearch or Loki first.
 
@@ -43,6 +43,7 @@ Each `[[instances]]` block points at a set of `progs` (mtail program files or a 
 ## Related[​](#related "Direct link to Related")
 
 * [Mtail template source](https://github.com/ccfos/nightingale/tree/main/integrations/Mtail): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+* More in Web & middleware: [Nginx](https://n9e.io/integrations/nginx.md), [Apache](https://n9e.io/integrations/apache.md), [HAProxy](https://n9e.io/integrations/haproxy.md), [Tomcat](https://n9e.io/integrations/tomcat.md), [Java](https://n9e.io/integrations/java.md), [SpringBoot](https://n9e.io/integrations/springboot.md), [PHP](https://n9e.io/integrations/php.md), [Consul](https://n9e.io/integrations/consul.md), [Ldap](https://n9e.io/integrations/ldap.md), [Bind](https://n9e.io/integrations/bind.md), [Logstash](https://n9e.io/integrations/logstash.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

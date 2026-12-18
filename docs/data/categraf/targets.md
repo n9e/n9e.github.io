@@ -1,4 +1,4 @@
-# Targets and heartbeat
+# Categraf Host Heartbeat, Tags & Business Groups
 
 Categraf sends a heartbeat with host metadata every ten seconds; the target list shows status and tags from it, and hosts are assigned to business groups by hand.
 

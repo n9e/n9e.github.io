@@ -1,8 +1,8 @@
-# 用夜莺监控 Ceph
+# Ceph 监控：内置仪表盘与告警规则
 
 开启 Ceph 的 prometheus mgr 模块后直接抓 9283 端口，模板覆盖集群健康、OSD、PG、池容量和 IOPS。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 Ceph 的 mgr 自带 prometheus 模块：`ceph mgr module enable prometheus` 之后在 9283 端口暴露 `/metrics`，用 Categraf 的 `prometheus` 插件抓取即可，不需要专门插件。
 
@@ -159,7 +159,7 @@ ceph_pg_incomplete > 0
 3. 多数情况根因是 OSD down 或磁盘满——先恢复 OSD 或释放空间，PG 会自动回到 active+clean；
 4. 恢复期间用 ceph -w 持续观察，避免同时做其他会加重负载的操作。
 
-### CephPgInconsistent[​](#cephpginconsistent "CephPgInconsistent的直接链接")
+### CephPgInconsistent[​](#cephpginconsistent "CephPgInconsistent的直接�链接")
 
 Some groups are inconsistent for too long on {{ $labels.cluster }}. Data is available but inconsistent across nodes
 
@@ -298,6 +298,7 @@ ceph_osd_up == 0
 ## 相关链接[​](#相关链接 "相关链接的直接链接")
 
 * \[Ceph 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/Ceph）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/Ceph%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
+* 同类集成（容器与云原生）：[Kubernetes](https://n9e.io/zh/integrations/kubernetes.md)、[Docker](https://n9e.io/zh/integrations/docker.md)、[cAdvisor](https://n9e.io/zh/integrations/cadvisor.md)、[MinIO](https://n9e.io/zh/integrations/minio.md)、[OpenStack](https://n9e.io/zh/integrations/openstack.md)、[vSphere](https://n9e.io/zh/integrations/vsphere.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

@@ -1,8 +1,8 @@
-# 用夜莺监控 Spring Boot 应用
+# Spring Boot 监控：内置仪表盘与告警规则
 
 引入 Actuator 和 micrometer-registry-prometheus，应用自己暴露 /actuator/prometheus，模板带按应用名区分的 JVM 仪表盘。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 Spring Boot 应用不需要外挂 agent：引入 `spring-boot-starter-actuator` 和 `micrometer-registry-prometheus` 两个依赖，开放 prometheus 端点，应用就在 `/actuator/prometheus` 暴露 JVM、HTTP 请求、数据源连接池、线程池和自定义指标。Actuator 底层用的就是 Micrometer。
 
@@ -120,6 +120,7 @@ sum by (instance) (increase(logback_events_total{level="error"}[5m])) > 0
 
 * \[SpringBoot 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/SpringBoot）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/SpringBoot%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [实践：监控 Java 应用](https://n9e.io/zh/docs/practice/java.md)
+* 同类集成（Web 与中间件）：[Nginx](https://n9e.io/zh/integrations/nginx.md)、[Apache](https://n9e.io/zh/integrations/apache.md)、[HAProxy](https://n9e.io/zh/integrations/haproxy.md)、[Tomcat](https://n9e.io/zh/integrations/tomcat.md)、[Java](https://n9e.io/zh/integrations/java.md)、[PHP](https://n9e.io/zh/integrations/php.md)、[Consul](https://n9e.io/zh/integrations/consul.md)、[Ldap](https://n9e.io/zh/integrations/ldap.md)、[Bind](https://n9e.io/zh/integrations/bind.md)、[Logstash](https://n9e.io/zh/integrations/logstash.md)、[Mtail](https://n9e.io/zh/integrations/mtail.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

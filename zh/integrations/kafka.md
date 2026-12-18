@@ -1,8 +1,8 @@
-# 用夜莺监控 Kafka
+# Kafka 监控：Categraf 采集配置、仪表盘与告警规则
 
 Broker 指标走 JMX，消费者延迟靠内置的 kafka\_exporter 逻辑；模板分 Categraf 和 exporter 两套，规则盯积压、离线分区和 ISR 收缩。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 Kafka 的核心指标通过 JMX 暴露，这部分用 jolokia 或 jmx\_exporter 采集即可。Categraf 的 `kafka` 插件解决的是 JMX 拿不到的那块：消费组的 lag、每个分区的 offset 和消费速率。它 fork 自 davidmparrott 版本的 kafka\_exporter，指标名和 danielqsj 版本略有差异，设置 `rename_uncommit_offset_to_lag = true` 可以切回更常见的 `kafka_consumergroup_lag` 命名。
 
@@ -266,7 +266,7 @@ delta(kafka_brokers[10m]) < 0
 3. 拉起后用 kafka-topics.sh --describe --under-replicated-partitions 确认副本已追平；
 4. 若节点短期修不好，用 kafka-reassign-partitions.sh 把其上的分区迁走以恢复冗余。
 
-#### kafka 消费组积压超过 1 万条[​](#kafka-消费组积压超过-1-万条 "kafka 消费组积压超过 1 万条的直接链接")
+#### kafka 消费组积压超过 1 万条[​](#kafka-消费组�积压超过-1-万条 "kafka 消费组积压超过 1 万条的直接链接")
 
 S2 警告 · 持续 1 分钟 · 触发条件:
 
@@ -330,6 +330,7 @@ max by (topic) (kafka_topic_partition_under_replicated_partition) > 0
 
 * \[Kafka 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/Kafka）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/Kafka%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `kafka` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/kafka)：完整配置项和指标列表。
+* 同类集成（消息队列）：[RabbitMQ](https://n9e.io/zh/integrations/rabbitmq.md)、[NSQ](https://n9e.io/zh/integrations/nsq.md)、[EMQX](https://n9e.io/zh/integrations/emqx.md)、[AutoMQ](https://n9e.io/zh/integrations/automq.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

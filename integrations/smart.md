@@ -1,8 +1,8 @@
-# Monitor SMART with Nightingale
+# SMART Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Runs smartctl to read S.M.A.R.T. health attributes from HDDs, SSDs and NVMe drives, so you see reallocated sectors, temperature and wear before a disk actually dies.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 S.M.A.R.T. is the self-monitoring built into hard drives and SSDs. The Categraf smart input runs `smartctl` (and the `nvme` tool for NVMe devices) and emits `smart_device` for overall health plus `smart_attribute` for individual attributes: reallocated sectors, pending sectors, temperature, power-on hours, SSD wear and more.
 
@@ -262,6 +262,7 @@ Runbook:
 
 * [SMART template source](https://github.com/ccfos/nightingale/tree/main/integrations/SMART): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `smart` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/smart): every config option and the full metric list.
+* More in Hosts & hardware: [Linux](https://n9e.io/integrations/linux.md), [Windows](https://n9e.io/integrations/windows.md), [Systemd](https://n9e.io/integrations/systemd.md), [IPMI](https://n9e.io/integrations/ipmi.md), [NVIDIA](https://n9e.io/integrations/nvidia.md), [AMD ROCm SMI](https://n9e.io/integrations/amd-rocm-smi.md), [Exec](https://n9e.io/integrations/exec.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

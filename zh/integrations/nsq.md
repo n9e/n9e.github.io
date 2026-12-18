@@ -1,8 +1,8 @@
-# 用夜莺监控 NSQ
+# NSQ 监控：Categraf 采集配置与告警规则
 
 读取 nsqd 的 /stats 接口，拿到每个 topic 和 channel 的积压、在途消息、超时和客户端数，规则盯积压增长和消费者掉线。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 NSQ 插件从 Telegraf 移植，访问 nsqd 的 `/stats` HTTP 接口，采集 topic 级别的消息总数与积压、channel 级别的 depth、in-flight、deferred、requeue 和 timeout 计数，以及每个客户端连接的 ready 与 in-flight 状态。
 
@@ -146,6 +146,7 @@ rate(nsq_channel_requeue_count[5m]) > 10
 
 * \[NSQ 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/NSQ）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/NSQ%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `nsq` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/nsq)：完整配置项和指标列表。
+* 同类集成（消息队列）：[Kafka](https://n9e.io/zh/integrations/kafka.md)、[RabbitMQ](https://n9e.io/zh/integrations/rabbitmq.md)、[EMQX](https://n9e.io/zh/integrations/emqx.md)、[AutoMQ](https://n9e.io/zh/integrations/automq.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

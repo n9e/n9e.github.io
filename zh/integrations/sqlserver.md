@@ -1,8 +1,8 @@
-# 用夜莺监控 SQLServer
+# SQLServer 监控：Categraf 采集配置、仪表盘与告警规则
 
 基于 DMV 和性能计数器采集 SQL Server 的连接、等待、缓冲区、日志和数据库状态，只需 VIEW SERVER STATE 权限。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 SQL Server 插件基于 Telegraf 的同名插件，通过动态管理视图（DMV）和性能计数器采集：连接与请求、等待统计、缓冲区命中率、页生命周期、事务日志使用、数据库状态与大小、Always On 可用性组状态。已在 SQL Server 2022 上完成真实采集验证。
 
@@ -282,7 +282,7 @@ sqlserver_volume_space_available_space_bytes / (sqlserver_volume_space_total_spa
 3. 数据文件确实需要这么大的，清理历史分区或归档冷数据；
 4. 应急可先把 tempdb 或备份文件迁到其他卷腾出空间，长期需要扩容磁盘。
 
-### SQL Server 事务日志使用率过高[​](#sql-server-事务日志使用率过高 "SQL Server 事务日志使用率过高的直接链接")
+### SQL Server 事务日志使用率过高[​](#sql-server-事务日志使用率过高 "SQL Server 事务日志使用率过��高的直接链接")
 
 S1 紧急 · 持续 5 分钟 · 触发条件:
 
@@ -342,7 +342,7 @@ sqlserver_performance_value{counter="Processes blocked"} > 5
 3. 确认是失控的长事务后执行 KILL \<spid> 先止血；
 4. 事后检查该事务是否缺少索引导致锁范围过大，或应用侧忘记提交事务，必要时评估启用 READ\_COMMITTED\_SNAPSHOT 降低读写互斥。
 
-### SQL Server 发生死锁[​](#sql-server-发生死锁 "SQL Server 发生死锁的直接链接")
+### SQL Server 发生死锁[​](#sql-server-发生死锁 "SQL Server 发生死锁的直�接链接")
 
 S2 警告 · 持续 1 分钟 · 触发条件:
 
@@ -391,6 +391,7 @@ rate(sqlserver_database_io_write_latency_ms[5m]) / (rate(sqlserver_database_io_w
 
 * \[SQLServer 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/SQLServer）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/SQLServer%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `sqlserver` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/sqlserver)：完整配置项和指标列表。
+* 同类集成（数据库与存储）：[MySQL](https://n9e.io/zh/integrations/mysql.md)、[PostgreSQL](https://n9e.io/zh/integrations/postgresql.md)、[Redis](https://n9e.io/zh/integrations/redis.md)、[MongoDB](https://n9e.io/zh/integrations/mongodb.md)、[Oracle](https://n9e.io/zh/integrations/oracle.md)、[Elasticsearch](https://n9e.io/zh/integrations/elasticsearch.md)、[ClickHouse](https://n9e.io/zh/integrations/clickhouse.md)、[Doris](https://n9e.io/zh/integrations/doris.md)、[TiDB](https://n9e.io/zh/integrations/tidb.md)、[VictoriaMetrics](https://n9e.io/zh/integrations/victoriametrics.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

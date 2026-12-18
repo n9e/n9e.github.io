@@ -1,8 +1,8 @@
-# 用夜莺监控 BIND DNS
+# BIND DNS 监控：Categraf 采集配置与告警规则
 
 通过 BIND 的 statistics channel（XML v3）采集查询计数、响应码、缓存和内存上下文，规则盯 SERVFAIL 升高和服务不可达。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 BIND 插件从 Telegraf 移植，读取 named 的 statistics channel（默认 `http://localhost:8053/xml/v3`）：收到的各类查询、按 rcode 分类的响应、递归客户端数、socket 与网络计数、各 view 的缓存状态，以及内存上下文的使用。
 
@@ -58,7 +58,7 @@ sum without (type) (rate(bind_counter_SERVFAIL[5m])) / (sum without (type) (rate
 3. DNSSEC 失败可先用 dig +cd 验证，确认后修 trust anchor 或临时对该域配 negative-trust-anchor；
 4. 若是转发器问题，检查 forwarders 配置的上游可达性并切到备用 DNS。
 
-### BIND 递归客户端数逼近上限[​](#bind-递归客户端数逼近上�限 "BIND 递归客户端数逼近上限的直接链接")
+### BIND 递归客户端数逼近上限[​](#bind-递归客户端数逼近上限 "BIND 递归客户端数逼近上限的直接链接")
 
 S2 警告 · 持续 3 分钟 · 触发条件:
 
@@ -122,6 +122,7 @@ sum without (type) (increase(bind_counter_QryDropped[5m])) > 0
 
 * \[Bind 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/Bind）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/Bind%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `bind` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/bind)：完整配置项和指标列表。
+* 同类集成（Web 与中间件）：[Nginx](https://n9e.io/zh/integrations/nginx.md)、[Apache](https://n9e.io/zh/integrations/apache.md)、[HAProxy](https://n9e.io/zh/integrations/haproxy.md)、[Tomcat](https://n9e.io/zh/integrations/tomcat.md)、[Java](https://n9e.io/zh/integrations/java.md)、[SpringBoot](https://n9e.io/zh/integrations/springboot.md)、[PHP](https://n9e.io/zh/integrations/php.md)、[Consul](https://n9e.io/zh/integrations/consul.md)、[Ldap](https://n9e.io/zh/integrations/ldap.md)、[Logstash](https://n9e.io/zh/integrations/logstash.md)、[Mtail](https://n9e.io/zh/integrations/mtail.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

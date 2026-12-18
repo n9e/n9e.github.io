@@ -1,8 +1,8 @@
-# Monitor MinIO with Nightingale
+# MinIO Monitoring: Built-in Dashboards & Alert Rules
 
 MinIO ships a Prometheus endpoint; scrape the cluster, bucket and node paths together or the object, bucket, process and disk panels stay empty.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 MinIO exposes Prometheus metrics under `/minio/v2/metrics/` on three paths: `cluster`, `bucket` and `node`. The two bundled dashboards use all three families, so scraping `/cluster` alone leaves the object count, bucket usage, process and disk panels without data.
 
@@ -94,6 +94,7 @@ Runbook:
 ## Related[​](#related "Direct link to Related")
 
 * [MinIO template source](https://github.com/ccfos/nightingale/tree/main/integrations/MinIO): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+* More in Containers & cloud native: [Kubernetes](https://n9e.io/integrations/kubernetes.md), [Docker](https://n9e.io/integrations/docker.md), [cAdvisor](https://n9e.io/integrations/cadvisor.md), [Ceph](https://n9e.io/integrations/ceph.md), [OpenStack](https://n9e.io/integrations/openstack.md), [vSphere](https://n9e.io/integrations/vsphere.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

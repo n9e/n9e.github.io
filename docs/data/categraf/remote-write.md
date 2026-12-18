@@ -1,4 +1,4 @@
-# Remote write
+# Categraf Prometheus Remote Write & Dual-Write Setup
 
 Categraf batches metrics and ships them over Prometheus Remote Write; several writers can feed Nightingale and a second backend at once; failed writes are not retried.
 

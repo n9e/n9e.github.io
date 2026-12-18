@@ -1,8 +1,8 @@
-# 用夜莺监控 MinIO
+# MinIO 监控：内置仪表盘与告警规则
 
 MinIO 自带 Prometheus 端点，要同时抓 cluster、bucket 和 node 三个路径，模板才能把对象、Bucket、进程和磁盘面板填满。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 MinIO 在 `/minio/v2/metrics/` 下按 `cluster`、`bucket`、`node` 三个路径暴露 Prometheus 指标。模板里的两张仪表盘同时用到三类指标，只抓 `/cluster` 会导致对象数、Bucket 用量、进程和磁盘面板缺数据。
 
@@ -94,6 +94,7 @@ avg_over_time(minio_cluster_nodes_offline_total{}[5m]) > 0
 ## 相关链接[​](#相关链接 "相关链接的直接链接")
 
 * \[MinIO 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/MinIO）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/MinIO%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
+* 同类集成（容器与云原生）：[Kubernetes](https://n9e.io/zh/integrations/kubernetes.md)、[Docker](https://n9e.io/zh/integrations/docker.md)、[cAdvisor](https://n9e.io/zh/integrations/cadvisor.md)、[Ceph](https://n9e.io/zh/integrations/ceph.md)、[OpenStack](https://n9e.io/zh/integrations/openstack.md)、[vSphere](https://n9e.io/zh/integrations/vsphere.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

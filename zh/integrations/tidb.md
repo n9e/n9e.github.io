@@ -1,8 +1,8 @@
-# 用夜莺监控 TiDB
+# TiDB 监控：内置仪表盘与告警规则
 
 TiDB、PD、TiKV 都通过 /metrics 暴露 Prometheus 指标，模板覆盖 SQL 延迟、Region 调度、存储和节点健康。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 TiDB 集群的各组件都自带 Prometheus 指标端点：TiDB Server 在 10080、PD 在 2379、TiKV 在 20180，TiFlash、TiCDC 等按各自配置。用 Categraf 的 `prometheus` 插件逐个抓取，或者直接把 TiUP 部署时自带的 Prometheus 接成夜莺数据源。
 
@@ -539,6 +539,7 @@ S1 紧急 · 持续 1 分钟 · 触发条件:
 ## 相关链接[​](#相关链接 "相关链接的直接链接")
 
 * \[TiDB 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/TiDB）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/TiDB%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
+* 同类集成（数据库与存储）：[MySQL](https://n9e.io/zh/integrations/mysql.md)、[PostgreSQL](https://n9e.io/zh/integrations/postgresql.md)、[Redis](https://n9e.io/zh/integrations/redis.md)、[MongoDB](https://n9e.io/zh/integrations/mongodb.md)、[Oracle](https://n9e.io/zh/integrations/oracle.md)、[SQLServer](https://n9e.io/zh/integrations/sqlserver.md)、[Elasticsearch](https://n9e.io/zh/integrations/elasticsearch.md)、[ClickHouse](https://n9e.io/zh/integrations/clickhouse.md)、[Doris](https://n9e.io/zh/integrations/doris.md)、[VictoriaMetrics](https://n9e.io/zh/integrations/victoriametrics.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

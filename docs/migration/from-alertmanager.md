@@ -1,4 +1,4 @@
-# From Prometheus + Alertmanager
+# Migrate from Prometheus Alertmanager to Nightingale
 
 Keep Prometheus for storage and scraping; move rules, routes, silences and receivers into Nightingale objects.
 

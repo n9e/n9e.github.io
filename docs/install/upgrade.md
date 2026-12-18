@@ -1,4 +1,4 @@
-# Upgrade
+# Upgrade Nightingale: Backup, Binary Swap & Verification
 
 Upgrade between minor versions and across v8 → v9: back up first, read the database changes, roll the binaries.
 

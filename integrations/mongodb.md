@@ -1,8 +1,8 @@
-# Monitor MongoDB with Nightingale
+# MongoDB Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Embeds the mongodb\_exporter collector for connections, op counters, replica set and sharding state; the dashboards need the compatible metric names turned on.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The MongoDB input wraps Percona's mongodb\_exporter and collects connections, op counters, queues, WiredTiger cache, replica set member state and oplog window via `serverStatus`, `replSetGetStatus` and related commands. For sharded clusters, the `mongodb_cluster` input collects from the mongos side.
 
@@ -275,6 +275,7 @@ The bundled dashboards are written against the 0.1x-compatible metric names such
 
 * [MongoDB template source](https://github.com/ccfos/nightingale/tree/main/integrations/MongoDB): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `mongodb` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/mongodb): every config option and the full metric list.
+* More in Databases & storage: [MySQL](https://n9e.io/integrations/mysql.md), [PostgreSQL](https://n9e.io/integrations/postgresql.md), [Redis](https://n9e.io/integrations/redis.md), [Oracle](https://n9e.io/integrations/oracle.md), [SQLServer](https://n9e.io/integrations/sqlserver.md), [Elasticsearch](https://n9e.io/integrations/elasticsearch.md), [ClickHouse](https://n9e.io/integrations/clickhouse.md), [Doris](https://n9e.io/integrations/doris.md), [TiDB](https://n9e.io/integrations/tidb.md), [VictoriaMetrics](https://n9e.io/integrations/victoriametrics.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

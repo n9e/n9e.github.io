@@ -1,4 +1,4 @@
-# 安装与部署
+# 夜莺监控安装与部署方式选择（Docker / 二进制 / Helm）
 
 夜莺的几种跑法——Compose、Docker 镜像、二进制、Helm、n9e-edge——各自适合什么场景。
 

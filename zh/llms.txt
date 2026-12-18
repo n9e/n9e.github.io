@@ -67,331 +67,331 @@ Categraf 是 MIT 协议开源的指标采集器，覆盖操作系统、中间件
 
 通过云监控 OpenAPI 拉取 ECS、RDS、Redis、SLB、CDN、ARMS 等产品的指标，模板里有几十张按产品划分的仪表盘和告警规则。
 
-- [用夜莺监控阿里云](https://n9e.io/zh/integrations/aliyun.md): 通过云监控 OpenAPI 拉取 ECS、RDS、Redis、SLB、CDN、ARMS 等产品的指标，模板里有几十张按产品划分的仪表盘和告警规则。
+- [阿里云监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/aliyun.md): 通过云监控 OpenAPI 拉取 ECS、RDS、Redis、SLB、CDN、ARMS 等产品的指标，模板里有几十张按产品划分的仪表盘和告警规则。
 
 #### amd-rocm-smi
 
 调用 rocm-smi 采集 AMD GPU 的利用率、显存、温度、功耗和时钟，规则覆盖过热和显存吃满。
 
-- [用夜莺监控 AMD ROCm SMI](https://n9e.io/zh/integrations/amd-rocm-smi.md): 调用 rocm-smi 采集 AMD GPU 的利用率、显存、温度、功耗和时钟，规则覆盖过热和显存吃满。
+- [AMD ROCm SMI 监控：Categraf 采集配置与告警规则](https://n9e.io/zh/integrations/amd-rocm-smi.md): 调用 rocm-smi 采集 AMD GPU 的利用率、显存、温度、功耗和时钟，规则覆盖过热和显存吃满。
 
 #### apache
 
 读取 mod_status 的 server-status?auto 输出，采集请求速率、busy/idle worker、CPU 和流量，规则盯 worker 耗尽和服务不可达。
 
-- [用夜莺监控 Apache](https://n9e.io/zh/integrations/apache.md): 读取 mod_status 的 server-status?auto 输出，采集请求速率、busy/idle worker、CPU 和流量，规则盯 worker 耗尽和服务不可达。
+- [Apache 监控：Categraf 采集配置与告警规则](https://n9e.io/zh/integrations/apache.md): 读取 mod_status 的 server-status?auto 输出，采集请求速率、busy/idle worker、CPU 和流量，规则盯 worker 耗尽和服务不可达。
 
 #### automq
 
 AutoMQ 通过 OTel Collector 或自身的 Prometheus 端点暴露指标，模板覆盖集群总览、Broker、Topic、消费组和明细。
 
-- [用夜莺监控 AutoMQ](https://n9e.io/zh/integrations/automq.md): AutoMQ 通过 OTel Collector 或自身的 Prometheus 端点暴露指标，模板覆盖集群总览、Broker、Topic、消费组和明细。
+- [AutoMQ 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/automq.md): AutoMQ 通过 OTel Collector 或自身的 Prometheus 端点暴露指标，模板覆盖集群总览、Broker、Topic、消费组和明细。
 
 #### azure
 
 通过 Azure Monitor API 按资源类型拉取指标，用服务主体鉴权，只需 Monitoring Reader 角色。
 
-- [用夜莺监控 Azure Monitor](https://n9e.io/zh/integrations/azure.md): 通过 Azure Monitor API 按资源类型拉取指标，用服务主体鉴权，只需 Monitoring Reader 角色。
+- [Azure Monitor 监控接入：Categraf 采集配置](https://n9e.io/zh/integrations/azure.md): 通过 Azure Monitor API 按资源类型拉取指标，用服务主体鉴权，只需 Monitoring Reader 角色。
 
 #### bind
 
 通过 BIND 的 statistics channel（XML v3）采集查询计数、响应码、缓存和内存上下文，规则盯 SERVFAIL 升高和服务不可达。
 
-- [用夜莺监控 BIND DNS](https://n9e.io/zh/integrations/bind.md): 通过 BIND 的 statistics channel（XML v3）采集查询计数、响应码、缓存和内存上下文，规则盯 SERVFAIL 升高和服务不可达。
+- [BIND DNS 监控：Categraf 采集配置与告警规则](https://n9e.io/zh/integrations/bind.md): 通过 BIND 的 statistics channel（XML v3）采集查询计数、响应码、缓存和内存上下文，规则盯 SERVFAIL 升高和服务不可达。
 
 #### cadvisor
 
 抓 kubelet 内置或独立部署的 cAdvisor，拿到每个容器的 CPU、内存、文件系统和网络指标，kubelet 模式下还能附加 Pod 的 label 和 annotation。
 
-- [用夜莺监控 cAdvisor](https://n9e.io/zh/integrations/cadvisor.md): 抓 kubelet 内置或独立部署的 cAdvisor，拿到每个容器的 CPU、内存、文件系统和网络指标，kubelet 模式下还能附加 Pod 的 label 和 annotation。
+- [cAdvisor 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/cadvisor.md): 抓 kubelet 内置或独立部署的 cAdvisor，拿到每个容器的 CPU、内存、文件系统和网络指标，kubelet 模式下还能附加 Pod 的 label 和 annotation。
 
 #### ceph
 
 开启 Ceph 的 prometheus mgr 模块后直接抓 9283 端口，模板覆盖集群健康、OSD、PG、池容量和 IOPS。
 
-- [用夜莺监控 Ceph](https://n9e.io/zh/integrations/ceph.md): 开启 Ceph 的 prometheus mgr 模块后直接抓 9283 端口，模板覆盖集群健康、OSD、PG、池容量和 IOPS。
+- [Ceph 监控：内置仪表盘与告警规则](https://n9e.io/zh/integrations/ceph.md): 开启 Ceph 的 prometheus mgr 模块后直接抓 9283 端口，模板覆盖集群健康、OSD、PG、池容量和 IOPS。
 
 #### clickhouse
 
 通过 HTTP 接口读取 system.metrics、system.events 和 system.asynchronous_metrics，查询、合并、复制队列和内存都有指标说明。
 
-- [用夜莺监控 ClickHouse](https://n9e.io/zh/integrations/clickhouse.md): 通过 HTTP 接口读取 system.metrics、system.events 和 system.asynchronous_metrics，查询、合并、复制队列和内存都有指标说明。
+- [ClickHouse 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/clickhouse.md): 通过 HTTP 接口读取 system.metrics、system.events 和 system.asynchronous_metrics，查询、合并、复制队列和内存都有指标说明。
 
 #### cloudwatch
 
 通过 CloudWatch API 拉取任意 namespace 的指标统计值，EC2、RDS、ELB、Lambda 都能接；模板带 RDS 仪表盘和常用规则。
 
-- [用夜莺监控 AWS CloudWatch](https://n9e.io/zh/integrations/cloudwatch.md): 通过 CloudWatch API 拉取任意 namespace 的指标统计值，EC2、RDS、ELB、Lambda 都能接；模板带 RDS 仪表盘和常用规则。
+- [AWS CloudWatch 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/cloudwatch.md): 通过 CloudWatch API 拉取任意 namespace 的指标统计值，EC2、RDS、ELB、Lambda 都能接；模板带 RDS 仪表盘和常用规则。
 
 #### consul
 
 通过 Consul API 采集所有注册服务的健康检查状态，哪个服务在哪个节点上 critical 或 warning 一目了然。
 
-- [用夜莺监控 Consul](https://n9e.io/zh/integrations/consul.md): 通过 Consul API 采集所有注册服务的健康检查状态，哪个服务在哪个节点上 critical 或 warning 一目了然。
+- [Consul 监控：Categraf 采集配置与告警规则](https://n9e.io/zh/integrations/consul.md): 通过 Consul API 采集所有注册服务的健康检查状态，哪个服务在哪个节点上 critical 或 warning 一目了然。
 
 #### dns-query
 
 用本机或指定的 DNS 服务器查询一组域名，上报解析耗时、返回码和记录数，第一时间发现解析慢或解析失败。
 
-- [用夜莺监控 DNS 解析质量](https://n9e.io/zh/integrations/dns-query.md): 用本机或指定的 DNS 服务器查询一组域名，上报解析耗时、返回码和记录数，第一时间发现解析慢或解析失败。
+- [DNS 解析质量监控（dns_query）：Categraf 采集配置与告警规则](https://n9e.io/zh/integrations/dns-query.md): 用本机或指定的 DNS 服务器查询一组域名，上报解析耗时、返回码和记录数，第一时间发现解析慢或解析失败。
 
 #### docker
 
 通过 Docker API 采集每个容器的 CPU、内存、块设备和网络 IO 以及守护进程状态，仪表盘按 docker_* 指标编写并经过真实验证。
 
-- [用夜莺监控 Docker](https://n9e.io/zh/integrations/docker.md): 通过 Docker API 采集每个容器的 CPU、内存、块设备和网络 IO 以及守护进程状态，仪表盘按 docker_* 指标编写并经过真实验证。
+- [Docker 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/docker.md): 通过 Docker API 采集每个容器的 CPU、内存、块设备和网络 IO 以及守护进程状态，仪表盘按 docker_* 指标编写并经过真实验证。
 
 #### doris
 
 FE 和 BE 都自带 Prometheus 格式的 /metrics，用 Categraf 的 prometheus 插件抓取即可，模板覆盖查询、导入、Compaction 和节点状态。
 
-- [用夜莺监控 Doris](https://n9e.io/zh/integrations/doris.md): FE 和 BE 都自带 Prometheus 格式的 /metrics，用 Categraf 的 prometheus 插件抓取即可，模板覆盖查询、导入、Compaction 和节点状态。
+- [Doris 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/doris.md): FE 和 BE 都自带 Prometheus 格式的 /metrics，用 Categraf 的 prometheus 插件抓取即可，模板覆盖查询、导入、Compaction 和节点状态。
 
 #### elasticsearch
 
 通过 ES 自己的 HTTP 接口采集集群健康、节点 JVM、线程池、索引和分片状态，小集群抓一个节点即可拿到全集群数据。
 
-- [用夜莺监控 Elasticsearch](https://n9e.io/zh/integrations/elasticsearch.md): 通过 ES 自己的 HTTP 接口采集集群健康、节点 JVM、线程池、索引和分片状态，小集群抓一个节点即可拿到全集群数据。
+- [Elasticsearch 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/elasticsearch.md): 通过 ES 自己的 HTTP 接口采集集群健康、节点 JVM、线程池、索引和分片状态，小集群抓一个节点即可拿到全集群数据。
 
 #### emqx
 
 通过 EMQX Dashboard API 采集节点状态、连接数、订阅、消息收发与丢弃，支持 v3、v4、v5 三代版本。
 
-- [用夜莺监控 EMQX](https://n9e.io/zh/integrations/emqx.md): 通过 EMQX Dashboard API 采集节点状态、连接数、订阅、消息收发与丢弃，支持 v3、v4、v5 三代版本。
+- [EMQX 监控：Categraf 采集配置与告警规则](https://n9e.io/zh/integrations/emqx.md): 通过 EMQX Dashboard API 采集节点状态、连接数、订阅、消息收发与丢弃，支持 v3、v4、v5 三代版本。
 
 #### exec
 
 现成插件覆盖不到的东西，写个脚本按 Prometheus、InfluxDB 行协议或 Open-Falcon 格式打印到 stdout，Categraf 负责采集和上报。
 
-- [用脚本给夜莺上报自定义指标（Exec）](https://n9e.io/zh/integrations/exec.md): 现成插件覆盖不到的东西，写个脚本按 Prometheus、InfluxDB 行协议或 Open-Falcon 格式打印到 stdout，Categraf 负责采集和上报。
+- [Exec 自定义脚本指标采集：Categraf 配置指南](https://n9e.io/zh/integrations/exec.md): 现成插件覆盖不到的东西，写个脚本按 Prometheus、InfluxDB 行协议或 Open-Falcon 格式打印到 stdout，Categraf 负责采集和上报。
 
 #### gitlab
 
 GitLab 软件包内置多个 exporter，分别抓主机、Rails/Sidekiq、Gitaly、Workhorse、PostgreSQL、Redis 和 NGINX 的指标，模板有五张仪表盘。
 
-- [用夜莺监控 GitLab](https://n9e.io/zh/integrations/gitlab.md): GitLab 软件包内置多个 exporter，分别抓主机、Rails/Sidekiq、Gitaly、Workhorse、PostgreSQL、Redis 和 NGINX 的指标，模板有五张仪表盘。
+- [GitLab 监控：内置仪表盘与告警规则](https://n9e.io/zh/integrations/gitlab.md): GitLab 软件包内置多个 exporter，分别抓主机、Rails/Sidekiq、Gitaly、Workhorse、PostgreSQL、Redis 和 NGINX 的指标，模板有五张仪表盘。
 
 #### haproxy
 
 读取 HAProxy 的 CSV stats 页面或 Runtime API，拿到每个 frontend、backend 和 server 的会话、队列、错误和健康状态。
 
-- [用夜莺监控 HAProxy](https://n9e.io/zh/integrations/haproxy.md): 读取 HAProxy 的 CSV stats 页面或 Runtime API，拿到每个 frontend、backend 和 server 的会话、队列、错误和健康状态。
+- [HAProxy 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/haproxy.md): 读取 HAProxy 的 CSV stats 页面或 Runtime API，拿到每个 frontend、backend 和 server 的会话、队列、错误和健康状态。
 
 #### huawei
 
 用华为云 cloudeye-exporter 把云监控（CES）指标转成 Prometheus 格式后抓取，模板覆盖 ECS、RDS、DCS、ELB、Kafka、RocketMQ、CSS 和 WAF。
 
-- [用夜莺监控华为云](https://n9e.io/zh/integrations/huawei.md): 用华为云 cloudeye-exporter 把云监控（CES）指标转成 Prometheus 格式后抓取，模板覆盖 ECS、RDS、DCS、ELB、Kafka、RocketMQ、CSS 和 WAF。
+- [华为云监控：内置仪表盘与告警规则](https://n9e.io/zh/integrations/huawei.md): 用华为云 cloudeye-exporter 把云监控（CES）指标转成 Prometheus 格式后抓取，模板覆盖 ECS、RDS、DCS、ELB、Kafka、RocketMQ、CSS 和 WAF。
 
 #### ipmi
 
 通过 IPMI 读取服务器带外的温度、风扇、电压、电源和传感器状态，本地或远程 BMC 都能采。
 
-- [用夜莺监控 IPMI](https://n9e.io/zh/integrations/ipmi.md): 通过 IPMI 读取服务器带外的温度、风扇、电压、电源和传感器状态，本地或远程 BMC 都能采。
+- [IPMI 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/ipmi.md): 通过 IPMI 读取服务器带外的温度、风扇、电压、电源和传感器状态，本地或远程 BMC 都能采。
 
 #### java
 
 JVM 内存、GC、线程和类加载，用 JMX Exporter 或 OpenTelemetry Java Agent 暴露，模板按这两种指标名各备一套仪表盘。
 
-- [用夜莺监控 Java 应用（JVM）](https://n9e.io/zh/integrations/java.md): JVM 内存、GC、线程和类加载，用 JMX Exporter 或 OpenTelemetry Java Agent 暴露，模板按这两种指标名各备一套仪表盘。
+- [Java 应用（JVM）监控：内置仪表盘与接入配置](https://n9e.io/zh/integrations/java.md): JVM 内存、GC、线程和类加载，用 JMX Exporter 或 OpenTelemetry Java Agent 暴露，模板按这两种指标名各备一套仪表盘。
 
 #### kafka
 
 Broker 指标走 JMX，消费者延迟靠内置的 kafka_exporter 逻辑；模板分 Categraf 和 exporter 两套，规则盯积压、离线分区和 ISR 收缩。
 
-- [用夜莺监控 Kafka](https://n9e.io/zh/integrations/kafka.md): Broker 指标走 JMX，消费者延迟靠内置的 kafka_exporter 逻辑；模板分 Categraf 和 exporter 两套，规则盯积压、离线分区和 ISR 收缩。
+- [Kafka 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/kafka.md): Broker 指标走 JMX，消费者延迟靠内置的 kafka_exporter 逻辑；模板分 Categraf 和 exporter 两套，规则盯积压、离线分区和 ISR 收缩。
 
 #### kubernetes
 
 抓 apiserver、kubelet、controller-manager、scheduler、kube-proxy、CoreDNS、kube-state-metrics 和 node-exporter 的原生 /metrics，模板覆盖控制面到 Pod 的每一层。
 
-- [用夜莺监控 Kubernetes](https://n9e.io/zh/integrations/kubernetes.md): 抓 apiserver、kubelet、controller-manager、scheduler、kube-proxy、CoreDNS、kube-state-metrics 和 node-exporter 的原生 /metrics，模板覆盖控制面到 Pod 的每一层。
+- [Kubernetes 监控：内置仪表盘与告警规则](https://n9e.io/zh/integrations/kubernetes.md): 抓 apiserver、kubelet、controller-manager、scheduler、kube-proxy、CoreDNS、kube-state-metrics 和 node-exporter 的原生 /metrics，模板覆盖控制面到 Pod 的每一层。
 
 #### ldap
 
 读取 LDAP 服务器的 cn=Monitor 后端，采集连接、各类操作计数、等待者和线程状态，支持 OpenLDAP 和 389 Directory Server。
 
-- [用夜莺监控 LDAP（OpenLDAP、389ds）](https://n9e.io/zh/integrations/ldap.md): 读取 LDAP 服务器的 cn=Monitor 后端，采集连接、各类操作计数、等待者和线程状态，支持 OpenLDAP 和 389 Directory Server。
+- [LDAP（OpenLDAP、389ds）监控：Categraf 采集配置与告警规则](https://n9e.io/zh/integrations/ldap.md): 读取 LDAP 服务器的 cn=Monitor 后端，采集连接、各类操作计数、等待者和线程状态，支持 OpenLDAP 和 389 Directory Server。
 
 #### linux
 
 CPU、内存、磁盘、网络、进程到内核参数，Categraf 装上就有数据，模板覆盖 Categraf、node_exporter 和 Telegraf 三种采集口径。
 
-- [用夜莺监控 Linux](https://n9e.io/zh/integrations/linux.md): CPU、内存、磁盘、网络、进程到内核参数，Categraf 装上就有数据，模板覆盖 Categraf、node_exporter 和 Telegraf 三种采集口径。
+- [Linux 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/linux.md): CPU、内存、磁盘、网络、进程到内核参数，Categraf 装上就有数据，模板覆盖 Categraf、node_exporter 和 Telegraf 三种采集口径。
 
 #### logstash
 
 通过 Logstash 的节点 API 采集 pipeline 的事件进出与过滤耗时、队列和 JVM 状态，规则盯事件堆积和 JVM 压力。
 
-- [用夜莺监控 Logstash](https://n9e.io/zh/integrations/logstash.md): 通过 Logstash 的节点 API 采集 pipeline 的事件进出与过滤耗时、队列和 JVM 状态，规则盯事件堆积和 JVM 压力。
+- [Logstash 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/logstash.md): 通过 Logstash 的节点 API 采集 pipeline 的事件进出与过滤耗时、队列和 JVM 状态，规则盯事件堆积和 JVM 压力。
 
 #### minio
 
 MinIO 自带 Prometheus 端点，要同时抓 cluster、bucket 和 node 三个路径，模板才能把对象、Bucket、进程和磁盘面板填满。
 
-- [用夜莺监控 MinIO](https://n9e.io/zh/integrations/minio.md): MinIO 自带 Prometheus 端点，要同时抓 cluster、bucket 和 node 三个路径，模板才能把对象、Bucket、进程和磁盘面板填满。
+- [MinIO 监控：内置仪表盘与告警规则](https://n9e.io/zh/integrations/minio.md): MinIO 自带 Prometheus 端点，要同时抓 cluster、bucket 和 node 三个路径，模板才能把对象、Bucket、进程和磁盘面板填满。
 
 #### mongodb
 
 内置 mongodb_exporter 的采集逻辑，覆盖连接、操作计数、复制集与分片状态；仪表盘要求开启兼容模式的指标名。
 
-- [用夜莺监控 MongoDB](https://n9e.io/zh/integrations/mongodb.md): 内置 mongodb_exporter 的采集逻辑，覆盖连接、操作计数、复制集与分片状态；仪表盘要求开启兼容模式的指标名。
+- [MongoDB 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/mongodb.md): 内置 mongodb_exporter 的采集逻辑，覆盖连接、操作计数、复制集与分片状态；仪表盘要求开启兼容模式的指标名。
 
 #### mtail
 
 Categraf 内置了 mtail：用正则和表达式从日志里提取 counter、gauge、histogram，不用把日志先送进日志系统。
 
-- [用 mtail 把日志变成夜莺指标](https://n9e.io/zh/integrations/mtail.md): Categraf 内置了 mtail：用正则和表达式从日志里提取 counter、gauge、histogram，不用把日志先送进日志系统。
+- [mtail 日志提取指标：Categraf 采集配置指南](https://n9e.io/zh/integrations/mtail.md): Categraf 内置了 mtail：用正则和表达式从日志里提取 counter、gauge、histogram，不用把日志先送进日志系统。
 
 #### mysql
 
 连上实例跑 SHOW STATUS、SHOW VARIABLES 和复制状态，慢查询堆积、连接数打满、主从中断与延迟都有现成规则和处置步骤。
 
-- [用夜莺监控 MySQL](https://n9e.io/zh/integrations/mysql.md): 连上实例跑 SHOW STATUS、SHOW VARIABLES 和复制状态，慢查询堆积、连接数打满、主从中断与延迟都有现成规则和处置步骤。
+- [MySQL 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/mysql.md): 连上实例跑 SHOW STATUS、SHOW VARIABLES 和复制状态，慢查询堆积、连接数打满、主从中断与延迟都有现成规则和处置步骤。
 
 #### net-response
 
 探测本机或远端的端口是否可连、响应是否符合预期，结果码 0 到 4 分别表示成功、超时、连接失败、读失败和内容不匹配。
 
-- [用夜莺做 TCP/UDP 端口探测](https://n9e.io/zh/integrations/net-response.md): 探测本机或远端的端口是否可连、响应是否符合预期，结果码 0 到 4 分别表示成功、超时、连接失败、读失败和内容不匹配。
+- [TCP/UDP 端口连通性探测：Categraf 配置、仪表盘与告警规则](https://n9e.io/zh/integrations/net-response.md): 探测本机或远端的端口是否可连、响应是否符合预期，结果码 0 到 4 分别表示成功、超时、连接失败、读失败和内容不匹配。
 
 #### nginx
 
 stub_status 够看连接和请求总量，VTS 模块能到每个 server 和 upstream 的状态码与延迟；另带 upstream_check 健康检查插件。
 
-- [用夜莺监控 Nginx](https://n9e.io/zh/integrations/nginx.md): stub_status 够看连接和请求总量，VTS 模块能到每个 server 和 upstream 的状态码与延迟；另带 upstream_check 健康检查插件。
+- [Nginx 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/nginx.md): stub_status 够看连接和请求总量，VTS 模块能到每个 server 和 upstream 的状态码与延迟；另带 upstream_check 健康检查插件。
 
 #### nsq
 
 读取 nsqd 的 /stats 接口，拿到每个 topic 和 channel 的积压、在途消息、超时和客户端数，规则盯积压增长和消费者掉线。
 
-- [用夜莺监控 NSQ](https://n9e.io/zh/integrations/nsq.md): 读取 nsqd 的 /stats 接口，拿到每个 topic 和 channel 的积压、在途消息、超时和客户端数，规则盯积压增长和消费者掉线。
+- [NSQ 监控：Categraf 采集配置与告警规则](https://n9e.io/zh/integrations/nsq.md): 读取 nsqd 的 /stats 接口，拿到每个 topic 和 channel 的积压、在途消息、超时和客户端数，规则盯积压增长和消费者掉线。
 
 #### nvidia
 
 两条路采 NVIDIA GPU：nvidia-smi 轻量够用，DCGM 指标更全；模板带 GPU 总览、单卡和训练任务视角的仪表盘。
 
-- [用夜莺监控 NVIDIA](https://n9e.io/zh/integrations/nvidia.md): 两条路采 NVIDIA GPU：nvidia-smi 轻量够用，DCGM 指标更全；模板带 GPU 总览、单卡和训练任务视角的仪表盘。
+- [NVIDIA 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/nvidia.md): 两条路采 NVIDIA GPU：nvidia-smi 轻量够用，DCGM 指标更全；模板带 GPU 总览、单卡和训练任务视角的仪表盘。
 
 #### openstack
 
 通过 OpenStack API 采集 Nova、Neutron、Cinder、Glance、Keystone 和 Heat 的资源与配额，以及每台实例的状态。
 
-- [用夜莺监控 OpenStack](https://n9e.io/zh/integrations/openstack.md): 通过 OpenStack API 采集 Nova、Neutron、Cinder、Glance、Keystone 和 Heat 的资源与配额，以及每台实例的状态。
+- [OpenStack 监控：Categraf 采集配置与告警规则](https://n9e.io/zh/integrations/openstack.md): 通过 OpenStack API 采集 Nova、Neutron、Cinder、Glance、Keystone 和 Heat 的资源与配额，以及每台实例的状态。
 
 #### oracle
 
 用只读账号跑一组可自定义的 SQL 采集会话、表空间、等待事件和缓存命中率，Linux 上的 Categraf 也能远程监控 Windows 上的 Oracle。
 
-- [用夜莺监控 Oracle](https://n9e.io/zh/integrations/oracle.md): 用只读账号跑一组可自定义的 SQL 采集会话、表空间、等待事件和缓存命中率，Linux 上的 Categraf 也能远程监控 Windows 上的 Oracle。
+- [Oracle 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/oracle.md): 用只读账号跑一组可自定义的 SQL 采集会话、表空间、等待事件和缓存命中率，Linux 上的 Categraf 也能远程监控 Windows 上的 Oracle。
 
 #### php
 
 开启 pm.status_path 后，插件通过 HTTP 或 Unix socket 读取 PHP-FPM 的进程池状态：活跃与空闲进程、请求队列、慢请求和达到上限的次数。
 
-- [用夜莺监控 PHP-FPM](https://n9e.io/zh/integrations/php.md): 开启 pm.status_path 后，插件通过 HTTP 或 Unix socket 读取 PHP-FPM 的进程池状态：活跃与空闲进程、请求队列、慢请求和达到上限的次数。
+- [PHP-FPM 监控：Categraf 采集配置与告警规则](https://n9e.io/zh/integrations/php.md): 开启 pm.status_path 后，插件通过 HTTP 或 Unix socket 读取 PHP-FPM 的进程池状态：活跃与空闲进程、请求队列、慢请求和达到上限的次数。
 
 #### ping
 
 从 Categraf 所在机器 ping 一批目标，得到丢包率、往返延迟和抖动，是判断机器存活最简单的手段。
 
-- [用夜莺做 Ping 探测](https://n9e.io/zh/integrations/ping.md): 从 Categraf 所在机器 ping 一批目标，得到丢包率、往返延迟和抖动，是判断机器存活最简单的手段。
+- [Ping 存活与延迟探测：Categraf 配置、仪表盘与告警规则](https://n9e.io/zh/integrations/ping.md): 从 Categraf 所在机器 ping 一批目标，得到丢包率、往返延迟和抖动，是判断机器存活最简单的手段。
 
 #### postgresql
 
 用 pg_monitor 角色的只读账号采集连接、事务、缓存命中、锁和复制状态，支持自定义业务表查询。
 
-- [用夜莺监控 PostgreSQL](https://n9e.io/zh/integrations/postgresql.md): 用 pg_monitor 角色的只读账号采集连接、事务、缓存命中、锁和复制状态，支持自定义业务表查询。
+- [PostgreSQL 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/postgresql.md): 用 pg_monitor 角色的只读账号采集连接、事务、缓存命中、锁和复制状态，支持自定义业务表查询。
 
 #### rabbitmq
 
 3.8 以上直接抓内置 Prometheus 插件的 15692 端口，旧版本走管理 API；模板按版本分开，规则盯队列积压、未确认消息和节点状态。
 
-- [用夜莺监控 RabbitMQ](https://n9e.io/zh/integrations/rabbitmq.md): 3.8 以上直接抓内置 Prometheus 插件的 15692 端口，旧版本走管理 API；模板按版本分开，规则盯队列积压、未确认消息和节点状态。
+- [RabbitMQ 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/rabbitmq.md): 3.8 以上直接抓内置 Prometheus 插件的 15692 端口，旧版本走管理 API；模板按版本分开，规则盯队列积压、未确认消息和节点状态。
 
 #### redis
 
 连上 Redis 执行 INFO 采集内存、命中率、连接、慢日志和主从状态，另带 Sentinel 插件和按 redis_exporter 写的模板。
 
-- [用夜莺监控 Redis](https://n9e.io/zh/integrations/redis.md): 连上 Redis 执行 INFO 采集内存、命中率、连接、慢日志和主从状态，另带 Sentinel 插件和按 redis_exporter 写的模板。
+- [Redis 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/redis.md): 连上 Redis 执行 INFO 采集内存、命中率、连接、慢日志和主从状态，另带 Sentinel 插件和按 redis_exporter 写的模板。
 
 #### smart
 
 调用 smartctl 读取 HDD、SSD 和 NVMe 的 S.M.A.R.T. 健康属性，在硬盘真正坏掉之前看到重映射扇区、温度和剩余寿命。
 
-- [用夜莺监控 SMART](https://n9e.io/zh/integrations/smart.md): 调用 smartctl 读取 HDD、SSD 和 NVMe 的 S.M.A.R.T. 健康属性，在硬盘真正坏掉之前看到重映射扇区、温度和剩余寿命。
+- [SMART 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/smart.md): 调用 smartctl 读取 HDD、SSD 和 NVMe 的 S.M.A.R.T. 健康属性，在硬盘真正坏掉之前看到重映射扇区、温度和剩余寿命。
 
 #### snmp
 
 配置 OID 就能采任意网络设备，还能把 OID 的值当标签用；模板带 Cisco、Juniper 和通用交换机的仪表盘与几十条规则。
 
-- [用夜莺通过 SNMP 监控网络设备](https://n9e.io/zh/integrations/snmp.md): 配置 OID 就能采任意网络设备，还能把 OID 的值当标签用；模板带 Cisco、Juniper 和通用交换机的仪表盘与几十条规则。
+- [SNMP 网络设备监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/snmp.md): 配置 OID 就能采任意网络设备，还能把 OID 的值当标签用；模板带 Cisco、Juniper 和通用交换机的仪表盘与几十条规则。
 
 #### springboot
 
 引入 Actuator 和 micrometer-registry-prometheus，应用自己暴露 /actuator/prometheus，模板带按应用名区分的 JVM 仪表盘。
 
-- [用夜莺监控 Spring Boot 应用](https://n9e.io/zh/integrations/springboot.md): 引入 Actuator 和 micrometer-registry-prometheus，应用自己暴露 /actuator/prometheus，模板带按应用名区分的 JVM 仪表盘。
+- [Spring Boot 监控：内置仪表盘与告警规则](https://n9e.io/zh/integrations/springboot.md): 引入 Actuator 和 micrometer-registry-prometheus，应用自己暴露 /actuator/prometheus，模板带按应用名区分的 JVM 仪表盘。
 
 #### sqlserver
 
 基于 DMV 和性能计数器采集 SQL Server 的连接、等待、缓冲区、日志和数据库状态，只需 VIEW SERVER STATE 权限。
 
-- [用夜莺监控 SQLServer](https://n9e.io/zh/integrations/sqlserver.md): 基于 DMV 和性能计数器采集 SQL Server 的连接、等待、缓冲区、日志和数据库状态，只需 VIEW SERVER STATE 权限。
+- [SQLServer 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/sqlserver.md): 基于 DMV 和性能计数器采集 SQL Server 的连接、等待、缓冲区、日志和数据库状态，只需 VIEW SERVER STATE 权限。
 
 #### switch-legacy
 
 给一组 IP 就能自动识别设备型号，采 CPU、内存和每个端口的流量、错包与状态，只支持 SNMP v2c。
 
-- [用夜莺零配置监控交换机（Switch Legacy）](https://n9e.io/zh/integrations/switch-legacy.md): 给一组 IP 就能自动识别设备型号，采 CPU、内存和每个端口的流量、错包与状态，只支持 SNMP v2c。
+- [交换机零配置监控（Switch Legacy）：Categraf 配置、仪表盘与告警规则](https://n9e.io/zh/integrations/switch-legacy.md): 给一组 IP 就能自动识别设备型号，采 CPU、内存和每个端口的流量、错包与状态，只支持 SNMP v2c。
 
 #### systemd
 
 通过 D-Bus 读取 systemd unit 的状态、重启次数和启动耗时，服务挂了或反复拉起都能第一时间告警。
 
-- [用夜莺监控 Systemd](https://n9e.io/zh/integrations/systemd.md): 通过 D-Bus 读取 systemd unit 的状态、重启次数和启动耗时，服务挂了或反复拉起都能第一时间告警。
+- [Systemd 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/systemd.md): 通过 D-Bus 读取 systemd unit 的状态、重启次数和启动耗时，服务挂了或反复拉起都能第一时间告警。
 
 #### tencent
 
 用 tencentcloud-exporter 把云监控指标转成 Prometheus 格式后抓取，模板覆盖 CVM、CKafka、PostgreSQL、Redis、TDSQL-C 和负载均衡。
 
-- [用夜莺监控腾讯云](https://n9e.io/zh/integrations/tencent.md): 用 tencentcloud-exporter 把云监控指标转成 Prometheus 格式后抓取，模板覆盖 CVM、CKafka、PostgreSQL、Redis、TDSQL-C 和负载均衡。
+- [腾讯云监控：内置仪表盘与接入配置](https://n9e.io/zh/integrations/tencent.md): 用 tencentcloud-exporter 把云监控指标转成 Prometheus 格式后抓取，模板覆盖 CVM、CKafka、PostgreSQL、Redis、TDSQL-C 和负载均衡。
 
 #### tidb
 
 TiDB、PD、TiKV 都通过 /metrics 暴露 Prometheus 指标，模板覆盖 SQL 延迟、Region 调度、存储和节点健康。
 
-- [用夜莺监控 TiDB](https://n9e.io/zh/integrations/tidb.md): TiDB、PD、TiKV 都通过 /metrics 暴露 Prometheus 指标，模板覆盖 SQL 延迟、Region 调度、存储和节点健康。
+- [TiDB 监控：内置仪表盘与告警规则](https://n9e.io/zh/integrations/tidb.md): TiDB、PD、TiKV 都通过 /metrics 暴露 Prometheus 指标，模板覆盖 SQL 延迟、Region 调度、存储和节点健康。
 
 #### tomcat
 
 读取 Manager 应用的 /manager/status/all 接口，采集 JVM 内存、各连接器的线程与请求、流量和错误，需要 manager-gui 角色。
 
-- [用夜莺监控 Tomcat](https://n9e.io/zh/integrations/tomcat.md): 读取 Manager 应用的 /manager/status/all 接口，采集 JVM 内存、各连接器的线程与请求、流量和错误，需要 manager-gui 角色。
+- [Tomcat 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/tomcat.md): 读取 Manager 应用的 /manager/status/all 接口，采集 JVM 内存、各连接器的线程与请求、流量和错误，需要 manager-gui 角色。
 
 #### victoriametrics
 
 单机版和集群版都自带 /metrics，模板分别覆盖 vmsingle 以及 vmstorage、vmselect、vminsert 三个集群组件。
 
-- [用夜莺监控 VictoriaMetrics](https://n9e.io/zh/integrations/victoriametrics.md): 单机版和集群版都自带 /metrics，模板分别覆盖 vmsingle 以及 vmstorage、vmselect、vminsert 三个集群组件。
+- [VictoriaMetrics 监控：内置仪表盘与告警规则](https://n9e.io/zh/integrations/victoriametrics.md): 单机版和集群版都自带 /metrics，模板分别覆盖 vmsingle 以及 vmstorage、vmselect、vminsert 三个集群组件。
 
 #### vsphere
 
 通过 vCenter API 采集 ESXi 主机、虚拟机、数据存储和集群的 CPU、内存、磁盘与网络性能计数器。
 
-- [用夜莺监控 vSphere](https://n9e.io/zh/integrations/vsphere.md): 通过 vCenter API 采集 ESXi 主机、虚拟机、数据存储和集群的 CPU、内存、磁盘与网络性能计数器。
+- [vSphere 监控：Categraf 采集配置、仪表盘与告警规则](https://n9e.io/zh/integrations/vsphere.md): 通过 vCenter API 采集 ESXi 主机、虚拟机、数据存储和集群的 CPU、内存、磁盘与网络性能计数器。
 
 #### windows
 
 Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规则可以复用；另有按 windows_exporter 指标写的 AD、DNS、ADFS 仪表盘。
 
-- [用夜莺监控 Windows](https://n9e.io/zh/integrations/windows.md): Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规则可以复用；另有按 windows_exporter 指标写的 AD、DNS、ADFS 仪表盘。
+- [Windows 监控：内置仪表盘与告警规则](https://n9e.io/zh/integrations/windows.md): Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规则可以复用；另有按 windows_exporter 指标写的 AD、DNS、ADFS 仪表盘。
 
 ### alert-rules
 
 8 个服务的 238 条 Prometheus 告警规则，涵盖 Kubernetes、Linux、MySQL、Redis 等。每条都有 PromQL 触发条件、级别、持续时间和处置步骤，可免费下载为 Prometheus 规则文件。
 
-- [Prometheus 告警规则库：附处置步骤](https://n9e.io/zh/alert-rules.md): 8 个服务的 238 条 Prometheus 告警规则，涵盖 Kubernetes、Linux、MySQL、Redis 等。每条都有 PromQL 触发条件、级别、持续时间和处置步骤，可免费下载为 Prometheus 规则文件。
+- [238 条 Prometheus 告警规则库（附处置步骤与 YAML 下载）](https://n9e.io/zh/alert-rules.md): 8 个服务的 238 条 Prometheus 告警规则，涵盖 Kubernetes、Linux、MySQL、Redis 等。每条都有 PromQL 触发条件、级别、持续时间和处置步骤，可免费下载为 Prometheus 规则文件。
 
 #### elasticsearch
 
@@ -519,7 +519,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 
 - [架构与概念](https://n9e.io/zh/docs/concepts.md): 产品背后的心智模型：有哪几个进程、一个数据源怎么变成一条告警、事件在送到人之前经过了哪几道筛。
 - [告警生命周期与 S1 / S2 / S3](https://n9e.io/zh/docs/concepts/alert-lifecycle.md): 告警事件由规则 + 标签集唯一标识，经历触发、持续、恢复三个阶段；S1 / S2 / S3 不改变机制，只告诉收到的人有多急。
-- [系统架构](https://n9e.io/zh/docs/concepts/architecture.md): 夜莺的核心是一个 n9e 进程：测试零依赖，生产加 MySQL 和 Redis，多实例共享同一套库即为集群，多机房用 n9e-edge。
+- [夜莺监控系统架构与边缘机房模式](https://n9e.io/zh/docs/concepts/architecture.md): 夜莺的核心是一个 n9e 进程：测试零依赖，生产加 MySQL 和 Redis，多实例共享同一套库即为集群，多机房用 n9e-edge。
 - [认证、Token 与 RBAC 模型](https://n9e.io/zh/docs/concepts/auth-rbac.md): 权限只有两层：角色决定能进哪些页面、调哪些接口，业务组成员关系决定能动哪些数据；界面、HTTP API 和 MCP 共用这一套。
 - [业务组与资源归属](https://n9e.io/zh/docs/concepts/business-groups.md): 业务组是权限边界：规则、对象、仪表盘都归属某个业务组，成员关系决定谁能看、谁能改。
 - [Center、Alert、Edge、Pushgw 与 Categraf](https://n9e.io/zh/docs/concepts/components.md): 绝大多数部署只需要 n9e 一个进程；n9e-alert、n9e-pushgw 是可拆出的角色，n9e-edge 给多机房用，Categraf 在采集侧。
@@ -532,10 +532,10 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 #### data
 
 - [Categraf 采集器](https://n9e.io/zh/docs/data/categraf.md): 推荐的采集器：一个 agent、100+ 输入插件，按 Prometheus Remote Write 推送。
-- [安装与注册](https://n9e.io/zh/docs/data/categraf/install.md): 安装 agent、填夜莺的写入地址、确认主机出现在对象列表里。
-- [输入插件](https://n9e.io/zh/docs/data/categraf/plugins.md): Categraf 内置 90 多个输入插件；每个插件一个 conf/input.<名> 目录，放入配置即启用，可在前台单独跑一个来验证。
-- [Remote Write](https://n9e.io/zh/docs/data/categraf/remote-write.md): Categraf 攒批后按 Prometheus Remote Write 发出指标，可配多个写入目标同时写夜莺和另一个后端；写失败不重试。
-- [对象与心跳](https://n9e.io/zh/docs/data/categraf/targets.md): Categraf 每 10 秒向夜莺发一次心跳，带上主机元信息完成注册；设备列表据此显示状态和标签，主机要手动归入业务组。
+- [Categraf 采集器安装与注册（Linux / Windows）](https://n9e.io/zh/docs/data/categraf/install.md): 在 Linux 或 Windows 上安装 Categraf 采集器，配置夜莺写入地址并确认主机注册到设备列表。
+- [Categraf 输入插件配置与单插件调试](https://n9e.io/zh/docs/data/categraf/plugins.md): Categraf 内置 90 多个输入插件；每个插件一个 conf/input.<名> 目录，放入配置即启用，可在前台单独跑一个来验证。
+- [Categraf Prometheus Remote Write 与多写配置](https://n9e.io/zh/docs/data/categraf/remote-write.md): Categraf 攒批后按 Prometheus Remote Write 发出指标，可配多个写入目标同时写夜莺和另一个后端；写失败不重试。
+- [Categraf 主机心跳、标签与业务组归属](https://n9e.io/zh/docs/data/categraf/targets.md): Categraf 每 10 秒向夜莺发一次心跳，带上主机元信息完成注册；设备列表据此显示状态和标签，主机要手动归入业务组。
 - [Categraf 排障](https://n9e.io/zh/docs/data/categraf/troubleshooting.md): Categraf 的问题按现象分三类：主机不出现、主机在但没指标、某个插件没数据；答案几乎都在日志里，包括不以 E! 标记的错误。
 - [ClickHouse / Doris / IoTDB](https://n9e.io/zh/docs/data/clickhouse-doris-iotdb.md): ClickHouse、Doris、IoTDB 同属 SQL 类数据源：查询结果的数值列成为序列值，其余列成为标签，直接用于告警判定。
 - [ElasticSearch / OpenSearch](https://n9e.io/zh/docs/data/elasticsearch.md): 接入 ES 或 OpenSearch 集群，选择索引模式与时间字段，跑一条日志查询。
@@ -544,9 +544,9 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 - [安装采集配置](https://n9e.io/zh/docs/data/integrations/collector-config.md): 把模板里的采集配置放进 Categraf，开始采集该组件的指标。
 - [导入仪表盘与规则](https://n9e.io/zh/docs/data/integrations/import.md): 把模板附带的仪表盘和告警规则导入某个业务组，启用前调整阈值。
 - [验证数据到达](https://n9e.io/zh/docs/data/integrations/verify.md): 导入的规则不响可能只是数据没到；用集成模板列出的指标名在即时查询里查一次，两分钟就能确认组件指标已经到达。
-- [Loki / VictoriaLogs](https://n9e.io/zh/docs/data/loki-victorialogs.md): 注册日志存储，写 LogQL 或 LogsQL 查询，按条数或匹配结果告警。
+- [接入 Loki 与 VictoriaLogs 做日志查询和告警](https://n9e.io/zh/docs/data/loki-victorialogs.md): 注册日志存储，写 LogQL 或 LogsQL 查询，按条数或匹配结果告警。
 - [接入数据](https://n9e.io/zh/docs/data/overview.md): 夜莺在原地查询你的存储。十二种数据源共用一套规则体系；还没采集的部分交给 Categraf。
-- [Prometheus](https://n9e.io/zh/docs/data/prometheus.md): 注册 Prometheus 或 Thanos 地址，设置认证与超时，用一条查询验证。
+- [接入 Prometheus、Thanos 与 Mimir 数据源](https://n9e.io/zh/docs/data/prometheus.md): 注册 Prometheus 或 Thanos 地址，设置认证与超时，用一条查询验证。
 - [MySQL / PostgreSQL / TDengine](https://n9e.io/zh/docs/data/sql-databases.md): 直接对业务数据库告警：只读账号、规则执行的 SQL、以及怎么防慢查询。
 - [VictoriaMetrics](https://n9e.io/zh/docs/data/victoriametrics.md): VictoriaMetrics 按 Prometheus 类型接入，再把时序库类型设为 VictoriaMetrics；单机版与集群版的地址写法不同。
 
@@ -593,20 +593,20 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 
 #### install
 
-- [二进制包](https://n9e.io/zh/docs/install/binary.md): 下载 GitHub Release 的 Linux amd64 / arm64 包，校验解压，接上已有的 MySQL 和 Redis，用 systemd 托管 n9e。
+- [夜莺监控 Linux 二进制包安装部署（systemd）](https://n9e.io/zh/docs/install/binary.md): 下载 GitHub Release 的 Linux amd64 / arm64 包，校验解压，接上已有的 MySQL 和 Redis，用 systemd 托管 n9e。
 - [配置文件布局](https://n9e.io/zh/docs/install/configuration.md): 配置是一个目录：config.toml 供 n9e、alert、pushgw 读取，etc/edge 供 n9e-edge 读取；环境变量只填空缺，不覆盖已有配置。
 - [MySQL / PostgreSQL / SQLite 与 Redis](https://n9e.io/zh/docs/install/databases.md): 元数据库可选 MySQL、PostgreSQL 或 SQLite（仅测试），表结构由进程首次启动时自动建好；Redis 存放心跳等运行时状态。
-- [Docker Compose](https://n9e.io/zh/docs/install/docker-compose.md): 一条命令把夜莺连同数据库、时序库一起拉起；编排里有什么、怎么改。
+- [夜莺监控 Docker Compose 一键安装部署](https://n9e.io/zh/docs/install/docker-compose.md): 一条命令把夜莺连同数据库、时序库一起拉起；编排里有什么、怎么改。
 - [边缘机房](https://n9e.io/zh/docs/install/edge.md): 给与中心链路不稳的机房用的本地告警引擎，以及那个会让它悄无声息失效的参数。
 - [内置时序库：开箱与小规模](https://n9e.io/zh/docs/install/embedded-tsdb.md): 零额外组件先跑起来：内置时序库的保留期、容量，以及单 Center 的限制。
 - [外置时序库与双写迁移](https://n9e.io/zh/docs/install/external-tsdb.md): 借助 Pushgw 双写，从内置时序库无缝切换到 Prometheus 或 VictoriaMetrics。
-- [Helm / Kubernetes](https://n9e.io/zh/docs/install/helm.md): 社区维护的 Helm chart 在 Kubernetes 里拉起夜莺连同 MySQL、Redis、Prometheus 和 Categraf；values 可改为指向集群外数据库。
-- [高可用](https://n9e.io/zh/docs/install/high-availability.md): 在负载均衡后面跑多个 Center 和 Alert 实例，以及哪些部分仍然必须单实例。
+- [夜莺监控 Kubernetes Helm Chart 安装部署](https://n9e.io/zh/docs/install/helm.md): 社区维护的 Helm chart 在 Kubernetes 里拉起夜莺连同 MySQL、Redis、Prometheus 和 Categraf；values 可改为指向集群外数据库。
+- [夜莺监控高可用集群部署指南](https://n9e.io/zh/docs/install/high-availability.md): 在负载均衡后面跑多个 Center 和 Alert 实例，以及哪些部分仍然必须单实例。
 - [离线部署](https://n9e.io/zh/docs/install/offline.md): 在没有外网的机器上安装：需要提前准备的包、镜像和集成模板。
-- [安装与部署](https://n9e.io/zh/docs/install/overview.md): 夜莺的几种跑法——Compose、Docker 镜像、二进制、Helm、n9e-edge——各自适合什么场景。
+- [夜莺监控安装与部署方式选择（Docker / 二进制 / Helm）](https://n9e.io/zh/docs/install/overview.md): 夜莺的几种跑法——Compose、Docker 镜像、二进制、Helm、n9e-edge——各自适合什么场景。
 - [回滚](https://n9e.io/zh/docs/install/rollback.md): 升级失败后回到上一版本，包括已经执行过的表结构变更该怎么处理。
 - [卸载与数据保留](https://n9e.io/zh/docs/install/uninstall.md): 干净地卸载夜莺，以及卸载前该保留或导出什么。
-- [升级](https://n9e.io/zh/docs/install/upgrade.md): 小版本升级与 v8 → v9 跨版本升级：先备份、读数据库变更说明、再滚动替换二进制。
+- [夜莺监控版本升级与备份验证指南](https://n9e.io/zh/docs/install/upgrade.md): 小版本升级与 v8 → v9 跨版本升级：先备份、读数据库变更说明、再滚动替换二进制。
 
 #### migration
 
@@ -614,10 +614,10 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 
 - [迁移与对比](https://n9e.io/zh/docs/migration.md): 从别的告警栈或从夜莺 v8 过来：什么对应什么，切换期间怎么两边并行。
 - [并行运行与回退方案](https://n9e.io/zh/docs/migration/coexistence.md): 切换期间两套系统跑同一批数据、对比触发结果、按媒介逐个切。
-- [从 Prometheus + Alertmanager 迁移](https://n9e.io/zh/docs/migration/from-alertmanager.md): Prometheus 继续负责存储和抓取；把规则、路由、静默、接收器搬成夜莺的对象。
-- [从 Grafana Alerting 迁移](https://n9e.io/zh/docs/migration/from-grafana-alerting.md): Grafana 仪表盘留着；搬告警规则和联系点，以及统一告警的状态怎么处理。
-- [从 Zabbix 迁移](https://n9e.io/zh/docs/migration/from-zabbix.md): 从 Zabbix 迁移是重建而非搬迁：主机对应对象、模板对应集成、触发器对应规则，部分概念没有对应物，全程 Zabbix 不停机。
-- [v8 升级 v9](https://n9e.io/zh/docs/migration/v8-to-v9.md): v8 升 v9 换二进制即可，表结构启动时自动迁移；但有几段新配置必须手工补上，否则新功能静默不生效，部分功能也改了位置。
+- [从 Prometheus + Alertmanager 迁移到夜莺监控](https://n9e.io/zh/docs/migration/from-alertmanager.md): Prometheus 继续负责存储和抓取；把规则、路由、静默、接收器搬成夜莺的对象。
+- [从 Grafana Alerting 迁移到夜莺监控](https://n9e.io/zh/docs/migration/from-grafana-alerting.md): Grafana 仪表盘留着；搬告警规则和联系点，以及统一告警的状态怎么处理。
+- [从 Zabbix 平滑迁移到夜莺监控（并行共存指南）](https://n9e.io/zh/docs/migration/from-zabbix.md): 从 Zabbix 迁移是重建而非搬迁：主机对应对象、模板对应集成、触发器对应规则，部分概念没有对应物，全程 Zabbix 不停机。
+- [夜莺监控 v8 升级 v9 迁移与配置补齐指南](https://n9e.io/zh/docs/migration/v8-to-v9.md): v8 升 v9 换二进制即可，表结构启动时自动迁移；但有几段新配置必须手工补上，否则新功能静默不生效，部分功能也改了位置。
 
 #### notifications
 

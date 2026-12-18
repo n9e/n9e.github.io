@@ -1,8 +1,8 @@
-# 用夜莺通过 SNMP 监控网络设备
+# SNMP 网络设备监控：Categraf 采集配置、仪表盘与告警规则
 
 配置 OID 就能采任意网络设备，还能把 OID 的值当标签用；模板带 Cisco、Juniper 和通用交换机的仪表盘与几十条规则。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 Categraf 从 v0.2.13 起集成了 Telegraf 的 snmp 插件。核心逻辑是：要采什么指标，配置对应的 OID；`[[instances.field]]` 采单个值，`[[instances.table]]` 按表采多行，表里的某些 OID（比如接口名）可以作为标签。通用 OID（接口流量、错误、状态）对绝大多数设备都有效，CPU、内存这类私有 OID 则按厂商和型号配置。
 
@@ -612,7 +612,7 @@ snmp_system_fan_status{Brand='Juniper'}  == 6
 3. 到现场确认风扇是否卡死、滤网是否积灰，清灰后复测；
 4. 确认为硬件故障的尽快更换风扇模块，温度已高的先降低设备负载或加强机房散热。
 
-#### Outgoing 带宽使用率高[​](#outgoing-带宽使用率高 "Outgoing 带宽使用率高的直�接链接")
+#### Outgoing 带宽使用率高[​](#outgoing-带宽使用率高 "Outgoing 带宽使用率高的直接链接")
 
 snmp\_interface\_outgoing 表示出流量的累计值，单位为字节每秒， rate(snmp\_interface\_outcoming{}\[1m]) \* 8，表示每秒的出流量，单位为bit/s snmp\_interface\_speed 表示接口的最大传输速率
 
@@ -1087,6 +1087,7 @@ snmp_network_status_admin_status == 1 and snmp_network_status_ostatus offset 4m 
 * \[SNMP 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/SNMP）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/SNMP%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `snmp` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/snmp)：完整配置项和指标列表。
 * [Switch Legacy：交换机零配置采集](https://n9e.io/zh/integrations/switch-legacy.md)
+* 同类集成（网络与探测）：[Ping](https://n9e.io/zh/integrations/ping.md)、[Net Response](https://n9e.io/zh/integrations/net-response.md)、[DNS Query](https://n9e.io/zh/integrations/dns-query.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

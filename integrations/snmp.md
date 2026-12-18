@@ -1,8 +1,8 @@
-# Monitor network devices over SNMP with Nightingale
+# SNMP Network Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Collect any network device by listing OIDs, with OID values usable as labels; the template ships Cisco, Juniper and generic switch dashboards and dozens of rules.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 Categraf has included Telegraf's snmp input since v0.2.13. The idea is simple: list the OIDs for the metrics you want. `[[instances.field]]` reads single values, `[[instances.table]]` walks a table into multiple rows, and selected OIDs in a table (interface names, say) can become labels. Generic OIDs for interface traffic, errors and state work on almost every device; vendor-specific OIDs for CPU and memory are configured per vendor and model.
 
@@ -1089,6 +1089,7 @@ Runbook:
 * [SNMP template source](https://github.com/ccfos/nightingale/tree/main/integrations/SNMP): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `snmp` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/snmp): every config option and the full metric list.
 * [Switch Legacy: zero-config switch collection](https://n9e.io/integrations/switch-legacy.md)
+* More in Network & probes: [Ping](https://n9e.io/integrations/ping.md), [Net Response](https://n9e.io/integrations/net-response.md), [DNS Query](https://n9e.io/integrations/dns-query.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

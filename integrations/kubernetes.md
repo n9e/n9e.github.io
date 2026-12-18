@@ -1,8 +1,8 @@
-# Monitor Kubernetes with Nightingale
+# Kubernetes Monitoring: Built-in Dashboards & Alert Rules
 
 Scrapes the native /metrics of the apiserver, kubelet, controller-manager, scheduler, kube-proxy, CoreDNS, kube-state-metrics and node-exporter; templates cover every layer from control plane to Pod.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 Every Kubernetes component exposes Prometheus-format `/metrics`. The recommended path is to scrape them directly with the Categraf `prometheus` input and deploy kube-state-metrics (workload state) and node-exporter (node resources). The old Categraf kubernetes input is deprecated, but the dashboards and rules in this template keep working.
 
@@ -532,6 +532,7 @@ Control-plane endpoints need a ServiceAccount token or client certificate; when 
 ## Related[​](#related "Direct link to Related")
 
 * [Kubernetes template source](https://github.com/ccfos/nightingale/tree/main/integrations/Kubernetes): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+* More in Containers & cloud native: [Docker](https://n9e.io/integrations/docker.md), [cAdvisor](https://n9e.io/integrations/cadvisor.md), [Ceph](https://n9e.io/integrations/ceph.md), [MinIO](https://n9e.io/integrations/minio.md), [OpenStack](https://n9e.io/integrations/openstack.md), [vSphere](https://n9e.io/integrations/vsphere.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

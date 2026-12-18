@@ -1,14 +1,14 @@
-# 用夜莺监控 Logstash
+# Logstash 监控：Categraf 采集配置、仪表盘与告警规则
 
 通过 Logstash 的节点 API 采集 pipeline 的事件进出与过滤耗时、队列和 JVM 状态，规则盯事件堆积和 JVM 压力。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 Logstash 默认在 9600 端口提供 HTTP API，插件抓 `_node/stats`：每个 pipeline 的输入、过滤、输出事件数与耗时，持久化队列的容量与积压，JVM 堆、GC 与线程，以及进程的 CPU 和文件描述符。
 
 API 开了 Basic Auth 或 TLS 就同步配置用户名、密码和证书。模板里事件吞吐、队列和 pipeline 面板只有在 Logstash 真正处理事件后才有非零数据。规则覆盖事件处理停滞、队列持续增长、JVM 堆逼近上限和 Logstash 不可达。
 
-## 模板里有什么[​](#模板里有什么 "模板里有什么的直接链接")
+## 模板里有什么[​](#模板��里有什么 "模板里有什么的直接链接")
 
 * **1 张仪表盘**，共 11 个面板
 * **6 条告警规则**，每条附处置步骤
@@ -212,6 +212,7 @@ logstash_process_cpu_percent > 90
 
 * \[Logstash 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/Logstash）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/Logstash%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `logstash` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/logstash)：完整配置项和指标列表。
+* 同类集成（Web 与中间件）：[Nginx](https://n9e.io/zh/integrations/nginx.md)、[Apache](https://n9e.io/zh/integrations/apache.md)、[HAProxy](https://n9e.io/zh/integrations/haproxy.md)、[Tomcat](https://n9e.io/zh/integrations/tomcat.md)、[Java](https://n9e.io/zh/integrations/java.md)、[SpringBoot](https://n9e.io/zh/integrations/springboot.md)、[PHP](https://n9e.io/zh/integrations/php.md)、[Consul](https://n9e.io/zh/integrations/consul.md)、[Ldap](https://n9e.io/zh/integrations/ldap.md)、[Bind](https://n9e.io/zh/integrations/bind.md)、[Mtail](https://n9e.io/zh/integrations/mtail.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

@@ -1,8 +1,8 @@
-# Monitor Ceph with Nightingale
+# Ceph Monitoring: Built-in Dashboards & Alert Rules
 
 Enable Ceph's prometheus mgr module and scrape port 9283; templates cover cluster health, OSDs, PGs, pool capacity and IOPS.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 Ceph's mgr ships a prometheus module: after `ceph mgr module enable prometheus`, `/metrics` is served on port 9283 and the Categraf `prometheus` input scrapes it without any dedicated plugin.
 
@@ -298,6 +298,7 @@ Runbook:
 ## Related[​](#related "Direct link to Related")
 
 * [Ceph template source](https://github.com/ccfos/nightingale/tree/main/integrations/Ceph): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+* More in Containers & cloud native: [Kubernetes](https://n9e.io/integrations/kubernetes.md), [Docker](https://n9e.io/integrations/docker.md), [cAdvisor](https://n9e.io/integrations/cadvisor.md), [MinIO](https://n9e.io/integrations/minio.md), [OpenStack](https://n9e.io/integrations/openstack.md), [vSphere](https://n9e.io/integrations/vsphere.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

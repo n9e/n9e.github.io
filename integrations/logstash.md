@@ -1,8 +1,8 @@
-# Monitor Logstash with Nightingale
+# Logstash Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Collects pipeline event in/out and filter time, queue state and JVM health from Logstash's node API; rules watch event backlog and JVM pressure.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 Logstash serves an HTTP API on port 9600 by default. The input reads `_node/stats`: input, filter and output event counts and durations per pipeline, persistent queue capacity and backlog, JVM heap, GC and threads, and process CPU and file descriptors.
 
@@ -212,6 +212,7 @@ Runbook:
 
 * [Logstash template source](https://github.com/ccfos/nightingale/tree/main/integrations/Logstash): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `logstash` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/logstash): every config option and the full metric list.
+* More in Web & middleware: [Nginx](https://n9e.io/integrations/nginx.md), [Apache](https://n9e.io/integrations/apache.md), [HAProxy](https://n9e.io/integrations/haproxy.md), [Tomcat](https://n9e.io/integrations/tomcat.md), [Java](https://n9e.io/integrations/java.md), [SpringBoot](https://n9e.io/integrations/springboot.md), [PHP](https://n9e.io/integrations/php.md), [Consul](https://n9e.io/integrations/consul.md), [Ldap](https://n9e.io/integrations/ldap.md), [Bind](https://n9e.io/integrations/bind.md), [Mtail](https://n9e.io/integrations/mtail.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

@@ -165,7 +165,87 @@ BUILT-IN TEMPLATES
 
 ↓
 
-[在 GitHub 查看全部模板<!-- --> →](https://github.com/ccfos/nightingale/tree/main/integrations)2026-12-12
+[在 GitHub 查看全部模板<!-- --> →](https://github.com/ccfos/nightingale/tree/main/integrations)2026-12-18
+
+### 全部独立接入指南（按分类）
+
+主机与硬件
+
+* [Linux](https://n9e.io/zh/integrations/linux.md)
+* [Windows](https://n9e.io/zh/integrations/windows.md)
+* [Systemd](https://n9e.io/zh/integrations/systemd.md)
+* [SMART](https://n9e.io/zh/integrations/smart.md)
+* [IPMI](https://n9e.io/zh/integrations/ipmi.md)
+* [NVIDIA](https://n9e.io/zh/integrations/nvidia.md)
+* [AMD ROCm SMI](https://n9e.io/zh/integrations/amd-rocm-smi.md)
+* [Exec](https://n9e.io/zh/integrations/exec.md)
+
+数据库与存储
+
+* [MySQL](https://n9e.io/zh/integrations/mysql.md)
+* [PostgreSQL](https://n9e.io/zh/integrations/postgresql.md)
+* [Redis](https://n9e.io/zh/integrations/redis.md)
+* [MongoDB](https://n9e.io/zh/integrations/mongodb.md)
+* [Oracle](https://n9e.io/zh/integrations/oracle.md)
+* [SQLServer](https://n9e.io/zh/integrations/sqlserver.md)
+* [Elasticsearch](https://n9e.io/zh/integrations/elasticsearch.md)
+* [ClickHouse](https://n9e.io/zh/integrations/clickhouse.md)
+* [Doris](https://n9e.io/zh/integrations/doris.md)
+* [TiDB](https://n9e.io/zh/integrations/tidb.md)
+* [VictoriaMetrics](https://n9e.io/zh/integrations/victoriametrics.md)
+
+消息队列
+
+* [Kafka](https://n9e.io/zh/integrations/kafka.md)
+* [RabbitMQ](https://n9e.io/zh/integrations/rabbitmq.md)
+* [NSQ](https://n9e.io/zh/integrations/nsq.md)
+* [EMQX](https://n9e.io/zh/integrations/emqx.md)
+* [AutoMQ](https://n9e.io/zh/integrations/automq.md)
+
+Web 与中间件
+
+* [Nginx](https://n9e.io/zh/integrations/nginx.md)
+* [Apache](https://n9e.io/zh/integrations/apache.md)
+* [HAProxy](https://n9e.io/zh/integrations/haproxy.md)
+* [Tomcat](https://n9e.io/zh/integrations/tomcat.md)
+* [Java](https://n9e.io/zh/integrations/java.md)
+* [SpringBoot](https://n9e.io/zh/integrations/springboot.md)
+* [PHP](https://n9e.io/zh/integrations/php.md)
+* [Consul](https://n9e.io/zh/integrations/consul.md)
+* [Ldap](https://n9e.io/zh/integrations/ldap.md)
+* [Bind](https://n9e.io/zh/integrations/bind.md)
+* [Logstash](https://n9e.io/zh/integrations/logstash.md)
+* [Mtail](https://n9e.io/zh/integrations/mtail.md)
+
+容器与云原生
+
+* [Kubernetes](https://n9e.io/zh/integrations/kubernetes.md)
+* [Docker](https://n9e.io/zh/integrations/docker.md)
+* [cAdvisor](https://n9e.io/zh/integrations/cadvisor.md)
+* [Ceph](https://n9e.io/zh/integrations/ceph.md)
+* [MinIO](https://n9e.io/zh/integrations/minio.md)
+* [OpenStack](https://n9e.io/zh/integrations/openstack.md)
+* [vSphere](https://n9e.io/zh/integrations/vsphere.md)
+
+云厂商与 CDN
+
+* [Alibaba Cloud](https://n9e.io/zh/integrations/aliyun.md)
+* [Huawei Cloud](https://n9e.io/zh/integrations/huawei.md)
+* [Tencent Cloud](https://n9e.io/zh/integrations/tencent.md)
+* [CloudWatch](https://n9e.io/zh/integrations/cloudwatch.md)
+* [Azure](https://n9e.io/zh/integrations/azure.md)
+
+网络与探测
+
+* [SNMP](https://n9e.io/zh/integrations/snmp.md)
+* [Switch (legacy)](https://n9e.io/zh/integrations/switch-legacy.md)
+* [Ping](https://n9e.io/zh/integrations/ping.md)
+* [Net Response](https://n9e.io/zh/integrations/net-response.md)
+* [DNS Query](https://n9e.io/zh/integrations/dns-query.md)
+
+DevOps 与其他
+
+* [Gitlab](https://n9e.io/zh/integrations/gitlab.md)
 
 COLLECTORS
 

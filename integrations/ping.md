@@ -1,8 +1,8 @@
-# Ping probes with Nightingale
+# ICMP Ping Probes: Categraf Config, Dashboards & Alert Rules
 
 Ping a list of targets from wherever Categraf runs and get packet loss, round-trip latency and jitter; the simplest liveness check there is.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The ping input sends ICMP probes to the addresses in `targets` and reports packet loss, minimum, average, maximum and standard deviation RTT, and TTL. As long as the targets do not block ping, it is the cheapest liveness check; running one Categraf per site and pinging across sites also gives a picture of link quality.
 
@@ -155,6 +155,7 @@ Runbook:
 * [Ping template source](https://github.com/ccfos/nightingale/tree/main/integrations/Ping): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `ping` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/ping): every config option and the full metric list.
 * [Walkthrough: port and connectivity probes](https://n9e.io/docs/practice/port.md)
+* More in Network & probes: [SNMP](https://n9e.io/integrations/snmp.md), [Switch (legacy)](https://n9e.io/integrations/switch-legacy.md), [Net Response](https://n9e.io/integrations/net-response.md), [DNS Query](https://n9e.io/integrations/dns-query.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

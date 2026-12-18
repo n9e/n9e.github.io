@@ -1,8 +1,8 @@
-# Monitor Kafka with Nightingale
+# Kafka Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Broker metrics come from JMX, consumer lag from the embedded kafka\_exporter logic; templates come in Categraf and exporter editions, rules watch lag, offline partitions and shrinking ISR.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 Kafka's core broker metrics are exposed over JMX; collect those with jolokia or jmx\_exporter. The Categraf `kafka` input fills the gap JMX cannot: consumer group lag, per-partition offsets and consumption rate. It is forked from the davidmparrott flavour of kafka\_exporter, whose metric names differ slightly from the danielqsj flavour; set `rename_uncommit_offset_to_lag = true` to switch to the more common `kafka_consumergroup_lag` naming.
 
@@ -330,6 +330,7 @@ Runbook:
 
 * [Kafka template source](https://github.com/ccfos/nightingale/tree/main/integrations/Kafka): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `kafka` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/kafka): every config option and the full metric list.
+* More in Message queues: [RabbitMQ](https://n9e.io/integrations/rabbitmq.md), [NSQ](https://n9e.io/integrations/nsq.md), [EMQX](https://n9e.io/integrations/emqx.md), [AutoMQ](https://n9e.io/integrations/automq.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

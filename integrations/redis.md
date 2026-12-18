@@ -1,8 +1,8 @@
-# Monitor Redis with Nightingale
+# Redis Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Runs INFO against Redis to collect memory, hit ratio, connections, slowlog and replication state; includes a Sentinel input and templates for redis\_exporter.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The Redis input connects to the instance, runs `INFO` and parses the result into memory usage and fragmentation, keyspace hit ratio, connected and blocked clients, persistence state and replication status. Add one `[[instances]]` block per instance and give each an `instance` label; the dashboards filter on it.
 
@@ -164,6 +164,7 @@ For Sentinel deployments the `redis_sentinel` input collects the topology from t
 * [Categraf `redis` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/redis): every config option and the full metric list.
 * [Categraf `redis_sentinel` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/redis_sentinel): every config option and the full metric list.
 * [Walkthrough: monitor Redis](https://n9e.io/docs/practice/redis.md)
+* More in Databases & storage: [MySQL](https://n9e.io/integrations/mysql.md), [PostgreSQL](https://n9e.io/integrations/postgresql.md), [MongoDB](https://n9e.io/integrations/mongodb.md), [Oracle](https://n9e.io/integrations/oracle.md), [SQLServer](https://n9e.io/integrations/sqlserver.md), [Elasticsearch](https://n9e.io/integrations/elasticsearch.md), [ClickHouse](https://n9e.io/integrations/clickhouse.md), [Doris](https://n9e.io/integrations/doris.md), [TiDB](https://n9e.io/integrations/tidb.md), [VictoriaMetrics](https://n9e.io/integrations/victoriametrics.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

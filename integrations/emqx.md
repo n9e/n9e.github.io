@@ -1,8 +1,8 @@
-# Monitor EMQX with Nightingale
+# EMQX Monitoring: Categraf Config & Alert Rules
 
 Collects node state, connections, subscriptions, message throughput and drops through the EMQX Dashboard API; supports v3, v4 and v5.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The EMQX input calls the Dashboard API (port 18083 by default). It first reads `/nodes` for each node's version, running state, connection count, processes and memory, then the cluster-level subscription count, routes, message sent, received and dropped counters, sessions and retained messages. Listing several node addresses for one cluster makes it pick a reachable one at random; use separate `[[instances]]` blocks for separate clusters.
 
@@ -183,6 +183,7 @@ Runbook:
 ## Related[​](#related "Direct link to Related")
 
 * [EMQX template source](https://github.com/ccfos/nightingale/tree/main/integrations/EMQX): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+* More in Message queues: [Kafka](https://n9e.io/integrations/kafka.md), [RabbitMQ](https://n9e.io/integrations/rabbitmq.md), [NSQ](https://n9e.io/integrations/nsq.md), [AutoMQ](https://n9e.io/integrations/automq.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

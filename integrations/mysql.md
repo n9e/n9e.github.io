@@ -1,8 +1,8 @@
-# Monitor MySQL with Nightingale
+# MySQL Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Connects to the instance and runs SHOW STATUS, SHOW VARIABLES and replica status; slow-query pileups, connection exhaustion and broken or lagging replication come with rules and runbooks.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The MySQL input is straightforward: it connects to the instance, runs `SHOW GLOBAL STATUS`, `SHOW GLOBAL VARIABLES`, `SHOW SLAVE STATUS` and friends, and turns the results into metrics. Basic status and replication are collected by default; extended InnoDB metrics, the processlist and schema and table sizes are opt-in. Custom SQL can also be turned into metrics.
 
@@ -237,6 +237,7 @@ Grant the monitoring account `PROCESS`, `REPLICATION CLIENT` and `SELECT`; do no
 * [MySQL template source](https://github.com/ccfos/nightingale/tree/main/integrations/MySQL): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `mysql` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/mysql): every config option and the full metric list.
 * [Walkthrough: monitor MySQL](https://n9e.io/docs/practice/mysql.md)
+* More in Databases & storage: [PostgreSQL](https://n9e.io/integrations/postgresql.md), [Redis](https://n9e.io/integrations/redis.md), [MongoDB](https://n9e.io/integrations/mongodb.md), [Oracle](https://n9e.io/integrations/oracle.md), [SQLServer](https://n9e.io/integrations/sqlserver.md), [Elasticsearch](https://n9e.io/integrations/elasticsearch.md), [ClickHouse](https://n9e.io/integrations/clickhouse.md), [Doris](https://n9e.io/integrations/doris.md), [TiDB](https://n9e.io/integrations/tidb.md), [VictoriaMetrics](https://n9e.io/integrations/victoriametrics.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

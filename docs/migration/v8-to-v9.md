@@ -1,4 +1,4 @@
-# v8 to v9
+# Upgrade Nightingale from v8 to v9: Migration Guide
 
 v8 to v9 is a binary swap with the schema migrated on startup, but several new config sections must be added by hand or the new features stay silently off.
 

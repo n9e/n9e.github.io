@@ -1,8 +1,8 @@
-# Monitor AWS CloudWatch with Nightingale
+# AWS CloudWatch Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Pulls metric statistics from any CloudWatch namespace through the API, so EC2, RDS, ELB and Lambda all fit; the template ships an RDS dashboard and common rules.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The CloudWatch input is ported from Telegraf. It calls the GetMetricData API to pull statistics per namespace (`AWS/EC2`, `AWS/RDS`, `AWS/ELB` and so on), with dimension filters to limit collection to the resources you care about. Authentication follows the standard credential chain: `role_arn`, explicit access keys, a named profile, environment variables, the shared credentials file and the EC2 instance profile, tried in that order.
 
@@ -368,6 +368,7 @@ Runbook:
 
 * [CloudWatch template source](https://github.com/ccfos/nightingale/tree/main/integrations/CloudWatch): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `cloudwatch` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/cloudwatch): every config option and the full metric list.
+* More in Cloud providers & CDN: [Alibaba Cloud](https://n9e.io/integrations/aliyun.md), [Huawei Cloud](https://n9e.io/integrations/huawei.md), [Tencent Cloud](https://n9e.io/integrations/tencent.md), [Azure](https://n9e.io/integrations/azure.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

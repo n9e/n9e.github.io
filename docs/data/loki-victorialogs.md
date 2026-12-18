@@ -1,4 +1,4 @@
-# Loki / VictoriaLogs
+# Connect Loki & VictoriaLogs for Log Alerting
 
 Register a log store, write a LogQL or LogsQL query, and alert on counts or matches.
 

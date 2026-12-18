@@ -1,8 +1,8 @@
-# Monitor Apache with Nightingale
+# Apache Monitoring: Categraf Config & Alert Rules
 
 Reads the server-status?auto output of mod\_status for request rate, busy and idle workers, CPU and traffic; rules watch worker exhaustion and unreachable servers.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 With `mod_status` enabled, Apache httpd serves a machine-readable status page at `/server-status?auto`. The input scrapes it for total accesses and traffic, requests per second, busy and idle workers, CPU load, uptime and the distribution of worker states.
 
@@ -122,6 +122,7 @@ Runbook:
 
 * [Apache template source](https://github.com/ccfos/nightingale/tree/main/integrations/Apache): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `apache` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/apache): every config option and the full metric list.
+* More in Web & middleware: [Nginx](https://n9e.io/integrations/nginx.md), [HAProxy](https://n9e.io/integrations/haproxy.md), [Tomcat](https://n9e.io/integrations/tomcat.md), [Java](https://n9e.io/integrations/java.md), [SpringBoot](https://n9e.io/integrations/springboot.md), [PHP](https://n9e.io/integrations/php.md), [Consul](https://n9e.io/integrations/consul.md), [Ldap](https://n9e.io/integrations/ldap.md), [Bind](https://n9e.io/integrations/bind.md), [Logstash](https://n9e.io/integrations/logstash.md), [Mtail](https://n9e.io/integrations/mtail.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

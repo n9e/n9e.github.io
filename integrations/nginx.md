@@ -1,8 +1,8 @@
-# Monitor Nginx with Nightingale
+# Nginx Monitoring: Categraf Config, Dashboards & Alert Rules
 
 stub\_status covers connections and request totals, the VTS module adds per-server and per-upstream status codes and latency; an upstream\_check input reads health-check results.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 Nginx can be monitored at three levels. The built-in `stub_status` module reports active connections, accepts, handled, requests and reading/writing/waiting counts, enough for liveness and traffic trends. The VTS module (`nginx-module-vts`) breaks requests, status codes, response time and traffic down by server zone and upstream, which is the recommended path; scrape its `/status/format/prometheus` with the Categraf `prometheus` input. The third is the `nginx_upstream_check` input, which reads the results of the upstream\_check module.
 
@@ -267,6 +267,7 @@ Runbook:
 * [Nginx template source](https://github.com/ccfos/nightingale/tree/main/integrations/Nginx): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `nginx` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/nginx): every config option and the full metric list.
 * [Categraf `nginx_upstream_check` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/nginx_upstream_check): every config option and the full metric list.
+* More in Web & middleware: [Apache](https://n9e.io/integrations/apache.md), [HAProxy](https://n9e.io/integrations/haproxy.md), [Tomcat](https://n9e.io/integrations/tomcat.md), [Java](https://n9e.io/integrations/java.md), [SpringBoot](https://n9e.io/integrations/springboot.md), [PHP](https://n9e.io/integrations/php.md), [Consul](https://n9e.io/integrations/consul.md), [Ldap](https://n9e.io/integrations/ldap.md), [Bind](https://n9e.io/integrations/bind.md), [Logstash](https://n9e.io/integrations/logstash.md), [Mtail](https://n9e.io/integrations/mtail.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

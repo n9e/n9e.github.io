@@ -1,8 +1,8 @@
-# Monitor VictoriaMetrics with Nightingale
+# VictoriaMetrics Monitoring: Built-in Dashboards & Alert Rules
 
 Both the single-node and cluster editions expose /metrics; templates cover vmsingle as well as the vmstorage, vmselect and vminsert cluster components.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 VictoriaMetrics is often both Nightingale's time-series store and something that needs monitoring itself. The single-node edition exposes `/metrics` on port 8428; the cluster edition must be scraped per component, vmstorage (8482), vmselect (8481) and vminsert (8480), or you only see part of the picture.
 
@@ -186,6 +186,7 @@ Runbook:
 
 * [VictoriaMetrics template source](https://github.com/ccfos/nightingale/tree/main/integrations/VictoriaMetrics): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Use VictoriaMetrics as a data source](https://n9e.io/docs/data/victoriametrics.md)
+* More in Databases & storage: [MySQL](https://n9e.io/integrations/mysql.md), [PostgreSQL](https://n9e.io/integrations/postgresql.md), [Redis](https://n9e.io/integrations/redis.md), [MongoDB](https://n9e.io/integrations/mongodb.md), [Oracle](https://n9e.io/integrations/oracle.md), [SQLServer](https://n9e.io/integrations/sqlserver.md), [Elasticsearch](https://n9e.io/integrations/elasticsearch.md), [ClickHouse](https://n9e.io/integrations/clickhouse.md), [Doris](https://n9e.io/integrations/doris.md), [TiDB](https://n9e.io/integrations/tidb.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

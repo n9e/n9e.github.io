@@ -1,4 +1,4 @@
-# From Zabbix
+# Migrate from Zabbix to Nightingale (Coexistence Guide)
 
 Moving from Zabbix is a rebuild: hosts map to targets, templates to integrations, triggers to rules; some concepts have no equivalent, and Zabbix never has to stop.
 

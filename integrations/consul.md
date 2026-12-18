@@ -1,8 +1,8 @@
-# Monitor Consul with Nightingale
+# Consul Monitoring: Categraf Config & Alert Rules
 
 Collects the health-check state of every registered service through the Consul API, so you see at once which service is critical or warning on which node.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The Consul input calls the Consul health API and turns every registered health check into a metric with service name, node, check name and current state (passing, warning, critical). It does not collect Consul's own telemetry, which Consul can emit over StatsD or its built-in Prometheus endpoint; its single job is answering "is anything registered in Consul unhealthy".
 
@@ -220,6 +220,7 @@ Runbook:
 
 * [Consul template source](https://github.com/ccfos/nightingale/tree/main/integrations/Consul): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `consul` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/consul): every config option and the full metric list.
+* More in Web & middleware: [Nginx](https://n9e.io/integrations/nginx.md), [Apache](https://n9e.io/integrations/apache.md), [HAProxy](https://n9e.io/integrations/haproxy.md), [Tomcat](https://n9e.io/integrations/tomcat.md), [Java](https://n9e.io/integrations/java.md), [SpringBoot](https://n9e.io/integrations/springboot.md), [PHP](https://n9e.io/integrations/php.md), [Ldap](https://n9e.io/integrations/ldap.md), [Bind](https://n9e.io/integrations/bind.md), [Logstash](https://n9e.io/integrations/logstash.md), [Mtail](https://n9e.io/integrations/mtail.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

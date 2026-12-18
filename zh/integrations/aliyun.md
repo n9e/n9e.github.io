@@ -1,8 +1,8 @@
-# 用夜莺监控阿里云
+# 阿里云监控：Categraf 采集配置、仪表盘与告警规则
 
 通过云监控 OpenAPI 拉取 ECS、RDS、Redis、SLB、CDN、ARMS 等产品的指标，模板里有几十张按产品划分的仪表盘和告警规则。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 阿里云插件用 `aliyun` 插件调用云监控（CloudMonitor）的 OpenAPI，按 namespace 拉取各产品的指标：ECS、RDS、Redis、MongoDB、SLB/ALB、OSS、CDN、消息队列、ARMS 应用监控等。拉下来的指标以 `aliyun_<namespace>_<metric>` 命名，带实例 ID 和地域标签。
 
@@ -449,7 +449,7 @@ aliyun_acs_oss_dashboard_availability_value < 100
 3. 5xx 为主则是服务端问题，立即提工单给阿里云；
 4. 确认业务侧是否有重试与降级，没有的要补上。
 
-### 阿里云-OSS-有效请求率低于100%[​](#阿里云-oss-有效请求率低于100 "阿里云-OSS-有效�请求率低于100%的直接链接")
+### 阿里云-OSS-有效请求率低于100%[​](#阿里云-oss-有效请求率低于100 "阿里云-OSS-有效请求率低于100%的直接链接")
 
 S2 警告 · 持续 1 分钟 · 触发条件:
 
@@ -569,7 +569,7 @@ aliyun_acs_polardb_cluster_replica_lag_average > 1
 3. 只读节点自身负载高的，减少打到它的查询或升配；
 4. 延迟持续扩大时先把读流量切回主节点。
 
-### PolarDB内存使用率大于80%[​](#polardb内存使用率大于80 "PolarDB内存使用率大于80%的直接链接")
+### PolarDB内存使用率大于80%[​](#polardb内存使用�率大于80 "PolarDB内存使用率大于80%的直接链接")
 
 S2 警告 · 持续 1 分钟 · 触发条件:
 
@@ -1224,6 +1224,7 @@ AliyunSlb_DropConnection{} > 10
 
 * \[Alibaba Cloud 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/AliYun）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/AliYun%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `aliyun` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/aliyun)：完整配置项和指标列表。
+* 同类集成（云厂商与 CDN）：[华为云](https://n9e.io/zh/integrations/huawei.md)、[腾讯云](https://n9e.io/zh/integrations/tencent.md)、[CloudWatch](https://n9e.io/zh/integrations/cloudwatch.md)、[Azure](https://n9e.io/zh/integrations/azure.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

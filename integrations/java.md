@@ -1,8 +1,8 @@
-# Monitor Java applications (JVM) with Nightingale
+# Java (JVM) Monitoring: Built-in Dashboards & Setup
 
 JVM memory, GC, threads and class loading exposed via the JMX Exporter or the OpenTelemetry Java Agent; one dashboard set for each metric naming.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 Monitoring a Java application mostly means monitoring the JVM: heap and non-heap memory, GC count and pause time per generation, thread count and deadlocks, class loading, file descriptors. The two common ways of exposing these produce different metric names, so the templates are split:
 
@@ -50,6 +50,7 @@ Put the application name in the `job` label; the dashboards filter on it. If a P
 
 * [Java template source](https://github.com/ccfos/nightingale/tree/main/integrations/Java): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Walkthrough: monitor Java applications](https://n9e.io/docs/practice/java.md)
+* More in Web & middleware: [Nginx](https://n9e.io/integrations/nginx.md), [Apache](https://n9e.io/integrations/apache.md), [HAProxy](https://n9e.io/integrations/haproxy.md), [Tomcat](https://n9e.io/integrations/tomcat.md), [SpringBoot](https://n9e.io/integrations/springboot.md), [PHP](https://n9e.io/integrations/php.md), [Consul](https://n9e.io/integrations/consul.md), [Ldap](https://n9e.io/integrations/ldap.md), [Bind](https://n9e.io/integrations/bind.md), [Logstash](https://n9e.io/integrations/logstash.md), [Mtail](https://n9e.io/integrations/mtail.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

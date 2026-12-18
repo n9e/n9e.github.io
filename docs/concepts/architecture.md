@@ -1,4 +1,4 @@
-# System architecture
+# Nightingale System Architecture & Edge Deployment Model
 
 The core is one n9e process: no dependencies for testing, MySQL and Redis for production, several instances sharing them for a cluster, and n9e-edge for multi-site.
 

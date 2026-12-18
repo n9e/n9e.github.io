@@ -1,14 +1,14 @@
-# 用夜莺监控腾讯云
+# 腾讯云监控：内置仪表盘与接入配置
 
 用 tencentcloud-exporter 把云监控指标转成 Prometheus 格式后抓取，模板覆盖 CVM、CKafka、PostgreSQL、Redis、TDSQL-C 和负载均衡。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 腾讯云的指标来自云监控（Cloud Monitor）。腾讯云官方维护的 `tencentcloud-exporter` 按产品把这些指标转成 `qce_<product>_<metric>` 形式的 Prometheus 指标，用 Categraf 的 `prometheus` 插件抓取即可。
 
 模板按产品各一张仪表盘：CVM 云服务器、CKafka、云数据库 PostgreSQL、Redis 内存版、TDSQL-C（MySQL）以及公网和内网负载均衡。页面下方的指标说明是腾讯云各产品的监控指标清单，含义、单位和统计维度都在。
 
-## 模板里有什么[​](#模��板里有什么 "模板里有什么的直接链接")
+## 模板里有什么[​](#模板里有什么 "模板里有什么的直接链接")
 
 * **7 张仪表盘**，共 137 个面板
 
@@ -48,6 +48,7 @@ labels = { job = "tencentcloud" }
 ## 相关链接[​](#相关链接 "相关链接的直接链接")
 
 * \[Tencent Cloud 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/Tencent）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/Tencent%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
+* 同类集成（云厂商与 CDN）：[阿里云](https://n9e.io/zh/integrations/aliyun.md)、[华为云](https://n9e.io/zh/integrations/huawei.md)、[CloudWatch](https://n9e.io/zh/integrations/cloudwatch.md)、[Azure](https://n9e.io/zh/integrations/azure.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

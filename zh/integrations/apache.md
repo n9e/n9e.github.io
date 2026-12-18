@@ -1,8 +1,8 @@
-# 用夜莺监控 Apache
+# Apache 监控：Categraf 采集配置与告警规则
 
 读取 mod\_status 的 server-status?auto 输出，采集请求速率、busy/idle worker、CPU 和流量，规则盯 worker 耗尽和服务不可达。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 Apache httpd 开启 `mod_status` 后，`/server-status?auto` 以机器可读格式输出运行状态。插件抓这个页面，得到总访问量与流量、每秒请求数、busy 与 idle worker、CPU 负载、运行时长，以及各个 worker 的状态分布。
 
@@ -103,7 +103,7 @@ rate(apache_duration_ms_total[5m]) / (rate(apache_accesses_total[5m]) > 0) > 100
 3. 若慢在静态资源，检查磁盘 IO 与是否误关了 sendfile/缓存；
 4. 排查期间可对该 URL 临时加 mod\_ratelimit 或降级，避免 worker 被持续占满。
 
-### Apache 近期发生过重启[​](#apache-近期发生过重启 "Apache 近期发生过重启的直接链接")
+### Apache 近期发生过重启[​](#apache-近期发生过重启 "Apache 近期发生过�重启的直接链接")
 
 S3 提醒 · 持续 1 分钟 · 触发条件:
 
@@ -122,6 +122,7 @@ apache_uptime_seconds_total < 300
 
 * \[Apache 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/Apache）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/Apache%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `apache` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/apache)：完整配置项和指标列表。
+* 同类集成（Web 与中间件）：[Nginx](https://n9e.io/zh/integrations/nginx.md)、[HAProxy](https://n9e.io/zh/integrations/haproxy.md)、[Tomcat](https://n9e.io/zh/integrations/tomcat.md)、[Java](https://n9e.io/zh/integrations/java.md)、[SpringBoot](https://n9e.io/zh/integrations/springboot.md)、[PHP](https://n9e.io/zh/integrations/php.md)、[Consul](https://n9e.io/zh/integrations/consul.md)、[Ldap](https://n9e.io/zh/integrations/ldap.md)、[Bind](https://n9e.io/zh/integrations/bind.md)、[Logstash](https://n9e.io/zh/integrations/logstash.md)、[Mtail](https://n9e.io/zh/integrations/mtail.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

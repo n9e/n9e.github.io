@@ -1,8 +1,8 @@
-# 用夜莺监控 AWS CloudWatch
+# AWS CloudWatch 监控：Categraf 采集配置、仪表盘与告警规则
 
 通过 CloudWatch API 拉取任意 namespace 的指标统计值，EC2、RDS、ELB、Lambda 都能接；模板带 RDS 仪表盘和常用规则。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 CloudWatch 插件从 Telegraf 移植，调用 CloudWatch 的 GetMetricData API 按 namespace（`AWS/EC2`、`AWS/RDS`、`AWS/ELB` 等）拉取指标的统计值，可以按维度过滤只采自己关心的资源。认证走标准的凭证链：`role_arn`、显式 AK/SK、profile、环境变量、共享凭证文件、EC2 实例角色，按这个顺序尝试。
 
@@ -259,7 +259,7 @@ cloudwatch_aws_rds_cpu_utilization_average > 85
 3. 确认没有异常的批量任务或统计查询打在主库上，有则迁到只读副本；
 4. 优化后仍不足的再考虑升级实例规格，注意变更需要在维护窗口内进行。
 
-### RDS 实例可用存储空间不足[​](#rds-实��例可用存储空间不足 "RDS 实例可用存储空间不足的直接链接")
+### RDS 实例可用存储空间不足[​](#rds-实例可用存储空间不足 "RDS 实例可用存储空间不足的直接链接")
 
 S1 紧急 · 持续 5 分钟 · 触发条件:
 
@@ -368,6 +368,7 @@ cloudwatch_aws_rds_swap_usage_average > 268435456
 
 * \[CloudWatch 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/CloudWatch）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/CloudWatch%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `cloudwatch` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/cloudwatch)：完整配置项和指标列表。
+* 同类集成（云厂商与 CDN）：[阿里云](https://n9e.io/zh/integrations/aliyun.md)、[华为云](https://n9e.io/zh/integrations/huawei.md)、[腾讯云](https://n9e.io/zh/integrations/tencent.md)、[Azure](https://n9e.io/zh/integrations/azure.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

@@ -1,4 +1,4 @@
-# High availability
+# Nightingale High-Availability Cluster Deployment
 
 Run multiple Center and Alert instances behind a load balancer, and what still needs to be a singleton.
 

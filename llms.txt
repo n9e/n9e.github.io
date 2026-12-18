@@ -107,9 +107,9 @@ Nightingale (n9e, 夜莺) versus Grafana Alerting: rule model, expression chains
 
 ### open-source-alerting-platforms
 
-How to choose an open-source alerting platform. Separate alerting engines, aggregation layers and on-call tools first, then compare Alertmanager, Grafana Alerting, Nightingale (n9e), Keep and Alerta on data sources, rule configuration, noise reduction, delivery and on-call, permissions and AI, with recommendations by team profile.
+Compare open-source alerting platforms, alert management systems and Alertmanager alternatives: Prometheus + Alertmanager, Grafana Alerting, Nightingale (n9e), Keep and Alerta across data sources, UI rule editing, noise reduction, RBAC, on-call delivery and AI.
 
-- [How to choose an open-source alerting platform](https://n9e.io/comparisons/open-source-alerting-platforms.md): How to choose an open-source alerting platform. Separate alerting engines, aggregation layers and on-call tools first, then compare Alertmanager, Grafana Alerting, Nightingale (n9e), Keep and Alerta on data sources, rule configuration, noise reduction, delivery and on-call, permissions and AI, with recommendations by team profile.
+- [How to choose an open-source alerting platform](https://n9e.io/comparisons/open-source-alerting-platforms.md): Compare open-source alerting platforms, alert management systems and Alertmanager alternatives: Prometheus + Alertmanager, Grafana Alerting, Nightingale (n9e), Keep and Alerta across data sources, UI rule editing, noise reduction, RBAC, on-call delivery and AI.
 
 ### prometheus-alertmanager
 
@@ -145,343 +145,343 @@ Every Nightingale integration in one list: data sources such as Prometheus, Vict
 
 Pulls ECS, RDS, Redis, SLB, CDN, ARMS and other product metrics through the CloudMonitor OpenAPI; the template ships dozens of per-product dashboards and rules.
 
-- [Monitor Alibaba Cloud with Nightingale](https://n9e.io/integrations/aliyun.md): Pulls ECS, RDS, Redis, SLB, CDN, ARMS and other product metrics through the CloudMonitor OpenAPI; the template ships dozens of per-product dashboards and rules.
+- [Alibaba Cloud Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/aliyun.md): Pulls ECS, RDS, Redis, SLB, CDN, ARMS and other product metrics through the CloudMonitor OpenAPI; the template ships dozens of per-product dashboards and rules.
 
 ### amd-rocm-smi
 
 Runs rocm-smi to collect AMD GPU utilization, memory, temperature, power and clocks; rules cover overheating and full memory.
 
-- [Monitor AMD ROCm SMI with Nightingale](https://n9e.io/integrations/amd-rocm-smi.md): Runs rocm-smi to collect AMD GPU utilization, memory, temperature, power and clocks; rules cover overheating and full memory.
+- [AMD ROCm SMI Monitoring: Categraf Config & Alert Rules](https://n9e.io/integrations/amd-rocm-smi.md): Runs rocm-smi to collect AMD GPU utilization, memory, temperature, power and clocks; rules cover overheating and full memory.
 
 ### apache
 
 Reads the server-status?auto output of mod_status for request rate, busy and idle workers, CPU and traffic; rules watch worker exhaustion and unreachable servers.
 
-- [Monitor Apache with Nightingale](https://n9e.io/integrations/apache.md): Reads the server-status?auto output of mod_status for request rate, busy and idle workers, CPU and traffic; rules watch worker exhaustion and unreachable servers.
+- [Apache Monitoring: Categraf Config & Alert Rules](https://n9e.io/integrations/apache.md): Reads the server-status?auto output of mod_status for request rate, busy and idle workers, CPU and traffic; rules watch worker exhaustion and unreachable servers.
 
 ### automq
 
 AutoMQ exposes metrics through an OTel Collector or its own Prometheus endpoint; templates cover cluster overview, brokers, topics, consumer groups and detail.
 
-- [Monitor AutoMQ with Nightingale](https://n9e.io/integrations/automq.md): AutoMQ exposes metrics through an OTel Collector or its own Prometheus endpoint; templates cover cluster overview, brokers, topics, consumer groups and detail.
+- [AutoMQ Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/automq.md): AutoMQ exposes metrics through an OTel Collector or its own Prometheus endpoint; templates cover cluster overview, brokers, topics, consumer groups and detail.
 
 ### azure
 
 Pulls metrics per resource type through the Azure Monitor API, authenticating with a service principal that only needs the Monitoring Reader role.
 
-- [Monitor Azure Monitor with Nightingale](https://n9e.io/integrations/azure.md): Pulls metrics per resource type through the Azure Monitor API, authenticating with a service principal that only needs the Monitoring Reader role.
+- [Azure Monitor Integration: Categraf Collector Config](https://n9e.io/integrations/azure.md): Pulls metrics per resource type through the Azure Monitor API, authenticating with a service principal that only needs the Monitoring Reader role.
 
 ### bind
 
 Collects query counts, response codes, cache and memory contexts from BIND's statistics channel (XML v3); rules watch rising SERVFAIL and unreachable servers.
 
-- [Monitor BIND DNS with Nightingale](https://n9e.io/integrations/bind.md): Collects query counts, response codes, cache and memory contexts from BIND's statistics channel (XML v3); rules watch rising SERVFAIL and unreachable servers.
+- [BIND DNS Monitoring: Categraf Config & Alert Rules](https://n9e.io/integrations/bind.md): Collects query counts, response codes, cache and memory contexts from BIND's statistics channel (XML v3); rules watch rising SERVFAIL and unreachable servers.
 
 ### cadvisor
 
 Scrapes the cAdvisor built into kubelet or a standalone one for per-container CPU, memory, filesystem and network metrics; in kubelet mode it can attach Pod labels and annotations.
 
-- [Monitor cAdvisor with Nightingale](https://n9e.io/integrations/cadvisor.md): Scrapes the cAdvisor built into kubelet or a standalone one for per-container CPU, memory, filesystem and network metrics; in kubelet mode it can attach Pod labels and annotations.
+- [cAdvisor Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/cadvisor.md): Scrapes the cAdvisor built into kubelet or a standalone one for per-container CPU, memory, filesystem and network metrics; in kubelet mode it can attach Pod labels and annotations.
 
 ### ceph
 
 Enable Ceph's prometheus mgr module and scrape port 9283; templates cover cluster health, OSDs, PGs, pool capacity and IOPS.
 
-- [Monitor Ceph with Nightingale](https://n9e.io/integrations/ceph.md): Enable Ceph's prometheus mgr module and scrape port 9283; templates cover cluster health, OSDs, PGs, pool capacity and IOPS.
+- [Ceph Monitoring: Built-in Dashboards & Alert Rules](https://n9e.io/integrations/ceph.md): Enable Ceph's prometheus mgr module and scrape port 9283; templates cover cluster health, OSDs, PGs, pool capacity and IOPS.
 
 ### clickhouse
 
 Reads system.metrics, system.events and system.asynchronous_metrics over HTTP; queries, merges, replication queues and memory all come with metric descriptions.
 
-- [Monitor ClickHouse with Nightingale](https://n9e.io/integrations/clickhouse.md): Reads system.metrics, system.events and system.asynchronous_metrics over HTTP; queries, merges, replication queues and memory all come with metric descriptions.
+- [ClickHouse Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/clickhouse.md): Reads system.metrics, system.events and system.asynchronous_metrics over HTTP; queries, merges, replication queues and memory all come with metric descriptions.
 
 ### cloudwatch
 
 Pulls metric statistics from any CloudWatch namespace through the API, so EC2, RDS, ELB and Lambda all fit; the template ships an RDS dashboard and common rules.
 
-- [Monitor AWS CloudWatch with Nightingale](https://n9e.io/integrations/cloudwatch.md): Pulls metric statistics from any CloudWatch namespace through the API, so EC2, RDS, ELB and Lambda all fit; the template ships an RDS dashboard and common rules.
+- [AWS CloudWatch Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/cloudwatch.md): Pulls metric statistics from any CloudWatch namespace through the API, so EC2, RDS, ELB and Lambda all fit; the template ships an RDS dashboard and common rules.
 
 ### consul
 
 Collects the health-check state of every registered service through the Consul API, so you see at once which service is critical or warning on which node.
 
-- [Monitor Consul with Nightingale](https://n9e.io/integrations/consul.md): Collects the health-check state of every registered service through the Consul API, so you see at once which service is critical or warning on which node.
+- [Consul Monitoring: Categraf Config & Alert Rules](https://n9e.io/integrations/consul.md): Collects the health-check state of every registered service through the Consul API, so you see at once which service is critical or warning on which node.
 
 ### dns-query
 
 Resolves a list of domains against the local or a named DNS server and reports query time, return code and record count, so slow or failing resolution shows up immediately.
 
-- [Monitor DNS resolution quality with Nightingale](https://n9e.io/integrations/dns-query.md): Resolves a list of domains against the local or a named DNS server and reports query time, return code and record count, so slow or failing resolution shows up immediately.
+- [DNS Query Monitoring: Categraf Config & Alert Rules](https://n9e.io/integrations/dns-query.md): Resolves a list of domains against the local or a named DNS server and reports query time, return code and record count, so slow or failing resolution shows up immediately.
 
 ### docker
 
 Collects per-container CPU, memory, block and network IO plus daemon state through the Docker API; the dashboard is written against docker_* metrics and verified on real hosts.
 
-- [Monitor Docker with Nightingale](https://n9e.io/integrations/docker.md): Collects per-container CPU, memory, block and network IO plus daemon state through the Docker API; the dashboard is written against docker_* metrics and verified on real hosts.
+- [Docker Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/docker.md): Collects per-container CPU, memory, block and network IO plus daemon state through the Docker API; the dashboard is written against docker_* metrics and verified on real hosts.
 
 ### doris
 
 FE and BE both expose Prometheus-format /metrics; scrape them with the Categraf prometheus input. Templates cover queries, loads, compaction and node state.
 
-- [Monitor Doris with Nightingale](https://n9e.io/integrations/doris.md): FE and BE both expose Prometheus-format /metrics; scrape them with the Categraf prometheus input. Templates cover queries, loads, compaction and node state.
+- [Doris Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/doris.md): FE and BE both expose Prometheus-format /metrics; scrape them with the Categraf prometheus input. Templates cover queries, loads, compaction and node state.
 
 ### elasticsearch
 
 Collects cluster health, node JVM, thread pools, index and shard state through Elasticsearch's own HTTP API; one node is enough to see the whole cluster on small deployments.
 
-- [Monitor Elasticsearch with Nightingale](https://n9e.io/integrations/elasticsearch.md): Collects cluster health, node JVM, thread pools, index and shard state through Elasticsearch's own HTTP API; one node is enough to see the whole cluster on small deployments.
+- [Elasticsearch Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/elasticsearch.md): Collects cluster health, node JVM, thread pools, index and shard state through Elasticsearch's own HTTP API; one node is enough to see the whole cluster on small deployments.
 
 ### emqx
 
 Collects node state, connections, subscriptions, message throughput and drops through the EMQX Dashboard API; supports v3, v4 and v5.
 
-- [Monitor EMQX with Nightingale](https://n9e.io/integrations/emqx.md): Collects node state, connections, subscriptions, message throughput and drops through the EMQX Dashboard API; supports v3, v4 and v5.
+- [EMQX Monitoring: Categraf Config & Alert Rules](https://n9e.io/integrations/emqx.md): Collects node state, connections, subscriptions, message throughput and drops through the EMQX Dashboard API; supports v3, v4 and v5.
 
 ### exec
 
 For anything no plugin covers: write a script that prints Prometheus, InfluxDB line protocol or Open-Falcon format to stdout, and Categraf collects and ships it.
 
-- [Report custom metrics to Nightingale from scripts (Exec)](https://n9e.io/integrations/exec.md): For anything no plugin covers: write a script that prints Prometheus, InfluxDB line protocol or Open-Falcon format to stdout, and Categraf collects and ships it.
+- [Custom Script Metrics (Exec): Categraf Collector Config](https://n9e.io/integrations/exec.md): For anything no plugin covers: write a script that prints Prometheus, InfluxDB line protocol or Open-Falcon format to stdout, and Categraf collects and ships it.
 
 ### gitlab
 
 The GitLab package bundles several exporters for the host, Rails/Sidekiq, Gitaly, Workhorse, PostgreSQL, Redis and NGINX; the template ships five dashboards.
 
-- [Monitor GitLab with Nightingale](https://n9e.io/integrations/gitlab.md): The GitLab package bundles several exporters for the host, Rails/Sidekiq, Gitaly, Workhorse, PostgreSQL, Redis and NGINX; the template ships five dashboards.
+- [GitLab Monitoring: Built-in Dashboards & Alert Rules](https://n9e.io/integrations/gitlab.md): The GitLab package bundles several exporters for the host, Rails/Sidekiq, Gitaly, Workhorse, PostgreSQL, Redis and NGINX; the template ships five dashboards.
 
 ### haproxy
 
 Reads HAProxy's CSV stats page or Runtime API for sessions, queues, errors and health state per frontend, backend and server.
 
-- [Monitor HAProxy with Nightingale](https://n9e.io/integrations/haproxy.md): Reads HAProxy's CSV stats page or Runtime API for sessions, queues, errors and health state per frontend, backend and server.
+- [HAProxy Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/haproxy.md): Reads HAProxy's CSV stats page or Runtime API for sessions, queues, errors and health state per frontend, backend and server.
 
 ### huawei
 
 Scrape Cloud Eye (CES) metrics converted to Prometheus format by the cloudeye-exporter; templates cover ECS, RDS, DCS, ELB, Kafka, RocketMQ, CSS and WAF.
 
-- [Monitor Huawei Cloud with Nightingale](https://n9e.io/integrations/huawei.md): Scrape Cloud Eye (CES) metrics converted to Prometheus format by the cloudeye-exporter; templates cover ECS, RDS, DCS, ELB, Kafka, RocketMQ, CSS and WAF.
+- [Huawei Cloud Monitoring: Built-in Dashboards & Alert Rules](https://n9e.io/integrations/huawei.md): Scrape Cloud Eye (CES) metrics converted to Prometheus format by the cloudeye-exporter; templates cover ECS, RDS, DCS, ELB, Kafka, RocketMQ, CSS and WAF.
 
 ### ipmi
 
 Reads out-of-band temperature, fan, voltage, power and sensor state over IPMI, from the local BMC or remote ones.
 
-- [Monitor IPMI with Nightingale](https://n9e.io/integrations/ipmi.md): Reads out-of-band temperature, fan, voltage, power and sensor state over IPMI, from the local BMC or remote ones.
+- [IPMI Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/ipmi.md): Reads out-of-band temperature, fan, voltage, power and sensor state over IPMI, from the local BMC or remote ones.
 
 ### java
 
 JVM memory, GC, threads and class loading exposed via the JMX Exporter or the OpenTelemetry Java Agent; one dashboard set for each metric naming.
 
-- [Monitor Java applications (JVM) with Nightingale](https://n9e.io/integrations/java.md): JVM memory, GC, threads and class loading exposed via the JMX Exporter or the OpenTelemetry Java Agent; one dashboard set for each metric naming.
+- [Java (JVM) Monitoring: Built-in Dashboards & Setup](https://n9e.io/integrations/java.md): JVM memory, GC, threads and class loading exposed via the JMX Exporter or the OpenTelemetry Java Agent; one dashboard set for each metric naming.
 
 ### kafka
 
 Broker metrics come from JMX, consumer lag from the embedded kafka_exporter logic; templates come in Categraf and exporter editions, rules watch lag, offline partitions and shrinking ISR.
 
-- [Monitor Kafka with Nightingale](https://n9e.io/integrations/kafka.md): Broker metrics come from JMX, consumer lag from the embedded kafka_exporter logic; templates come in Categraf and exporter editions, rules watch lag, offline partitions and shrinking ISR.
+- [Kafka Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/kafka.md): Broker metrics come from JMX, consumer lag from the embedded kafka_exporter logic; templates come in Categraf and exporter editions, rules watch lag, offline partitions and shrinking ISR.
 
 ### kubernetes
 
 Scrapes the native /metrics of the apiserver, kubelet, controller-manager, scheduler, kube-proxy, CoreDNS, kube-state-metrics and node-exporter; templates cover every layer from control plane to Pod.
 
-- [Monitor Kubernetes with Nightingale](https://n9e.io/integrations/kubernetes.md): Scrapes the native /metrics of the apiserver, kubelet, controller-manager, scheduler, kube-proxy, CoreDNS, kube-state-metrics and node-exporter; templates cover every layer from control plane to Pod.
+- [Kubernetes Monitoring: Built-in Dashboards & Alert Rules](https://n9e.io/integrations/kubernetes.md): Scrapes the native /metrics of the apiserver, kubelet, controller-manager, scheduler, kube-proxy, CoreDNS, kube-state-metrics and node-exporter; templates cover every layer from control plane to Pod.
 
 ### ldap
 
 Reads the LDAP server's cn=Monitor backend for connections, operation counters, waiters and thread state; supports OpenLDAP and 389 Directory Server.
 
-- [Monitor LDAP (OpenLDAP, 389ds) with Nightingale](https://n9e.io/integrations/ldap.md): Reads the LDAP server's cn=Monitor backend for connections, operation counters, waiters and thread state; supports OpenLDAP and 389 Directory Server.
+- [LDAP (OpenLDAP, 389ds) Monitoring: Categraf Config & Alert Rules](https://n9e.io/integrations/ldap.md): Reads the LDAP server's cn=Monitor backend for connections, operation counters, waiters and thread state; supports OpenLDAP and 389 Directory Server.
 
 ### linux
 
 CPU, memory, disk, network, processes and kernel parameters out of the box; templates cover Categraf, node_exporter and Telegraf metric names.
 
-- [Monitor Linux with Nightingale](https://n9e.io/integrations/linux.md): CPU, memory, disk, network, processes and kernel parameters out of the box; templates cover Categraf, node_exporter and Telegraf metric names.
+- [Linux Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/linux.md): CPU, memory, disk, network, processes and kernel parameters out of the box; templates cover Categraf, node_exporter and Telegraf metric names.
 
 ### logstash
 
 Collects pipeline event in/out and filter time, queue state and JVM health from Logstash's node API; rules watch event backlog and JVM pressure.
 
-- [Monitor Logstash with Nightingale](https://n9e.io/integrations/logstash.md): Collects pipeline event in/out and filter time, queue state and JVM health from Logstash's node API; rules watch event backlog and JVM pressure.
+- [Logstash Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/logstash.md): Collects pipeline event in/out and filter time, queue state and JVM health from Logstash's node API; rules watch event backlog and JVM pressure.
 
 ### minio
 
 MinIO ships a Prometheus endpoint; scrape the cluster, bucket and node paths together or the object, bucket, process and disk panels stay empty.
 
-- [Monitor MinIO with Nightingale](https://n9e.io/integrations/minio.md): MinIO ships a Prometheus endpoint; scrape the cluster, bucket and node paths together or the object, bucket, process and disk panels stay empty.
+- [MinIO Monitoring: Built-in Dashboards & Alert Rules](https://n9e.io/integrations/minio.md): MinIO ships a Prometheus endpoint; scrape the cluster, bucket and node paths together or the object, bucket, process and disk panels stay empty.
 
 ### mongodb
 
 Embeds the mongodb_exporter collector for connections, op counters, replica set and sharding state; the dashboards need the compatible metric names turned on.
 
-- [Monitor MongoDB with Nightingale](https://n9e.io/integrations/mongodb.md): Embeds the mongodb_exporter collector for connections, op counters, replica set and sharding state; the dashboards need the compatible metric names turned on.
+- [MongoDB Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/mongodb.md): Embeds the mongodb_exporter collector for connections, op counters, replica set and sharding state; the dashboards need the compatible metric names turned on.
 
 ### mtail
 
 Categraf embeds mtail: extract counters, gauges and histograms from log files with regular expressions and expressions, without shipping the logs to a log system first.
 
-- [Turn logs into Nightingale metrics with mtail](https://n9e.io/integrations/mtail.md): Categraf embeds mtail: extract counters, gauges and histograms from log files with regular expressions and expressions, without shipping the logs to a log system first.
+- [Extract Metrics from Logs with mtail: Categraf Config](https://n9e.io/integrations/mtail.md): Categraf embeds mtail: extract counters, gauges and histograms from log files with regular expressions and expressions, without shipping the logs to a log system first.
 
 ### mysql
 
 Connects to the instance and runs SHOW STATUS, SHOW VARIABLES and replica status; slow-query pileups, connection exhaustion and broken or lagging replication come with rules and runbooks.
 
-- [Monitor MySQL with Nightingale](https://n9e.io/integrations/mysql.md): Connects to the instance and runs SHOW STATUS, SHOW VARIABLES and replica status; slow-query pileups, connection exhaustion and broken or lagging replication come with rules and runbooks.
+- [MySQL Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/mysql.md): Connects to the instance and runs SHOW STATUS, SHOW VARIABLES and replica status; slow-query pileups, connection exhaustion and broken or lagging replication come with rules and runbooks.
 
 ### net-response
 
 Checks whether a local or remote port accepts connections and responds as expected; result codes 0 to 4 mean success, timeout, connection failure, read failure and content mismatch.
 
-- [TCP/UDP port probes with Nightingale](https://n9e.io/integrations/net-response.md): Checks whether a local or remote port accepts connections and responds as expected; result codes 0 to 4 mean success, timeout, connection failure, read failure and content mismatch.
+- [TCP/UDP Port Probes (net_response): Categraf Config, Dashboards & Rules](https://n9e.io/integrations/net-response.md): Checks whether a local or remote port accepts connections and responds as expected; result codes 0 to 4 mean success, timeout, connection failure, read failure and content mismatch.
 
 ### nginx
 
 stub_status covers connections and request totals, the VTS module adds per-server and per-upstream status codes and latency; an upstream_check input reads health-check results.
 
-- [Monitor Nginx with Nightingale](https://n9e.io/integrations/nginx.md): stub_status covers connections and request totals, the VTS module adds per-server and per-upstream status codes and latency; an upstream_check input reads health-check results.
+- [Nginx Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/nginx.md): stub_status covers connections and request totals, the VTS module adds per-server and per-upstream status codes and latency; an upstream_check input reads health-check results.
 
 ### nsq
 
 Reads nsqd's /stats endpoint for per-topic and per-channel depth, in-flight, timeouts and client counts; rules watch growing backlog and lost consumers.
 
-- [Monitor NSQ with Nightingale](https://n9e.io/integrations/nsq.md): Reads nsqd's /stats endpoint for per-topic and per-channel depth, in-flight, timeouts and client counts; rules watch growing backlog and lost consumers.
+- [NSQ Monitoring: Categraf Config & Alert Rules](https://n9e.io/integrations/nsq.md): Reads nsqd's /stats endpoint for per-topic and per-channel depth, in-flight, timeouts and client counts; rules watch growing backlog and lost consumers.
 
 ### nvidia
 
 Two ways to collect NVIDIA GPUs: nvidia-smi is light and usually enough, DCGM gives more; dashboards cover a fleet overview, single cards and training jobs.
 
-- [Monitor NVIDIA with Nightingale](https://n9e.io/integrations/nvidia.md): Two ways to collect NVIDIA GPUs: nvidia-smi is light and usually enough, DCGM gives more; dashboards cover a fleet overview, single cards and training jobs.
+- [NVIDIA Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/nvidia.md): Two ways to collect NVIDIA GPUs: nvidia-smi is light and usually enough, DCGM gives more; dashboards cover a fleet overview, single cards and training jobs.
 
 ### openstack
 
 Collects resources and quotas from Nova, Neutron, Cinder, Glance, Keystone and Heat through the OpenStack API, plus the state of every instance.
 
-- [Monitor OpenStack with Nightingale](https://n9e.io/integrations/openstack.md): Collects resources and quotas from Nova, Neutron, Cinder, Glance, Keystone and Heat through the OpenStack API, plus the state of every instance.
+- [OpenStack Monitoring: Categraf Config & Alert Rules](https://n9e.io/integrations/openstack.md): Collects resources and quotas from Nova, Neutron, Cinder, Glance, Keystone and Heat through the OpenStack API, plus the state of every instance.
 
 ### oracle
 
 Runs a customizable set of SQL queries with a read-only account to collect sessions, tablespaces, wait events and cache hit ratios; a Linux Categraf can monitor Oracle on Windows remotely.
 
-- [Monitor Oracle with Nightingale](https://n9e.io/integrations/oracle.md): Runs a customizable set of SQL queries with a read-only account to collect sessions, tablespaces, wait events and cache hit ratios; a Linux Categraf can monitor Oracle on Windows remotely.
+- [Oracle Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/oracle.md): Runs a customizable set of SQL queries with a read-only account to collect sessions, tablespaces, wait events and cache hit ratios; a Linux Categraf can monitor Oracle on Windows remotely.
 
 ### php
 
 With pm.status_path enabled, the input reads the PHP-FPM pool status over HTTP or a Unix socket: active and idle processes, request queue, slow requests and max-children hits.
 
-- [Monitor PHP-FPM with Nightingale](https://n9e.io/integrations/php.md): With pm.status_path enabled, the input reads the PHP-FPM pool status over HTTP or a Unix socket: active and idle processes, request queue, slow requests and max-children hits.
+- [PHP-FPM Monitoring: Categraf Config & Alert Rules](https://n9e.io/integrations/php.md): With pm.status_path enabled, the input reads the PHP-FPM pool status over HTTP or a Unix socket: active and idle processes, request queue, slow requests and max-children hits.
 
 ### ping
 
 Ping a list of targets from wherever Categraf runs and get packet loss, round-trip latency and jitter; the simplest liveness check there is.
 
-- [Ping probes with Nightingale](https://n9e.io/integrations/ping.md): Ping a list of targets from wherever Categraf runs and get packet loss, round-trip latency and jitter; the simplest liveness check there is.
+- [ICMP Ping Probes: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/ping.md): Ping a list of targets from wherever Categraf runs and get packet loss, round-trip latency and jitter; the simplest liveness check there is.
 
 ### postgresql
 
 Collects connections, transactions, cache hit ratio, locks and replication state with a read-only pg_monitor account; custom queries against business tables are supported.
 
-- [Monitor PostgreSQL with Nightingale](https://n9e.io/integrations/postgresql.md): Collects connections, transactions, cache hit ratio, locks and replication state with a read-only pg_monitor account; custom queries against business tables are supported.
+- [PostgreSQL Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/postgresql.md): Collects connections, transactions, cache hit ratio, locks and replication state with a read-only pg_monitor account; custom queries against business tables are supported.
 
 ### rabbitmq
 
 On 3.8+ scrape the built-in Prometheus plugin on port 15692; older versions go through the management API. Templates are split by version; rules watch queue backlog, unacked messages and node state.
 
-- [Monitor RabbitMQ with Nightingale](https://n9e.io/integrations/rabbitmq.md): On 3.8+ scrape the built-in Prometheus plugin on port 15692; older versions go through the management API. Templates are split by version; rules watch queue backlog, unacked messages and node state.
+- [RabbitMQ Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/rabbitmq.md): On 3.8+ scrape the built-in Prometheus plugin on port 15692; older versions go through the management API. Templates are split by version; rules watch queue backlog, unacked messages and node state.
 
 ### redis
 
 Runs INFO against Redis to collect memory, hit ratio, connections, slowlog and replication state; includes a Sentinel input and templates for redis_exporter.
 
-- [Monitor Redis with Nightingale](https://n9e.io/integrations/redis.md): Runs INFO against Redis to collect memory, hit ratio, connections, slowlog and replication state; includes a Sentinel input and templates for redis_exporter.
+- [Redis Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/redis.md): Runs INFO against Redis to collect memory, hit ratio, connections, slowlog and replication state; includes a Sentinel input and templates for redis_exporter.
 
 ### smart
 
 Runs smartctl to read S.M.A.R.T. health attributes from HDDs, SSDs and NVMe drives, so you see reallocated sectors, temperature and wear before a disk actually dies.
 
-- [Monitor SMART with Nightingale](https://n9e.io/integrations/smart.md): Runs smartctl to read S.M.A.R.T. health attributes from HDDs, SSDs and NVMe drives, so you see reallocated sectors, temperature and wear before a disk actually dies.
+- [SMART Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/smart.md): Runs smartctl to read S.M.A.R.T. health attributes from HDDs, SSDs and NVMe drives, so you see reallocated sectors, temperature and wear before a disk actually dies.
 
 ### snmp
 
 Collect any network device by listing OIDs, with OID values usable as labels; the template ships Cisco, Juniper and generic switch dashboards and dozens of rules.
 
-- [Monitor network devices over SNMP with Nightingale](https://n9e.io/integrations/snmp.md): Collect any network device by listing OIDs, with OID values usable as labels; the template ships Cisco, Juniper and generic switch dashboards and dozens of rules.
+- [SNMP Network Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/snmp.md): Collect any network device by listing OIDs, with OID values usable as labels; the template ships Cisco, Juniper and generic switch dashboards and dozens of rules.
 
 ### springboot
 
 Add Actuator and micrometer-registry-prometheus and the application exposes /actuator/prometheus itself; the template ships JVM dashboards split by application name.
 
-- [Monitor Spring Boot applications with Nightingale](https://n9e.io/integrations/springboot.md): Add Actuator and micrometer-registry-prometheus and the application exposes /actuator/prometheus itself; the template ships JVM dashboards split by application name.
+- [Spring Boot Monitoring: Built-in Dashboards & Alert Rules](https://n9e.io/integrations/springboot.md): Add Actuator and micrometer-registry-prometheus and the application exposes /actuator/prometheus itself; the template ships JVM dashboards split by application name.
 
 ### sqlserver
 
 Collects connections, waits, buffer pool, log usage and database state from DMVs and performance counters; VIEW SERVER STATE is all the permission it needs.
 
-- [Monitor SQLServer with Nightingale](https://n9e.io/integrations/sqlserver.md): Collects connections, waits, buffer pool, log usage and database state from DMVs and performance counters; VIEW SERVER STATE is all the permission it needs.
+- [SQLServer Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/sqlserver.md): Collects connections, waits, buffer pool, log usage and database state from DMVs and performance counters; VIEW SERVER STATE is all the permission it needs.
 
 ### switch-legacy
 
 Give it a list of IPs and it detects the device model and collects CPU, memory and per-port traffic, errors and state; SNMP v2c only.
 
-- [Monitor switches with zero config (Switch Legacy) in Nightingale](https://n9e.io/integrations/switch-legacy.md): Give it a list of IPs and it detects the device model and collects CPU, memory and per-port traffic, errors and state; SNMP v2c only.
+- [Zero-Config Switch Monitoring (Switch Legacy): Config, Dashboards & Rules](https://n9e.io/integrations/switch-legacy.md): Give it a list of IPs and it detects the device model and collects CPU, memory and per-port traffic, errors and state; SNMP v2c only.
 
 ### systemd
 
 Reads systemd unit state, restart counts and startup time over D-Bus, so failed or flapping services page you right away.
 
-- [Monitor Systemd with Nightingale](https://n9e.io/integrations/systemd.md): Reads systemd unit state, restart counts and startup time over D-Bus, so failed or flapping services page you right away.
+- [Systemd Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/systemd.md): Reads systemd unit state, restart counts and startup time over D-Bus, so failed or flapping services page you right away.
 
 ### tencent
 
 Scrape Cloud Monitor metrics converted to Prometheus format by the tencentcloud-exporter; templates cover CVM, CKafka, PostgreSQL, Redis, TDSQL-C and load balancers.
 
-- [Monitor Tencent Cloud with Nightingale](https://n9e.io/integrations/tencent.md): Scrape Cloud Monitor metrics converted to Prometheus format by the tencentcloud-exporter; templates cover CVM, CKafka, PostgreSQL, Redis, TDSQL-C and load balancers.
+- [Tencent Cloud Monitoring: Built-in Dashboards & Setup](https://n9e.io/integrations/tencent.md): Scrape Cloud Monitor metrics converted to Prometheus format by the tencentcloud-exporter; templates cover CVM, CKafka, PostgreSQL, Redis, TDSQL-C and load balancers.
 
 ### tidb
 
 TiDB, PD and TiKV all expose Prometheus metrics on /metrics; the templates cover SQL latency, Region scheduling, storage and node health.
 
-- [Monitor TiDB with Nightingale](https://n9e.io/integrations/tidb.md): TiDB, PD and TiKV all expose Prometheus metrics on /metrics; the templates cover SQL latency, Region scheduling, storage and node health.
+- [TiDB Monitoring: Built-in Dashboards & Alert Rules](https://n9e.io/integrations/tidb.md): TiDB, PD and TiKV all expose Prometheus metrics on /metrics; the templates cover SQL latency, Region scheduling, storage and node health.
 
 ### tomcat
 
 Reads the /manager/status/all endpoint of the Manager app for JVM memory, per-connector threads and requests, traffic and errors; needs the manager-gui role.
 
-- [Monitor Tomcat with Nightingale](https://n9e.io/integrations/tomcat.md): Reads the /manager/status/all endpoint of the Manager app for JVM memory, per-connector threads and requests, traffic and errors; needs the manager-gui role.
+- [Tomcat Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/tomcat.md): Reads the /manager/status/all endpoint of the Manager app for JVM memory, per-connector threads and requests, traffic and errors; needs the manager-gui role.
 
 ### victoriametrics
 
 Both the single-node and cluster editions expose /metrics; templates cover vmsingle as well as the vmstorage, vmselect and vminsert cluster components.
 
-- [Monitor VictoriaMetrics with Nightingale](https://n9e.io/integrations/victoriametrics.md): Both the single-node and cluster editions expose /metrics; templates cover vmsingle as well as the vmstorage, vmselect and vminsert cluster components.
+- [VictoriaMetrics Monitoring: Built-in Dashboards & Alert Rules](https://n9e.io/integrations/victoriametrics.md): Both the single-node and cluster editions expose /metrics; templates cover vmsingle as well as the vmstorage, vmselect and vminsert cluster components.
 
 ### vsphere
 
 Pulls CPU, memory, disk and network performance counters for ESXi hosts, virtual machines, datastores and clusters through the vCenter API.
 
-- [Monitor vSphere with Nightingale](https://n9e.io/integrations/vsphere.md): Pulls CPU, memory, disk and network performance counters for ESXi hosts, virtual machines, datastores and clusters through the vCenter API.
+- [vSphere Monitoring: Categraf Config, Dashboards & Alert Rules](https://n9e.io/integrations/vsphere.md): Pulls CPU, memory, disk and network performance counters for ESXi hosts, virtual machines, datastores and clusters through the vCenter API.
 
 ### windows
 
 Categraf reports the same metric names on Windows as on Linux, so host dashboards and rules carry over; extra dashboards cover AD, DNS and ADFS via windows_exporter.
 
-- [Monitor Windows with Nightingale](https://n9e.io/integrations/windows.md): Categraf reports the same metric names on Windows as on Linux, so host dashboards and rules carry over; extra dashboards cover AD, DNS and ADFS via windows_exporter.
+- [Windows Monitoring: Built-in Dashboards & Alert Rules](https://n9e.io/integrations/windows.md): Categraf reports the same metric names on Windows as on Linux, so host dashboards and rules carry over; extra dashboards cover AD, DNS and ADFS via windows_exporter.
 
 ## alert-rules
 
 238 Prometheus alert rules for 8 services, including Kubernetes, Linux, MySQL and Redis. Every rule has a PromQL condition, a severity, a duration and runbook steps. Free to download as Prometheus rules files.
 
-- [Prometheus alert rules with runbooks](https://n9e.io/alert-rules.md): 238 Prometheus alert rules for 8 services, including Kubernetes, Linux, MySQL and Redis. Every rule has a PromQL condition, a severity, a duration and runbook steps. Free to download as Prometheus rules files.
+- [238 Prometheus Alert Rules with Runbooks (Free YAML)](https://n9e.io/alert-rules.md): 238 Prometheus alert rules for 8 services, including Kubernetes, Linux, MySQL and Redis. Every rule has a PromQL condition, a severity, a duration and runbook steps. Free to download as Prometheus rules files.
 
 ### elasticsearch
 
 11 ready-to-use Elasticsearch alert rules in PromQL, each with severity, duration and runbook steps. Metrics from elasticsearch_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
 
-- [Elasticsearch alert rules for Prometheus: 11 rules with runbooks](https://n9e.io/alert-rules/elasticsearch.md): 11 ready-to-use Elasticsearch alert rules in PromQL, each with severity, duration and runbook steps. Metrics from elasticsearch_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
+- [11 Elasticsearch Prometheus Alert Rules with Runbooks (YAML)](https://n9e.io/alert-rules/elasticsearch.md): 11 ready-to-use Elasticsearch alert rules in PromQL, each with severity, duration and runbook steps. Metrics from elasticsearch_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
 
 ### kubernetes
 
 77 ready-to-use Kubernetes alert rules in PromQL, each with severity, duration and runbook steps. Metrics from kube-state-metrics, cAdvisor (kubelet), apiserver. Download as a Prometheus rules file or import into Nightingale.
 
-- [Kubernetes alert rules for Prometheus: 77 rules with runbooks](https://n9e.io/alert-rules/kubernetes.md): 77 ready-to-use Kubernetes alert rules in PromQL, each with severity, duration and runbook steps. Metrics from kube-state-metrics, cAdvisor (kubelet), apiserver. Download as a Prometheus rules file or import into Nightingale.
+- [77 Kubernetes Prometheus Alert Rules with Runbooks (YAML)](https://n9e.io/alert-rules/kubernetes.md): 77 ready-to-use Kubernetes alert rules in PromQL, each with severity, duration and runbook steps. Metrics from kube-state-metrics, cAdvisor (kubelet), apiserver. Download as a Prometheus rules file or import into Nightingale.
 - [KubeAggregatedAPIDown alert: what it means and how to fix it](https://n9e.io/alert-rules/kubernetes/kubeaggregatedapidown.md): What the KubeAggregatedAPIDown Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
 - [KubeAPIErrorBudgetBurn alert: what it means and how to fix it](https://n9e.io/alert-rules/kubernetes/kubeapierrorbudgetburn.md): What the KubeAPIErrorBudgetBurn Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
 - [KubeClientCertificateExpiration alert: what it means and how to fix it](https://n9e.io/alert-rules/kubernetes/kubeclientcertificateexpiration.md): What the KubeClientCertificateExpiration Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
@@ -506,19 +506,19 @@ Categraf reports the same metric names on Windows as on Linux, so host dashboard
 
 76 ready-to-use Linux alert rules in PromQL, each with severity, duration and runbook steps. Metrics from node_exporter, Categraf, Telegraf. Download as a Prometheus rules file or import into Nightingale.
 
-- [Linux alert rules for Prometheus: 76 rules with runbooks](https://n9e.io/alert-rules/linux.md): 76 ready-to-use Linux alert rules in PromQL, each with severity, duration and runbook steps. Metrics from node_exporter, Categraf, Telegraf. Download as a Prometheus rules file or import into Nightingale.
+- [76 Linux Prometheus Alert Rules with Runbooks (YAML)](https://n9e.io/alert-rules/linux.md): 76 ready-to-use Linux alert rules in PromQL, each with severity, duration and runbook steps. Metrics from node_exporter, Categraf, Telegraf. Download as a Prometheus rules file or import into Nightingale.
 
 ### mongodb
 
 8 ready-to-use MongoDB alert rules in PromQL, each with severity, duration and runbook steps. Metrics from mongodb_exporter. Download as a Prometheus rules file or import into Nightingale.
 
-- [MongoDB alert rules for Prometheus: 8 rules with runbooks](https://n9e.io/alert-rules/mongodb.md): 8 ready-to-use MongoDB alert rules in PromQL, each with severity, duration and runbook steps. Metrics from mongodb_exporter. Download as a Prometheus rules file or import into Nightingale.
+- [8 MongoDB Prometheus Alert Rules with Runbooks (YAML)](https://n9e.io/alert-rules/mongodb.md): 8 ready-to-use MongoDB alert rules in PromQL, each with severity, duration and runbook steps. Metrics from mongodb_exporter. Download as a Prometheus rules file or import into Nightingale.
 
 ### mysql
 
 11 ready-to-use MySQL alert rules in PromQL, each with severity, duration and runbook steps. Metrics from mysqld_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
 
-- [MySQL alert rules for Prometheus: 11 rules with runbooks](https://n9e.io/alert-rules/mysql.md): 11 ready-to-use MySQL alert rules in PromQL, each with severity, duration and runbook steps. Metrics from mysqld_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
+- [11 MySQL Prometheus Alert Rules with Runbooks (YAML)](https://n9e.io/alert-rules/mysql.md): 11 ready-to-use MySQL alert rules in PromQL, each with severity, duration and runbook steps. Metrics from mysqld_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
 
 ### prometheus
 
@@ -537,13 +537,13 @@ Categraf reports the same metric names on Windows as on Linux, so host dashboard
 
 12 ready-to-use Redis alert rules in PromQL, each with severity, duration and runbook steps. Metrics from redis_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
 
-- [Redis alert rules for Prometheus: 12 rules with runbooks](https://n9e.io/alert-rules/redis.md): 12 ready-to-use Redis alert rules in PromQL, each with severity, duration and runbook steps. Metrics from redis_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
+- [12 Redis Prometheus Alert Rules with Runbooks (YAML)](https://n9e.io/alert-rules/redis.md): 12 ready-to-use Redis alert rules in PromQL, each with severity, duration and runbook steps. Metrics from redis_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
 
 ### windows
 
 13 ready-to-use Windows alert rules in PromQL, each with severity, duration and runbook steps. Metrics from windows_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
 
-- [Windows alert rules for Prometheus: 13 rules with runbooks](https://n9e.io/alert-rules/windows.md): 13 ready-to-use Windows alert rules in PromQL, each with severity, duration and runbook steps. Metrics from windows_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
+- [13 Windows Prometheus Alert Rules with Runbooks (YAML)](https://n9e.io/alert-rules/windows.md): 13 ready-to-use Windows alert rules in PromQL, each with severity, duration and runbook steps. Metrics from windows_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
 
 ## docs
 
@@ -597,7 +597,7 @@ The mental model behind the product: which processes exist, how a data source be
 
 - [Architecture and concepts](https://n9e.io/docs/concepts.md): The mental model behind the product: which processes exist, how a data source becomes an alert, and how events are thinned out on their way to a person.
 - [Alert lifecycle and S1 / S2 / S3 severity](https://n9e.io/docs/concepts/alert-lifecycle.md): An event is identified by rule plus label set and passes through firing, ongoing and recovered; S1 / S2 / S3 change nothing mechanically — they signal urgency.
-- [System architecture](https://n9e.io/docs/concepts/architecture.md): The core is one n9e process: no dependencies for testing, MySQL and Redis for production, several instances sharing them for a cluster, and n9e-edge for multi-site.
+- [Nightingale System Architecture & Edge Deployment Model](https://n9e.io/docs/concepts/architecture.md): The core is one n9e process: no dependencies for testing, MySQL and Redis for production, several instances sharing them for a cluster, and n9e-edge for multi-site.
 - [Authentication, tokens and RBAC model](https://n9e.io/docs/concepts/auth-rbac.md): Two layers: roles decide which pages and endpoints are reachable, business-group membership decides which data can be touched; UI, HTTP API and MCP share the model.
 - [Business groups and resource ownership](https://n9e.io/docs/concepts/business-groups.md): Business groups are the permission boundary: every rule, target and dashboard belongs to one, and membership decides who can see or change it.
 - [Center, Alert, Edge, Pushgw and Categraf](https://n9e.io/docs/concepts/components.md): Most deployments need only the n9e process; n9e-alert and n9e-pushgw are roles that can be split out, n9e-edge serves multi-site setups, Categraf collects on hosts.
@@ -610,10 +610,10 @@ The mental model behind the product: which processes exist, how a data source be
 ### data
 
 - [Categraf collector](https://n9e.io/docs/data/categraf.md): The recommended collector: one agent, 100+ input plugins, pushing over Prometheus Remote Write.
-- [Install and register](https://n9e.io/docs/data/categraf/install.md): Install the agent, set the Nightingale write URL, and confirm the host shows up under Targets.
-- [Input plugins](https://n9e.io/docs/data/categraf/plugins.md): Categraf ships over ninety input plugins; a config file in conf/input.<name> enables one, and a single plugin can run alone in the foreground for testing.
-- [Remote write](https://n9e.io/docs/data/categraf/remote-write.md): Categraf batches metrics and ships them over Prometheus Remote Write; several writers can feed Nightingale and a second backend at once; failed writes are not retried.
-- [Targets and heartbeat](https://n9e.io/docs/data/categraf/targets.md): Categraf sends a heartbeat with host metadata every ten seconds; the target list shows status and tags from it, and hosts are assigned to business groups by hand.
+- [Install Categraf Collector (Linux, Windows & One-Click)](https://n9e.io/docs/data/categraf/install.md): Install the Categraf collector on Linux or Windows, configure the Nightingale Remote Write URL, and verify the host appears under Infrastructure → Hosts.
+- [Categraf Input Plugins: Enable, Configure & Test](https://n9e.io/docs/data/categraf/plugins.md): Categraf ships over ninety input plugins; a config file in conf/input.<name> enables one, and a single plugin can run alone in the foreground for testing.
+- [Categraf Prometheus Remote Write & Dual-Write Setup](https://n9e.io/docs/data/categraf/remote-write.md): Categraf batches metrics and ships them over Prometheus Remote Write; several writers can feed Nightingale and a second backend at once; failed writes are not retried.
+- [Categraf Host Heartbeat, Tags & Business Groups](https://n9e.io/docs/data/categraf/targets.md): Categraf sends a heartbeat with host metadata every ten seconds; the target list shows status and tags from it, and hosts are assigned to business groups by hand.
 - [Categraf troubleshooting](https://n9e.io/docs/data/categraf/troubleshooting.md): Categraf problems come in three symptoms — host missing, host present but no metrics, one plugin silent — and the log has the answer, even for errors not marked E!.
 - [ClickHouse / Doris / IoTDB](https://n9e.io/docs/data/clickhouse-doris-iotdb.md): ClickHouse, Doris and IoTDB are one family in Nightingale: queried with SQL, one numeric column of the result becomes the series value and the rest become labels.
 - [ElasticSearch / OpenSearch](https://n9e.io/docs/data/elasticsearch.md): Connect an ES or OpenSearch cluster, choose index patterns and the timestamp field, and run a log query.
@@ -622,9 +622,9 @@ The mental model behind the product: which processes exist, how a data source be
 - [Install collector configuration](https://n9e.io/docs/data/integrations/collector-config.md): Copy a template's collector config into Categraf and start collecting the component's metrics.
 - [Import dashboards and rules](https://n9e.io/docs/data/integrations/import.md): Import the bundled dashboards and alert rules into a business group, and adjust thresholds before enabling.
 - [Verify incoming data](https://n9e.io/docs/data/integrations/verify.md): A quiet imported rule may just mean no data arrived; query the metric name the template lists in the Metrics explorer to confirm the component's metrics are in.
-- [Loki / VictoriaLogs](https://n9e.io/docs/data/loki-victorialogs.md): Register a log store, write a LogQL or LogsQL query, and alert on counts or matches.
+- [Connect Loki & VictoriaLogs for Log Alerting](https://n9e.io/docs/data/loki-victorialogs.md): Register a log store, write a LogQL or LogsQL query, and alert on counts or matches.
 - [Connect your data](https://n9e.io/docs/data/overview.md): Nightingale queries your stores where they are. Twelve source types share one rule model; Categraf covers what nothing collects yet.
-- [Prometheus](https://n9e.io/docs/data/prometheus.md): Register a Prometheus or Thanos endpoint, set auth and timeouts, and verify with a query.
+- [Connect Prometheus, Thanos & Mimir Data Sources](https://n9e.io/docs/data/prometheus.md): Register a Prometheus or Thanos endpoint, set auth and timeouts, and verify with a query.
 - [MySQL / PostgreSQL / TDengine](https://n9e.io/docs/data/sql-databases.md): Alert on a business database directly: read-only credentials, the SQL a rule runs, and guarding against slow queries.
 - [VictoriaMetrics](https://n9e.io/docs/data/victoriametrics.md): There is no separate VictoriaMetrics type: register it as Prometheus and set the TSDB type to VictoriaMetrics; single-node and cluster endpoints differ.
 
@@ -671,20 +671,20 @@ Find CPU alerting advice, Prometheus rule imports, subscriptions and data troubl
 
 ### install
 
-- [Binary packages](https://n9e.io/docs/install/binary.md): Download the Linux amd64 / arm64 tarball from GitHub releases, verify the checksum, point it at your MySQL and Redis, and run n9e under systemd.
+- [Install Nightingale from Linux Binary Packages (systemd)](https://n9e.io/docs/install/binary.md): Download the Linux amd64 / arm64 tarball from GitHub releases, verify the checksum, point it at your MySQL and Redis, and run n9e under systemd.
 - [Configuration layout](https://n9e.io/docs/install/configuration.md): Configuration is a directory: config.toml is read by n9e, alert and pushgw, etc/edge by n9e-edge; environment variables fill in blanks but never override set keys.
 - [MySQL / PostgreSQL / SQLite and Redis](https://n9e.io/docs/install/databases.md): The metadata store is MySQL, PostgreSQL or SQLite (testing only); the process creates the schema on first start, and Redis holds runtime state such as heartbeats.
-- [Docker Compose](https://n9e.io/docs/install/docker-compose.md): Bring up Nightingale with its database and time-series store in one command; what the bundle contains and how to change it.
+- [Run Nightingale with Docker Compose (One-Command Stack)](https://n9e.io/docs/install/docker-compose.md): Bring up Nightingale with its database and time-series store in one command; what the bundle contains and how to change it.
 - [Edge data centers](https://n9e.io/docs/install/edge.md): A local alerting engine for sites whose link to the center is unreliable, and the one flag that silently breaks it.
 - [Embedded TSDB for onboarding and small scale](https://n9e.io/docs/install/embedded-tsdb.md): Use the built-in store to get going with zero extra components; retention, capacity and the single-Center constraint.
 - [External TSDB and dual-write migration](https://n9e.io/docs/install/external-tsdb.md): Move from the embedded store to Prometheus or VictoriaMetrics without a gap, using Pushgw dual write.
-- [Helm / Kubernetes](https://n9e.io/docs/install/helm.md): A community-maintained Helm chart deploys Nightingale on Kubernetes with MySQL, Redis, Prometheus and Categraf; values can point it at databases outside the cluster.
-- [High availability](https://n9e.io/docs/install/high-availability.md): Run multiple Center and Alert instances behind a load balancer, and what still needs to be a singleton.
+- [Deploy Nightingale on Kubernetes with Helm](https://n9e.io/docs/install/helm.md): A community-maintained Helm chart deploys Nightingale on Kubernetes with MySQL, Redis, Prometheus and Categraf; values can point it at databases outside the cluster.
+- [Nightingale High-Availability Cluster Deployment](https://n9e.io/docs/install/high-availability.md): Run multiple Center and Alert instances behind a load balancer, and what still needs to be a singleton.
 - [Offline deployment](https://n9e.io/docs/install/offline.md): Install on hosts without internet access: packages, images and integration templates to fetch in advance.
-- [Installation and deployment](https://n9e.io/docs/install/overview.md): The ways to run Nightingale — Compose, Docker image, binaries, Helm, n9e-edge — and which fits which situation.
+- [Install Nightingale: Docker, Binary, Helm & Edge Options](https://n9e.io/docs/install/overview.md): The ways to run Nightingale — Compose, Docker image, binaries, Helm, n9e-edge — and which fits which situation.
 - [Rollback](https://n9e.io/docs/install/rollback.md): Return to the previous version after a failed upgrade, including what to do about schema migrations that already ran.
 - [Uninstall and data retention](https://n9e.io/docs/install/uninstall.md): Remove Nightingale cleanly, and what to keep or export before you do.
-- [Upgrade](https://n9e.io/docs/install/upgrade.md): Upgrade between minor versions and across v8 → v9: back up first, read the database changes, roll the binaries.
+- [Upgrade Nightingale: Backup, Binary Swap & Verification](https://n9e.io/docs/install/upgrade.md): Upgrade between minor versions and across v8 → v9: back up first, read the database changes, roll the binaries.
 
 ### migration
 
@@ -692,10 +692,10 @@ Coming from another alerting stack, or from Nightingale v8: what maps to what, a
 
 - [Migration and comparison](https://n9e.io/docs/migration.md): Coming from another alerting stack, or from Nightingale v8: what maps to what, and how to run both during the switch.
 - [Coexistence and rollback plan](https://n9e.io/docs/migration/coexistence.md): Run both systems on the same data during the switch, compare what fires, and cut over channel by channel.
-- [From Prometheus + Alertmanager](https://n9e.io/docs/migration/from-alertmanager.md): Keep Prometheus for storage and scraping; move rules, routes, silences and receivers into Nightingale objects.
-- [From Grafana Alerting](https://n9e.io/docs/migration/from-grafana-alerting.md): Keep Grafana dashboards; move alert rules and contact points, and what to do about unified alerting state.
-- [From Zabbix](https://n9e.io/docs/migration/from-zabbix.md): Moving from Zabbix is a rebuild: hosts map to targets, templates to integrations, triggers to rules; some concepts have no equivalent, and Zabbix never has to stop.
-- [v8 to v9](https://n9e.io/docs/migration/v8-to-v9.md): v8 to v9 is a binary swap with the schema migrated on startup, but several new config sections must be added by hand or the new features stay silently off.
+- [Migrate from Prometheus Alertmanager to Nightingale](https://n9e.io/docs/migration/from-alertmanager.md): Keep Prometheus for storage and scraping; move rules, routes, silences and receivers into Nightingale objects.
+- [Migrate from Grafana Alerting to Nightingale](https://n9e.io/docs/migration/from-grafana-alerting.md): Keep Grafana dashboards; move alert rules and contact points, and what to do about unified alerting state.
+- [Migrate from Zabbix to Nightingale (Coexistence Guide)](https://n9e.io/docs/migration/from-zabbix.md): Moving from Zabbix is a rebuild: hosts map to targets, templates to integrations, triggers to rules; some concepts have no equivalent, and Zabbix never has to stop.
+- [Upgrade Nightingale from v8 to v9: Migration Guide](https://n9e.io/docs/migration/v8-to-v9.md): v8 to v9 is a binary swap with the schema migrated on startup, but several new config sections must be added by hand or the new features stay silently off.
 
 ### notifications
 

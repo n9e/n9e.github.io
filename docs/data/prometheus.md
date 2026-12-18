@@ -1,4 +1,4 @@
-# Prometheus
+# Connect Prometheus, Thanos & Mimir Data Sources
 
 Register a Prometheus or Thanos endpoint, set auth and timeouts, and verify with a query.
 

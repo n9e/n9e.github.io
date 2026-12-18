@@ -1,8 +1,8 @@
-# 用夜莺监控 Linux
+# Linux 监控：Categraf 采集配置、仪表盘与告警规则
 
 CPU、内存、磁盘、网络、进程到内核参数，Categraf 装上就有数据，模板覆盖 Categraf、node\_exporter 和 Telegraf 三种采集口径。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 Linux 主机是绝大多数监控的起点。Categraf 自带的 cpu、mem、disk、diskio、net、netstat、kernel、processes 等插件默认开启，装好就上报，不用额外配置；下面列出的是那些有可调项的插件。
 
@@ -759,7 +759,7 @@ Linux 主机是绝大多数监控的起点。Categraf 自带的 cpu、mem、disk
 3. 常见原因是 agent 崩溃、配置错误、或到服务端的网络/认证不通——用 curl 手工打一次服务端的写入接口验证；
 4. 恢复后确认数据已连续，注意盲区期间的故障不会有历史告警。
 
-#### 机器监控 - 时间偏移超过3秒，请注意[​](#机器监控---时间偏移超��过3秒请注意 "机器监控 - 时间偏移超过3秒，请注意的直接链接")
+#### 机器监控 - 时间偏移超过3秒，请注意[​](#机器监控---时间偏移超过3秒请注意 "机器监控 - 时间偏移超过3秒，请注意的直接链接")
 
 持续 1 分钟
 
@@ -938,6 +938,7 @@ Linux 主机是绝大多数监控的起点。Categraf 自带的 cpu、mem、disk
 * [Categraf `processes` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/processes)：完整配置项和指标列表。
 * [Categraf `supervisor` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/supervisor)：完整配置项和指标列表。
 * [实践：监控 Linux 主机](https://n9e.io/zh/docs/practice/linux.md)
+* 同类集成（主机与硬件）：[Windows](https://n9e.io/zh/integrations/windows.md)、[Systemd](https://n9e.io/zh/integrations/systemd.md)、[SMART](https://n9e.io/zh/integrations/smart.md)、[IPMI](https://n9e.io/zh/integrations/ipmi.md)、[NVIDIA](https://n9e.io/zh/integrations/nvidia.md)、[AMD ROCm SMI](https://n9e.io/zh/integrations/amd-rocm-smi.md)、[Exec](https://n9e.io/zh/integrations/exec.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

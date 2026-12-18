@@ -1,8 +1,8 @@
-# 用夜莺监控 GitLab
+# GitLab 监控：内置仪表盘与告警规则
 
 GitLab 软件包内置多个 exporter，分别抓主机、Rails/Sidekiq、Gitaly、Workhorse、PostgreSQL、Redis 和 NGINX 的指标，模板有五张仪表盘。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 GitLab Linux Package 自带一整套 exporter：node\_exporter（主机）、gitlab\_exporter（Rails 与 Sidekiq）、Gitaly、Workhorse、postgres\_exporter、redis\_exporter 和 NGINX VTS。模板里的五张仪表盘（总览、机器性能、NGINX、PostgreSQL、Redis）各用其中一部分，要完整使用需要把这些端点都抓下来，而不是只抓一个 `/metrics`。
 
@@ -232,6 +232,7 @@ S2 警告 · 触发条件:
 ## 相关链接[​](#相关链接 "相关链接的直接链接")
 
 * \[Gitlab 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/Gitlab）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/Gitlab%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
+* 关联组件集成：[Linux](https://n9e.io/zh/integrations/linux.md)、[Nginx](https://n9e.io/zh/integrations/nginx.md)、[PostgreSQL](https://n9e.io/zh/integrations/postgresql.md)、[Redis](https://n9e.io/zh/integrations/redis.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

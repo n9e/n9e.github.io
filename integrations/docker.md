@@ -1,8 +1,8 @@
-# Monitor Docker with Nightingale
+# Docker Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Collects per-container CPU, memory, block and network IO plus daemon state through the Docker API; the dashboard is written against docker\_\* metrics and verified on real hosts.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The Docker input is based on Telegraf's docker plugin. It connects to the Docker daemon socket (`unix:///var/run/docker.sock`) or a TCP endpoint and collects engine-level container counts and states, image count and storage driver information, plus CPU, memory, blkio and network IO for every container. Swarm services and extended memory statistics are optional.
 
@@ -256,6 +256,7 @@ Runbook:
 
 * [Docker template source](https://github.com/ccfos/nightingale/tree/main/integrations/Docker): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `docker` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/docker): every config option and the full metric list.
+* More in Containers & cloud native: [Kubernetes](https://n9e.io/integrations/kubernetes.md), [cAdvisor](https://n9e.io/integrations/cadvisor.md), [Ceph](https://n9e.io/integrations/ceph.md), [MinIO](https://n9e.io/integrations/minio.md), [OpenStack](https://n9e.io/integrations/openstack.md), [vSphere](https://n9e.io/integrations/vsphere.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

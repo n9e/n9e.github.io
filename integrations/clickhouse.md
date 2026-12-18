@@ -1,8 +1,8 @@
-# Monitor ClickHouse with Nightingale
+# ClickHouse Monitoring: Categraf Config, Dashboards & Alert Rules
 
 Reads system.metrics, system.events and system.asynchronous\_metrics over HTTP; queries, merges, replication queues and memory all come with metric descriptions.
 
-Last reviewed 2026-12-12
+Last reviewed 2026-12-18
 
 The ClickHouse input queries the system tables over HTTP (port 8123 by default): `system.metrics`, `system.events`, `system.asynchronous_metrics`, `system.parts` and others. That yields concurrent queries, merges and mutations, replication queue and lag, memory and caches, part counts and ZooKeeper sessions. Verified against a real ClickHouse 24.8 workload.
 
@@ -489,6 +489,7 @@ Runbook:
 * [ClickHouse template source](https://github.com/ccfos/nightingale/tree/main/integrations/ClickHouse): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 * [Categraf `clickhouse` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/clickhouse): every config option and the full metric list.
 * [Use ClickHouse as a data source](https://n9e.io/docs/data/clickhouse-doris-iotdb.md)
+* More in Databases & storage: [MySQL](https://n9e.io/integrations/mysql.md), [PostgreSQL](https://n9e.io/integrations/postgresql.md), [Redis](https://n9e.io/integrations/redis.md), [MongoDB](https://n9e.io/integrations/mongodb.md), [Oracle](https://n9e.io/integrations/oracle.md), [SQLServer](https://n9e.io/integrations/sqlserver.md), [Elasticsearch](https://n9e.io/integrations/elasticsearch.md), [Doris](https://n9e.io/integrations/doris.md), [TiDB](https://n9e.io/integrations/tidb.md), [VictoriaMetrics](https://n9e.io/integrations/victoriametrics.md)
 * [Import dashboards and alert rules](https://n9e.io/docs/data/integrations/import.md)
 * [Verify that metrics are stored](https://n9e.io/docs/data/integrations/verify.md)
 * [All integrations](https://n9e.io/integrations.md)

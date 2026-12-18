@@ -1,4 +1,4 @@
-# From Grafana Alerting
+# Migrate from Grafana Alerting to Nightingale
 
 Keep Grafana dashboards; move alert rules and contact points, and what to do about unified alerting state.
 

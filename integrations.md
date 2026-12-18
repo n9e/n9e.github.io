@@ -165,7 +165,87 @@ Show all 83 templates
 
 ↓
 
-[Browse every template on GitHub<!-- --> →](https://github.com/ccfos/nightingale/tree/main/integrations)2026-12-12
+[Browse every template on GitHub<!-- --> →](https://github.com/ccfos/nightingale/tree/main/integrations)2026-12-18
+
+### All integration guides by category
+
+Hosts & hardware
+
+* [Linux](https://n9e.io/integrations/linux.md)
+* [Windows](https://n9e.io/integrations/windows.md)
+* [Systemd](https://n9e.io/integrations/systemd.md)
+* [SMART](https://n9e.io/integrations/smart.md)
+* [IPMI](https://n9e.io/integrations/ipmi.md)
+* [NVIDIA](https://n9e.io/integrations/nvidia.md)
+* [AMD ROCm SMI](https://n9e.io/integrations/amd-rocm-smi.md)
+* [Exec](https://n9e.io/integrations/exec.md)
+
+Databases & storage
+
+* [MySQL](https://n9e.io/integrations/mysql.md)
+* [PostgreSQL](https://n9e.io/integrations/postgresql.md)
+* [Redis](https://n9e.io/integrations/redis.md)
+* [MongoDB](https://n9e.io/integrations/mongodb.md)
+* [Oracle](https://n9e.io/integrations/oracle.md)
+* [SQLServer](https://n9e.io/integrations/sqlserver.md)
+* [Elasticsearch](https://n9e.io/integrations/elasticsearch.md)
+* [ClickHouse](https://n9e.io/integrations/clickhouse.md)
+* [Doris](https://n9e.io/integrations/doris.md)
+* [TiDB](https://n9e.io/integrations/tidb.md)
+* [VictoriaMetrics](https://n9e.io/integrations/victoriametrics.md)
+
+Message queues
+
+* [Kafka](https://n9e.io/integrations/kafka.md)
+* [RabbitMQ](https://n9e.io/integrations/rabbitmq.md)
+* [NSQ](https://n9e.io/integrations/nsq.md)
+* [EMQX](https://n9e.io/integrations/emqx.md)
+* [AutoMQ](https://n9e.io/integrations/automq.md)
+
+Web & middleware
+
+* [Nginx](https://n9e.io/integrations/nginx.md)
+* [Apache](https://n9e.io/integrations/apache.md)
+* [HAProxy](https://n9e.io/integrations/haproxy.md)
+* [Tomcat](https://n9e.io/integrations/tomcat.md)
+* [Java](https://n9e.io/integrations/java.md)
+* [SpringBoot](https://n9e.io/integrations/springboot.md)
+* [PHP](https://n9e.io/integrations/php.md)
+* [Consul](https://n9e.io/integrations/consul.md)
+* [Ldap](https://n9e.io/integrations/ldap.md)
+* [Bind](https://n9e.io/integrations/bind.md)
+* [Logstash](https://n9e.io/integrations/logstash.md)
+* [Mtail](https://n9e.io/integrations/mtail.md)
+
+Containers & cloud native
+
+* [Kubernetes](https://n9e.io/integrations/kubernetes.md)
+* [Docker](https://n9e.io/integrations/docker.md)
+* [cAdvisor](https://n9e.io/integrations/cadvisor.md)
+* [Ceph](https://n9e.io/integrations/ceph.md)
+* [MinIO](https://n9e.io/integrations/minio.md)
+* [OpenStack](https://n9e.io/integrations/openstack.md)
+* [vSphere](https://n9e.io/integrations/vsphere.md)
+
+Cloud providers & CDN
+
+* [Alibaba Cloud](https://n9e.io/integrations/aliyun.md)
+* [Huawei Cloud](https://n9e.io/integrations/huawei.md)
+* [Tencent Cloud](https://n9e.io/integrations/tencent.md)
+* [CloudWatch](https://n9e.io/integrations/cloudwatch.md)
+* [Azure](https://n9e.io/integrations/azure.md)
+
+Network & probes
+
+* [SNMP](https://n9e.io/integrations/snmp.md)
+* [Switch (legacy)](https://n9e.io/integrations/switch-legacy.md)
+* [Ping](https://n9e.io/integrations/ping.md)
+* [Net Response](https://n9e.io/integrations/net-response.md)
+* [DNS Query](https://n9e.io/integrations/dns-query.md)
+
+DevOps & others
+
+* [Gitlab](https://n9e.io/integrations/gitlab.md)
 
 COLLECTORS
 

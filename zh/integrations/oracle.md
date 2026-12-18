@@ -1,8 +1,8 @@
-# 用夜莺监控 Oracle
+# Oracle 监控：Categraf 采集配置、仪表盘与告警规则
 
 用只读账号跑一组可自定义的 SQL 采集会话、表空间、等待事件和缓存命中率，Linux 上的 Categraf 也能远程监控 Windows 上的 Oracle。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 Oracle 插件连接实例并执行 `metric.toml` 里定义的一组 SQL：会话数、活动会话、表空间使用率、等待事件、SGA/PGA、缓存命中率、归档日志等，每条 SQL 都能改、能加。连接配置和查询定义分在两个文件，方便按版本和环境裁剪。
 
@@ -434,7 +434,7 @@ oracle_up != 1
 3. 进程不在则看 alert\_\<SID>.log 尾部定位原因（ORA-00600、归档满、磁盘满）再拉起；
 4. 有 Data Guard 的立即评估是否需要 failover。
 
-### Oracle: 表空间使用率大于95%[​](#oracle-表空间使用率大于95 "Oracle: ��表空间使用率大于95%的直接链接")
+### Oracle: 表空间使用率大于95%[​](#oracle-表空间使用率大于95 "Oracle: 表空间使用率大于95%的直接链接")
 
 Job:{{$labels.job}};Address:{{$labels.address}};Tablespace:{{$labels.tablespace}};Region:{{$labels.region}};
 
@@ -456,6 +456,7 @@ oracle_tablespace_bytes/oracle_tablespace_max_bytes*100>95
 * \[Oracle 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/Oracle）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/Oracle%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `oracle` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/oracle)：完整配置项和指标列表。
 * [实践：监控 Oracle](https://n9e.io/zh/docs/practice/oracle.md)
+* 同类集成（数据库与存储）：[MySQL](https://n9e.io/zh/integrations/mysql.md)、[PostgreSQL](https://n9e.io/zh/integrations/postgresql.md)、[Redis](https://n9e.io/zh/integrations/redis.md)、[MongoDB](https://n9e.io/zh/integrations/mongodb.md)、[SQLServer](https://n9e.io/zh/integrations/sqlserver.md)、[Elasticsearch](https://n9e.io/zh/integrations/elasticsearch.md)、[ClickHouse](https://n9e.io/zh/integrations/clickhouse.md)、[Doris](https://n9e.io/zh/integrations/doris.md)、[TiDB](https://n9e.io/zh/integrations/tidb.md)、[VictoriaMetrics](https://n9e.io/zh/integrations/victoriametrics.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)

@@ -1,14 +1,14 @@
-# 用夜莺监控 Systemd
+# Systemd 监控：Categraf 采集配置、仪表盘与告警规则
 
 通过 D-Bus 读取 systemd unit 的状态、重启次数和启动耗时，服务挂了或反复拉起都能第一时间告警。
 
-最后校对于 2026-12-12
+最后校对于 2026-12-18
 
 systemd 插件通过 D-Bus 接口和 systemd 通信，采集每个 unit 的运行状态、是否 enabled、重启次数、任务数和启动耗时。相比只看进程是否存在，它能分辨「服务在但处于 failed」和「服务被反复拉起」这两种更隐蔽的故障。
 
 默认采集所有 unit，并排除 automount、device、mount、scope、slice 这些噪音类型；生产上建议用 `unit_include` 只保留自己关心的服务。需要 Linux 且 systemd 212 以上。
 
-## 模板里有什么[​](#模板里有什么 "模��板里有什么的直接链接")
+## 模板里有什么[​](#模板里有什么 "模板里有什么的直接链接")
 
 * **1 张仪表盘**，共 7 个面板
 * **3 条告警规则**，每条附处置步骤
@@ -81,7 +81,7 @@ systemd 插件通过 D-Bus 接口和 systemd 通信，采集每个 unit 的运�
 
 共 3 条。每条给出触发条件（PromQL）和告警后的处置步骤，导入后可以直接改阈值。
 
-### 服务状态异常[​](#服务状态异常 "服务状态异常的直接链接")
+### 服务状态异常[​](#�服务状态异常 "服务状态异常的直接链接")
 
 S2 警告 · 持续 3 分钟 · 触发条件:
 
@@ -150,6 +150,7 @@ systemd_system_running == 0
 * \[Systemd 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/Systemd）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/Systemd%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `systemd` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/systemd)：完整配置项和指标列表。
 * [实践：进程与端口监控](https://n9e.io/zh/docs/practice/proc.md)
+* 同类集成（主机与硬件）：[Linux](https://n9e.io/zh/integrations/linux.md)、[Windows](https://n9e.io/zh/integrations/windows.md)、[SMART](https://n9e.io/zh/integrations/smart.md)、[IPMI](https://n9e.io/zh/integrations/ipmi.md)、[NVIDIA](https://n9e.io/zh/integrations/nvidia.md)、[AMD ROCm SMI](https://n9e.io/zh/integrations/amd-rocm-smi.md)、[Exec](https://n9e.io/zh/integrations/exec.md)
 * [导入仪表盘和告警规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [核对指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md)
 * [全部集成目录](https://n9e.io/zh/integrations.md)
