@@ -1,5 +1,5 @@
 ---
-title: "ClickHouse / Doris / IoTDB"
+title: "ClickHouse、Apache Doris 与 IoTDB 数据源接入夜莺监控"
 sidebar_label: "ClickHouse / Doris / IoTDB"
 description: "ClickHouse、Doris、IoTDB 同属 SQL 类数据源：查询结果的数值列成为序列值，其余列成为标签，直接用于告警判定。"
 last_reviewed: 2026-10-10

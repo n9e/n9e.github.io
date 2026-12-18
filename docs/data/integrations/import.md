@@ -1,5 +1,5 @@
 ---
-title: "Import dashboards and rules"
+title: "Import Nightingale Integration Dashboards & Alert Rules"
 sidebar_label: "Import dashboards and rules"
 description: "Import the bundled dashboards and alert rules into a business group, and adjust thresholds before enabling."
 last_reviewed: 2026-10-10

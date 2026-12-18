@@ -1,5 +1,5 @@
 ---
-title: "Why does an upgrade or database migration fail?"
+title: "Nightingale Upgrade & Database Schema Migration Troubleshooting"
 sidebar_label: "Why does an upgrade or database migration fail?"
 description: "Unknown column errors, blank pages or a hung process after an upgrade mean the schema did not fully migrate — usually missing database privileges or an interrupted run."
 last_reviewed: 2026-10-10

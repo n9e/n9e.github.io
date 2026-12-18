@@ -1,5 +1,5 @@
 ---
-title: "Why does a data source connect but return no data?"
+title: "Nightingale Data Source Connected but No Data (Time, Timezone & Labels)"
 sidebar_label: "Why does a data source connect but return no data?"
 description: "A source passes its test but returns nothing: check write, store and query in turn — nothing written, time range past the last point, label mismatch, wrong store."
 last_reviewed: 2026-10-10
@@ -90,6 +90,8 @@ embedded tsdb append fail, dropped samples: 128, last error: too old sample
 Related: `Pushgw.ForceUseServerTS` defaults to `true`, so samples written through Nightingale have
 their timestamps overwritten with server time — clock skew is erased on that path. Writers that go
 straight to an external TSDB get no such protection.
+
+**Elasticsearch `@timestamp` timezone offset (8-hour shift).** Nightingale queries ES date fields with UTC `epoch_millis`. If your log pipeline writes local timestamps without a timezone suffix (e.g. `"2026-12-18 18:00:00"` instead of `"2026-12-18T18:00:00+08:00"`), ES indexes them as UTC — shifting `UTC+8` logs 8 hours into the future so "Last 15 minutes" returns empty and log rules never fire. Note that an alert rule's **Time zone** setting only affects its daily active schedule, not ES query ranges. See [Elasticsearch timezone troubleshooting](../data/elasticsearch.md#timezone) for the `curl` check and ingest fix.
 
 ## Step 3: the labels do not match
 

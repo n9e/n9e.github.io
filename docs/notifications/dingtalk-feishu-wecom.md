@@ -1,5 +1,5 @@
 ---
-title: "DingTalk / Feishu / WeCom"
+title: "Send Nightingale Alerts to DingTalk, Feishu & WeCom"
 sidebar_label: "DingTalk / Feishu / WeCom"
 description: "Robot webhooks and card messages for the three major Chinese workplace apps."
 last_reviewed: 2026-10-10

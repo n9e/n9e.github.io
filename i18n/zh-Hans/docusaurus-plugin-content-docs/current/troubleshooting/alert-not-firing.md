@@ -1,5 +1,5 @@
 ---
-title: "查询有结果，为什么告警不触发？"
+title: "夜莺监控查询有数据但告警不触发排障指南"
 sidebar_label: "查询有结果，为什么告警不触发？"
 description: "查询有数据却不触发，答案九成在判定记录里：持续时长未满、datasource_queries 选错、时间段或业务组不符、规则被禁用或被屏蔽。"
 last_reviewed: 2026-10-10

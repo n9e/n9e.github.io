@@ -1,5 +1,5 @@
 ---
-title: "A2A 端点"
+title: "夜莺监控 A2A（Agent-to-Agent）端点与 Agent Card 配置"
 sidebar_label: "A2A 端点"
 description: "A2A 端点把夜莺暴露成可被其他 Agent 平台发现和调用的 Agent，Agent Card 声明地址与支持的方法。"
 last_reviewed: 2026-10-10

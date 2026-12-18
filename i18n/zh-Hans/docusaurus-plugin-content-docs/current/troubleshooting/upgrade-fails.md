@@ -1,5 +1,5 @@
 ---
-title: "升级或数据库迁移为什么失败？"
+title: "夜莺监控版本升级与数据库迁移失败排障（Unknown column）"
 sidebar_label: "升级或数据库迁移为什么失败？"
 description: "升级后出现 Unknown column、新功能页面空白或进程卡住，都说明表结构没有完整升上去，常见于数据库权限不足或迁移中断。"
 last_reviewed: 2026-10-10

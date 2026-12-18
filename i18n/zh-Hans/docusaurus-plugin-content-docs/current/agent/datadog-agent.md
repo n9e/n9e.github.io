@@ -1,5 +1,5 @@
 ---
-title: "Datadog Agent 对接"
+title: "Datadog Agent 接入夜莺监控（v1 Series 指标写入）"
 sidebar_label: "Datadog Agent 对接"
 description: "把 Datadog Agent 的 v1 series 指标写到夜莺；明确 v2 API、认证与其他 Datadog 数据类型的兼容边界。"
 last_reviewed: 2026-10-11

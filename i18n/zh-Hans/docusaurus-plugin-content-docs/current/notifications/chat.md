@@ -1,5 +1,5 @@
 ---
-title: "Slack / Telegram / Discord / Mattermost"
+title: "夜莺监控接入 Slack、Telegram、Discord 与 Mattermost 告警"
 sidebar_label: "Slack / Telegram / Discord / Mattermost"
 description: "基于 Webhook 的聊天媒介，以及怎么写一条各家 Markdown 都不吃掉的消息。"
 last_reviewed: 2026-10-10

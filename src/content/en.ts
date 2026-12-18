@@ -323,7 +323,7 @@ export const en: SiteCopy = {
     meta: {
       title: "Nightingale vs Prometheus, Zabbix and Grafana Alerting",
       description:
-        "How Nightingale compares with Prometheus + Alertmanager, Zabbix and Grafana Alerting for open-source alerting: capability matrix, where each tool fits, and what migrating costs.",
+        "Compare Nightingale (n9e) with Prometheus + Alertmanager, Zabbix and Grafana Alerting: capability matrix, best-fit scenarios and migration cost.",
     },
     label: 'Nightingale vs',
     title: 'Keep your storage.\nChange who owns alerting.',
@@ -922,7 +922,7 @@ export const en: SiteCopy = {
     meta: {
       title: "Nightingale integrations: data sources, collectors, notifications",
       description:
-        "Every Nightingale integration in one list: data sources such as Prometheus, VictoriaMetrics, Elasticsearch and ClickHouse, collectors, notification channels, and built-in alert and dashboard templates.",
+        "Browse 50+ Nightingale integrations: Prometheus, VictoriaMetrics, Elasticsearch and SQL data sources, Categraf collectors, 20 alert channels and templates.",
     },
     title: 'Plugs into what you already run',
     lead: 'Data sources, collectors, notification channels and templates — Nightingale connects to what exists rather than replacing it. The full list is below, and every entry links to how to wire it up.',
@@ -1035,7 +1035,7 @@ export const en: SiteCopy = {
     meta: {
       title: "Download & install Nightingale (Docker, binary, Helm)",
       description:
-        "Download the latest Nightingale release and install it with Docker Compose, Linux binaries, a Docker image or the Helm chart. Every package comes from a tagged GitHub release with SHA256 checksums.",
+        "Download Nightingale (n9e) and deploy via Docker Compose, Linux binaries, Docker image or Kubernetes Helm chart from official GitHub releases with SHA256.",
     },
     title: 'Up in five minutes,\nor deployed the way production needs.',
     lead: 'Every package here is built from a tagged release and published on GitHub. Say what you are trying to do and the page shows only the commands for that path.',
@@ -1167,7 +1167,7 @@ export const en: SiteCopy = {
     meta: {
       title: "Categraf: open-source metrics agent, a Telegraf alternative",
       description:
-        "Categraf is an MIT-licensed metrics agent for hosts, middleware, databases, network devices and Kubernetes. It writes over Prometheus Remote Write. Install, configure, and compare it with Telegraf.",
+        "Categraf is an MIT open-source metrics collector (100+ plugins for hosts, databases & Kubernetes) pushing via Prometheus Remote Write. Install & compare.",
     },
     title: 'Categraf',
     lead: 'Nightingale evaluates alerts on data you already have. Categraf is one way to put it there: a single agent covering operating systems, middleware, databases, network gear and Kubernetes, writing over Prometheus Remote Write. MIT licensed, built by the team behind Nightingale.',

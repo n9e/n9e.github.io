@@ -1,5 +1,5 @@
 ---
-title: "Email / Phone / SMS"
+title: "Configure Nightingale Email (SMTP), Phone & SMS Alerts"
 sidebar_label: "Email / Phone / SMS"
 description: "SMTP settings, and voice and SMS through Aliyun and Tencent Cloud."
 last_reviewed: 2026-10-10

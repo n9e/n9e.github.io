@@ -1,5 +1,5 @@
 ---
-title: "Connect Claude Code / Cursor / other clients"
+title: "Connect Claude Code & Cursor to Nightingale MCP Server"
 sidebar_label: "Connect an MCP client"
 description: "Claude Code, Cursor and other MCP clients connect with just the /mcp URL and a token; one read-only prompt confirms the connection works."
 last_reviewed: 2026-10-10

@@ -1,5 +1,5 @@
 ---
-title: "配置大模型提供方"
+title: "夜莺监控大模型接入配置（OpenAI 兼容、Claude 与私有模型）"
 sidebar_label: "配置大模型提供方"
 description: "把夜莺指向 OpenAI 兼容、Anthropic 或自托管模型：密钥、地址与模型选择。"
 last_reviewed: 2026-10-10

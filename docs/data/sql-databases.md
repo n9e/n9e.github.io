@@ -1,5 +1,5 @@
 ---
-title: "MySQL / PostgreSQL / TDengine"
+title: "Connect MySQL, PostgreSQL & TDengine Data Sources to Nightingale"
 sidebar_label: "MySQL / PostgreSQL / TDengine"
 description: "Alert on a business database directly: read-only credentials, the SQL a rule runs, and guarding against slow queries."
 last_reviewed: 2026-10-10

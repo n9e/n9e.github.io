@@ -1,5 +1,5 @@
 ---
-title: "邮件 / 电话 / 短信"
+title: "夜莺监控邮件（SMTP）、语音电话与短信告警通知配置"
 sidebar_label: "邮件 / 电话 / 短信"
 description: "SMTP 设置，以及通过阿里云、腾讯云发电话和短信。"
 last_reviewed: 2026-10-10

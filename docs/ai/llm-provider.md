@@ -1,5 +1,5 @@
 ---
-title: "Configure an LLM provider"
+title: "Configure LLM Providers in Nightingale (OpenAI, Claude & Local)"
 sidebar_label: "Configure an LLM provider"
 description: "Point Nightingale at OpenAI-compatible, Anthropic or self-hosted models; keys, base URLs and model selection."
 last_reviewed: 2026-10-10

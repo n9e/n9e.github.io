@@ -1,5 +1,5 @@
 ---
-title: "Connect Telegraf"
+title: "Send Telegraf Metrics to Nightingale via Remote Write"
 sidebar_label: "Connect Telegraf"
 description: "Send Telegraf metrics to Nightingale with HTTP output and Prometheus Remote Write, then verify the stored data."
 last_reviewed: 2026-10-11

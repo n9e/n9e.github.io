@@ -1,16 +1,43 @@
 import React from 'react';
+import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import PageMeta from '@site/src/components/common/PageMeta';
 import { useCopy } from '@site/src/content';
+import releases from '@site/src/data/releases.json';
 import styles from './pages.module.css';
 
 export default function CategrafPage(): React.ReactElement {
   const { categrafPage: page } = useCopy();
+  const { siteConfig, i18n } = useDocusaurusContext();
+  const isEn = i18n.currentLocale === 'en';
+  const base = siteConfig.url.replace(/\/+$/, '') + siteConfig.baseUrl;
+
+  const software = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Categraf',
+    description: page.meta.description,
+    url: `${base}categraf`,
+    inLanguage: isEn ? 'en' : 'zh-CN',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Linux, Windows, macOS, Docker, Kubernetes',
+    softwareVersion: releases.categraf.tag,
+    license: 'https://opensource.org/licenses/MIT',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    downloadUrl: 'https://github.com/flashcatcloud/categraf/releases',
+    softwareHelp: { '@type': 'CreativeWork', url: `${base}docs/data/categraf/install` },
+    sameAs: ['https://github.com/flashcatcloud/categraf'],
+  };
 
   return (
     <Layout description={page.meta.description}>
       <PageMeta meta={page.meta} />
+      <Head>
+        <script type="application/ld+json">{JSON.stringify(software)}</script>
+      </Head>
       <main>
         <header className={styles.pageHeader}>
           <div className="n9e-container">

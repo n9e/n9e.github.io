@@ -1,5 +1,5 @@
 ---
-title: "MySQL / PostgreSQL / TDengine"
+title: "MySQL、PostgreSQL 与 TDengine 数据源接入夜莺监控"
 sidebar_label: "MySQL / PostgreSQL / TDengine"
 description: "直接对业务数据库告警：只读账号、规则执行的 SQL、以及怎么防慢查询。"
 last_reviewed: 2026-10-10

@@ -1,5 +1,5 @@
 ---
-title: "Notification rules"
+title: "Nightingale Notification Rules: Match Labels, Channels & Recipients"
 sidebar_label: "Notification rules"
 description: "Match events by label and severity, then pick the media type, the template and the recipients."
 last_reviewed: 2026-10-10

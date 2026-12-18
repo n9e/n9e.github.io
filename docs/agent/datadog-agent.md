@@ -1,5 +1,5 @@
 ---
-title: "Connect Datadog Agent"
+title: "Send Datadog Agent Metrics to Nightingale (v1 Series API)"
 sidebar_label: "Connect Datadog Agent"
 description: "Send Datadog Agent v1 metric series to Nightingale, with the API-version and authentication boundaries made explicit."
 last_reviewed: 2026-10-11

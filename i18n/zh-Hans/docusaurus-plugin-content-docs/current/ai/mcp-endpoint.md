@@ -1,5 +1,5 @@
 ---
-title: "启用 MCP 端点"
+title: "夜莺监控内置 MCP Server（/mcp 端点）启用与工具集配置"
 sidebar_label: "启用 MCP 端点"
 description: "/mcp 端点内置在 n9e 进程里，默认开启；用 curl 列出工具清单即可确认存活，配置里可只放开部分工具集。"
 last_reviewed: 2026-10-10

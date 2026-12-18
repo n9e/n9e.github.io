@@ -1,5 +1,5 @@
 ---
-title: "Slack / Telegram / Discord / Mattermost"
+title: "Send Nightingale Alerts to Slack, Telegram, Discord & Mattermost"
 sidebar_label: "Slack / Telegram / Discord / Mattermost"
 description: "Webhook-based chat channels, and how to format a message that survives each one's markdown."
 last_reviewed: 2026-10-10

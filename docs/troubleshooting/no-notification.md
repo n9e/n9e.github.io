@@ -1,5 +1,5 @@
 ---
-title: "Why is there an alert event but no notification?"
+title: "Nightingale Alert Event Fired but No Notification Sent"
 sidebar_label: "Why is there an alert event but no notification?"
 description: "Event but no message: in the notification log, no record means a mute or notification rule stopped it; a failure points at the channel, a success at the receiver."
 last_reviewed: 2026-10-10

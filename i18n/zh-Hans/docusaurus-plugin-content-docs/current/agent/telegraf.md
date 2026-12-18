@@ -1,5 +1,5 @@
 ---
-title: "Telegraf 对接"
+title: "Telegraf 接入夜莺监控：Remote Write 指标推送配置"
 sidebar_label: "Telegraf 对接"
 description: "使用 Telegraf HTTP 输出与 Prometheus Remote Write 把指标写入夜莺，并核验认证、存储和实际数据。"
 last_reviewed: 2026-10-11

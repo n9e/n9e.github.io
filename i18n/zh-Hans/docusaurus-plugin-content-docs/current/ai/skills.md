@@ -1,5 +1,5 @@
 ---
-title: "安装、管理与编写 Skills"
+title: "夜莺监控 AI Skills：安装、权限管理与自定义 SKILL.md"
 sidebar_label: "安装、管理与编写 Skills"
 description: "Skill 是一份用 SKILL.md 描述的排查方法，可从市场安装或自己编写，设定可见团队后由助手在对应问题上自动调用。"
 last_reviewed: 2026-10-10

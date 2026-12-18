@@ -1,5 +1,5 @@
 ---
-title: "数据源连上了，为什么查不到数据？"
+title: "夜莺监控数据源连通却查不到数据排障（时间范围、ES 时区与标签）"
 sidebar_label: "数据源连上了，为什么查不到数据？"
 description: "数据源测试通过但查询为空，按写入 → 存储 → 查询逐层确认：数据没写进来、时间范围不含最近点、标签不匹配、查的不是同一个库。"
 last_reviewed: 2026-10-10
@@ -82,6 +82,8 @@ embedded tsdb append fail, dropped samples: 128, last error: too old sample
 
 顺带一句：`Pushgw.ForceUseServerTS` 默认是 `true`，走夜莺写入的样本时间戳会被改写成服务端时间，
 时钟偏差在这条路上被抹平了；直连外部时序库的写入方不享受这个待遇。
+
+**Elasticsearch `@timestamp` 时区偏移（差 8 小时查不到日志）。** 夜莺按 UTC 毫秒（`epoch_millis`）查询 ES 时间字段；如果采集端写入了不带 `+08:00` 或 `Z` 的东八区本地时间字符串（如 `"2026-12-18 18:00:00"`），ES 会按 UTC 入库，导致日志落到“未来 8 小时”，查「最近 15 分钟」为空且日志告警不触发（告警规则生效配置里的「时区」仅管规则生效时段，不管 ES 查询时间窗）。验证命令与修复做法见 [ES 时区问题排障](../data/elasticsearch.md#timezone)。
 
 ## 第三步：标签对不上
 
