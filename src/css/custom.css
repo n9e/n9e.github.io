@@ -281,6 +281,11 @@ a {
   font-size: 1rem;
 }
 
+.n9e-btn--sm {
+  padding: 0.5rem 0.95rem;
+  font-size: 0.84rem;
+}
+
 /* 告警级别标记：页面上任何级别色都通过这些类使用 */
 .n9e-sev {
   font-family: var(--n9e-font-mono);
@@ -893,6 +898,14 @@ article > a.card.planned h2 {
   font-size: 0.8rem;
   color: var(--n9e-ink-soft);
   opacity: 0.8;
+}
+
+.n9e-doc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1rem;
 }
 
 /* ---- 正文限宽 ----

@@ -187,6 +187,7 @@ const config: Config = {
     require.resolve('./src/clientModules/legacyDocRedirects.ts'),
     require.resolve('./src/clientModules/baiduAnalytics.ts'),
     require.resolve('./src/clientModules/ymlDownloads.ts'),
+    require.resolve('./src/clientModules/siteAnalytics.ts'),
   ],
 
   presets: [

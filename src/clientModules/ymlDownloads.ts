@@ -26,6 +26,7 @@ if (ExecutionEnvironment.canUseDOM) {
         file_name: url.pathname.split('/').pop(),
         link_url: url.href,
         link_text: (a.textContent ?? '').trim(),
+        transport_type: 'beacon',
       });
     },
     { capture: true },

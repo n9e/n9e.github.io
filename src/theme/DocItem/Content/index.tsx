@@ -6,9 +6,11 @@ import Head from '@docusaurus/Head';
 import Translate from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Heading from '@theme/Heading';
+import Link from '@docusaurus/Link';
 import MDXContent from '@theme/MDXContent';
 import type { Props } from '@theme/DocItem/Content';
 import Planned from '@site/src/components/docs/Planned';
+import { DEMO_URL } from '@site/src/data/site';
 
 /**
  * 覆盖官方 DocItem/Content（升级时对照 theme-classic/lib/theme/DocItem/Content 同步）。
@@ -43,13 +45,19 @@ function isoDate(value: string | Date | undefined): string | undefined {
   return /^\d{4}-\d{2}-\d{2}/.test(text) ? text.slice(0, 10) : undefined;
 }
 
+const ALERT_RULE_SERVICE_RE = /^(?:\/zh)?\/alert-rules\/([a-z0-9-]+)(?:\/|$)/;
+const ENTRY_DOC_RE = /^(?:\/zh)?\/docs\/(?:get-started\/(?:introduction|quick-start)|install\/overview)\/?$/;
+
 export default function DocItemContent({ children }: Props): ReactNode {
   const { frontMatter, metadata } = useDoc();
   const { siteConfig, i18n } = useDocusaurusContext();
+  const isZh = i18n.currentLocale !== 'en';
   const syntheticTitle = useSyntheticTitle();
   const { planned = false, last_reviewed } = frontMatter as N9eFrontMatter;
   const lead = !planned && syntheticTitle ? frontMatter.description : undefined;
   const reviewed = planned ? undefined : isoDate(last_reviewed);
+  const ruleService = !planned ? metadata.permalink.match(ALERT_RULE_SERVICE_RE)?.[1] : undefined;
+  const isEntryDoc = !planned && ENTRY_DOC_RE.test(metadata.permalink);
   const article = reviewed && {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
@@ -88,6 +96,37 @@ export default function DocItemContent({ children }: Props): ReactNode {
                   {'Last reviewed {date}'}
                 </Translate>
               </p>
+            )}
+            {ruleService && (
+              <div className="n9e-doc-actions">
+                <a
+                  className="n9e-btn n9e-btn--primary n9e-btn--sm"
+                  href={`/alert-rules/${ruleService}.yml`}
+                  download
+                >
+                  {isZh ? `↓ 下载 ${ruleService}.yml` : `↓ Download ${ruleService}.yml`}
+                </a>
+                <Link className="n9e-btn n9e-btn--ghost n9e-btn--sm" to="/docs/data/integrations/import">
+                  {isZh ? '导入夜莺业务组' : 'Import in Nightingale'}
+                </Link>
+                {DEMO_URL && (
+                  <Link className="n9e-btn n9e-btn--ghost n9e-btn--sm" to={DEMO_URL}>
+                    {isZh ? '在线体验' : 'Try live demo'}
+                  </Link>
+                )}
+              </div>
+            )}
+            {isEntryDoc && (
+              <div className="n9e-doc-actions">
+                <Link className="n9e-btn n9e-btn--primary n9e-btn--sm" to="/download">
+                  {isZh ? '下载与安装' : 'Download & install'}
+                </Link>
+                {DEMO_URL && (
+                  <Link className="n9e-btn n9e-btn--ghost n9e-btn--sm" to={DEMO_URL}>
+                    {isZh ? '免登录在线体验' : 'Try live demo'}
+                  </Link>
+                )}
+              </div>
             )}
           </header>
         )}
