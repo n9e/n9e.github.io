@@ -4,7 +4,7 @@ docker compose up -d 一条命令拉起夜莺及依赖，以 root 登录 17000 �
 
 最后校对于 2026-10-10
 
-[下载与安装](https://n9e.io/zh/download.md)[免登录在线体验](https://play.n9e.io/api/n9e/auth/demo-login)
+[下载与安装](https://n9e.io/zh/download.md)[免登录在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=doc-header)
 
 compose 编排会把夜莺连同它依赖的数据库、时序库一起拉起，不需要提前准备任何东西。
 

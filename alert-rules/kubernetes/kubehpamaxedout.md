@@ -4,7 +4,7 @@ What the KubeHpaMaxedOut Prometheus alert means, its common causes, the PromQL r
 
 Last reviewed 2026-12-18
 
-[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
 A HorizontalPodAutoscaler has been running at `maxReplicas` for 15 minutes. It cannot add more replicas, so if load keeps rising, each replica takes more of it and latency or error rates follow.
 

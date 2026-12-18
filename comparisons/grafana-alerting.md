@@ -5,7 +5,7 @@
 
 The short answer: Grafana is a visualization platform that ships alerting as one module; Nightingale (n9e) is an open-source alerting engine that makes alerting the whole product. Nightingale does not try to replace Grafana dashboards, so the comparison is about the alerting layer, and for many teams the answer is both: chart in Grafana, alert in Nightingale.
 
-[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)[Install in 5 minutes](https://n9e.io/docs/get-started/quick-start.md)
+[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=comparison-detail\&utm_content=grafana-alerting-hero)[Install in 5 minutes](https://n9e.io/docs/get-started/quick-start.md)
 
 ## The 30-second version
 
@@ -147,4 +147,4 @@ Nightingale sends one event per notification and does no label aggregation. If t
 
 Nightingale reads the storage you already have. Installing it changes nothing about the alerting you run today.
 
-[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)[Install in 5 minutes](https://n9e.io/docs/get-started/quick-start.md)
+[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=comparison-detail\&utm_content=grafana-alerting-closing)[Install in 5 minutes](https://n9e.io/docs/get-started/quick-start.md)

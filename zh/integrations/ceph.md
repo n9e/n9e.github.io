@@ -142,7 +142,7 @@ ceph_pg_down > 0
 3. OSD 确实无法恢复时，需要评估 osd lost 操作的数据丢失风险后再执行；
 4. 全程记录操作，涉及数据丢失的决策要有人复核。
 
-### CephPgIncomplete[​](#cephpgincomplete "CephPgIncomplete的直接链��接")
+### CephPgIncomplete[​](#cephpgincomplete "CephPgIncomplete的直接链接")
 
 Some groups are incomplete (unavailable) for too long on {{ $labels.cluster }}. Please ensure that all the data are available
 

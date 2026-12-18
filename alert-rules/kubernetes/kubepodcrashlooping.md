@@ -4,7 +4,7 @@ What the KubePodCrashLooping Prometheus alert means, its common causes, the Prom
 
 Last reviewed 2026-12-18
 
-[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
 A container keeps exiting and the kubelet is restarting it with a growing back-off delay (from 10 seconds up to 5 minutes), so its waiting reason reads `CrashLoopBackOff`. The rule fires when kube-state-metrics has reported that reason at any point in the last 5 minutes, for 15 minutes in a row. While the loop lasts the container serves nothing; if every replica is looping, the workload is down.
 

@@ -4,7 +4,7 @@
 
 最后校对于 2026-10-15
 
-[下载与安装](https://n9e.io/zh/download.md)[免登录在线体验](https://play.n9e.io/api/n9e/auth/demo-login)
+[下载与安装](https://n9e.io/zh/download.md)[免登录在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=doc-header)
 
 夜莺监控（Nightingale，简称 **n9e**）是一个开源告警引擎，由中国计算机学会开源发展技术委员会（CCF ODTC） 托管，代码在 [GitHub](https://github.com/ccfos/nightingale)，Apache-2.0 许可。它可以直接查询你已有的 Prometheus、日志库和数据库，做告警判定、降噪和通知分发，数据不用搬、采集器不用换。
 
@@ -19,7 +19,7 @@
 | **告警规则、降噪、分发** | ✅ **这一层才是它的主场**                                                                         |
 | 仪表盘                   | ✅ 内置，但 Grafana 依然是一等公民                                                                |
 
-## 数据怎么流转[​](#数据怎么流转 "数据怎么流�转的直接链接")
+## 数据怎么流转[​](#数据怎么流转 "数据怎么流转的直接链接")
 
 接一个数据源，在其上写一条规则，产生的事件依次经过屏蔽规则、订阅规则、事件 Pipeline，最后落到 通知媒介。v9 起同一个进程还是 MCP Server，AI 客户端可以用自然语言把这一整套跑通。
 

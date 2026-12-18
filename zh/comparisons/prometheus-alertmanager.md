@@ -5,7 +5,7 @@
 
 Prometheus 不用换，exporter 不用换，Grafana 面板不用换。Alertmanager 是这组对比里唯一真正被替掉的组件：规则从 YAML 挪到页面上，路由树拍平成通知规则，静默变成带业务组边界的屏蔽规则。
 
-[在线体验](https://play.n9e.io/api/n9e/auth/demo-login)[5 分钟安装](https://n9e.io/zh/docs/get-started/quick-start.md)
+[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=comparison-detail\&utm_content=prometheus-alertmanager-hero)[5 分钟安装](https://n9e.io/zh/docs/get-started/quick-start.md)
 
 ## 30 秒结论
 
@@ -162,4 +162,4 @@ Alertmanager 的告警分组在夜莺里怎么办？
 
 夜莺读的是你现有的存储，装上不影响现在正在跑的告警。
 
-[在线体验](https://play.n9e.io/api/n9e/auth/demo-login)[5 分钟安装](https://n9e.io/zh/docs/get-started/quick-start.md)
+[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=comparison-detail\&utm_content=prometheus-alertmanager-closing)[5 分钟安装](https://n9e.io/zh/docs/get-started/quick-start.md)

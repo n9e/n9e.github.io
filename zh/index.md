@@ -8,7 +8,7 @@
 * MCP / A2A 接口
 * 模型自选
 
-[在线体验](https://play.n9e.io/api/n9e/auth/demo-login)无需注册
+[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=home-hero)无需注册
 
 [5 分钟安装](https://n9e.io/zh/docs/get-started/quick-start.md)自托管部署
 

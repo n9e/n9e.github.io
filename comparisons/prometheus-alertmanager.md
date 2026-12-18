@@ -5,7 +5,7 @@
 
 Prometheus stays. The exporters stay. The Grafana panels stay. Alertmanager is the only component this comparison actually replaces: rules move from YAML into the UI, the routing tree is flattened into notification rules, and silences become mute rules with a business-group boundary.
 
-[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)[Install in 5 minutes](https://n9e.io/docs/get-started/quick-start.md)
+[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=comparison-detail\&utm_content=prometheus-alertmanager-hero)[Install in 5 minutes](https://n9e.io/docs/get-started/quick-start.md)
 
 ## The 30-second version
 
@@ -164,4 +164,4 @@ Only as the final step. Everything before it runs with Prometheus and Alertmanag
 
 Nightingale reads the storage you already have. Installing it changes nothing about the alerting you run today.
 
-[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)[Install in 5 minutes](https://n9e.io/docs/get-started/quick-start.md)
+[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=comparison-detail\&utm_content=prometheus-alertmanager-closing)[Install in 5 minutes](https://n9e.io/docs/get-started/quick-start.md)

@@ -168,7 +168,7 @@ haproxy_frontend_limit_sessions > 0 and haproxy_frontend_current_sessions / hapr
 3. 异常流量则在 frontend 上加 stick-table 限流或直接封禁来源 IP；
 4. 检查是否有大量连接处于长时间空闲，可用 timeout client 收敛。
 
-### HAProxy backend 响应时间过高[​](#haproxy-backend-响应时间过高 "HAProxy backend 响应时间过高的直接链接")
+### HAProxy backend 响应时间过高[​](#haproxy-backend-响应时间过�高 "HAProxy backend 响应时间过高的直接链接")
 
 S2 警告 · 持续 5 分钟 · 触发条件:
 

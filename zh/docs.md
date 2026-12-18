@@ -6,7 +6,7 @@ NIGHTINGALE DOCSv9.4.0
 
 告警规则为什么没有触发
 
-[5 分钟拉起夜莺](https://n9e.io/zh/docs/get-started/quick-start.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login)
+[5 分钟拉起夜莺](https://n9e.io/zh/docs/get-started/quick-start.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=docs-home)
 
 ## CONNECT把数据接进来，让规则跑起来
 

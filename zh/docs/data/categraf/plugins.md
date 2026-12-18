@@ -168,7 +168,7 @@ ignore_metrics = ["go_*", "process_*"]
 systemctl reload categraf      # 等价于给进程发 SIGHUP
 ```
 
-## 从中心下发配置[​](#从中心下发配置 "从中心��下发配置的直接链接")
+## 从中心下发配置[​](#从中心下发配置 "从中心下发配置的直接链接")
 
 不想一台台改文件的话，Categraf 支持从一个 HTTP 服务拉配置：
 

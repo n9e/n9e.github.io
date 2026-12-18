@@ -9,7 +9,7 @@ Nightingale (n9e) is an open-source alerting engine. Run alert rules across Prom
 * MCP & A2A
 * Bring your own model
 
-[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)No sign-up
+[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=home-hero)No sign-up
 
 [Install in 5 minutes](https://n9e.io/docs/get-started/quick-start.md)Self-hosted
 

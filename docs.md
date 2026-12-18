@@ -6,7 +6,7 @@ Point Nightingale at the Prometheus, log stores and databases you already run, t
 
 Why isn't my alert rule firing?
 
-[Bring it up in 5 minutes](https://n9e.io/docs/get-started/quick-start.md)[Live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+[Bring it up in 5 minutes](https://n9e.io/docs/get-started/quick-start.md)[Live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=docs-home)
 
 ## CONNECTGet your data in, and get a rule evaluating it
 

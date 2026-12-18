@@ -15,7 +15,7 @@ AutoMQ 是存算分离的 Kafka 兼容消息系统。它把指标发给 OTel Col
 * **59 条指标说明**
 * **Categraf 采集配置**：`input.prometheus`
 
-## 怎么接入[​](#怎么接入 "怎么接入的直接链接")
+## 怎么接入[​](#怎么接入 "怎么接入的直接�链接")
 
 这类组件自己就暴露 Prometheus 格式的 `/metrics`，用 Categraf 的 `prometheus` 插件抓取即可，不需要专门的插件。如果你已经有 Prometheus 或 VictoriaMetrics 在抓这些端点，直接把它[接成夜莺的数据源](https://n9e.io/zh/docs/data/prometheus.md)，模板同样能用。
 

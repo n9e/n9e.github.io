@@ -215,7 +215,7 @@ doris_fe_txn_publish_latency_ms{quantile="0.95"} > 5000
 3. 检查导入任务并发是否过高，适当降低并发或增大单批数据量；
 4. 确认 BE 的磁盘 IO 与 compaction 压力。
 
-### Doris\_FE 事务 publish 耗时99分位[​](#doris_fe-事务-publish-耗时99分位 "Doris_FE 事务 publish 耗时99分位的直接链接")
+### Doris\_FE 事务 publish 耗时99分位[​](#doris_fe-事务-publish-耗时99分位 "Doris_FE 事务 publish 耗时99分位��的直接链接")
 
 S2 警告 · 持续 1 分钟 · 触发条件:
 

@@ -4,7 +4,7 @@ Prometheus 告警 KubeQuotaAlmostFull 是什么意思、常见原因有哪些、
 
 最后校对于 2026-12-18
 
-[↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login)
+[↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
 一个命名空间的某项 ResourceQuota（CPU、内存、Pod 数、存储等）已用到 90% 到 100% 之间。现在还没出问题；配额一旦用满，API Server 会拒绝在这个命名空间创建新的 Pod 和对象，通常表现为发布失败，或者该扩容时扩不出来。
 
@@ -27,7 +27,7 @@ kube_resourcequota{job="kube-state-metrics", type="used"}
 
 告警信息：`Namespace {{ $labels.namespace }} is using {{ $value | humanizePercentage }} of its {{ $labels.resource }} quota.`
 
-## 常见原因[​](#常见原因 "常见原因的直接链接")
+## 常见原因[​](#常见原�因 "常见原因的直接链接")
 
 * 团队的负载增长了，配额一直没调整。
 * HPA 扩容后接近了配额允许的上限。

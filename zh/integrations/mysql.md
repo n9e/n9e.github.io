@@ -167,7 +167,7 @@ MySQL 插件的原理很直接：连到实例，执行 `SHOW GLOBAL STATUS`、`S
 | MySQL Overview by categraf, group by instance                                        | 24     |
 | MySQL Overview by exporter                                                           | 24     |
 
-## 内置告警规则[​](#内置告警规则 "内置告警规则的直接链接")
+## 内置告警规则[​](#内置告警规则 "内置告警规则的直��接链接")
 
 共 20 条，导入后默认停用，按自己环境的阈值逐条启用。每条规则的触发条件（PromQL）和处置步骤收录在告警规则库：[MySQL 告警规则](https://n9e.io/zh/alert-rules/mysql.md)。
 

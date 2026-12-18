@@ -4,7 +4,7 @@
 
 最后校对于 2026-10-10
 
-[下载与安装](https://n9e.io/zh/download.md)[免登录在线体验](https://play.n9e.io/api/n9e/auth/demo-login)
+[下载与安装](https://n9e.io/zh/download.md)[免登录在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=doc-header)
 
 | 方式           | 适用场景                                                  |
 | -------------- | --------------------------------------------------------- |

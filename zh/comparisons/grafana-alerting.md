@@ -5,7 +5,7 @@
 
 一句话的区别：Grafana 是可视化平台，告警是它里面的一个模块；夜莺（Nightingale，n9e）是开源告警引擎，告警就是整个产品。夜莺不打算取代 Grafana 的仪表盘，所以要比的是告警这一层，很多团队的最终答案是两个都用：图在 Grafana 看，告警在夜莺发。
 
-[在线体验](https://play.n9e.io/api/n9e/auth/demo-login)[5 分钟安装](https://n9e.io/zh/docs/get-started/quick-start.md)
+[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=comparison-detail\&utm_content=grafana-alerting-hero)[5 分钟安装](https://n9e.io/zh/docs/get-started/quick-start.md)
 
 ## 30 秒结论
 
@@ -145,4 +145,4 @@ Grafana 的 No data 状态在夜莺里怎么处理？
 
 夜莺读的是你现有的存储，装上不影响现在正在跑的告警。
 
-[在线体验](https://play.n9e.io/api/n9e/auth/demo-login)[5 分钟安装](https://n9e.io/zh/docs/get-started/quick-start.md)
+[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=comparison-detail\&utm_content=grafana-alerting-closing)[5 分钟安装](https://n9e.io/zh/docs/get-started/quick-start.md)

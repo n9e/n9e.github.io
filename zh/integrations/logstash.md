@@ -133,7 +133,7 @@ rate(logstash_events_out[5m]) == 0 and rate(logstash_events_in[5m]) > 0
 3. 查看 logstash-plain.log 里的 retry/backoff 报错，确认下游是否 429 或连接超时；
 4. 下游恢复后观察 events.out 是否回升，仍不动则重启 Logstash 并检查持久化队列是否损坏。
 
-### Logstash JVM 堆内存使用率过高[​](#logstash-jvm-堆内��存使用率过高 "Logstash JVM 堆内存使用率过高的直接链接")
+### Logstash JVM 堆内存使用率过高[​](#logstash-jvm-堆内存使用率过高 "Logstash JVM 堆内存使用率过高的直接链接")
 
 S2 警告 · 持续 5 分钟 · 触发条件:
 

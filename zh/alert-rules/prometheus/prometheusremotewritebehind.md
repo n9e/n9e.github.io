@@ -4,7 +4,7 @@ Prometheus 告警 PrometheusRemoteWriteBehind 是什么意思、常见原因有�
 
 最后校对于 2026-12-18
 
-[↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login)
+[↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
 
 Remote Write 落后超过 2 分钟：Prometheus 已接收的最新样本，比已发往远端的最新样本新了 120 秒以上。读远端存储（VictoriaMetrics、Thanos Receive、Mimir、托管服务）的仪表盘和告警看到的都是旧数据。落后量如果持续扩大，可能有样本在发出去之前就被丢掉。
 
@@ -35,7 +35,7 @@ Remote Write 落后超过 2 分钟：Prometheus 已接收的最新样本，比�
 
 告警信息：`Prometheus {{$labels.namespace}}/{{$labels.pod}} remote write is {{ printf "%.1f" $value }}s behind for {{ $labels.remote_name}}:{{ $labels.url }}.`
 
-## 常见原因[​](#常见原因 "常见原因的直接链接")
+## 常见原因[​](#常见原因 "常见原��因的直接链接")
 
 * 远端写入慢或拒绝写入：过载、用 HTTP 429 限流，或者返回错误。
 * Prometheus 到远端的网络延迟或带宽撑不住写入量。

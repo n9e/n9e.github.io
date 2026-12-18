@@ -74,7 +74,7 @@ N9E_CONFIGS=/etc/n9e ./n9e
 | `Enable`  | `true`                                              |                               |
 | `user001` | `"ccc26da7b9aba533cbb263a36c07dcc5"` （默认注释掉） | \[HTTP.APIForAgent.BasicAuth] |
 
-### `[HTTP.APIForService]`[​](#httpapiforservice "httpapiforservice的直接链接")
+### `[HTTP.APIForService]`[​](#httpapiforservice "httpapiforservice的直接�链接")
 
 | 配置项   | 默认值  | 说明 |
 | -------- | ------- | ---- |

@@ -4,7 +4,7 @@ Prometheus 告警 PrometheusNotConnectedToAlertmanagers 是什么意思、常见
 
 最后校对于 2026-12-18
 
-[↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login)
+[↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
 
 Prometheus 没有发现任何可以发送告警的 Alertmanager。规则照常求值，告警在 Prometheus 的 `/alerts` 页面上照样显示为触发，但没有任何通知发出去。一切都静悄悄的、看不出异常，所以这条告警应该走一条不依赖同一个 Alertmanager 的通道发出。
 
@@ -32,7 +32,7 @@ max_over_time(prometheus_notifications_alertmanagers_discovered{job="prometheus-
 * Prometheus 没有 RBAC 权限列出 Alertmanager 服务的 endpoints。
 * Alertmanager 的 Pod 全挂了，服务下没有任何 endpoint。
 
-## 处置步骤[​](#处置步骤 "处置步骤的直接链接")
+## 处置步骤[​](#处置步骤 "处置步骤的直��接链接")
 
 1. 检查 Alertmanager 实例是否健康、网络是否连通；
 2. 在 Prometheus 的 /status 页确认 Alertmanager 发现是否正常；

@@ -108,7 +108,7 @@ SMTP 配置这一块：
 
 失败详情在事件详情的**通知记录**里，见[重试与投递状态](https://n9e.io/zh/docs/notifications/delivery.md)。
 
-## 下一步[​](#下一步 "下一步的直接链接")
+## 下一步[​](#下一步 "下一步的直接链��接")
 
 * 群机器人的配法：[钉钉 / 飞书 / 企业微信](https://n9e.io/zh/docs/notifications/dingtalk-feishu-wecom.md)
 * 让 S1 打电话、S3 发邮件：[通知规则](https://n9e.io/zh/docs/notifications/rules.md)

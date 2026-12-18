@@ -14,7 +14,7 @@ vSphere 插件通过 vCenter Server 的 API 拉取性能数据，覆盖数据中
 * **5 条告警规则**，每条附处置步骤
 * **Categraf 采集配置**：`input.vsphere`
 
-## 怎么接入[​](#怎么接入 "怎么接入的直接链��接")
+## 怎么接入[​](#怎么接入 "怎么接入的直接链接")
 
 1. [安装 Categraf](https://n9e.io/zh/docs/data/categraf/install.md)，把下面的配置放到 `conf/input.vsphere/vsphere.toml`，按实际地址和凭据改好后重启 Categraf。启动日志里出现 `input: local.vsphere started` 就说明插件已加载。
 
@@ -469,7 +469,7 @@ S2 警告 · 持续 1 分钟 · 触发条件:
 3. 确认没有虚拟机因配置过高（vCPU 超配）而挤占资源；
 4. 若整个集群水位都高，则需要扩容物理主机。
 
-### VM虚拟机CPU使用率大于70%[​](#vm虚拟机cpu使用率大于70 "VM虚��拟机CPU使用率大于70%的直接链接")
+### VM虚拟机CPU使用率大于70%[​](#vm虚拟机cpu使用率大于70 "VM虚拟机CPU使用率大于70%的直接链接")
 
 S2 警告 · 持续 1 分钟 · 触发条件:
 
@@ -514,7 +514,7 @@ sum(vsphere_datastore_disk_used_latest{vcenter=~".+"}/vsphere_datastore_disk_cap
 3. 清理无用的 ISO、模板与已下线虚机的残留文件；
 4. 用 Storage vMotion 把部分虚机迁到余量充足的存储，长期需扩容。
 
-## 相关链接[​](#相关链接 "相关链接的直接链接")
+## 相关链接[​](#相关链接 "相关链接的直接链��接")
 
 * \[vSphere 模板源文件]\([https://github.com/ccfos/nightingale/tree/main/integrations/vSphere）：仪表盘、规则和采集配置的](https://github.com/ccfos/nightingale/tree/main/integrations/vSphere%EF%BC%89%EF%BC%9A%E4%BB%AA%E8%A1%A8%E7%9B%98%E3%80%81%E8%A7%84%E5%88%99%E5%92%8C%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE%E7%9A%84) JSON 原文，欢迎提 PR。
 * [Categraf `vsphere` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/vsphere)：完整配置项和指标列表。

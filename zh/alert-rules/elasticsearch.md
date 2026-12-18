@@ -4,7 +4,7 @@
 
 最后校对于 2026-12-18
 
-[↓ 下载 elasticsearch.yml](https://n9e.io/zh/alert-rules/elasticsearch.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login)
+[↓ 下载 elasticsearch.yml](https://n9e.io/zh/alert-rules/elasticsearch.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=elasticsearch)
 
 Elasticsearch 告警规则：集群健康变黄或变红、JVM 堆内存用量过高、磁盘空间不足或耗尽、未分配 / 初始化中 / 迁移中的分片、积压的集群任务，以及索引长时间没有新文档写入。exporter 一组使用 prometheus-community/elasticsearch\_exporter 的指标名；Categraf 一组对 Categraf 采集的指标做同样的检查。
 
@@ -32,7 +32,7 @@ Elasticsearch 告警规则：集群健康变黄或变红、JVM 堆内存用量�
 | Elasticsearch relocation shards of the instance   | 警告 | 15 分钟 |
 | Elasticsearch unassigned shards of the instance   | 紧急 | —       |
 
-## Prometheus exporter（11）[​](#prometheus-exporter11 "Prometheus exporter（11）的�直接链接")
+## Prometheus exporter（11）[​](#prometheus-exporter11 "Prometheus exporter（11）的直接链接")
 
 本组全部规则对用 Categraf 采集的实例同样适用，指标名完全一致。
 

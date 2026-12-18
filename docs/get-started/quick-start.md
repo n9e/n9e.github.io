@@ -4,7 +4,7 @@ One docker compose up -d brings up Nightingale with its dependencies; sign in on
 
 Last reviewed 2026-10-10
 
-[Download & install](https://n9e.io/download.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login)
+[Download & install](https://n9e.io/download.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=doc-header)
 
 The compose bundle starts Nightingale together with the database and time-series store it needs, so there is nothing to prepare beforehand.
 

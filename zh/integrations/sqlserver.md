@@ -14,7 +14,7 @@ SQL Server 插件基于 Telegraf 的同名插件，通过动态管理视图（DM
 * **11 条告警规则**，每条附处置步骤
 * **Categraf 采集配置**：`input.sqlserver`
 
-## 怎么接入[​](#怎么接入 "怎么接入的直接链接")
+## 怎么接入[​](#怎么接入 "怎��么接入的直接链接")
 
 1. [安装 Categraf](https://n9e.io/zh/docs/data/categraf/install.md)，把下面的配置放到 `conf/input.sqlserver/sqlserver.toml`，按实际地址和凭据改好后重启 Categraf。启动日志里出现 `input: local.sqlserver started` 就说明插件已加载。
 
