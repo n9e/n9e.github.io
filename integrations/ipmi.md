@@ -1,5 +1,5 @@
 ---
-title: "Monitor IPMI with Nightingale"
+title: "IPMI Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "IPMI"
 description: "Reads out-of-band temperature, fan, voltage, power and sensor state over IPMI, from the local BMC or remote ones."
 last_reviewed: 2026-10-13
@@ -165,6 +165,7 @@ Runbook:
 
 - [IPMI template source](https://github.com/ccfos/nightingale/tree/main/integrations/IPMI): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `ipmi` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/ipmi): every config option and the full metric list.
+- More in Hosts & hardware: [Linux](/integrations/linux), [Windows](/integrations/windows), [Systemd](/integrations/systemd), [SMART](/integrations/smart), [NVIDIA](/integrations/nvidia), [AMD ROCm SMI](/integrations/amd-rocm-smi), [Exec](/integrations/exec)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

@@ -127,6 +127,14 @@ export default function IntegrationsPage(): React.ReactElement {
 
   const visibleTemplates = category === 'all' ? byQuery : byQuery.filter((i) => i.category === category);
   const categories = CATEGORY_ORDER.filter((c) => catalog.items.some((i) => i.category === c));
+  const guideGroups = useMemo(
+    () =>
+      CATEGORY_ORDER.map((c) => ({
+        category: c,
+        items: pages.pages.filter((p) => p.category === c),
+      })).filter((g) => g.items.length > 0),
+    [],
+  );
   // 没搜索、没选分类、没点展开时是概览：只露最常用的四行
   const overview = category === 'all' && !q && !expanded;
   const shownTemplates = overview ? featured(byQuery) : visibleTemplates;
@@ -367,6 +375,26 @@ export default function IntegrationsPage(): React.ReactElement {
               <Link to={page.templates.sourceLink.href}>{page.templates.sourceLink.label} →</Link>
               <span className={styles.fetched}>{catalog.fetchedAt}</span>
             </p>
+
+            {!q && (
+              <nav className={styles.guideIndex} aria-label={page.templates.guidesTitle}>
+                <h3 className={styles.guideIndexTitle}>{page.templates.guidesTitle}</h3>
+                <div className={styles.guideGroups}>
+                  {guideGroups.map((g) => (
+                    <div key={g.category} className={styles.guideRow}>
+                      <span className={styles.guideCategory}>{page.templates.categories[g.category]}</span>
+                      <ul className={styles.guideLinks}>
+                        {g.items.map((p) => (
+                          <li key={p.ident}>
+                            <Link to={`/integrations/${p.slug}`}>{p.name}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </nav>
+            )}
           </div>
         </section>
 

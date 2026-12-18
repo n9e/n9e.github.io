@@ -78,6 +78,7 @@ for (const { locale, prefix } of legacyLocales) {
       const canonical = destination.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1];
       if (!canonical) throw new Error(`Missing target canonical: ${to}`);
       html = original
+        .replace(/(<meta http-equiv="refresh" content="0; url=)[^"]+(")/, (_, start, end) => start + escape(canonical) + end)
         .replace(/(<link rel="canonical" href=")[^"]+("\s*\/>)/, (_, start, end) => start + canonical + end)
         .replace(/window\.location\.href = ([^;]+);/, 'window.location.replace($1);')
         .replace(/(?:\s*<body>[\s\S]*<\/body>)?\s*<\/html>/, `\n  <body><p><a href="${escape(to)}">${label}</a></p></body>\n</html>`);

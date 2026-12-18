@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 Logstash"
+title: "Logstash 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "Logstash"
 description: "通过 Logstash 的节点 API 采集 pipeline 的事件进出与过滤耗时、队列和 JVM 状态，规则盯事件堆积和 JVM 压力。"
 last_reviewed: 2026-10-13
@@ -175,6 +175,7 @@ logstash_process_cpu_percent > 90
 
 - [Logstash 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Logstash）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `logstash` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/logstash)：完整配置项和指标列表。
+- 同类集成（Web 与中间件）：[Nginx](/integrations/nginx)、[Apache](/integrations/apache)、[HAProxy](/integrations/haproxy)、[Tomcat](/integrations/tomcat)、[Java](/integrations/java)、[SpringBoot](/integrations/springboot)、[PHP](/integrations/php)、[Consul](/integrations/consul)、[Ldap](/integrations/ldap)、[Bind](/integrations/bind)、[Mtail](/integrations/mtail)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

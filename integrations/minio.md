@@ -1,5 +1,5 @@
 ---
-title: "Monitor MinIO with Nightingale"
+title: "MinIO Monitoring: Built-in Dashboards & Alert Rules"
 sidebar_label: "MinIO"
 description: "MinIO ships a Prometheus endpoint; scrape the cluster, bucket and node paths together or the object, bucket, process and disk panels stay empty."
 last_reviewed: 2026-10-13
@@ -88,6 +88,7 @@ Runbook:
 ## Related
 
 - [MinIO template source](https://github.com/ccfos/nightingale/tree/main/integrations/MinIO): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+- More in Containers & cloud native: [Kubernetes](/integrations/kubernetes), [Docker](/integrations/docker), [cAdvisor](/integrations/cadvisor), [Ceph](/integrations/ceph), [OpenStack](/integrations/openstack), [vSphere](/integrations/vsphere)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

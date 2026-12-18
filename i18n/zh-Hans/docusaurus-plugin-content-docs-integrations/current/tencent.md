@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控腾讯云"
+title: "腾讯云监控：内置仪表盘与接入配置"
 sidebar_label: "Tencent Cloud"
 description: "用 tencentcloud-exporter 把云监控指标转成 Prometheus 格式后抓取，模板覆盖 CVM、CKafka、PostgreSQL、Redis、TDSQL-C 和负载均衡。"
 last_reviewed: 2026-10-13
@@ -48,6 +48,7 @@ labels = { job = "tencentcloud" }
 ## 相关链接
 
 - [Tencent Cloud 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Tencent）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
+- 同类集成（云厂商与 CDN）：[阿里云](/integrations/aliyun)、[华为云](/integrations/huawei)、[CloudWatch](/integrations/cloudwatch)、[Azure](/integrations/azure)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

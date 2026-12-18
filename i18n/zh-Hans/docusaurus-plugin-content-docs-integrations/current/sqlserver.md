@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 SQLServer"
+title: "SQLServer 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "SQLServer"
 description: "基于 DMV 和性能计数器采集 SQL Server 的连接、等待、缓冲区、日志和数据库状态，只需 VIEW SERVER STATE 权限。"
 last_reviewed: 2026-10-13
@@ -302,6 +302,7 @@ rate(sqlserver_database_io_write_latency_ms[5m]) / (rate(sqlserver_database_io_w
 
 - [SQLServer 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/SQLServer）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `sqlserver` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/sqlserver)：完整配置项和指标列表。
+- 同类集成（数据库与存储）：[MySQL](/integrations/mysql)、[PostgreSQL](/integrations/postgresql)、[Redis](/integrations/redis)、[MongoDB](/integrations/mongodb)、[Oracle](/integrations/oracle)、[Elasticsearch](/integrations/elasticsearch)、[ClickHouse](/integrations/clickhouse)、[Doris](/integrations/doris)、[TiDB](/integrations/tidb)、[VictoriaMetrics](/integrations/victoriametrics)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

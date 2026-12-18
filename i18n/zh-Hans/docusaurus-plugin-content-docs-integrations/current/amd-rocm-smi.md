@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 AMD ROCm SMI"
+title: "AMD ROCm SMI 监控：Categraf 采集配置与告警规则"
 sidebar_label: "AMD ROCm SMI"
 description: "调用 rocm-smi 采集 AMD GPU 的利用率、显存、温度、功耗和时钟，规则覆盖过热和显存吃满。"
 last_reviewed: 2026-10-13
@@ -101,6 +101,7 @@ amd_rocm_smi_temperature_sensor_memory > 95
 
 - [AMD ROCm SMI 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/AMD_ROCm_SMI）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `amd_rocm_smi` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/amd_rocm_smi)：完整配置项和指标列表。
+- 同类集成（主机与硬件）：[Linux](/integrations/linux)、[Windows](/integrations/windows)、[Systemd](/integrations/systemd)、[SMART](/integrations/smart)、[IPMI](/integrations/ipmi)、[NVIDIA](/integrations/nvidia)、[Exec](/integrations/exec)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

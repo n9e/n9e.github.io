@@ -1,5 +1,5 @@
 ---
-title: "Monitor Redis with Nightingale"
+title: "Redis Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Redis"
 description: "Runs INFO against Redis to collect memory, hit ratio, connections, slowlog and replication state; includes a Sentinel input and templates for redis_exporter."
 last_reviewed: 2026-10-13
@@ -120,6 +120,7 @@ For Sentinel deployments the `redis_sentinel` input collects the topology from t
 - [Categraf `redis` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/redis): every config option and the full metric list.
 - [Categraf `redis_sentinel` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/redis_sentinel): every config option and the full metric list.
 - [Walkthrough: monitor Redis](/docs/practice/redis)
+- More in Databases & storage: [MySQL](/integrations/mysql), [PostgreSQL](/integrations/postgresql), [MongoDB](/integrations/mongodb), [Oracle](/integrations/oracle), [SQLServer](/integrations/sqlserver), [Elasticsearch](/integrations/elasticsearch), [ClickHouse](/integrations/clickhouse), [Doris](/integrations/doris), [TiDB](/integrations/tidb), [VictoriaMetrics](/integrations/victoriametrics)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

@@ -884,6 +884,7 @@ export const zh: SiteCopy = {
       readmeOnly: { zh: '仅中文', en: '仅英文' },
       showAll: '展开全部 {n} 个模板',
       showLess: '收起',
+      guidesTitle: '全部独立接入指南（按分类）',
       sourceLink: { label: '在 GitHub 查看全部模板', href: 'https://github.com/ccfos/nightingale/tree/main/integrations' },
     },
     sources: {

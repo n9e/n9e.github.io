@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控华为云"
+title: "华为云监控：内置仪表盘与告警规则"
 sidebar_label: "Huawei Cloud"
 description: "用华为云 cloudeye-exporter 把云监控（CES）指标转成 Prometheus 格式后抓取，模板覆盖 ECS、RDS、DCS、ELB、Kafka、RocketMQ、CSS 和 WAF。"
 last_reviewed: 2026-10-13
@@ -894,6 +894,7 @@ huaweicloud_sys_dms_broker_memory_usage > 85
 ## 相关链接
 
 - [Huawei Cloud 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Huawei）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
+- 同类集成（云厂商与 CDN）：[阿里云](/integrations/aliyun)、[腾讯云](/integrations/tencent)、[CloudWatch](/integrations/cloudwatch)、[Azure](/integrations/azure)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 HAProxy"
+title: "HAProxy 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "HAProxy"
 description: "读取 HAProxy 的 CSV stats 页面或 Runtime API，拿到每个 frontend、backend 和 server 的会话、队列、错误和健康状态。"
 last_reviewed: 2026-10-13
@@ -185,6 +185,7 @@ increase(haproxy_backend_connection_errors_total[5m]) > 0
 
 - [HAProxy 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/HAProxy）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `haproxy` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/haproxy)：完整配置项和指标列表。
+- 同类集成（Web 与中间件）：[Nginx](/integrations/nginx)、[Apache](/integrations/apache)、[Tomcat](/integrations/tomcat)、[Java](/integrations/java)、[SpringBoot](/integrations/springboot)、[PHP](/integrations/php)、[Consul](/integrations/consul)、[Ldap](/integrations/ldap)、[Bind](/integrations/bind)、[Logstash](/integrations/logstash)、[Mtail](/integrations/mtail)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

@@ -1,5 +1,5 @@
 ---
-title: "Monitor Apache with Nightingale"
+title: "Apache Monitoring: Categraf Config & Alert Rules"
 sidebar_label: "Apache"
 description: "Reads the server-status?auto output of mod_status for request rate, busy and idle workers, CPU and traffic; rules watch worker exhaustion and unreachable servers."
 last_reviewed: 2026-10-13
@@ -119,6 +119,7 @@ Runbook:
 
 - [Apache template source](https://github.com/ccfos/nightingale/tree/main/integrations/Apache): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `apache` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/apache): every config option and the full metric list.
+- More in Web & middleware: [Nginx](/integrations/nginx), [HAProxy](/integrations/haproxy), [Tomcat](/integrations/tomcat), [Java](/integrations/java), [SpringBoot](/integrations/springboot), [PHP](/integrations/php), [Consul](/integrations/consul), [Ldap](/integrations/ldap), [Bind](/integrations/bind), [Logstash](/integrations/logstash), [Mtail](/integrations/mtail)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

@@ -1,5 +1,5 @@
 ---
-title: "TCP/UDP port probes with Nightingale"
+title: "TCP/UDP Port Probes (net_response): Categraf Config, Dashboards & Rules"
 sidebar_label: "Net Response"
 description: "Checks whether a local or remote port accepts connections and responds as expected; result codes 0 to 4 mean success, timeout, connection failure, read failure and content mismatch."
 last_reviewed: 2026-10-13
@@ -108,6 +108,7 @@ Runbook:
 - [Net Response template source](https://github.com/ccfos/nightingale/tree/main/integrations/Net_Response): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `net_response` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/net_response): every config option and the full metric list.
 - [Walkthrough: port and connectivity probes](/docs/practice/port)
+- More in Network & probes: [SNMP](/integrations/snmp), [Switch (legacy)](/integrations/switch-legacy), [Ping](/integrations/ping), [DNS Query](/integrations/dns-query)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 Doris"
+title: "Doris 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "Doris"
 description: "FE 和 BE 都自带 Prometheus 格式的 /metrics，用 Categraf 的 prometheus 插件抓取即可，模板覆盖查询、导入、Compaction 和节点状态。"
 last_reviewed: 2026-10-13
@@ -383,6 +383,7 @@ increase(doris_fe_txn_counter{type="reject"}[5m]) > 0
 - [Doris 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Doris）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `prometheus` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/prometheus)：完整配置项和指标列表。
 - [把 Doris 接成数据源](/docs/data/clickhouse-doris-iotdb)
+- 同类集成（数据库与存储）：[MySQL](/integrations/mysql)、[PostgreSQL](/integrations/postgresql)、[Redis](/integrations/redis)、[MongoDB](/integrations/mongodb)、[Oracle](/integrations/oracle)、[SQLServer](/integrations/sqlserver)、[Elasticsearch](/integrations/elasticsearch)、[ClickHouse](/integrations/clickhouse)、[TiDB](/integrations/tidb)、[VictoriaMetrics](/integrations/victoriametrics)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

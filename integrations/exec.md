@@ -1,5 +1,5 @@
 ---
-title: "Report custom metrics to Nightingale from scripts (Exec)"
+title: "Custom Script Metrics (Exec): Categraf Collector Config"
 sidebar_label: "Exec"
 description: "For anything no plugin covers: write a script that prints Prometheus, InfluxDB line protocol or Open-Falcon format to stdout, and Categraf collects and ships it."
 last_reviewed: 2026-10-13
@@ -47,6 +47,7 @@ Use it for business metrics, health checks of legacy systems and one-off inspect
 - [Exec template source](https://github.com/ccfos/nightingale/tree/main/integrations/Exec): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `exec` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/exec): every config option and the full metric list.
 - [Walkthrough: custom metrics from scripts](/docs/practice/exec)
+- More in Hosts & hardware: [Linux](/integrations/linux), [Windows](/integrations/windows), [Systemd](/integrations/systemd), [SMART](/integrations/smart), [IPMI](/integrations/ipmi), [NVIDIA](/integrations/nvidia), [AMD ROCm SMI](/integrations/amd-rocm-smi)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

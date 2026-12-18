@@ -1,5 +1,5 @@
 ---
-title: "Monitor Windows with Nightingale"
+title: "Windows Monitoring: Built-in Dashboards & Alert Rules"
 sidebar_label: "Windows"
 description: "Categraf reports the same metric names on Windows as on Linux, so host dashboards and rules carry over; extra dashboards cover AD, DNS and ADFS via windows_exporter."
 last_reviewed: 2026-10-13
@@ -72,6 +72,7 @@ Runbook:
 ## Related
 
 - [Windows template source](https://github.com/ccfos/nightingale/tree/main/integrations/Windows): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+- More in Hosts & hardware: [Linux](/integrations/linux), [Systemd](/integrations/systemd), [SMART](/integrations/smart), [IPMI](/integrations/ipmi), [NVIDIA](/integrations/nvidia), [AMD ROCm SMI](/integrations/amd-rocm-smi), [Exec](/integrations/exec)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

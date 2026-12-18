@@ -1,5 +1,5 @@
 ---
-title: "Monitor vSphere with Nightingale"
+title: "vSphere Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "vSphere"
 description: "Pulls CPU, memory, disk and network performance counters for ESXi hosts, virtual machines, datastores and clusters through the vCenter API."
 last_reviewed: 2026-10-13
@@ -321,6 +321,7 @@ Runbook:
 
 - [vSphere template source](https://github.com/ccfos/nightingale/tree/main/integrations/vSphere): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `vsphere` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/vsphere): every config option and the full metric list.
+- More in Containers & cloud native: [Kubernetes](/integrations/kubernetes), [Docker](/integrations/docker), [cAdvisor](/integrations/cadvisor), [Ceph](/integrations/ceph), [MinIO](/integrations/minio), [OpenStack](/integrations/openstack)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

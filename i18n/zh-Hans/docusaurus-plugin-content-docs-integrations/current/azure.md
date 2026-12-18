@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 Azure Monitor"
+title: "Azure Monitor 监控接入：Categraf 采集配置"
 sidebar_label: "Azure"
 description: "通过 Azure Monitor API 按资源类型拉取指标，用服务主体鉴权，只需 Monitoring Reader 角色。"
 last_reviewed: 2026-10-13
@@ -92,6 +92,7 @@ Azure 插件调用 Azure Monitor 的指标 API，按订阅、资源组或资源�
 ## 相关链接
 
 - [Azure 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Azure）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
+- 同类集成（云厂商与 CDN）：[阿里云](/integrations/aliyun)、[华为云](/integrations/huawei)、[腾讯云](/integrations/tencent)、[CloudWatch](/integrations/cloudwatch)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

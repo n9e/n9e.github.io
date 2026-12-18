@@ -1,5 +1,5 @@
 ---
-title: "Monitor MongoDB with Nightingale"
+title: "MongoDB Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "MongoDB"
 description: "Embeds the mongodb_exporter collector for connections, op counters, replica set and sharding state; the dashboards need the compatible metric names turned on."
 last_reviewed: 2026-10-13
@@ -171,6 +171,7 @@ The bundled dashboards are written against the 0.1x-compatible metric names such
 
 - [MongoDB template source](https://github.com/ccfos/nightingale/tree/main/integrations/MongoDB): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `mongodb` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/mongodb): every config option and the full metric list.
+- More in Databases & storage: [MySQL](/integrations/mysql), [PostgreSQL](/integrations/postgresql), [Redis](/integrations/redis), [Oracle](/integrations/oracle), [SQLServer](/integrations/sqlserver), [Elasticsearch](/integrations/elasticsearch), [ClickHouse](/integrations/clickhouse), [Doris](/integrations/doris), [TiDB](/integrations/tidb), [VictoriaMetrics](/integrations/victoriametrics)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

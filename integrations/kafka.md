@@ -1,5 +1,5 @@
 ---
-title: "Monitor Kafka with Nightingale"
+title: "Kafka Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Kafka"
 description: "Broker metrics come from JMX, consumer lag from the embedded kafka_exporter logic; templates come in Categraf and exporter editions, rules watch lag, offline partitions and shrinking ISR."
 last_reviewed: 2026-10-13
@@ -237,6 +237,7 @@ Runbook:
 
 - [Kafka template source](https://github.com/ccfos/nightingale/tree/main/integrations/Kafka): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `kafka` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/kafka): every config option and the full metric list.
+- More in Message queues: [RabbitMQ](/integrations/rabbitmq), [NSQ](/integrations/nsq), [EMQX](/integrations/emqx), [AutoMQ](/integrations/automq)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

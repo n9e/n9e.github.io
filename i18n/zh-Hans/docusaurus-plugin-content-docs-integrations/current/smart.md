@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 SMART"
+title: "SMART 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "SMART"
 description: "调用 smartctl 读取 HDD、SSD 和 NVMe 的 S.M.A.R.T. 健康属性，在硬盘真正坏掉之前看到重映射扇区、温度和剩余寿命。"
 last_reviewed: 2026-10-13
@@ -217,6 +217,7 @@ increase(smart_attribute_program_fail_count[1h]) > 0
 
 - [SMART 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/SMART）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `smart` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/smart)：完整配置项和指标列表。
+- 同类集成（主机与硬件）：[Linux](/integrations/linux)、[Windows](/integrations/windows)、[Systemd](/integrations/systemd)、[IPMI](/integrations/ipmi)、[NVIDIA](/integrations/nvidia)、[AMD ROCm SMI](/integrations/amd-rocm-smi)、[Exec](/integrations/exec)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

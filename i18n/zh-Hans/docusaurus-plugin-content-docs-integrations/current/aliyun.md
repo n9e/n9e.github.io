@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控阿里云"
+title: "阿里云监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "Alibaba Cloud"
 description: "通过云监控 OpenAPI 拉取 ECS、RDS、Redis、SLB、CDN、ARMS 等产品的指标，模板里有几十张按产品划分的仪表盘和告警规则。"
 last_reviewed: 2026-10-13
@@ -1208,6 +1208,7 @@ AliyunSlb_DropConnection{} > 10
 
 - [Alibaba Cloud 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/AliYun）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `aliyun` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/aliyun)：完整配置项和指标列表。
+- 同类集成（云厂商与 CDN）：[华为云](/integrations/huawei)、[腾讯云](/integrations/tencent)、[CloudWatch](/integrations/cloudwatch)、[Azure](/integrations/azure)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

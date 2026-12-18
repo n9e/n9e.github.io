@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 MySQL"
+title: "MySQL 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "MySQL"
 description: "连上实例跑 SHOW STATUS、SHOW VARIABLES 和复制状态，慢查询堆积、连接数打满、主从中断与延迟都有现成规则和处置步骤。"
 last_reviewed: 2026-10-13
@@ -178,6 +178,7 @@ MySQL 插件的原理很直接：连到实例，执行 `SHOW GLOBAL STATUS`、`S
 - [MySQL 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/MySQL）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `mysql` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/mysql)：完整配置项和指标列表。
 - [实践：监控 MySQL](/docs/practice/mysql)
+- 同类集成（数据库与存储）：[PostgreSQL](/integrations/postgresql)、[Redis](/integrations/redis)、[MongoDB](/integrations/mongodb)、[Oracle](/integrations/oracle)、[SQLServer](/integrations/sqlserver)、[Elasticsearch](/integrations/elasticsearch)、[ClickHouse](/integrations/clickhouse)、[Doris](/integrations/doris)、[TiDB](/integrations/tidb)、[VictoriaMetrics](/integrations/victoriametrics)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

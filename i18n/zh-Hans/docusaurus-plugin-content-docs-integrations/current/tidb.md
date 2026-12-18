@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 TiDB"
+title: "TiDB 监控：内置仪表盘与告警规则"
 sidebar_label: "TiDB"
 description: "TiDB、PD、TiKV 都通过 /metrics 暴露 Prometheus 指标，模板覆盖 SQL 延迟、Region 调度、存储和节点健康。"
 last_reviewed: 2026-10-13
@@ -531,6 +531,7 @@ S1 紧急 · 持续 1 分钟 · 触发条件:
 ## 相关链接
 
 - [TiDB 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/TiDB）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
+- 同类集成（数据库与存储）：[MySQL](/integrations/mysql)、[PostgreSQL](/integrations/postgresql)、[Redis](/integrations/redis)、[MongoDB](/integrations/mongodb)、[Oracle](/integrations/oracle)、[SQLServer](/integrations/sqlserver)、[Elasticsearch](/integrations/elasticsearch)、[ClickHouse](/integrations/clickhouse)、[Doris](/integrations/doris)、[VictoriaMetrics](/integrations/victoriametrics)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

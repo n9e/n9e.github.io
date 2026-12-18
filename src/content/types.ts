@@ -485,6 +485,7 @@ export interface IntegrationsPage {
     /** 「全部」默认只露最常用的四行，底下这个按钮展开成完整列表；{n} 是模板总数 */
     showAll: string;
     showLess: string;
+    guidesTitle: string;
     sourceLink: LinkItem;
   };
   sources: {

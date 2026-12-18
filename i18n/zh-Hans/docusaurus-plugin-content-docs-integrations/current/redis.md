@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 Redis"
+title: "Redis 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "Redis"
 description: "连上 Redis 执行 INFO 采集内存、命中率、连接、慢日志和主从状态，另带 Sentinel 插件和按 redis_exporter 写的模板。"
 last_reviewed: 2026-10-13
@@ -120,6 +120,7 @@ Sentinel 环境另有 `redis_sentinel` 插件采集哨兵视角的主从拓扑�
 - [Categraf `redis` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/redis)：完整配置项和指标列表。
 - [Categraf `redis_sentinel` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/redis_sentinel)：完整配置项和指标列表。
 - [实践：监控 Redis](/docs/practice/redis)
+- 同类集成（数据库与存储）：[MySQL](/integrations/mysql)、[PostgreSQL](/integrations/postgresql)、[MongoDB](/integrations/mongodb)、[Oracle](/integrations/oracle)、[SQLServer](/integrations/sqlserver)、[Elasticsearch](/integrations/elasticsearch)、[ClickHouse](/integrations/clickhouse)、[Doris](/integrations/doris)、[TiDB](/integrations/tidb)、[VictoriaMetrics](/integrations/victoriametrics)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

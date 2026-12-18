@@ -1,5 +1,5 @@
 ---
-title: "Monitor Consul with Nightingale"
+title: "Consul Monitoring: Categraf Config & Alert Rules"
 sidebar_label: "Consul"
 description: "Collects the health-check state of every registered service through the Consul API, so you see at once which service is critical or warning on which node."
 last_reviewed: 2026-10-13
@@ -184,6 +184,7 @@ Runbook:
 
 - [Consul template source](https://github.com/ccfos/nightingale/tree/main/integrations/Consul): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `consul` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/consul): every config option and the full metric list.
+- More in Web & middleware: [Nginx](/integrations/nginx), [Apache](/integrations/apache), [HAProxy](/integrations/haproxy), [Tomcat](/integrations/tomcat), [Java](/integrations/java), [SpringBoot](/integrations/springboot), [PHP](/integrations/php), [Ldap](/integrations/ldap), [Bind](/integrations/bind), [Logstash](/integrations/logstash), [Mtail](/integrations/mtail)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

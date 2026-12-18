@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 ClickHouse"
+title: "ClickHouse 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "ClickHouse"
 description: "通过 HTTP 接口读取 system.metrics、system.events 和 system.asynchronous_metrics，查询、合并、复制队列和内存都有指标说明。"
 last_reviewed: 2026-10-13
@@ -396,6 +396,7 @@ increase(ClickHouseMetrics_InterserverConnection[5m]) > 0
 - [ClickHouse 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/ClickHouse）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `clickhouse` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/clickhouse)：完整配置项和指标列表。
 - [把 ClickHouse 接成数据源](/docs/data/clickhouse-doris-iotdb)
+- 同类集成（数据库与存储）：[MySQL](/integrations/mysql)、[PostgreSQL](/integrations/postgresql)、[Redis](/integrations/redis)、[MongoDB](/integrations/mongodb)、[Oracle](/integrations/oracle)、[SQLServer](/integrations/sqlserver)、[Elasticsearch](/integrations/elasticsearch)、[Doris](/integrations/doris)、[TiDB](/integrations/tidb)、[VictoriaMetrics](/integrations/victoriametrics)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

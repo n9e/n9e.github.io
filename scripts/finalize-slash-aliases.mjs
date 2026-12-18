@@ -40,6 +40,7 @@ for await (const file of walk(root)) {
   const isZh = to.startsWith('/zh/');
   const label = isZh ? '正在跳转，点击继续阅读。' : 'Redirecting. Continue to the target page.';
   let fixed = html
+    .replace(/(<meta http-equiv="refresh" content="0; url=)[^"]+(")/, (_, start, end) => start + escape(canonical) + end)
     .replace(/(<link rel="canonical" href=")[^"]+("\s*\/>)/, (_, start, end) => start + canonical + end)
     .replace(/window\.location\.href = ([^;]+);/, 'window.location.replace($1);');
   if (!fixed.includes('<body')) {

@@ -1,5 +1,5 @@
 ---
-title: "Monitor GitLab with Nightingale"
+title: "GitLab Monitoring: Built-in Dashboards & Alert Rules"
 sidebar_label: "Gitlab"
 description: "The GitLab package bundles several exporters for the host, Rails/Sidekiq, Gitaly, Workhorse, PostgreSQL, Redis and NGINX; the template ships five dashboards."
 last_reviewed: 2026-10-13
@@ -219,6 +219,7 @@ Runbook:
 ## Related
 
 - [Gitlab template source](https://github.com/ccfos/nightingale/tree/main/integrations/Gitlab): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+- Related component integrations: [Linux](/integrations/linux), [Nginx](/integrations/nginx), [PostgreSQL](/integrations/postgresql), [Redis](/integrations/redis)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

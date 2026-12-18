@@ -1,5 +1,5 @@
 ---
-title: "Monitor MySQL with Nightingale"
+title: "MySQL Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "MySQL"
 description: "Connects to the instance and runs SHOW STATUS, SHOW VARIABLES and replica status; slow-query pileups, connection exhaustion and broken or lagging replication come with rules and runbooks."
 last_reviewed: 2026-10-13
@@ -178,6 +178,7 @@ Grant the monitoring account `PROCESS`, `REPLICATION CLIENT` and `SELECT`; do no
 - [MySQL template source](https://github.com/ccfos/nightingale/tree/main/integrations/MySQL): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `mysql` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/mysql): every config option and the full metric list.
 - [Walkthrough: monitor MySQL](/docs/practice/mysql)
+- More in Databases & storage: [PostgreSQL](/integrations/postgresql), [Redis](/integrations/redis), [MongoDB](/integrations/mongodb), [Oracle](/integrations/oracle), [SQLServer](/integrations/sqlserver), [Elasticsearch](/integrations/elasticsearch), [ClickHouse](/integrations/clickhouse), [Doris](/integrations/doris), [TiDB](/integrations/tidb), [VictoriaMetrics](/integrations/victoriametrics)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

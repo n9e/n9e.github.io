@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 Kubernetes"
+title: "Kubernetes 监控：内置仪表盘与告警规则"
 sidebar_label: "Kubernetes"
 description: "抓 apiserver、kubelet、controller-manager、scheduler、kube-proxy、CoreDNS、kube-state-metrics 和 node-exporter 的原生 /metrics，模板覆盖控制面到 Pod 的每一层。"
 last_reviewed: 2026-10-13
@@ -537,6 +537,7 @@ Kubernetes 的每个组件都自带 Prometheus 格式的 `/metrics`，推荐用 
 ## 相关链接
 
 - [Kubernetes 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Kubernetes）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
+- 同类集成（容器与云原生）：[Docker](/integrations/docker)、[cAdvisor](/integrations/cadvisor)、[Ceph](/integrations/ceph)、[MinIO](/integrations/minio)、[OpenStack](/integrations/openstack)、[vSphere](/integrations/vsphere)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

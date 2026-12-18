@@ -1,5 +1,5 @@
 ---
-title: "Monitor RabbitMQ with Nightingale"
+title: "RabbitMQ Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "RabbitMQ"
 description: "On 3.8+ scrape the built-in Prometheus plugin on port 15692; older versions go through the management API. Templates are split by version; rules watch queue backlog, unacked messages and node state."
 last_reviewed: 2026-10-13
@@ -288,6 +288,7 @@ Runbook:
 
 - [RabbitMQ template source](https://github.com/ccfos/nightingale/tree/main/integrations/RabbitMQ): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `rabbitmq` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/rabbitmq): every config option and the full metric list.
+- More in Message queues: [Kafka](/integrations/kafka), [NSQ](/integrations/nsq), [EMQX](/integrations/emqx), [AutoMQ](/integrations/automq)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

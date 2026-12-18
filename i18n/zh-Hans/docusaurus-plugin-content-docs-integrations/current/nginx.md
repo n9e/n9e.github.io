@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 Nginx"
+title: "Nginx 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "Nginx"
 description: "stub_status 够看连接和请求总量，VTS 模块能到每个 server 和 upstream 的状态码与延迟；另带 upstream_check 健康检查插件。"
 last_reviewed: 2026-10-13
@@ -193,6 +193,7 @@ nginx_upstream_check_status_code == 2
 - [Nginx 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Nginx）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `nginx` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/nginx)：完整配置项和指标列表。
 - [Categraf `nginx_upstream_check` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/nginx_upstream_check)：完整配置项和指标列表。
+- 同类集成（Web 与中间件）：[Apache](/integrations/apache)、[HAProxy](/integrations/haproxy)、[Tomcat](/integrations/tomcat)、[Java](/integrations/java)、[SpringBoot](/integrations/springboot)、[PHP](/integrations/php)、[Consul](/integrations/consul)、[Ldap](/integrations/ldap)、[Bind](/integrations/bind)、[Logstash](/integrations/logstash)、[Mtail](/integrations/mtail)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

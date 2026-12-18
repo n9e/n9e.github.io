@@ -1,5 +1,5 @@
 ---
-title: "用夜莺零配置监控交换机（Switch Legacy）"
+title: "交换机零配置监控（Switch Legacy）：Categraf 配置、仪表盘与告警规则"
 sidebar_label: "Switch (legacy)"
 description: "给一组 IP 就能自动识别设备型号，采 CPU、内存和每个端口的流量、错包与状态，只支持 SNMP v2c。"
 last_reviewed: 2026-10-13
@@ -228,6 +228,7 @@ switch_legacy_if_out_speed_percent > 80
 - [Switch (legacy) 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Switch_Legacy）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `switch_legacy` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/switch_legacy)：完整配置项和指标列表。
 - [SNMP：按 OID 自定义采集](/integrations/snmp)
+- 同类集成（网络与探测）：[Ping](/integrations/ping)、[Net Response](/integrations/net-response)、[DNS Query](/integrations/dns-query)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

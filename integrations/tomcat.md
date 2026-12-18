@@ -1,5 +1,5 @@
 ---
-title: "Monitor Tomcat with Nightingale"
+title: "Tomcat Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Tomcat"
 description: "Reads the /manager/status/all endpoint of the Manager app for JVM memory, per-connector threads and requests, traffic and errors; needs the manager-gui role."
 last_reviewed: 2026-10-13
@@ -164,6 +164,7 @@ Runbook:
 - [Tomcat template source](https://github.com/ccfos/nightingale/tree/main/integrations/Tomcat): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `tomcat` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/tomcat): every config option and the full metric list.
 - [Walkthrough: monitor Java applications](/docs/practice/java)
+- More in Web & middleware: [Nginx](/integrations/nginx), [Apache](/integrations/apache), [HAProxy](/integrations/haproxy), [Java](/integrations/java), [SpringBoot](/integrations/springboot), [PHP](/integrations/php), [Consul](/integrations/consul), [Ldap](/integrations/ldap), [Bind](/integrations/bind), [Logstash](/integrations/logstash), [Mtail](/integrations/mtail)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

@@ -1,5 +1,5 @@
 ---
-title: "Monitor Nginx with Nightingale"
+title: "Nginx Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Nginx"
 description: "stub_status covers connections and request totals, the VTS module adds per-server and per-upstream status codes and latency; an upstream_check input reads health-check results."
 last_reviewed: 2026-10-13
@@ -193,6 +193,7 @@ Runbook:
 - [Nginx template source](https://github.com/ccfos/nightingale/tree/main/integrations/Nginx): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `nginx` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/nginx): every config option and the full metric list.
 - [Categraf `nginx_upstream_check` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/nginx_upstream_check): every config option and the full metric list.
+- More in Web & middleware: [Apache](/integrations/apache), [HAProxy](/integrations/haproxy), [Tomcat](/integrations/tomcat), [Java](/integrations/java), [SpringBoot](/integrations/springboot), [PHP](/integrations/php), [Consul](/integrations/consul), [Ldap](/integrations/ldap), [Bind](/integrations/bind), [Logstash](/integrations/logstash), [Mtail](/integrations/mtail)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

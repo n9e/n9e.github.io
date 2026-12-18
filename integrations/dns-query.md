@@ -1,5 +1,5 @@
 ---
-title: "Monitor DNS resolution quality with Nightingale"
+title: "DNS Query Monitoring: Categraf Config & Alert Rules"
 sidebar_label: "DNS Query"
 description: "Resolves a list of domains against the local or a named DNS server and reports query time, return code and record count, so slow or failing resolution shows up immediately."
 last_reviewed: 2026-10-13
@@ -141,6 +141,7 @@ Runbook:
 
 - [DNS Query template source](https://github.com/ccfos/nightingale/tree/main/integrations/Dns_Query): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `dns_query` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/dns_query): every config option and the full metric list.
+- More in Network & probes: [SNMP](/integrations/snmp), [Switch (legacy)](/integrations/switch-legacy), [Ping](/integrations/ping), [Net Response](/integrations/net-response)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

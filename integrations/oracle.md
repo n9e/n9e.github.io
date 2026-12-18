@@ -1,5 +1,5 @@
 ---
-title: "Monitor Oracle with Nightingale"
+title: "Oracle Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Oracle"
 description: "Runs a customizable set of SQL queries with a read-only account to collect sessions, tablespaces, wait events and cache hit ratios; a Linux Categraf can monitor Oracle on Windows remotely."
 last_reviewed: 2026-10-13
@@ -298,6 +298,7 @@ Runbook:
 - [Oracle template source](https://github.com/ccfos/nightingale/tree/main/integrations/Oracle): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `oracle` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/oracle): every config option and the full metric list.
 - [Walkthrough: monitor Oracle](/docs/practice/oracle)
+- More in Databases & storage: [MySQL](/integrations/mysql), [PostgreSQL](/integrations/postgresql), [Redis](/integrations/redis), [MongoDB](/integrations/mongodb), [SQLServer](/integrations/sqlserver), [Elasticsearch](/integrations/elasticsearch), [ClickHouse](/integrations/clickhouse), [Doris](/integrations/doris), [TiDB](/integrations/tidb), [VictoriaMetrics](/integrations/victoriametrics)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

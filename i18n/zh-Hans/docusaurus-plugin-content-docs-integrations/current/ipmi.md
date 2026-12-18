@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 IPMI"
+title: "IPMI 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "IPMI"
 description: "通过 IPMI 读取服务器带外的温度、风扇、电压、电源和传感器状态，本地或远程 BMC 都能采。"
 last_reviewed: 2026-10-13
@@ -165,6 +165,7 @@ ipmi_system_temp > 90 or ipmi_pch_temp > 90
 
 - [IPMI 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/IPMI）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `ipmi` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/ipmi)：完整配置项和指标列表。
+- 同类集成（主机与硬件）：[Linux](/integrations/linux)、[Windows](/integrations/windows)、[Systemd](/integrations/systemd)、[SMART](/integrations/smart)、[NVIDIA](/integrations/nvidia)、[AMD ROCm SMI](/integrations/amd-rocm-smi)、[Exec](/integrations/exec)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

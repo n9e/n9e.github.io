@@ -1,5 +1,5 @@
 ---
-title: "Monitor AMD ROCm SMI with Nightingale"
+title: "AMD ROCm SMI Monitoring: Categraf Config & Alert Rules"
 sidebar_label: "AMD ROCm SMI"
 description: "Runs rocm-smi to collect AMD GPU utilization, memory, temperature, power and clocks; rules cover overheating and full memory."
 last_reviewed: 2026-10-13
@@ -101,6 +101,7 @@ Runbook:
 
 - [AMD ROCm SMI template source](https://github.com/ccfos/nightingale/tree/main/integrations/AMD_ROCm_SMI): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `amd_rocm_smi` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/amd_rocm_smi): every config option and the full metric list.
+- More in Hosts & hardware: [Linux](/integrations/linux), [Windows](/integrations/windows), [Systemd](/integrations/systemd), [SMART](/integrations/smart), [IPMI](/integrations/ipmi), [NVIDIA](/integrations/nvidia), [Exec](/integrations/exec)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

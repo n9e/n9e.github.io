@@ -1,5 +1,5 @@
 ---
-title: "用 mtail 把日志变成夜莺指标"
+title: "mtail 日志提取指标：Categraf 采集配置指南"
 sidebar_label: "Mtail"
 description: "Categraf 内置了 mtail：用正则和表达式从日志里提取 counter、gauge、histogram，不用把日志先送进日志系统。"
 last_reviewed: 2026-10-13
@@ -38,6 +38,7 @@ mtail 插件把日志变成指标：输入是日志文件，输出是按 mtail �
 ## 相关链接
 
 - [Mtail 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Mtail）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
+- 同类集成（Web 与中间件）：[Nginx](/integrations/nginx)、[Apache](/integrations/apache)、[HAProxy](/integrations/haproxy)、[Tomcat](/integrations/tomcat)、[Java](/integrations/java)、[SpringBoot](/integrations/springboot)、[PHP](/integrations/php)、[Consul](/integrations/consul)、[Ldap](/integrations/ldap)、[Bind](/integrations/bind)、[Logstash](/integrations/logstash)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

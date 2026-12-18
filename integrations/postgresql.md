@@ -1,5 +1,5 @@
 ---
-title: "Monitor PostgreSQL with Nightingale"
+title: "PostgreSQL Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "PostgreSQL"
 description: "Collects connections, transactions, cache hit ratio, locks and replication state with a read-only pg_monitor account; custom queries against business tables are supported."
 last_reviewed: 2026-10-13
@@ -174,6 +174,7 @@ Runbook:
 
 - [PostgreSQL template source](https://github.com/ccfos/nightingale/tree/main/integrations/PostgreSQL): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `postgresql` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/postgresql): every config option and the full metric list.
+- More in Databases & storage: [MySQL](/integrations/mysql), [Redis](/integrations/redis), [MongoDB](/integrations/mongodb), [Oracle](/integrations/oracle), [SQLServer](/integrations/sqlserver), [Elasticsearch](/integrations/elasticsearch), [ClickHouse](/integrations/clickhouse), [Doris](/integrations/doris), [TiDB](/integrations/tidb), [VictoriaMetrics](/integrations/victoriametrics)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

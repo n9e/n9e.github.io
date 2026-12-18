@@ -1,5 +1,5 @@
 ---
-title: "Monitor Logstash with Nightingale"
+title: "Logstash Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Logstash"
 description: "Collects pipeline event in/out and filter time, queue state and JVM health from Logstash's node API; rules watch event backlog and JVM pressure."
 last_reviewed: 2026-10-13
@@ -175,6 +175,7 @@ Runbook:
 
 - [Logstash template source](https://github.com/ccfos/nightingale/tree/main/integrations/Logstash): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `logstash` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/logstash): every config option and the full metric list.
+- More in Web & middleware: [Nginx](/integrations/nginx), [Apache](/integrations/apache), [HAProxy](/integrations/haproxy), [Tomcat](/integrations/tomcat), [Java](/integrations/java), [SpringBoot](/integrations/springboot), [PHP](/integrations/php), [Consul](/integrations/consul), [Ldap](/integrations/ldap), [Bind](/integrations/bind), [Mtail](/integrations/mtail)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 Kafka"
+title: "Kafka 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "Kafka"
 description: "Broker 指标走 JMX，消费者延迟靠内置的 kafka_exporter 逻辑；模板分 Categraf 和 exporter 两套，规则盯积压、离线分区和 ISR 收缩。"
 last_reviewed: 2026-10-13
@@ -237,6 +237,7 @@ max by (topic) (kafka_topic_partition_under_replicated_partition) > 0
 
 - [Kafka 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Kafka）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `kafka` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/kafka)：完整配置项和指标列表。
+- 同类集成（消息队列）：[RabbitMQ](/integrations/rabbitmq)、[NSQ](/integrations/nsq)、[EMQX](/integrations/emqx)、[AutoMQ](/integrations/automq)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

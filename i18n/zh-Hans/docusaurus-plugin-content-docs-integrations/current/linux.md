@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 Linux"
+title: "Linux 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "Linux"
 description: "CPU、内存、磁盘、网络、进程到内核参数，Categraf 装上就有数据，模板覆盖 Categraf、node_exporter 和 Telegraf 三种采集口径。"
 last_reviewed: 2026-10-13
@@ -644,6 +644,7 @@ Linux 主机是绝大多数监控的起点。Categraf 自带的 cpu、mem、disk
 - [Categraf `processes` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/processes)：完整配置项和指标列表。
 - [Categraf `supervisor` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/supervisor)：完整配置项和指标列表。
 - [实践：监控 Linux 主机](/docs/practice/linux)
+- 同类集成（主机与硬件）：[Windows](/integrations/windows)、[Systemd](/integrations/systemd)、[SMART](/integrations/smart)、[IPMI](/integrations/ipmi)、[NVIDIA](/integrations/nvidia)、[AMD ROCm SMI](/integrations/amd-rocm-smi)、[Exec](/integrations/exec)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

@@ -1,5 +1,5 @@
 ---
-title: "Monitor SMART with Nightingale"
+title: "SMART Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "SMART"
 description: "Runs smartctl to read S.M.A.R.T. health attributes from HDDs, SSDs and NVMe drives, so you see reallocated sectors, temperature and wear before a disk actually dies."
 last_reviewed: 2026-10-13
@@ -217,6 +217,7 @@ Runbook:
 
 - [SMART template source](https://github.com/ccfos/nightingale/tree/main/integrations/SMART): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `smart` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/smart): every config option and the full metric list.
+- More in Hosts & hardware: [Linux](/integrations/linux), [Windows](/integrations/windows), [Systemd](/integrations/systemd), [IPMI](/integrations/ipmi), [NVIDIA](/integrations/nvidia), [AMD ROCm SMI](/integrations/amd-rocm-smi), [Exec](/integrations/exec)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

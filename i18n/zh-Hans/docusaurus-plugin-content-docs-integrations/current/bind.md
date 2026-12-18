@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 BIND DNS"
+title: "BIND DNS 监控：Categraf 采集配置与告警规则"
 sidebar_label: "Bind"
 description: "通过 BIND 的 statistics channel（XML v3）采集查询计数、响应码、缓存和内存上下文，规则盯 SERVFAIL 升高和服务不可达。"
 last_reviewed: 2026-10-13
@@ -119,6 +119,7 @@ sum without (type) (increase(bind_counter_QryDropped[5m])) > 0
 
 - [Bind 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Bind）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `bind` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/bind)：完整配置项和指标列表。
+- 同类集成（Web 与中间件）：[Nginx](/integrations/nginx)、[Apache](/integrations/apache)、[HAProxy](/integrations/haproxy)、[Tomcat](/integrations/tomcat)、[Java](/integrations/java)、[SpringBoot](/integrations/springboot)、[PHP](/integrations/php)、[Consul](/integrations/consul)、[Ldap](/integrations/ldap)、[Logstash](/integrations/logstash)、[Mtail](/integrations/mtail)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

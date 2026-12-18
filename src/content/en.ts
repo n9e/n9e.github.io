@@ -933,6 +933,7 @@ export const en: SiteCopy = {
       readmeOnly: { zh: 'Chinese only', en: 'English only' },
       showAll: 'Show all {n} templates',
       showLess: 'Show less',
+      guidesTitle: 'All integration guides by category',
       sourceLink: { label: 'Browse every template on GitHub', href: 'https://github.com/ccfos/nightingale/tree/main/integrations' },
     },
     sources: {

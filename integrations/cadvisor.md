@@ -1,5 +1,5 @@
 ---
-title: "Monitor cAdvisor with Nightingale"
+title: "cAdvisor Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "cAdvisor"
 description: "Scrapes the cAdvisor built into kubelet or a standalone one for per-container CPU, memory, filesystem and network metrics; in kubelet mode it can attach Pod labels and annotations."
 last_reviewed: 2026-10-13
@@ -212,6 +212,7 @@ Runbook:
 
 - [cAdvisor template source](https://github.com/ccfos/nightingale/tree/main/integrations/cAdvisor): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `cadvisor` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/cadvisor): every config option and the full metric list.
+- More in Containers & cloud native: [Kubernetes](/integrations/kubernetes), [Docker](/integrations/docker), [Ceph](/integrations/ceph), [MinIO](/integrations/minio), [OpenStack](/integrations/openstack), [vSphere](/integrations/vsphere)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

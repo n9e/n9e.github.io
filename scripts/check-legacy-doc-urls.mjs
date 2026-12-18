@@ -85,7 +85,7 @@ async function checkBuild() {
       for (const file of [`${from}/index.html`, ...(item.action === 'redirect' ? [`${from}.html`] : [])]) {
         const html = await fs.readFile(path.join(build, file), 'utf8');
         const alias = load(html);
-        assert.equal(alias('meta[http-equiv="refresh"]').attr('content'), `0; url=${to}`, `Wrong refresh: ${file}`);
+        assert.equal(alias('meta[http-equiv="refresh"]').attr('content'), `0; url=${canonical}`, `Wrong refresh: ${file}`);
         assert.equal(alias('link[rel="canonical"]').attr('href'), canonical, `Wrong alias canonical: ${file}`);
         assert(html.includes('window.location.replace('), `Alias adds a history entry: ${file}`);
         assert(html.includes('window.location.search + window.location.hash'), `Alias drops URL parameters: ${file}`);

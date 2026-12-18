@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 Apache"
+title: "Apache 监控：Categraf 采集配置与告警规则"
 sidebar_label: "Apache"
 description: "读取 mod_status 的 server-status?auto 输出，采集请求速率、busy/idle worker、CPU 和流量，规则盯 worker 耗尽和服务不可达。"
 last_reviewed: 2026-10-13
@@ -119,6 +119,7 @@ apache_uptime_seconds_total < 300
 
 - [Apache 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Apache）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `apache` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/apache)：完整配置项和指标列表。
+- 同类集成（Web 与中间件）：[Nginx](/integrations/nginx)、[HAProxy](/integrations/haproxy)、[Tomcat](/integrations/tomcat)、[Java](/integrations/java)、[SpringBoot](/integrations/springboot)、[PHP](/integrations/php)、[Consul](/integrations/consul)、[Ldap](/integrations/ldap)、[Bind](/integrations/bind)、[Logstash](/integrations/logstash)、[Mtail](/integrations/mtail)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 vSphere"
+title: "vSphere 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "vSphere"
 description: "通过 vCenter API 采集 ESXi 主机、虚拟机、数据存储和集群的 CPU、内存、磁盘与网络性能计数器。"
 last_reviewed: 2026-10-13
@@ -321,6 +321,7 @@ sum(vsphere_datastore_disk_used_latest{vcenter=~".+"}/vsphere_datastore_disk_cap
 
 - [vSphere 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/vSphere）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `vsphere` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/vsphere)：完整配置项和指标列表。
+- 同类集成（容器与云原生）：[Kubernetes](/integrations/kubernetes)、[Docker](/integrations/docker)、[cAdvisor](/integrations/cadvisor)、[Ceph](/integrations/ceph)、[MinIO](/integrations/minio)、[OpenStack](/integrations/openstack)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

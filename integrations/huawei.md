@@ -1,5 +1,5 @@
 ---
-title: "Monitor Huawei Cloud with Nightingale"
+title: "Huawei Cloud Monitoring: Built-in Dashboards & Alert Rules"
 sidebar_label: "Huawei Cloud"
 description: "Scrape Cloud Eye (CES) metrics converted to Prometheus format by the cloudeye-exporter; templates cover ECS, RDS, DCS, ELB, Kafka, RocketMQ, CSS and WAF."
 last_reviewed: 2026-10-13
@@ -894,6 +894,7 @@ Runbook:
 ## Related
 
 - [Huawei Cloud template source](https://github.com/ccfos/nightingale/tree/main/integrations/Huawei): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+- More in Cloud providers & CDN: [Alibaba Cloud](/integrations/aliyun), [Tencent Cloud](/integrations/tencent), [CloudWatch](/integrations/cloudwatch), [Azure](/integrations/azure)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

@@ -4,8 +4,9 @@
  *
  * 字段：
  *   zh / en:
- *     title?   页面标题，默认「用夜莺监控 <name>」/「Monitor <name> with Nightingale」
- *     summary  一句话，进 <meta description> 和 H1 下的导语，150 字以内
+ *     title?    整句自定义标题（仅特殊工具/探测类用；不设时按模板实际含有的采集配置/仪表盘/规则自动拼）
+ *     subject?  标题主语覆盖（例如「阿里云」「LDAP（OpenLDAP、389ds）」「Spring Boot」），默认取目录展示名
+ *     summary   一句话，进 <meta description> 和 H1 下的导语，150 字以内
  *     intro    Markdown，两三段：这是什么、监控它要盯什么、模板怎么覆盖
  *     connect? Markdown，接入说明；没有采集配置的集成在这里给出抓取方式和示例
  *   related?  额外的相关链接，[{ zh: '[文案](路径)', en: '...' }]
@@ -127,14 +128,14 @@ ROCm must be installed on the host; the default binary path is \`/opt/rocm/bin/r
   Exec: {
     related: [practice('exec', '实践：用脚本采集自定义指标', 'Walkthrough: custom metrics from scripts')],
     zh: {
-      title: '用脚本给夜莺上报自定义指标（Exec）',
+      title: 'Exec 自定义脚本指标采集：Categraf 配置指南',
       summary: '现成插件覆盖不到的东西，写个脚本按 Prometheus、InfluxDB 行协议或 Open-Falcon 格式打印到 stdout，Categraf 负责采集和上报。',
       intro: `exec 插件是 Categraf 的万能兜底：你写脚本，脚本把监控数据打印到标准输出，Categraf 定时执行并解析。脚本用什么语言无所谓，输出格式三选一：Prometheus 文本格式、InfluxDB 行协议（\`measurement,label=v field=1\`）或 Open-Falcon 的 JSON，由 \`data_format\` 指定。
 
 适合业务自定义指标、遗留系统的状态检查、一次性的巡检脚本。注意脚本执行时间要短于采集周期，输出的值只能是数字。`,
     },
     en: {
-      title: 'Report custom metrics to Nightingale from scripts (Exec)',
+      title: 'Custom Script Metrics (Exec): Categraf Collector Config',
       summary: 'For anything no plugin covers: write a script that prints Prometheus, InfluxDB line protocol or Open-Falcon format to stdout, and Categraf collects and ships it.',
       intro: `The exec input is Categraf's catch-all. You write a script, the script prints metrics to standard output, and Categraf runs it on a schedule and parses the result. Any language works; the output must be one of three formats, chosen with \`data_format\`: Prometheus text exposition, InfluxDB line protocol (\`measurement,label=v field=1\`) or Open-Falcon JSON.
 
@@ -506,7 +507,7 @@ The endpoint requires authentication: add a user with the manager-gui role in \`
   Java: {
     related: [practice('java', '实践：监控 Java 应用', 'Walkthrough: monitor Java applications')],
     zh: {
-      title: '用夜莺监控 Java 应用（JVM）',
+      subject: 'Java 应用（JVM）',
       summary: 'JVM 内存、GC、线程和类加载，用 JMX Exporter 或 OpenTelemetry Java Agent 暴露，模板按这两种指标名各备一套仪表盘。',
       intro: `监控 Java 应用通常就是监控 JVM：堆与非堆内存、各代 GC 的次数与耗时、线程数与死锁、类加载、文件描述符。两种常见的暴露方式指标名不同，模板也分开：
 
@@ -528,7 +529,7 @@ labels = { job = "order-service" }
 \`job\` 标签填应用名，仪表盘按它区分服务。已有 Prometheus 在抓的话，直接[接成数据源](/docs/data/prometheus)。`,
     },
     en: {
-      title: 'Monitor Java applications (JVM) with Nightingale',
+      subject: 'Java (JVM)',
       summary: 'JVM memory, GC, threads and class loading exposed via the JMX Exporter or the OpenTelemetry Java Agent; one dashboard set for each metric naming.',
       intro: `Monitoring a Java application mostly means monitoring the JVM: heap and non-heap memory, GC count and pause time per generation, thread count and deadlocks, class loading, file descriptors. The two common ways of exposing these produce different metric names, so the templates are split:
 
@@ -553,7 +554,7 @@ Put the application name in the \`job\` label; the dashboards filter on it. If a
   SpringBoot: {
     related: [practice('java', '实践：监控 Java 应用', 'Walkthrough: monitor Java applications')],
     zh: {
-      title: '用夜莺监控 Spring Boot 应用',
+      subject: 'Spring Boot',
       summary: '引入 Actuator 和 micrometer-registry-prometheus，应用自己暴露 /actuator/prometheus，模板带按应用名区分的 JVM 仪表盘。',
       intro: `Spring Boot 应用不需要外挂 agent：引入 \`spring-boot-starter-actuator\` 和 \`micrometer-registry-prometheus\` 两个依赖，开放 prometheus 端点，应用就在 \`/actuator/prometheus\` 暴露 JVM、HTTP 请求、数据源连接池、线程池和自定义指标。Actuator 底层用的就是 Micrometer。
 
@@ -569,7 +570,7 @@ management.prometheus.metrics.export.enabled=true
 2.x 把最后一行换成 \`management.metrics.export.prometheus.enabled=true\`。启动后确认 \`http://localhost:8080/actuator/prometheus\` 有输出，再用 Categraf 的 \`prometheus\` 插件抓取，\`labels\` 里给 \`application\` 标签填应用名。不要把 \`exposure.include\` 设成 \`*\`。`,
     },
     en: {
-      title: 'Monitor Spring Boot applications with Nightingale',
+      subject: 'Spring Boot',
       summary: 'Add Actuator and micrometer-registry-prometheus and the application exposes /actuator/prometheus itself; the template ships JVM dashboards split by application name.',
       intro: `Spring Boot applications need no external agent. Add the \`spring-boot-starter-actuator\` and \`micrometer-registry-prometheus\` dependencies, expose the prometheus endpoint, and the application serves JVM, HTTP request, datasource pool, executor and custom metrics on \`/actuator/prometheus\`. Actuator is built on Micrometer underneath.
 
@@ -587,14 +588,14 @@ On 2.x the last line is \`management.metrics.export.prometheus.enabled=true\`. C
   },
   PHP: {
     zh: {
-      title: '用夜莺监控 PHP-FPM',
+      subject: 'PHP-FPM',
       summary: '开启 pm.status_path 后，插件通过 HTTP 或 Unix socket 读取 PHP-FPM 的进程池状态：活跃与空闲进程、请求队列、慢请求和达到上限的次数。',
       intro: `PHP-FPM 插件由 Telegraf 的 phpfpm 改造而来，读取进程池的状态页：接受的连接数、监听队列长度与最大值、空闲与活跃进程、总进程数、达到 \`max_children\` 的次数、慢请求数。这些是判断 PHP 应用是否被打满的直接依据。
 
 需要在 \`php-fpm.conf\` 或池配置里开启 \`pm.status_path = /status\`。通过 HTTP 访问时支持超时、Basic Auth、自定义 header 和 TLS；走 Unix socket 时 Categraf 要和 socket 在同一台机器且有读权限。规则覆盖进程池打满、监听队列积压、慢请求升高和 FPM 不可达。`,
     },
     en: {
-      title: 'Monitor PHP-FPM with Nightingale',
+      subject: 'PHP-FPM',
       summary: 'With pm.status_path enabled, the input reads the PHP-FPM pool status over HTTP or a Unix socket: active and idle processes, request queue, slow requests and max-children hits.',
       intro: `The PHP-FPM input is adapted from Telegraf's phpfpm plugin and reads the pool status page: accepted connections, listen queue length and maximum, idle and active processes, total processes, how often \`max_children\` was reached and the slow request count. These are the direct indicators of a saturated PHP application.
 
@@ -617,14 +618,14 @@ The rules cover service instances turning critical, services with no healthy ins
   },
   Ldap: {
     zh: {
-      title: '用夜莺监控 LDAP（OpenLDAP、389ds）',
+      subject: 'LDAP（OpenLDAP、389ds）',
       summary: '读取 LDAP 服务器的 cn=Monitor 后端，采集连接、各类操作计数、等待者和线程状态，支持 OpenLDAP 和 389 Directory Server。',
       intro: `LDAP 插件查询服务器的监控后端（\`cn=Monitor\`），得到当前与累计连接数、bind、search、modify、add、delete 等操作的计数、等待中的读写、线程池状态和运行时长。支持 OpenLDAP 和 389ds 两种方言，指标名按方言略有不同。
 
 前提是 LDAP 服务器启用了 monitor 后端（OpenLDAP 的 \`olcDatabase=monitor\`）并允许监控账号读取。支持 StartTLS 和 LDAPS。规则覆盖连接数异常、操作错误升高、bind 失败增多和服务不可达。`,
     },
     en: {
-      title: 'Monitor LDAP (OpenLDAP, 389ds) with Nightingale',
+      subject: 'LDAP (OpenLDAP, 389ds)',
       summary: "Reads the LDAP server's cn=Monitor backend for connections, operation counters, waiters and thread state; supports OpenLDAP and 389 Directory Server.",
       intro: `The LDAP input queries the server's monitoring backend (\`cn=Monitor\`) for current and total connections, counters for bind, search, modify, add, delete and other operations, pending reads and writes, thread pool state and uptime. OpenLDAP and 389ds dialects are both supported, with slightly different metric names.
 
@@ -633,14 +634,14 @@ The server must have the monitor backend enabled (\`olcDatabase=monitor\` on Ope
   },
   Bind: {
     zh: {
-      title: '用夜莺监控 BIND DNS',
+      subject: 'BIND DNS',
       summary: '通过 BIND 的 statistics channel（XML v3）采集查询计数、响应码、缓存和内存上下文，规则盯 SERVFAIL 升高和服务不可达。',
       intro: `BIND 插件从 Telegraf 移植，读取 named 的 statistics channel（默认 \`http://localhost:8053/xml/v3\`）：收到的各类查询、按 rcode 分类的响应、递归客户端数、socket 与网络计数、各 view 的缓存状态，以及内存上下文的使用。
 
 在 \`named.conf\` 里配置 \`statistics-channels\` 并限制访问来源。规则覆盖 SERVFAIL 和 REFUSED 比例升高、递归客户端逼近上限、查询量突降和 named 不可达。`,
     },
     en: {
-      title: 'Monitor BIND DNS with Nightingale',
+      subject: 'BIND DNS',
       summary: "Collects query counts, response codes, cache and memory contexts from BIND's statistics channel (XML v3); rules watch rising SERVFAIL and unreachable servers.",
       intro: `The BIND input is ported from Telegraf and reads the statistics channel of named (\`http://localhost:8053/xml/v3\` by default): incoming queries by type, responses by rcode, recursive clients, socket and network counters, cache state per view and memory context usage.
 
@@ -663,14 +664,14 @@ If the API has Basic Auth or TLS enabled, configure the username, password and c
   },
   Mtail: {
     zh: {
-      title: '用 mtail 把日志变成夜莺指标',
+      title: 'mtail 日志提取指标：Categraf 采集配置指南',
       summary: 'Categraf 内置了 mtail：用正则和表达式从日志里提取 counter、gauge、histogram，不用把日志先送进日志系统。',
       intro: `mtail 插件把日志变成指标：输入是日志文件，输出是按 mtail 语法定义的 counter、gauge 和 histogram，本质是 Go 正则提取加表达式计算。适合从 Nginx 访问日志统计状态码分布、从应用日志数错误次数这类场景，不需要先把日志送进 Elasticsearch 或 Loki。
 
 每个 \`[[instances]]\` 指向一组 \`progs\`（mtail 程序文件或目录）和要跟踪的日志路径；不同实例要用不同的 progs，或者用 \`labels\` 区分，否则指标会互相干扰。`,
     },
     en: {
-      title: 'Turn logs into Nightingale metrics with mtail',
+      title: 'Extract Metrics from Logs with mtail: Categraf Config',
       summary: 'Categraf embeds mtail: extract counters, gauges and histograms from log files with regular expressions and expressions, without shipping the logs to a log system first.',
       intro: `The mtail input turns logs into metrics. Input is a log file, output is a set of counters, gauges and histograms defined in mtail syntax; underneath it is Go regular expressions plus expression evaluation. It suits cases such as status-code distribution from Nginx access logs or error counts from application logs, with no need to ship the logs into Elasticsearch or Loki first.
 
@@ -857,14 +858,14 @@ Give Categraf a vCenter account with a read-only role rather than administrator.
   // ---------------------------------------------------------------- 云平台
   AliYun: {
     zh: {
-      title: '用夜莺监控阿里云',
+      subject: '阿里云',
       summary: '通过云监控 OpenAPI 拉取 ECS、RDS、Redis、SLB、CDN、ARMS 等产品的指标，模板里有几十张按产品划分的仪表盘和告警规则。',
       intro: `阿里云插件用 \`aliyun\` 插件调用云监控（CloudMonitor）的 OpenAPI，按 namespace 拉取各产品的指标：ECS、RDS、Redis、MongoDB、SLB/ALB、OSS、CDN、消息队列、ARMS 应用监控等。拉下来的指标以 \`aliyun_<namespace>_<metric>\` 命名，带实例 ID 和地域标签。
 
 需要一个 RAM 用户，授予 \`AliyunCloudMonitorReadOnlyAccess\` 并创建 AccessKey。云监控指标粒度一般是 60 秒，采集周期不要短于它。模板是整个目录里仪表盘最多的集成之一，按产品各一张，规则覆盖 ECS CPU 与磁盘、RDS 连接与 IOPS、Redis 内存、SLB 后端异常、CDN 状态码等常见场景。`,
     },
     en: {
-      title: 'Monitor Alibaba Cloud with Nightingale',
+      subject: 'Alibaba Cloud',
       summary: 'Pulls ECS, RDS, Redis, SLB, CDN, ARMS and other product metrics through the CloudMonitor OpenAPI; the template ships dozens of per-product dashboards and rules.',
       intro: `The \`aliyun\` input calls the CloudMonitor OpenAPI and pulls metrics per namespace: ECS, RDS, Redis, MongoDB, SLB/ALB, OSS, CDN, message queues, ARMS application monitoring and more. Metrics arrive named \`aliyun_<namespace>_<metric>\` with instance ID and region labels.
 
@@ -873,7 +874,7 @@ Create a RAM user, grant \`AliyunCloudMonitorReadOnlyAccess\` and issue an Acces
   },
   Huawei: {
     zh: {
-      title: '用夜莺监控华为云',
+      subject: '华为云',
       summary: '用华为云 cloudeye-exporter 把云监控（CES）指标转成 Prometheus 格式后抓取，模板覆盖 ECS、RDS、DCS、ELB、Kafka、RocketMQ、CSS 和 WAF。',
       intro: `华为云的指标来自云监控服务（Cloud Eye）。华为云官方维护的 \`cloudeye-exporter\` 会按产品 namespace 把 CES 指标转成 \`huaweicloud_sys_<service>_<metric>\` 形式的 Prometheus 指标，用 Categraf 的 \`prometheus\` 插件抓取即可。
 
@@ -892,7 +893,7 @@ labels = { job = "huaweicloud" }
 云监控指标粒度通常是 60 秒以上，采集周期不要短于它。`,
     },
     en: {
-      title: 'Monitor Huawei Cloud with Nightingale',
+      subject: 'Huawei Cloud',
       summary: 'Scrape Cloud Eye (CES) metrics converted to Prometheus format by the cloudeye-exporter; templates cover ECS, RDS, DCS, ELB, Kafka, RocketMQ, CSS and WAF.',
       intro: `Huawei Cloud metrics come from the Cloud Eye service (CES). The \`cloudeye-exporter\` maintained by Huawei Cloud converts CES metrics per product namespace into Prometheus metrics named \`huaweicloud_sys_<service>_<metric>\`, which the Categraf \`prometheus\` input scrapes.
 
@@ -913,7 +914,7 @@ Cloud Eye metrics are at 60-second granularity or coarser, so do not collect mor
   },
   Tencent: {
     zh: {
-      title: '用夜莺监控腾讯云',
+      subject: '腾讯云',
       summary: '用 tencentcloud-exporter 把云监控指标转成 Prometheus 格式后抓取，模板覆盖 CVM、CKafka、PostgreSQL、Redis、TDSQL-C 和负载均衡。',
       intro: `腾讯云的指标来自云监控（Cloud Monitor）。腾讯云官方维护的 \`tencentcloud-exporter\` 按产品把这些指标转成 \`qce_<product>_<metric>\` 形式的 Prometheus 指标，用 Categraf 的 \`prometheus\` 插件抓取即可。
 
@@ -930,7 +931,7 @@ labels = { job = "tencentcloud" }
 \`\`\``,
     },
     en: {
-      title: 'Monitor Tencent Cloud with Nightingale',
+      subject: 'Tencent Cloud',
       summary: 'Scrape Cloud Monitor metrics converted to Prometheus format by the tencentcloud-exporter; templates cover CVM, CKafka, PostgreSQL, Redis, TDSQL-C and load balancers.',
       intro: `Tencent Cloud metrics come from its Cloud Monitor service. The \`tencentcloud-exporter\` maintained by Tencent Cloud converts them per product into Prometheus metrics named \`qce_<product>_<metric>\`, which the Categraf \`prometheus\` input scrapes.
 
@@ -949,14 +950,14 @@ labels = { job = "tencentcloud" }
   },
   CloudWatch: {
     zh: {
-      title: '用夜莺监控 AWS CloudWatch',
+      subject: 'AWS CloudWatch',
       summary: '通过 CloudWatch API 拉取任意 namespace 的指标统计值，EC2、RDS、ELB、Lambda 都能接；模板带 RDS 仪表盘和常用规则。',
       intro: `CloudWatch 插件从 Telegraf 移植，调用 CloudWatch 的 GetMetricData API 按 namespace（\`AWS/EC2\`、\`AWS/RDS\`、\`AWS/ELB\` 等）拉取指标的统计值，可以按维度过滤只采自己关心的资源。认证走标准的凭证链：\`role_arn\`、显式 AK/SK、profile、环境变量、共享凭证文件、EC2 实例角色，按这个顺序尝试。
 
 CloudWatch 按 API 调用计费，采集周期和 namespace 范围要和账单一起考虑。模板带一张 RDS 仪表盘，规则覆盖 EC2 状态检查失败、CPU 持续高、RDS 连接数与存储、ELB 5xx 和不健康后端。`,
     },
     en: {
-      title: 'Monitor AWS CloudWatch with Nightingale',
+      subject: 'AWS CloudWatch',
       summary: 'Pulls metric statistics from any CloudWatch namespace through the API, so EC2, RDS, ELB and Lambda all fit; the template ships an RDS dashboard and common rules.',
       intro: `The CloudWatch input is ported from Telegraf. It calls the GetMetricData API to pull statistics per namespace (\`AWS/EC2\`, \`AWS/RDS\`, \`AWS/ELB\` and so on), with dimension filters to limit collection to the resources you care about. Authentication follows the standard credential chain: \`role_arn\`, explicit access keys, a named profile, environment variables, the shared credentials file and the EC2 instance profile, tried in that order.
 
@@ -965,14 +966,14 @@ CloudWatch bills per API call, so choose the interval and namespace scope with t
   },
   Azure: {
     zh: {
-      title: '用夜莺监控 Azure Monitor',
+      subject: 'Azure Monitor',
       summary: '通过 Azure Monitor API 按资源类型拉取指标，用服务主体鉴权，只需 Monitoring Reader 角色。',
       intro: `Azure 插件调用 Azure Monitor 的指标 API，按订阅、资源组或资源类型（虚拟机、存储账户、SQL 数据库、应用服务等）拉取指标，配置里可以按资源类型指定要采的指标名和聚合方式。
 
 需要注册一个服务主体，授予 \`Monitoring Reader\` 角色，把租户 ID、客户端 ID、密钥和订阅 ID 填进配置。Azure API 每小时限 12000 次读取，采集周期和指标数量要控制在这个额度内。`,
     },
     en: {
-      title: 'Monitor Azure Monitor with Nightingale',
+      subject: 'Azure Monitor',
       summary: 'Pulls metrics per resource type through the Azure Monitor API, authenticating with a service principal that only needs the Monitoring Reader role.',
       intro: `The Azure input calls the Azure Monitor metrics API and pulls metrics by subscription, resource group or resource type (virtual machines, storage accounts, SQL databases, App Service and so on). The config lets you name the metrics and aggregations to collect per resource type.
 
@@ -984,14 +985,14 @@ Register a service principal, grant it the \`Monitoring Reader\` role, and put t
   SNMP: {
     related: [{ zh: '[Switch Legacy：交换机零配置采集](/integrations/switch-legacy)', en: '[Switch Legacy: zero-config switch collection](/integrations/switch-legacy)' }],
     zh: {
-      title: '用夜莺通过 SNMP 监控网络设备',
+      subject: 'SNMP 网络设备',
       summary: '配置 OID 就能采任意网络设备，还能把 OID 的值当标签用；模板带 Cisco、Juniper 和通用交换机的仪表盘与几十条规则。',
       intro: `Categraf 从 v0.2.13 起集成了 Telegraf 的 snmp 插件。核心逻辑是：要采什么指标，配置对应的 OID；\`[[instances.field]]\` 采单个值，\`[[instances.table]]\` 按表采多行，表里的某些 OID（比如接口名）可以作为标签。通用 OID（接口流量、错误、状态）对绝大多数设备都有效，CPU、内存这类私有 OID 则按厂商和型号配置。
 
 模板带通用交换机状态汇总、设备流量视图、接入交换机、Cisco 和 Juniper 设备详情几张仪表盘，规则覆盖接口 down、流量逼近带宽、错包与丢包、CPU 与内存过高、设备不可达。需要为不同型号积累配置时，模板目录里的 \`Cisco.toml\` 是个起点。`,
     },
     en: {
-      title: 'Monitor network devices over SNMP with Nightingale',
+      subject: 'SNMP Network',
       summary: 'Collect any network device by listing OIDs, with OID values usable as labels; the template ships Cisco, Juniper and generic switch dashboards and dozens of rules.',
       intro: `Categraf has included Telegraf's snmp input since v0.2.13. The idea is simple: list the OIDs for the metrics you want. \`[[instances.field]]\` reads single values, \`[[instances.table]]\` walks a table into multiple rows, and selected OIDs in a table (interface names, say) can become labels. Generic OIDs for interface traffic, errors and state work on almost every device; vendor-specific OIDs for CPU and memory are configured per vendor and model.
 
@@ -1001,14 +1002,14 @@ The template ships dashboards for a generic switch overview, device traffic, acc
   Switch_Legacy: {
     related: [{ zh: '[SNMP：按 OID 自定义采集](/integrations/snmp)', en: '[SNMP: custom collection by OID](/integrations/snmp)' }],
     zh: {
-      title: '用夜莺零配置监控交换机（Switch Legacy）',
+      title: '交换机零配置监控（Switch Legacy）：Categraf 配置、仪表盘与告警规则',
       summary: '给一组 IP 就能自动识别设备型号，采 CPU、内存和每个端口的流量、错包与状态，只支持 SNMP v2c。',
       intro: `switch_legacy 插件 fork 自 swcollector，面向「只想把交换机快速接进来」的场景：配置里给 IP 列表（单个、网段或范围），插件自动探测设备型号，用通用 OID 采集 CPU、内存使用率以及每个网口的流量、包数、错包、丢包和 up/down 状态，不用自己写 OID。
 
 只支持 SNMP v2c，认证就是一个 community 字符串。把 \`switch_id_label\` 设为 \`ident\`，交换机会以 IP 为标识自动出现在夜莺的监控对象列表里。需要自定义 OID 或 SNMP v3 时换 [SNMP 集成](/integrations/snmp)。规则覆盖端口 down、流量逼近带宽、错包升高和设备不可达。`,
     },
     en: {
-      title: 'Monitor switches with zero config (Switch Legacy) in Nightingale',
+      title: 'Zero-Config Switch Monitoring (Switch Legacy): Config, Dashboards & Rules',
       summary: 'Give it a list of IPs and it detects the device model and collects CPU, memory and per-port traffic, errors and state; SNMP v2c only.',
       intro: `The switch_legacy input is forked from swcollector and targets the "just get the switches in quickly" case. List IPs in the config (single addresses, subnets or ranges), and the input detects the device model and uses generic OIDs to collect CPU and memory usage plus traffic, packets, errors, discards and up/down state for every port. No OIDs to write.
 
@@ -1018,14 +1019,14 @@ It supports SNMP v2c only, so authentication is a single community string. Set \
   Ping: {
     related: [practice('port', '实践：端口与连通性探测', 'Walkthrough: port and connectivity probes')],
     zh: {
-      title: '用夜莺做 Ping 探测',
+      title: 'Ping 存活与延迟探测：Categraf 配置、仪表盘与告警规则',
       summary: '从 Categraf 所在机器 ping 一批目标，得到丢包率、往返延迟和抖动，是判断机器存活最简单的手段。',
       intro: `ping 插件向 \`targets\` 里的地址发 ICMP 探测，上报丢包率、最小/平均/最大/标准差 RTT 和 TTL。只要目标没禁 ping，这就是最省事的存活探测；也可以在多个机房各部署一个 Categraf，互相 ping 来观察链路质量。
 
 不同的目标可以拆成多个 \`[[instances]]\` 并附加 \`region\`、\`product\` 之类的标签，仪表盘和规则按标签筛。目标多时要调大 Categraf 进程的文件描述符上限。规则覆盖目标不可达和丢包率升高。`,
     },
     en: {
-      title: 'Ping probes with Nightingale',
+      title: 'ICMP Ping Probes: Categraf Config, Dashboards & Alert Rules',
       summary: 'Ping a list of targets from wherever Categraf runs and get packet loss, round-trip latency and jitter; the simplest liveness check there is.',
       intro: `The ping input sends ICMP probes to the addresses in \`targets\` and reports packet loss, minimum, average, maximum and standard deviation RTT, and TTL. As long as the targets do not block ping, it is the cheapest liveness check; running one Categraf per site and pinging across sites also gives a picture of link quality.
 
@@ -1035,14 +1036,14 @@ Split targets into several \`[[instances]]\` blocks with labels such as \`region
   Net_Response: {
     related: [practice('port', '实践：端口与连通性探测', 'Walkthrough: port and connectivity probes')],
     zh: {
-      title: '用夜莺做 TCP/UDP 端口探测',
+      title: 'TCP/UDP 端口连通性探测：Categraf 配置、仪表盘与告警规则',
       summary: '探测本机或远端的端口是否可连、响应是否符合预期，结果码 0 到 4 分别表示成功、超时、连接失败、读失败和内容不匹配。',
       intro: `net_response 插件对 \`targets\` 里的 \`host:port\` 做 TCP 连接或 UDP 收发探测，可选发送一段数据并用 \`expect\` 匹配响应。结果上报为 \`net_response_result_code\`：0 成功、1 超时、2 连接失败、3 读失败、4 响应内容不匹配，同时上报连接耗时。
 
 它回答的是「这个端口此刻能不能从这里连上」，和进程存活、Ping 可达是三个不同的问题。规则覆盖端口不可连和探测耗时过长。`,
     },
     en: {
-      title: 'TCP/UDP port probes with Nightingale',
+      title: 'TCP/UDP Port Probes (net_response): Categraf Config, Dashboards & Rules',
       summary: 'Checks whether a local or remote port accepts connections and responds as expected; result codes 0 to 4 mean success, timeout, connection failure, read failure and content mismatch.',
       intro: `The net_response input opens a TCP connection or exchanges a UDP packet with each \`host:port\` in \`targets\`, optionally sending a payload and matching the reply against \`expect\`. The outcome is reported as \`net_response_result_code\`: 0 success, 1 timeout, 2 connection failed, 3 read failed, 4 response mismatch, along with the connect time.
 
@@ -1051,14 +1052,14 @@ It answers "can this port be reached from here right now", which is a different 
   },
   Dns_Query: {
     zh: {
-      title: '用夜莺监控 DNS 解析质量',
+      title: 'DNS 解析质量监控（dns_query）：Categraf 采集配置与告警规则',
       summary: '用本机或指定的 DNS 服务器查询一组域名，上报解析耗时、返回码和记录数，第一时间发现解析慢或解析失败。',
       intro: `dns_query 插件向指定的 DNS 服务器（可以是本机配置的，也可以是外部的公共 DNS）查询 \`domains\` 里的域名，支持 A、AAAA、CNAME、MX、TXT 等记录类型，上报查询耗时、rcode、返回的记录数和结果值。
 
 通常不需要每台机器都开，挑一两台做探测点，把业务域名和关键第三方域名配进去，并用标签区分探测点和 DNS 服务器。规则覆盖解析失败、解析耗时过长和返回码异常。`,
     },
     en: {
-      title: 'Monitor DNS resolution quality with Nightingale',
+      title: 'DNS Query Monitoring: Categraf Config & Alert Rules',
       summary: 'Resolves a list of domains against the local or a named DNS server and reports query time, return code and record count, so slow or failing resolution shows up immediately.',
       intro: `The dns_query input resolves the names in \`domains\` against the configured DNS servers (the host's own resolver or external public ones), supporting A, AAAA, CNAME, MX, TXT and other record types. It reports query time, rcode, the number of records returned and the result values.
 
@@ -1068,8 +1069,14 @@ You rarely need it on every host; pick one or two probe points, list your busine
 
   // ---------------------------------------------------------------- DevOps
   Gitlab: {
+    related: [
+      {
+        zh: '关联组件集成：[Linux](/integrations/linux)、[Nginx](/integrations/nginx)、[PostgreSQL](/integrations/postgresql)、[Redis](/integrations/redis)',
+        en: 'Related component integrations: [Linux](/integrations/linux), [Nginx](/integrations/nginx), [PostgreSQL](/integrations/postgresql), [Redis](/integrations/redis)',
+      },
+    ],
     zh: {
-      title: '用夜莺监控 GitLab',
+      subject: 'GitLab',
       summary: 'GitLab 软件包内置多个 exporter，分别抓主机、Rails/Sidekiq、Gitaly、Workhorse、PostgreSQL、Redis 和 NGINX 的指标，模板有五张仪表盘。',
       intro: `GitLab Linux Package 自带一整套 exporter：node_exporter（主机）、gitlab_exporter（Rails 与 Sidekiq）、Gitaly、Workhorse、postgres_exporter、redis_exporter 和 NGINX VTS。模板里的五张仪表盘（总览、机器性能、NGINX、PostgreSQL、Redis）各用其中一部分，要完整使用需要把这些端点都抓下来，而不是只抓一个 \`/metrics\`。
 
@@ -1090,7 +1097,7 @@ gitaly['configuration'] = { prometheus_listen_addr: '0.0.0.0:9236' }
 \`gitlab-ctl reconfigure\` 后，用 Categraf 的 \`prometheus\` 插件把这些端口逐个配进 \`urls\`，\`labels\` 里统一给 \`job = "gitlab"\`。如果保留了 GitLab 自带的 Prometheus，也可以直接把它[接成数据源](/docs/data/prometheus)。`,
     },
     en: {
-      title: 'Monitor GitLab with Nightingale',
+      subject: 'GitLab',
       summary: 'The GitLab package bundles several exporters for the host, Rails/Sidekiq, Gitaly, Workhorse, PostgreSQL, Redis and NGINX; the template ships five dashboards.',
       intro: `The GitLab Linux Package comes with a full set of exporters: node_exporter (host), gitlab_exporter (Rails and Sidekiq), Gitaly, Workhorse, postgres_exporter, redis_exporter and NGINX VTS. The five dashboards (overview, machine performance, NGINX, PostgreSQL, Redis) each use part of that set, so scrape all of these endpoints rather than a single \`/metrics\`.
 

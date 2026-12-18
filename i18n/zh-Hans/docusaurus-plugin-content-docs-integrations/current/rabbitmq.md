@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 RabbitMQ"
+title: "RabbitMQ 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "RabbitMQ"
 description: "3.8 以上直接抓内置 Prometheus 插件的 15692 端口，旧版本走管理 API；模板按版本分开，规则盯队列积压、未确认消息和节点状态。"
 last_reviewed: 2026-10-13
@@ -288,6 +288,7 @@ sum (increase(rabbitmq_channel_messages_unroutable_dropped_total[5m])) >= 1 or s
 
 - [RabbitMQ 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/RabbitMQ）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `rabbitmq` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/rabbitmq)：完整配置项和指标列表。
+- 同类集成（消息队列）：[Kafka](/integrations/kafka)、[NSQ](/integrations/nsq)、[EMQX](/integrations/emqx)、[AutoMQ](/integrations/automq)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

@@ -1,5 +1,5 @@
 ---
-title: "用脚本给夜莺上报自定义指标（Exec）"
+title: "Exec 自定义脚本指标采集：Categraf 配置指南"
 sidebar_label: "Exec"
 description: "现成插件覆盖不到的东西，写个脚本按 Prometheus、InfluxDB 行协议或 Open-Falcon 格式打印到 stdout，Categraf 负责采集和上报。"
 last_reviewed: 2026-10-13
@@ -47,6 +47,7 @@ exec 插件是 Categraf 的万能兜底：你写脚本，脚本把监控数据�
 - [Exec 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Exec）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `exec` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/exec)：完整配置项和指标列表。
 - [实践：用脚本采集自定义指标](/docs/practice/exec)
+- 同类集成（主机与硬件）：[Linux](/integrations/linux)、[Windows](/integrations/windows)、[Systemd](/integrations/systemd)、[SMART](/integrations/smart)、[IPMI](/integrations/ipmi)、[NVIDIA](/integrations/nvidia)、[AMD ROCm SMI](/integrations/amd-rocm-smi)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

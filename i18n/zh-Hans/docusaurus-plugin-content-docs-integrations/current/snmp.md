@@ -1,5 +1,5 @@
 ---
-title: "用夜莺通过 SNMP 监控网络设备"
+title: "SNMP 网络设备监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "SNMP"
 description: "配置 OID 就能采任意网络设备，还能把 OID 的值当标签用；模板带 Cisco、Juniper 和通用交换机的仪表盘与几十条规则。"
 last_reviewed: 2026-10-13
@@ -937,6 +937,7 @@ snmp_network_status_admin_status == 1 and snmp_network_status_ostatus offset 4m 
 - [SNMP 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/SNMP）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `snmp` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/snmp)：完整配置项和指标列表。
 - [Switch Legacy：交换机零配置采集](/integrations/switch-legacy)
+- 同类集成（网络与探测）：[Ping](/integrations/ping)、[Net Response](/integrations/net-response)、[DNS Query](/integrations/dns-query)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

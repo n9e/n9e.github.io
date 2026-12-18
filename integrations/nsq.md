@@ -1,5 +1,5 @@
 ---
-title: "Monitor NSQ with Nightingale"
+title: "NSQ Monitoring: Categraf Config & Alert Rules"
 sidebar_label: "NSQ"
 description: "Reads nsqd's /stats endpoint for per-topic and per-channel depth, in-flight, timeouts and client counts; rules watch growing backlog and lost consumers."
 last_reviewed: 2026-10-13
@@ -131,6 +131,7 @@ Runbook:
 
 - [NSQ template source](https://github.com/ccfos/nightingale/tree/main/integrations/NSQ): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `nsq` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/nsq): every config option and the full metric list.
+- More in Message queues: [Kafka](/integrations/kafka), [RabbitMQ](/integrations/rabbitmq), [EMQX](/integrations/emqx), [AutoMQ](/integrations/automq)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

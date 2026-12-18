@@ -1,5 +1,5 @@
 ---
-title: "Monitor TiDB with Nightingale"
+title: "TiDB Monitoring: Built-in Dashboards & Alert Rules"
 sidebar_label: "TiDB"
 description: "TiDB, PD and TiKV all expose Prometheus metrics on /metrics; the templates cover SQL latency, Region scheduling, storage and node health."
 last_reviewed: 2026-10-13
@@ -531,6 +531,7 @@ Runbook:
 ## Related
 
 - [TiDB template source](https://github.com/ccfos/nightingale/tree/main/integrations/TiDB): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+- More in Databases & storage: [MySQL](/integrations/mysql), [PostgreSQL](/integrations/postgresql), [Redis](/integrations/redis), [MongoDB](/integrations/mongodb), [Oracle](/integrations/oracle), [SQLServer](/integrations/sqlserver), [Elasticsearch](/integrations/elasticsearch), [ClickHouse](/integrations/clickhouse), [Doris](/integrations/doris), [VictoriaMetrics](/integrations/victoriametrics)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

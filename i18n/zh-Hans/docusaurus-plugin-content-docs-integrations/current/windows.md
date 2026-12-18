@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 Windows"
+title: "Windows 监控：内置仪表盘与告警规则"
 sidebar_label: "Windows"
 description: "Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规则可以复用；另有按 windows_exporter 指标写的 AD、DNS、ADFS 仪表盘。"
 last_reviewed: 2026-10-13
@@ -72,6 +72,7 @@ Categraf 的 Windows 版本以服务方式安装，步骤见 [Categraf 安装](/
 ## 相关链接
 
 - [Windows 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Windows）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
+- 同类集成（主机与硬件）：[Linux](/integrations/linux)、[Systemd](/integrations/systemd)、[SMART](/integrations/smart)、[IPMI](/integrations/ipmi)、[NVIDIA](/integrations/nvidia)、[AMD ROCm SMI](/integrations/amd-rocm-smi)、[Exec](/integrations/exec)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

@@ -1,5 +1,5 @@
 ---
-title: "Monitor Systemd with Nightingale"
+title: "Systemd Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Systemd"
 description: "Reads systemd unit state, restart counts and startup time over D-Bus, so failed or flapping services page you right away."
 last_reviewed: 2026-10-13
@@ -132,6 +132,7 @@ Runbook:
 - [Systemd template source](https://github.com/ccfos/nightingale/tree/main/integrations/Systemd): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `systemd` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/systemd): every config option and the full metric list.
 - [Walkthrough: processes and ports](/docs/practice/proc)
+- More in Hosts & hardware: [Linux](/integrations/linux), [Windows](/integrations/windows), [SMART](/integrations/smart), [IPMI](/integrations/ipmi), [NVIDIA](/integrations/nvidia), [AMD ROCm SMI](/integrations/amd-rocm-smi), [Exec](/integrations/exec)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

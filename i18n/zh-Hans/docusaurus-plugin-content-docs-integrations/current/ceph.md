@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 Ceph"
+title: "Ceph 监控：内置仪表盘与告警规则"
 sidebar_label: "Ceph"
 description: "开启 Ceph 的 prometheus mgr 模块后直接抓 9283 端口，模板覆盖集群健康、OSD、PG、池容量和 IOPS。"
 last_reviewed: 2026-10-13
@@ -300,6 +300,7 @@ ceph_osd_up == 0
 ## 相关链接
 
 - [Ceph 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Ceph）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
+- 同类集成（容器与云原生）：[Kubernetes](/integrations/kubernetes)、[Docker](/integrations/docker)、[cAdvisor](/integrations/cadvisor)、[MinIO](/integrations/minio)、[OpenStack](/integrations/openstack)、[vSphere](/integrations/vsphere)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

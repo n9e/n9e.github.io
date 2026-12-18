@@ -394,6 +394,62 @@
   content: '↻ ';
 }
 
+/* 独立集成页全量分类索引：桌面与手机始终可见，不加 display:none，兼顾快速扫读与移动爬虫一跳发现 */
+.guideIndex {
+  margin-top: 1.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--n9e-line);
+}
+
+.guideIndexTitle {
+  margin: 0 0 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--n9e-ink-faint);
+}
+
+.guideGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.guideRow {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.guideCategory {
+  font-weight: 600;
+  color: var(--n9e-ink-soft);
+}
+
+.guideLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guideLinks a {
+  color: var(--n9e-ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.guideLinks a:hover {
+  color: var(--n9e-violet);
+  border-bottom-color: var(--n9e-violet);
+}
+
 /* 搜索无结果 */
 .empty {
   padding: clamp(2rem, 4vw, 3rem) 1.5rem;
@@ -675,7 +731,8 @@
 }
 
 @media (max-width: 600px) {
-  .sourceRow {
+  .sourceRow,
+  .guideRow {
     grid-template-columns: 1fr;
     gap: 0.4rem;
   }

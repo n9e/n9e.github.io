@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 GitLab"
+title: "GitLab 监控：内置仪表盘与告警规则"
 sidebar_label: "Gitlab"
 description: "GitLab 软件包内置多个 exporter，分别抓主机、Rails/Sidekiq、Gitaly、Workhorse、PostgreSQL、Redis 和 NGINX 的指标，模板有五张仪表盘。"
 last_reviewed: 2026-10-13
@@ -219,6 +219,7 @@ S2 警告 · 触发条件:
 ## 相关链接
 
 - [Gitlab 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Gitlab）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
+- 关联组件集成：[Linux](/integrations/linux)、[Nginx](/integrations/nginx)、[PostgreSQL](/integrations/postgresql)、[Redis](/integrations/redis)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

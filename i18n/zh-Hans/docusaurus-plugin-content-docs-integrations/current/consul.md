@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 Consul"
+title: "Consul 监控：Categraf 采集配置与告警规则"
 sidebar_label: "Consul"
 description: "通过 Consul API 采集所有注册服务的健康检查状态，哪个服务在哪个节点上 critical 或 warning 一目了然。"
 last_reviewed: 2026-10-13
@@ -184,6 +184,7 @@ consul_serf_lan_member_status != 1
 
 - [Consul 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Consul）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `consul` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/consul)：完整配置项和指标列表。
+- 同类集成（Web 与中间件）：[Nginx](/integrations/nginx)、[Apache](/integrations/apache)、[HAProxy](/integrations/haproxy)、[Tomcat](/integrations/tomcat)、[Java](/integrations/java)、[SpringBoot](/integrations/springboot)、[PHP](/integrations/php)、[Ldap](/integrations/ldap)、[Bind](/integrations/bind)、[Logstash](/integrations/logstash)、[Mtail](/integrations/mtail)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

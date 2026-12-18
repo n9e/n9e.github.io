@@ -1,5 +1,5 @@
 ---
-title: "Monitor SQLServer with Nightingale"
+title: "SQLServer Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "SQLServer"
 description: "Collects connections, waits, buffer pool, log usage and database state from DMVs and performance counters; VIEW SERVER STATE is all the permission it needs."
 last_reviewed: 2026-10-13
@@ -302,6 +302,7 @@ Runbook:
 
 - [SQLServer template source](https://github.com/ccfos/nightingale/tree/main/integrations/SQLServer): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `sqlserver` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/sqlserver): every config option and the full metric list.
+- More in Databases & storage: [MySQL](/integrations/mysql), [PostgreSQL](/integrations/postgresql), [Redis](/integrations/redis), [MongoDB](/integrations/mongodb), [Oracle](/integrations/oracle), [Elasticsearch](/integrations/elasticsearch), [ClickHouse](/integrations/clickhouse), [Doris](/integrations/doris), [TiDB](/integrations/tidb), [VictoriaMetrics](/integrations/victoriametrics)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

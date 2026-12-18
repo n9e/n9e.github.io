@@ -32,7 +32,18 @@ const CATEGRAF_INPUTS = 'https://github.com/flashcatcloud/categraf/tree/main/inp
 
 const T = {
   zh: {
-    title: (name) => `用夜莺监控 ${name}`,
+    title: (subject, data) => {
+      const head = /[\u4e00-\u9fff）]$/.test(subject) ? `${subject}监控` : `${subject} 监控`;
+      const hasCollect = data.collect.length > 0;
+      const hasDash = data.dashboards.length > 0;
+      const hasAlerts = data.alerts.length > 0;
+      if (hasCollect && hasDash && hasAlerts) return `${head}：Categraf 采集配置、仪表盘与告警规则`;
+      if (hasCollect && !hasDash && hasAlerts) return `${head}：Categraf 采集配置与告警规则`;
+      if (!hasCollect && hasDash && hasAlerts) return `${head}：内置仪表盘与告警规则`;
+      if (!hasCollect && hasDash && !hasAlerts) return `${head}：内置仪表盘与接入配置`;
+      if (hasCollect && !hasDash && !hasAlerts) return `${head}接入：Categraf 采集配置`;
+      return `${head}接入指南`;
+    },
     inBox: '模板里有什么',
     dashboards: (n, panels) => `**${n} 张仪表盘**${panels ? `，共 ${panels} 个面板` : ''}`,
     alerts: (n) => `**${n} 条告警规则**，每条附处置步骤`,
@@ -71,11 +82,33 @@ const T = {
     relCategraf: (plugin) => `[Categraf \`${plugin}\` 插件文档](${CATEGRAF_INPUTS}/${plugin})：完整配置项和指标列表。`,
     relImport: '[导入仪表盘和告警规则](/docs/data/integrations/import)',
     relVerify: '[核对指标是否入库](/docs/data/integrations/verify)',
+    relPeers: (cat, links) => `同类集成（${cat}）：${links}`,
     relCatalog: '[全部集成目录](/integrations)',
+    categories: {
+      host: '主机与硬件',
+      database: '数据库与存储',
+      mq: '消息队列',
+      web: 'Web 与中间件',
+      'cloud-native': '容器与云原生',
+      cloud: '云厂商与 CDN',
+      network: '网络与探测',
+      devops: 'DevOps',
+      other: '其他',
+    },
     units: { percent: '%', bytesIEC: 'bytes', bytesSI: 'bytes', bytes: 'bytes', bytesSecIEC: 'bytes/s', bytesSecSI: 'bytes/s', bitsSecIEC: 'bit/s', bitsIEC: 'bit', milliseconds: 'ms', microseconds: 'μs', seconds: 's', sishort: '个', none: '', '': '', '-': '', cps: '次/秒', reqps: '请求/秒', mps: '条/秒', cpm: '次/分', times: '次', queries: '次查询', rows: '行', blocks: '块', connections: '个连接', parts: 'parts', files: '个文件' },
   },
   en: {
-    title: (name) => `Monitor ${name} with Nightingale`,
+    title: (subject, data) => {
+      const hasCollect = data.collect.length > 0;
+      const hasDash = data.dashboards.length > 0;
+      const hasAlerts = data.alerts.length > 0;
+      if (hasCollect && hasDash && hasAlerts) return `${subject} Monitoring: Categraf Config, Dashboards & Alert Rules`;
+      if (hasCollect && !hasDash && hasAlerts) return `${subject} Monitoring: Categraf Config & Alert Rules`;
+      if (!hasCollect && hasDash && hasAlerts) return `${subject} Monitoring: Built-in Dashboards & Alert Rules`;
+      if (!hasCollect && hasDash && !hasAlerts) return `${subject} Monitoring: Built-in Dashboards & Setup`;
+      if (hasCollect && !hasDash && !hasAlerts) return `${subject} Integration: Categraf Collector Config`;
+      return `${subject} Monitoring Integration`;
+    },
     inBox: "What's in the template",
     dashboards: (n, panels) => `**${n} dashboard${n === 1 ? '' : 's'}**${panels ? `, ${panels} panels in total` : ''}`,
     alerts: (n) => `**${n} alert rule${n === 1 ? '' : 's'}**, each with runbook steps`,
@@ -113,7 +146,19 @@ const T = {
     relCategraf: (plugin) => `[Categraf \`${plugin}\` plugin docs](${CATEGRAF_INPUTS}/${plugin}): every config option and the full metric list.`,
     relImport: '[Import dashboards and alert rules](/docs/data/integrations/import)',
     relVerify: '[Verify that metrics are stored](/docs/data/integrations/verify)',
+    relPeers: (cat, links) => `More in ${cat}: ${links}`,
     relCatalog: '[All integrations](/integrations)',
+    categories: {
+      host: 'Hosts & hardware',
+      database: 'Databases & storage',
+      mq: 'Message queues',
+      web: 'Web & middleware',
+      'cloud-native': 'Containers & cloud native',
+      cloud: 'Cloud providers & CDN',
+      network: 'Network & probes',
+      devops: 'DevOps & others',
+      other: 'Others',
+    },
     units: { percent: '%', bytesIEC: 'bytes', bytesSI: 'bytes', bytes: 'bytes', bytesSecIEC: 'bytes/s', bytesSecSI: 'bytes/s', bitsSecIEC: 'bit/s', bitsIEC: 'bit', milliseconds: 'ms', microseconds: 'μs', seconds: 's', sishort: 'count', none: '', '': '', '-': '', cps: '/s', reqps: 'req/s', mps: 'msg/s', cpm: '/min', times: 'times', queries: 'queries', rows: 'rows', blocks: 'blocks', connections: 'connections', parts: 'parts', files: 'files' },
   },
 };
@@ -152,11 +197,17 @@ function pick(lang, zh, en) {
   return zh || en;
 }
 
-function render(lang, item, data, intro, fetchedAt, lib) {
+function peerLabel(lang, peer) {
+  const custom = INTROS[peer.ident]?.[lang]?.subject;
+  if (lang === 'zh' && custom && /[\u4e00-\u9fff]/.test(custom) && !custom.includes('（')) return custom;
+  return peer.name;
+}
+
+function render(lang, item, data, intro, fetchedAt, lib, peers) {
   const t = T[lang];
   const copy = intro[lang];
   const name = item.name;
-  const title = copy.title ?? t.title(name);
+  const title = copy.title ?? t.title(copy.subject ?? name, data);
   const out = [];
 
   out.push('---');
@@ -283,6 +334,13 @@ function render(lang, item, data, intro, fetchedAt, lib) {
     if (data.collect.find((c) => c.plugin === p)?.readme) out.push(`- ${t.relCategraf(p)}`);
   }
   for (const r of intro.related ?? []) out.push(`- ${r[lang]}`);
+  const explicitRel = (intro.related ?? []).map((r) => r[lang]).join('\n');
+  const peerItems = (peers ?? []).filter((p) => p.ident !== item.ident && !explicitRel.includes(`(/integrations/${p.slug})`));
+  if (peerItems.length) {
+    const sep = lang === 'en' ? ', ' : '、';
+    const links = peerItems.map((p) => `[${peerLabel(lang, p)}](/integrations/${p.slug})`).join(sep);
+    out.push(`- ${t.relPeers(t.categories[item.category] ?? item.category, links)}`);
+  }
   out.push(`- ${t.relImport}`);
   out.push(`- ${t.relVerify}`);
   out.push(`- ${t.relCatalog}`);
@@ -308,12 +366,17 @@ if (missingIntro.length) {
 for (const lang of ['en', 'zh']) await mkdir(OUT[lang], { recursive: true });
 
 const lib = await coverage();
+const peersByCategory = new Map();
+for (const p of index.pages) {
+  if (!peersByCategory.has(p.category)) peersByCategory.set(p.category, []);
+  peersByCategory.get(p.category).push(p);
+}
 const written = new Set();
 for (const item of index.pages) {
   const data = JSON.parse(await readFile(join(DATA, `${item.ident}.json`), 'utf8'));
   for (const lang of ['en', 'zh']) {
     const file = join(OUT[lang], `${item.slug}.md`);
-    await writeFile(file, render(lang, item, data, INTROS[item.ident], index.fetchedAt, lib[item.ident]));
+    await writeFile(file, render(lang, item, data, INTROS[item.ident], index.fetchedAt, lib[item.ident], peersByCategory.get(item.category)));
   }
   written.add(`${item.slug}.md`);
 }

@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 Java 应用（JVM）"
+title: "Java 应用（JVM）监控：内置仪表盘与接入配置"
 sidebar_label: "Java"
 description: "JVM 内存、GC、线程和类加载，用 JMX Exporter 或 OpenTelemetry Java Agent 暴露，模板按这两种指标名各备一套仪表盘。"
 last_reviewed: 2026-10-13
@@ -50,6 +50,7 @@ labels = { job = "order-service" }
 
 - [Java 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Java）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [实践：监控 Java 应用](/docs/practice/java)
+- 同类集成（Web 与中间件）：[Nginx](/integrations/nginx)、[Apache](/integrations/apache)、[HAProxy](/integrations/haproxy)、[Tomcat](/integrations/tomcat)、[SpringBoot](/integrations/springboot)、[PHP](/integrations/php)、[Consul](/integrations/consul)、[Ldap](/integrations/ldap)、[Bind](/integrations/bind)、[Logstash](/integrations/logstash)、[Mtail](/integrations/mtail)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

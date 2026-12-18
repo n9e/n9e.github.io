@@ -1,5 +1,5 @@
 ---
-title: "Monitor AWS CloudWatch with Nightingale"
+title: "AWS CloudWatch Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "CloudWatch"
 description: "Pulls metric statistics from any CloudWatch namespace through the API, so EC2, RDS, ELB and Lambda all fit; the template ships an RDS dashboard and common rules."
 last_reviewed: 2026-10-13
@@ -268,6 +268,7 @@ Runbook:
 
 - [CloudWatch template source](https://github.com/ccfos/nightingale/tree/main/integrations/CloudWatch): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `cloudwatch` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/cloudwatch): every config option and the full metric list.
+- More in Cloud providers & CDN: [Alibaba Cloud](/integrations/aliyun), [Huawei Cloud](/integrations/huawei), [Tencent Cloud](/integrations/tencent), [Azure](/integrations/azure)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

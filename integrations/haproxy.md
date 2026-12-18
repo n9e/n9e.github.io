@@ -1,5 +1,5 @@
 ---
-title: "Monitor HAProxy with Nightingale"
+title: "HAProxy Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "HAProxy"
 description: "Reads HAProxy's CSV stats page or Runtime API for sessions, queues, errors and health state per frontend, backend and server."
 last_reviewed: 2026-10-13
@@ -185,6 +185,7 @@ Runbook:
 
 - [HAProxy template source](https://github.com/ccfos/nightingale/tree/main/integrations/HAProxy): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `haproxy` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/haproxy): every config option and the full metric list.
+- More in Web & middleware: [Nginx](/integrations/nginx), [Apache](/integrations/apache), [Tomcat](/integrations/tomcat), [Java](/integrations/java), [SpringBoot](/integrations/springboot), [PHP](/integrations/php), [Consul](/integrations/consul), [Ldap](/integrations/ldap), [Bind](/integrations/bind), [Logstash](/integrations/logstash), [Mtail](/integrations/mtail)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

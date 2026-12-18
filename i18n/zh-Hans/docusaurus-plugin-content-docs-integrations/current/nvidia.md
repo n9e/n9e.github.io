@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 NVIDIA"
+title: "NVIDIA 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "NVIDIA"
 description: "两条路采 NVIDIA GPU：nvidia-smi 轻量够用，DCGM 指标更全；模板带 GPU 总览、单卡和训练任务视角的仪表盘。"
 last_reviewed: 2026-10-13
@@ -190,6 +190,7 @@ sum by (Hostname, modelName, gpu) (DCGM_FI_DEV_GPU_TEMP > 85)
 - [NVIDIA 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/NVIDIA）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `dcgm` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/dcgm)：完整配置项和指标列表。
 - [Categraf `nvidia_smi` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/nvidia_smi)：完整配置项和指标列表。
+- 同类集成（主机与硬件）：[Linux](/integrations/linux)、[Windows](/integrations/windows)、[Systemd](/integrations/systemd)、[SMART](/integrations/smart)、[IPMI](/integrations/ipmi)、[AMD ROCm SMI](/integrations/amd-rocm-smi)、[Exec](/integrations/exec)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

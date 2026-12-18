@@ -1,5 +1,5 @@
 ---
-title: "Monitor Azure Monitor with Nightingale"
+title: "Azure Monitor Integration: Categraf Collector Config"
 sidebar_label: "Azure"
 description: "Pulls metrics per resource type through the Azure Monitor API, authenticating with a service principal that only needs the Monitoring Reader role."
 last_reviewed: 2026-10-13
@@ -92,6 +92,7 @@ Register a service principal, grant it the `Monitoring Reader` role, and put the
 ## Related
 
 - [Azure template source](https://github.com/ccfos/nightingale/tree/main/integrations/Azure): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+- More in Cloud providers & CDN: [Alibaba Cloud](/integrations/aliyun), [Huawei Cloud](/integrations/huawei), [Tencent Cloud](/integrations/tencent), [CloudWatch](/integrations/cloudwatch)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

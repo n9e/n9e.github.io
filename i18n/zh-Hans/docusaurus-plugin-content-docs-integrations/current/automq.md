@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 AutoMQ"
+title: "AutoMQ 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "AutoMQ"
 description: "AutoMQ 通过 OTel Collector 或自身的 Prometheus 端点暴露指标，模板覆盖集群总览、Broker、Topic、消费组和明细。"
 last_reviewed: 2026-10-13
@@ -313,6 +313,7 @@ sum(rate(kafka_broker_network_io_bytes_total{direction="out"}[1m])) by (job) > 2
 
 - [AutoMQ 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/AutoMQ）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `prometheus` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/prometheus)：完整配置项和指标列表。
+- 同类集成（消息队列）：[Kafka](/integrations/kafka)、[RabbitMQ](/integrations/rabbitmq)、[NSQ](/integrations/nsq)、[EMQX](/integrations/emqx)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

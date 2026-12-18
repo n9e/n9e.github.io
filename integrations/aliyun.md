@@ -1,5 +1,5 @@
 ---
-title: "Monitor Alibaba Cloud with Nightingale"
+title: "Alibaba Cloud Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Alibaba Cloud"
 description: "Pulls ECS, RDS, Redis, SLB, CDN, ARMS and other product metrics through the CloudMonitor OpenAPI; the template ships dozens of per-product dashboards and rules."
 last_reviewed: 2026-10-13
@@ -1208,6 +1208,7 @@ Runbook:
 
 - [Alibaba Cloud template source](https://github.com/ccfos/nightingale/tree/main/integrations/AliYun): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `aliyun` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/aliyun): every config option and the full metric list.
+- More in Cloud providers & CDN: [Huawei Cloud](/integrations/huawei), [Tencent Cloud](/integrations/tencent), [CloudWatch](/integrations/cloudwatch), [Azure](/integrations/azure)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

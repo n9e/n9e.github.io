@@ -1,5 +1,5 @@
 ---
-title: "Monitor NVIDIA with Nightingale"
+title: "NVIDIA Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "NVIDIA"
 description: "Two ways to collect NVIDIA GPUs: nvidia-smi is light and usually enough, DCGM gives more; dashboards cover a fleet overview, single cards and training jobs."
 last_reviewed: 2026-10-13
@@ -190,6 +190,7 @@ Runbook:
 - [NVIDIA template source](https://github.com/ccfos/nightingale/tree/main/integrations/NVIDIA): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `dcgm` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/dcgm): every config option and the full metric list.
 - [Categraf `nvidia_smi` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/nvidia_smi): every config option and the full metric list.
+- More in Hosts & hardware: [Linux](/integrations/linux), [Windows](/integrations/windows), [Systemd](/integrations/systemd), [SMART](/integrations/smart), [IPMI](/integrations/ipmi), [AMD ROCm SMI](/integrations/amd-rocm-smi), [Exec](/integrations/exec)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

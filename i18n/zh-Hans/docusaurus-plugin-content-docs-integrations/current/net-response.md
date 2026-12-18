@@ -1,5 +1,5 @@
 ---
-title: "用夜莺做 TCP/UDP 端口探测"
+title: "TCP/UDP 端口连通性探测：Categraf 配置、仪表盘与告警规则"
 sidebar_label: "Net Response"
 description: "探测本机或远端的端口是否可连、响应是否符合预期，结果码 0 到 4 分别表示成功、超时、连接失败、读失败和内容不匹配。"
 last_reviewed: 2026-10-13
@@ -108,6 +108,7 @@ net_response_result_code != 0
 - [Net Response 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Net_Response）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `net_response` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/net_response)：完整配置项和指标列表。
 - [实践：端口与连通性探测](/docs/practice/port)
+- 同类集成（网络与探测）：[SNMP 网络设备](/integrations/snmp)、[Switch (legacy)](/integrations/switch-legacy)、[Ping](/integrations/ping)、[DNS Query](/integrations/dns-query)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

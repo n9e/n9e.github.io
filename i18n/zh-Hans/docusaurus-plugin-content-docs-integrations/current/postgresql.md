@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 PostgreSQL"
+title: "PostgreSQL 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "PostgreSQL"
 description: "用 pg_monitor 角色的只读账号采集连接、事务、缓存命中、锁和复制状态，支持自定义业务表查询。"
 last_reviewed: 2026-10-13
@@ -174,6 +174,7 @@ rate(postgresql_blks_hit[5m])*100/(rate(postgresql_blks_hit[5m])+rate(postgresql
 
 - [PostgreSQL 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/PostgreSQL）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `postgresql` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/postgresql)：完整配置项和指标列表。
+- 同类集成（数据库与存储）：[MySQL](/integrations/mysql)、[Redis](/integrations/redis)、[MongoDB](/integrations/mongodb)、[Oracle](/integrations/oracle)、[SQLServer](/integrations/sqlserver)、[Elasticsearch](/integrations/elasticsearch)、[ClickHouse](/integrations/clickhouse)、[Doris](/integrations/doris)、[TiDB](/integrations/tidb)、[VictoriaMetrics](/integrations/victoriametrics)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

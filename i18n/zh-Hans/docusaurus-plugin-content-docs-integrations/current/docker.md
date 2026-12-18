@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 Docker"
+title: "Docker 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "Docker"
 description: "通过 Docker API 采集每个容器的 CPU、内存、块设备和网络 IO 以及守护进程状态，仪表盘按 docker_* 指标编写并经过真实验证。"
 last_reviewed: 2026-10-13
@@ -197,6 +197,7 @@ rate(docker_container_cpu_throttling_throttled_periods[5m]) / rate(docker_contai
 
 - [Docker 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Docker）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `docker` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/docker)：完整配置项和指标列表。
+- 同类集成（容器与云原生）：[Kubernetes](/integrations/kubernetes)、[cAdvisor](/integrations/cadvisor)、[Ceph](/integrations/ceph)、[MinIO](/integrations/minio)、[OpenStack](/integrations/openstack)、[vSphere](/integrations/vsphere)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

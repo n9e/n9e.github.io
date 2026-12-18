@@ -1,5 +1,5 @@
 ---
-title: "Monitor Spring Boot applications with Nightingale"
+title: "Spring Boot Monitoring: Built-in Dashboards & Alert Rules"
 sidebar_label: "SpringBoot"
 description: "Add Actuator and micrometer-registry-prometheus and the application exposes /actuator/prometheus itself; the template ships JVM dashboards split by application name."
 last_reviewed: 2026-10-13
@@ -123,6 +123,7 @@ Runbook:
 
 - [SpringBoot template source](https://github.com/ccfos/nightingale/tree/main/integrations/SpringBoot): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Walkthrough: monitor Java applications](/docs/practice/java)
+- More in Web & middleware: [Nginx](/integrations/nginx), [Apache](/integrations/apache), [HAProxy](/integrations/haproxy), [Tomcat](/integrations/tomcat), [Java](/integrations/java), [PHP](/integrations/php), [Consul](/integrations/consul), [Ldap](/integrations/ldap), [Bind](/integrations/bind), [Logstash](/integrations/logstash), [Mtail](/integrations/mtail)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

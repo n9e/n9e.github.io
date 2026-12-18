@@ -1,5 +1,5 @@
 ---
-title: "Monitor Docker with Nightingale"
+title: "Docker Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Docker"
 description: "Collects per-container CPU, memory, block and network IO plus daemon state through the Docker API; the dashboard is written against docker_* metrics and verified on real hosts."
 last_reviewed: 2026-10-13
@@ -197,6 +197,7 @@ Runbook:
 
 - [Docker template source](https://github.com/ccfos/nightingale/tree/main/integrations/Docker): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `docker` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/docker): every config option and the full metric list.
+- More in Containers & cloud native: [Kubernetes](/integrations/kubernetes), [cAdvisor](/integrations/cadvisor), [Ceph](/integrations/ceph), [MinIO](/integrations/minio), [OpenStack](/integrations/openstack), [vSphere](/integrations/vsphere)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

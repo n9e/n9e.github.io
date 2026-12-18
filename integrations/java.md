@@ -1,5 +1,5 @@
 ---
-title: "Monitor Java applications (JVM) with Nightingale"
+title: "Java (JVM) Monitoring: Built-in Dashboards & Setup"
 sidebar_label: "Java"
 description: "JVM memory, GC, threads and class loading exposed via the JMX Exporter or the OpenTelemetry Java Agent; one dashboard set for each metric naming."
 last_reviewed: 2026-10-13
@@ -50,6 +50,7 @@ Put the application name in the `job` label; the dashboards filter on it. If a P
 
 - [Java template source](https://github.com/ccfos/nightingale/tree/main/integrations/Java): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Walkthrough: monitor Java applications](/docs/practice/java)
+- More in Web & middleware: [Nginx](/integrations/nginx), [Apache](/integrations/apache), [HAProxy](/integrations/haproxy), [Tomcat](/integrations/tomcat), [SpringBoot](/integrations/springboot), [PHP](/integrations/php), [Consul](/integrations/consul), [Ldap](/integrations/ldap), [Bind](/integrations/bind), [Logstash](/integrations/logstash), [Mtail](/integrations/mtail)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

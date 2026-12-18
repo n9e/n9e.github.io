@@ -1,5 +1,5 @@
 ---
-title: "Monitor network devices over SNMP with Nightingale"
+title: "SNMP Network Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "SNMP"
 description: "Collect any network device by listing OIDs, with OID values usable as labels; the template ships Cisco, Juniper and generic switch dashboards and dozens of rules."
 last_reviewed: 2026-10-13
@@ -937,6 +937,7 @@ Runbook:
 - [SNMP template source](https://github.com/ccfos/nightingale/tree/main/integrations/SNMP): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `snmp` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/snmp): every config option and the full metric list.
 - [Switch Legacy: zero-config switch collection](/integrations/switch-legacy)
+- More in Network & probes: [Ping](/integrations/ping), [Net Response](/integrations/net-response), [DNS Query](/integrations/dns-query)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

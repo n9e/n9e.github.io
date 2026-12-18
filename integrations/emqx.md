@@ -1,5 +1,5 @@
 ---
-title: "Monitor EMQX with Nightingale"
+title: "EMQX Monitoring: Categraf Config & Alert Rules"
 sidebar_label: "EMQX"
 description: "Collects node state, connections, subscriptions, message throughput and drops through the EMQX Dashboard API; supports v3, v4 and v5."
 last_reviewed: 2026-10-13
@@ -179,6 +179,7 @@ Runbook:
 ## Related
 
 - [EMQX template source](https://github.com/ccfos/nightingale/tree/main/integrations/EMQX): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+- More in Message queues: [Kafka](/integrations/kafka), [RabbitMQ](/integrations/rabbitmq), [NSQ](/integrations/nsq), [AutoMQ](/integrations/automq)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

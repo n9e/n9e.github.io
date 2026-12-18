@@ -1,5 +1,5 @@
 ---
-title: "Monitor ClickHouse with Nightingale"
+title: "ClickHouse Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "ClickHouse"
 description: "Reads system.metrics, system.events and system.asynchronous_metrics over HTTP; queries, merges, replication queues and memory all come with metric descriptions."
 last_reviewed: 2026-10-13
@@ -396,6 +396,7 @@ Runbook:
 - [ClickHouse template source](https://github.com/ccfos/nightingale/tree/main/integrations/ClickHouse): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `clickhouse` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/clickhouse): every config option and the full metric list.
 - [Use ClickHouse as a data source](/docs/data/clickhouse-doris-iotdb)
+- More in Databases & storage: [MySQL](/integrations/mysql), [PostgreSQL](/integrations/postgresql), [Redis](/integrations/redis), [MongoDB](/integrations/mongodb), [Oracle](/integrations/oracle), [SQLServer](/integrations/sqlserver), [Elasticsearch](/integrations/elasticsearch), [Doris](/integrations/doris), [TiDB](/integrations/tidb), [VictoriaMetrics](/integrations/victoriametrics)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

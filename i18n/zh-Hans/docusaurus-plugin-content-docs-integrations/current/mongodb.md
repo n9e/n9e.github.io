@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 MongoDB"
+title: "MongoDB 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "MongoDB"
 description: "内置 mongodb_exporter 的采集逻辑，覆盖连接、操作计数、复制集与分片状态；仪表盘要求开启兼容模式的指标名。"
 last_reviewed: 2026-10-13
@@ -171,6 +171,7 @@ MongoDB 插件由 percona 的 mongodb_exporter 封装而来，通过 `serverStat
 
 - [MongoDB 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/MongoDB）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `mongodb` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/mongodb)：完整配置项和指标列表。
+- 同类集成（数据库与存储）：[MySQL](/integrations/mysql)、[PostgreSQL](/integrations/postgresql)、[Redis](/integrations/redis)、[Oracle](/integrations/oracle)、[SQLServer](/integrations/sqlserver)、[Elasticsearch](/integrations/elasticsearch)、[ClickHouse](/integrations/clickhouse)、[Doris](/integrations/doris)、[TiDB](/integrations/tidb)、[VictoriaMetrics](/integrations/victoriametrics)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

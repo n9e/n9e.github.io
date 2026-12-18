@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 cAdvisor"
+title: "cAdvisor 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "cAdvisor"
 description: "抓 kubelet 内置或独立部署的 cAdvisor，拿到每个容器的 CPU、内存、文件系统和网络指标，kubelet 模式下还能附加 Pod 的 label 和 annotation。"
 last_reviewed: 2026-10-13
@@ -212,6 +212,7 @@ rate(container_network_receive_packets_dropped_total{name!=""}[5m]) > 1
 
 - [cAdvisor 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/cAdvisor）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `cadvisor` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/cadvisor)：完整配置项和指标列表。
+- 同类集成（容器与云原生）：[Kubernetes](/integrations/kubernetes)、[Docker](/integrations/docker)、[Ceph](/integrations/ceph)、[MinIO](/integrations/minio)、[OpenStack](/integrations/openstack)、[vSphere](/integrations/vsphere)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

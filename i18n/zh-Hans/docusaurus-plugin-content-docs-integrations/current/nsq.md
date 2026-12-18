@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 NSQ"
+title: "NSQ 监控：Categraf 采集配置与告警规则"
 sidebar_label: "NSQ"
 description: "读取 nsqd 的 /stats 接口，拿到每个 topic 和 channel 的积压、在途消息、超时和客户端数，规则盯积压增长和消费者掉线。"
 last_reviewed: 2026-10-13
@@ -131,6 +131,7 @@ rate(nsq_channel_requeue_count[5m]) > 10
 
 - [NSQ 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/NSQ）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `nsq` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/nsq)：完整配置项和指标列表。
+- 同类集成（消息队列）：[Kafka](/integrations/kafka)、[RabbitMQ](/integrations/rabbitmq)、[EMQX](/integrations/emqx)、[AutoMQ](/integrations/automq)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

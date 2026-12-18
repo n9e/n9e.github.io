@@ -1,5 +1,5 @@
 ---
-title: "Monitor Kubernetes with Nightingale"
+title: "Kubernetes Monitoring: Built-in Dashboards & Alert Rules"
 sidebar_label: "Kubernetes"
 description: "Scrapes the native /metrics of the apiserver, kubelet, controller-manager, scheduler, kube-proxy, CoreDNS, kube-state-metrics and node-exporter; templates cover every layer from control plane to Pod."
 last_reviewed: 2026-10-13
@@ -537,6 +537,7 @@ Control-plane endpoints need a ServiceAccount token or client certificate; when 
 ## Related
 
 - [Kubernetes template source](https://github.com/ccfos/nightingale/tree/main/integrations/Kubernetes): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+- More in Containers & cloud native: [Docker](/integrations/docker), [cAdvisor](/integrations/cadvisor), [Ceph](/integrations/ceph), [MinIO](/integrations/minio), [OpenStack](/integrations/openstack), [vSphere](/integrations/vsphere)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

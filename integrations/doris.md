@@ -1,5 +1,5 @@
 ---
-title: "Monitor Doris with Nightingale"
+title: "Doris Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Doris"
 description: "FE and BE both expose Prometheus-format /metrics; scrape them with the Categraf prometheus input. Templates cover queries, loads, compaction and node state."
 last_reviewed: 2026-10-13
@@ -383,6 +383,7 @@ Runbook:
 - [Doris template source](https://github.com/ccfos/nightingale/tree/main/integrations/Doris): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `prometheus` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/prometheus): every config option and the full metric list.
 - [Use Doris as a data source](/docs/data/clickhouse-doris-iotdb)
+- More in Databases & storage: [MySQL](/integrations/mysql), [PostgreSQL](/integrations/postgresql), [Redis](/integrations/redis), [MongoDB](/integrations/mongodb), [Oracle](/integrations/oracle), [SQLServer](/integrations/sqlserver), [Elasticsearch](/integrations/elasticsearch), [ClickHouse](/integrations/clickhouse), [TiDB](/integrations/tidb), [VictoriaMetrics](/integrations/victoriametrics)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

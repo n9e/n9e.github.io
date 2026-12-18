@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 Systemd"
+title: "Systemd 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "Systemd"
 description: "通过 D-Bus 读取 systemd unit 的状态、重启次数和启动耗时，服务挂了或反复拉起都能第一时间告警。"
 last_reviewed: 2026-10-13
@@ -132,6 +132,7 @@ systemd_system_running == 0
 - [Systemd 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Systemd）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `systemd` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/systemd)：完整配置项和指标列表。
 - [实践：进程与端口监控](/docs/practice/proc)
+- 同类集成（主机与硬件）：[Linux](/integrations/linux)、[Windows](/integrations/windows)、[SMART](/integrations/smart)、[IPMI](/integrations/ipmi)、[NVIDIA](/integrations/nvidia)、[AMD ROCm SMI](/integrations/amd-rocm-smi)、[Exec](/integrations/exec)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

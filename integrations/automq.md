@@ -1,5 +1,5 @@
 ---
-title: "Monitor AutoMQ with Nightingale"
+title: "AutoMQ Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "AutoMQ"
 description: "AutoMQ exposes metrics through an OTel Collector or its own Prometheus endpoint; templates cover cluster overview, brokers, topics, consumer groups and detail."
 last_reviewed: 2026-10-13
@@ -313,6 +313,7 @@ Runbook:
 
 - [AutoMQ template source](https://github.com/ccfos/nightingale/tree/main/integrations/AutoMQ): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `prometheus` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/prometheus): every config option and the full metric list.
+- More in Message queues: [Kafka](/integrations/kafka), [RabbitMQ](/integrations/rabbitmq), [NSQ](/integrations/nsq), [EMQX](/integrations/emqx)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

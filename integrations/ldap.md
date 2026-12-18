@@ -1,5 +1,5 @@
 ---
-title: "Monitor LDAP (OpenLDAP, 389ds) with Nightingale"
+title: "LDAP (OpenLDAP, 389ds) Monitoring: Categraf Config & Alert Rules"
 sidebar_label: "Ldap"
 description: "Reads the LDAP server's cn=Monitor backend for connections, operation counters, waiters and thread state; supports OpenLDAP and 389 Directory Server."
 last_reviewed: 2026-10-13
@@ -148,6 +148,7 @@ Runbook:
 
 - [Ldap template source](https://github.com/ccfos/nightingale/tree/main/integrations/Ldap): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Categraf `ldap` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/ldap): every config option and the full metric list.
+- More in Web & middleware: [Nginx](/integrations/nginx), [Apache](/integrations/apache), [HAProxy](/integrations/haproxy), [Tomcat](/integrations/tomcat), [Java](/integrations/java), [SpringBoot](/integrations/springboot), [PHP](/integrations/php), [Consul](/integrations/consul), [Bind](/integrations/bind), [Logstash](/integrations/logstash), [Mtail](/integrations/mtail)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

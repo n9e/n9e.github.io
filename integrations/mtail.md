@@ -1,5 +1,5 @@
 ---
-title: "Turn logs into Nightingale metrics with mtail"
+title: "Extract Metrics from Logs with mtail: Categraf Config"
 sidebar_label: "Mtail"
 description: "Categraf embeds mtail: extract counters, gauges and histograms from log files with regular expressions and expressions, without shipping the logs to a log system first."
 last_reviewed: 2026-10-13
@@ -38,6 +38,7 @@ Each `[[instances]]` block points at a set of `progs` (mtail program files or a 
 ## Related
 
 - [Mtail template source](https://github.com/ccfos/nightingale/tree/main/integrations/Mtail): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+- More in Web & middleware: [Nginx](/integrations/nginx), [Apache](/integrations/apache), [HAProxy](/integrations/haproxy), [Tomcat](/integrations/tomcat), [Java](/integrations/java), [SpringBoot](/integrations/springboot), [PHP](/integrations/php), [Consul](/integrations/consul), [Ldap](/integrations/ldap), [Bind](/integrations/bind), [Logstash](/integrations/logstash)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

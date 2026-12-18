@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 LDAP（OpenLDAP、389ds）"
+title: "LDAP（OpenLDAP、389ds）监控：Categraf 采集配置与告警规则"
 sidebar_label: "Ldap"
 description: "读取 LDAP 服务器的 cn=Monitor 后端，采集连接、各类操作计数、等待者和线程状态，支持 OpenLDAP 和 389 Directory Server。"
 last_reviewed: 2026-10-13
@@ -148,6 +148,7 @@ openldap_uptime_time < 300
 
 - [Ldap 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Ldap）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `ldap` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/ldap)：完整配置项和指标列表。
+- 同类集成（Web 与中间件）：[Nginx](/integrations/nginx)、[Apache](/integrations/apache)、[HAProxy](/integrations/haproxy)、[Tomcat](/integrations/tomcat)、[Java](/integrations/java)、[SpringBoot](/integrations/springboot)、[PHP](/integrations/php)、[Consul](/integrations/consul)、[Bind](/integrations/bind)、[Logstash](/integrations/logstash)、[Mtail](/integrations/mtail)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

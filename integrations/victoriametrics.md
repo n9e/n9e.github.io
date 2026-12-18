@@ -1,5 +1,5 @@
 ---
-title: "Monitor VictoriaMetrics with Nightingale"
+title: "VictoriaMetrics Monitoring: Built-in Dashboards & Alert Rules"
 sidebar_label: "VictoriaMetrics"
 description: "Both the single-node and cluster editions expose /metrics; templates cover vmsingle as well as the vmstorage, vmselect and vminsert cluster components."
 last_reviewed: 2026-10-13
@@ -186,6 +186,7 @@ Runbook:
 
 - [VictoriaMetrics template source](https://github.com/ccfos/nightingale/tree/main/integrations/VictoriaMetrics): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
 - [Use VictoriaMetrics as a data source](/docs/data/victoriametrics)
+- More in Databases & storage: [MySQL](/integrations/mysql), [PostgreSQL](/integrations/postgresql), [Redis](/integrations/redis), [MongoDB](/integrations/mongodb), [Oracle](/integrations/oracle), [SQLServer](/integrations/sqlserver), [Elasticsearch](/integrations/elasticsearch), [ClickHouse](/integrations/clickhouse), [Doris](/integrations/doris), [TiDB](/integrations/tidb)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 OpenStack"
+title: "OpenStack 监控：Categraf 采集配置与告警规则"
 sidebar_label: "OpenStack"
 description: "通过 OpenStack API 采集 Nova、Neutron、Cinder、Glance、Keystone 和 Heat 的资源与配额，以及每台实例的状态。"
 last_reviewed: 2026-10-13
@@ -257,6 +257,7 @@ openstack_hypervisor_local_gb_used / (openstack_hypervisor_local_gb > 0) * 100 >
 ## 相关链接
 
 - [OpenStack 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/OpenStack）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
+- 同类集成（容器与云原生）：[Kubernetes](/integrations/kubernetes)、[Docker](/integrations/docker)、[cAdvisor](/integrations/cadvisor)、[Ceph](/integrations/ceph)、[MinIO](/integrations/minio)、[vSphere](/integrations/vsphere)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

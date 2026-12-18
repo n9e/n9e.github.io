@@ -1,5 +1,5 @@
 ---
-title: "Monitor OpenStack with Nightingale"
+title: "OpenStack Monitoring: Categraf Config & Alert Rules"
 sidebar_label: "OpenStack"
 description: "Collects resources and quotas from Nova, Neutron, Cinder, Glance, Keystone and Heat through the OpenStack API, plus the state of every instance."
 last_reviewed: 2026-10-13
@@ -257,6 +257,7 @@ Runbook:
 ## Related
 
 - [OpenStack template source](https://github.com/ccfos/nightingale/tree/main/integrations/OpenStack): the raw JSON for dashboards, rules and collector config. Pull requests welcome.
+- More in Containers & cloud native: [Kubernetes](/integrations/kubernetes), [Docker](/integrations/docker), [cAdvisor](/integrations/cadvisor), [Ceph](/integrations/ceph), [MinIO](/integrations/minio), [vSphere](/integrations/vsphere)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

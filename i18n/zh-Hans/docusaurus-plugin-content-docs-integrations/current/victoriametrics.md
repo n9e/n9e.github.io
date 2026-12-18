@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 VictoriaMetrics"
+title: "VictoriaMetrics 监控：内置仪表盘与告警规则"
 sidebar_label: "VictoriaMetrics"
 description: "单机版和集群版都自带 /metrics，模板分别覆盖 vmsingle 以及 vmstorage、vmselect、vminsert 三个集群组件。"
 last_reviewed: 2026-10-13
@@ -186,6 +186,7 @@ up{service=~"vmstorage.+"} < 1
 
 - [VictoriaMetrics 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/VictoriaMetrics）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [把 VictoriaMetrics 接成数据源](/docs/data/victoriametrics)
+- 同类集成（数据库与存储）：[MySQL](/integrations/mysql)、[PostgreSQL](/integrations/postgresql)、[Redis](/integrations/redis)、[MongoDB](/integrations/mongodb)、[Oracle](/integrations/oracle)、[SQLServer](/integrations/sqlserver)、[Elasticsearch](/integrations/elasticsearch)、[ClickHouse](/integrations/clickhouse)、[Doris](/integrations/doris)、[TiDB](/integrations/tidb)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

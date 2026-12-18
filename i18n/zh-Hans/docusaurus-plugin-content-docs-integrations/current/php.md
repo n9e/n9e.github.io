@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 PHP-FPM"
+title: "PHP-FPM 监控：Categraf 采集配置与告警规则"
 sidebar_label: "PHP"
 description: "开启 pm.status_path 后，插件通过 HTTP 或 Unix socket 读取 PHP-FPM 的进程池状态：活跃与空闲进程、请求队列、慢请求和达到上限的次数。"
 last_reviewed: 2026-10-13
@@ -157,6 +157,7 @@ phpfpm_start_since < 300
 
 - [PHP 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/PHP）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `phpfpm` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/phpfpm)：完整配置项和指标列表。
+- 同类集成（Web 与中间件）：[Nginx](/integrations/nginx)、[Apache](/integrations/apache)、[HAProxy](/integrations/haproxy)、[Tomcat](/integrations/tomcat)、[Java](/integrations/java)、[SpringBoot](/integrations/springboot)、[Consul](/integrations/consul)、[Ldap](/integrations/ldap)、[Bind](/integrations/bind)、[Logstash](/integrations/logstash)、[Mtail](/integrations/mtail)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

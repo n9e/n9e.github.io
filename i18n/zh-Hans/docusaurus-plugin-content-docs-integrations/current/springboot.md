@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 Spring Boot 应用"
+title: "Spring Boot 监控：内置仪表盘与告警规则"
 sidebar_label: "SpringBoot"
 description: "引入 Actuator 和 micrometer-registry-prometheus，应用自己暴露 /actuator/prometheus，模板带按应用名区分的 JVM 仪表盘。"
 last_reviewed: 2026-10-13
@@ -123,6 +123,7 @@ sum by (instance) (increase(logback_events_total{level="error"}[5m])) > 0
 
 - [SpringBoot 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/SpringBoot）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [实践：监控 Java 应用](/docs/practice/java)
+- 同类集成（Web 与中间件）：[Nginx](/integrations/nginx)、[Apache](/integrations/apache)、[HAProxy](/integrations/haproxy)、[Tomcat](/integrations/tomcat)、[Java](/integrations/java)、[PHP](/integrations/php)、[Consul](/integrations/consul)、[Ldap](/integrations/ldap)、[Bind](/integrations/bind)、[Logstash](/integrations/logstash)、[Mtail](/integrations/mtail)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

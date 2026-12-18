@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 MinIO"
+title: "MinIO 监控：内置仪表盘与告警规则"
 sidebar_label: "MinIO"
 description: "MinIO 自带 Prometheus 端点，要同时抓 cluster、bucket 和 node 三个路径，模板才能把对象、Bucket、进程和磁盘面板填满。"
 last_reviewed: 2026-10-13
@@ -88,6 +88,7 @@ avg_over_time(minio_cluster_nodes_offline_total{}[5m]) > 0
 ## 相关链接
 
 - [MinIO 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/MinIO）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
+- 同类集成（容器与云原生）：[Kubernetes](/integrations/kubernetes)、[Docker](/integrations/docker)、[cAdvisor](/integrations/cadvisor)、[Ceph](/integrations/ceph)、[OpenStack](/integrations/openstack)、[vSphere](/integrations/vsphere)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

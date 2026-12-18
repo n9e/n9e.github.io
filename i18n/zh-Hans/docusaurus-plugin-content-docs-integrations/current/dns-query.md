@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 DNS 解析质量"
+title: "DNS 解析质量监控（dns_query）：Categraf 采集配置与告警规则"
 sidebar_label: "DNS Query"
 description: "用本机或指定的 DNS 服务器查询一组域名，上报解析耗时、返回码和记录数，第一时间发现解析慢或解析失败。"
 last_reviewed: 2026-10-13
@@ -141,6 +141,7 @@ dns_query_result_value == 2
 
 - [DNS Query 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Dns_Query）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `dns_query` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/dns_query)：完整配置项和指标列表。
+- 同类集成（网络与探测）：[SNMP 网络设备](/integrations/snmp)、[Switch (legacy)](/integrations/switch-legacy)、[Ping](/integrations/ping)、[Net Response](/integrations/net-response)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 EMQX"
+title: "EMQX 监控：Categraf 采集配置与告警规则"
 sidebar_label: "EMQX"
 description: "通过 EMQX Dashboard API 采集节点状态、连接数、订阅、消息收发与丢弃，支持 v3、v4、v5 三代版本。"
 last_reviewed: 2026-10-13
@@ -179,6 +179,7 @@ emqx_node_uptime_seconds < 300
 ## 相关链接
 
 - [EMQX 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/EMQX）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
+- 同类集成（消息队列）：[Kafka](/integrations/kafka)、[RabbitMQ](/integrations/rabbitmq)、[NSQ](/integrations/nsq)、[AutoMQ](/integrations/automq)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

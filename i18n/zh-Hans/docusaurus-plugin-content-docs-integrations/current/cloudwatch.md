@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 AWS CloudWatch"
+title: "AWS CloudWatch 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "CloudWatch"
 description: "通过 CloudWatch API 拉取任意 namespace 的指标统计值，EC2、RDS、ELB、Lambda 都能接；模板带 RDS 仪表盘和常用规则。"
 last_reviewed: 2026-10-13
@@ -268,6 +268,7 @@ cloudwatch_aws_rds_swap_usage_average > 268435456
 
 - [CloudWatch 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/CloudWatch）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `cloudwatch` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/cloudwatch)：完整配置项和指标列表。
+- 同类集成（云厂商与 CDN）：[阿里云](/integrations/aliyun)、[华为云](/integrations/huawei)、[腾讯云](/integrations/tencent)、[Azure](/integrations/azure)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)

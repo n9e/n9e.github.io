@@ -1,5 +1,5 @@
 ---
-title: "Monitor Linux with Nightingale"
+title: "Linux Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Linux"
 description: "CPU, memory, disk, network, processes and kernel parameters out of the box; templates cover Categraf, node_exporter and Telegraf metric names."
 last_reviewed: 2026-10-13
@@ -644,6 +644,7 @@ Runbook:
 - [Categraf `processes` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/processes): every config option and the full metric list.
 - [Categraf `supervisor` plugin docs](https://github.com/flashcatcloud/categraf/tree/main/inputs/supervisor): every config option and the full metric list.
 - [Walkthrough: monitor Linux hosts](/docs/practice/linux)
+- More in Hosts & hardware: [Windows](/integrations/windows), [Systemd](/integrations/systemd), [SMART](/integrations/smart), [IPMI](/integrations/ipmi), [NVIDIA](/integrations/nvidia), [AMD ROCm SMI](/integrations/amd-rocm-smi), [Exec](/integrations/exec)
 - [Import dashboards and alert rules](/docs/data/integrations/import)
 - [Verify that metrics are stored](/docs/data/integrations/verify)
 - [All integrations](/integrations)

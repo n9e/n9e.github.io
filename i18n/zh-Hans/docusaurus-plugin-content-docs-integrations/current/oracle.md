@@ -1,5 +1,5 @@
 ---
-title: "用夜莺监控 Oracle"
+title: "Oracle 监控：Categraf 采集配置、仪表盘与告警规则"
 sidebar_label: "Oracle"
 description: "用只读账号跑一组可自定义的 SQL 采集会话、表空间、等待事件和缓存命中率，Linux 上的 Categraf 也能远程监控 Windows 上的 Oracle。"
 last_reviewed: 2026-10-13
@@ -298,6 +298,7 @@ oracle_tablespace_bytes/oracle_tablespace_max_bytes*100>95
 - [Oracle 模板源文件](https://github.com/ccfos/nightingale/tree/main/integrations/Oracle）：仪表盘、规则和采集配置的 JSON 原文，欢迎提 PR。
 - [Categraf `oracle` 插件文档](https://github.com/flashcatcloud/categraf/tree/main/inputs/oracle)：完整配置项和指标列表。
 - [实践：监控 Oracle](/docs/practice/oracle)
+- 同类集成（数据库与存储）：[MySQL](/integrations/mysql)、[PostgreSQL](/integrations/postgresql)、[Redis](/integrations/redis)、[MongoDB](/integrations/mongodb)、[SQLServer](/integrations/sqlserver)、[Elasticsearch](/integrations/elasticsearch)、[ClickHouse](/integrations/clickhouse)、[Doris](/integrations/doris)、[TiDB](/integrations/tidb)、[VictoriaMetrics](/integrations/victoriametrics)
 - [导入仪表盘和告警规则](/docs/data/integrations/import)
 - [核对指标是否入库](/docs/data/integrations/verify)
 - [全部集成目录](/integrations)
