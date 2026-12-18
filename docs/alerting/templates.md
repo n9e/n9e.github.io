@@ -1,5 +1,5 @@
 ---
-title: "Rule templates and built-in rules"
+title: "Built-in Alert Rule Templates in Nightingale"
 sidebar_label: "Rule templates and built-in rules"
 description: "Nightingale ships rule templates for MySQL, Redis, Kubernetes and sixty other components; import them into any business group, and save your own rules as templates."
 last_reviewed: 2026-10-10

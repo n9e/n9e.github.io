@@ -1,5 +1,5 @@
 ---
-title: "Noise reduction and routing model"
+title: "Alert Noise Reduction & Routing Execution Order"
 sidebar_label: "Noise reduction and routing model"
 description: "Mute rules, subscriptions, pipelines and notification rules are not alternatives: they act on an event in a fixed order, which is why a muted alert can still page."
 last_reviewed: 2026-10-10

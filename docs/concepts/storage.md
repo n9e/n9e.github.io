@@ -1,5 +1,5 @@
 ---
-title: "Embedded TSDB and external storage"
+title: "Embedded TSDB vs Prometheus & VictoriaMetrics"
 sidebar_label: "Storage"
 description: "Nightingale ships with an embedded TSDB for onboarding; this page explains its limits and when to switch to Prometheus or VictoriaMetrics."
 last_reviewed: 2026-10-10

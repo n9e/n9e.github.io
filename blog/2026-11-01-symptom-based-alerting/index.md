@@ -1,7 +1,7 @@
 ---
 slug: symptom-based-alerting
 title: "Symptom-based alerting with Prometheus"
-description: "Symptom-based vs cause-based alerting with real Prometheus rules: error ratio, latency and probe alerts that page, and where CPU, disk and certificate alerts still belong."
+description: "Symptom-based vs cause-based alerting with PromQL examples: error ratio, latency and probe rules that page, plus where CPU, disk and cert alerts fit."
 authors: [eric-qin]
 tags: [alerting, prometheus]
 image: /img/blog/symptom-based-alerting.jpg

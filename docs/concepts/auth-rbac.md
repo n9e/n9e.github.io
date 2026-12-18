@@ -1,5 +1,5 @@
 ---
-title: "Authentication, tokens and RBAC model"
+title: "Nightingale Authentication, Tokens & RBAC Model"
 sidebar_label: "Authentication and permissions"
 description: "Two layers: roles decide which pages and endpoints are reachable, business-group membership decides which data can be touched; UI, HTTP API and MCP share the model."
 last_reviewed: 2026-10-10

@@ -1,5 +1,5 @@
 ---
-title: "Production readiness checklist"
+title: "Nightingale Production Readiness Checklist"
 sidebar_label: "Production readiness checklist"
 description: "What to change before real traffic: default credentials, external database, TSDB choice, HA, backups and self-monitoring."
 last_reviewed: 2026-10-10

@@ -1,5 +1,5 @@
 ---
-title: "Rule design best practices"
+title: "Alert Rule Design & Review Best Practices"
 sidebar_label: "Rule design best practices"
 description: "Opinions on rule design: alert only on what needs a person, leave trends to dashboards, size a rule to one class of object, and review so the rule set does not rot."
 last_reviewed: 2026-10-10

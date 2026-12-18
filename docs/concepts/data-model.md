@@ -1,5 +1,5 @@
 ---
-title: "Datasource → rule → event model"
+title: "Nightingale Core Model: Datasource, Rule & Event"
 sidebar_label: "Core object model"
 description: "The three objects everything else hangs off: a data source is queried by a rule, and a rule that trips produces an event."
 last_reviewed: 2026-10-10

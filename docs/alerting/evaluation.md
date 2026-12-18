@@ -1,5 +1,5 @@
 ---
-title: "Evaluation interval and recovery"
+title: "Alert Rule Evaluation Interval, For & Recovery"
 sidebar_label: "Evaluation interval and recovery"
 description: "Four timing fields on a rule — interval, for-duration, observation window, recovery — decide when an event is created, when it recovers and when it re-notifies."
 last_reviewed: 2026-10-10

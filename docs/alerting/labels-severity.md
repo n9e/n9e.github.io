@@ -1,5 +1,5 @@
 ---
-title: "Labels, annotations and severity"
+title: "Alert Rule Labels, Annotations & S1–S3 Severity"
 sidebar_label: "Labels, annotations and severity"
 description: "Attach labels for routing, write annotations that read well in a notification, and choose S1 / S2 / S3 deliberately."
 last_reviewed: 2026-10-10

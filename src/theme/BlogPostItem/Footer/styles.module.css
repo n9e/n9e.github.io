@@ -1,0 +1,28 @@
+/* 博客正文末的轻量行动卡：沿用站内卡片边框与次级底色，不抢正文视觉重心 */
+
+.ctaCard {
+  margin-top: 2.5rem;
+  padding: 1.15rem 1.35rem;
+  border: 1px solid var(--n9e-line);
+  border-radius: var(--n9e-radius-lg);
+  background: var(--n9e-paper-sunk);
+}
+
+.ctaLead {
+  margin: 0 0 0.85rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--n9e-ink-soft);
+}
+
+.ctaLead strong {
+  color: var(--n9e-ink);
+  font-weight: 600;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}

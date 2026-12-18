@@ -1,7 +1,7 @@
 ---
 slug: prometheus-high-availability
 title: "Prometheus high availability: storage vs alerting"
-description: "Running two Prometheus replicas solves half of high availability. How Alertmanager clustering, replica labels and Thanos, Mimir or VictoriaMetrics deduplication fit together."
+description: "Running two Prometheus replicas is half of HA. See how Alertmanager clustering, replica labels and Thanos, Mimir or VictoriaMetrics deduplication fit."
 authors: [eric-qin]
 tags: [prometheus, high-availability, alerting]
 image: /img/blog/prometheus-high-availability.jpg

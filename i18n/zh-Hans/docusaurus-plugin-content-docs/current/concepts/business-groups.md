@@ -1,5 +1,5 @@
 ---
-title: "业务组与资源归属"
+title: "夜莺业务组（Business Group）与权限归属模型"
 sidebar_label: "业务组"
 description: "业务组是权限边界：规则、对象、仪表盘都归属某个业务组，成员关系决定谁能看、谁能改。"
 last_reviewed: 2026-10-10

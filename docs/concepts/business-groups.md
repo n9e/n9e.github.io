@@ -1,5 +1,5 @@
 ---
-title: "Business groups and resource ownership"
+title: "Nightingale Business Groups & Resource Ownership"
 sidebar_label: "Business groups"
 description: "Business groups are the permission boundary: every rule, target and dashboard belongs to one, and membership decides who can see or change it."
 last_reviewed: 2026-10-10

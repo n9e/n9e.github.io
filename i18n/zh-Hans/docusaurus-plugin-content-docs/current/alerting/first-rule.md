@@ -1,5 +1,5 @@
 ---
-title: "创建第一条规则"
+title: "在夜莺监控中创建第一条告警规则"
 sidebar_label: "创建第一条规则"
 description: "从零写一条规则：选数据源、写查询、定级别、测试触发、看事件出现。"
 last_reviewed: 2026-10-10

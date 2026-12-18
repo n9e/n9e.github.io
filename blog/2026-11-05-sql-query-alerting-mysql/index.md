@@ -1,7 +1,7 @@
 ---
 slug: sql-query-alerting-mysql
 title: "SQL query alerting: monitor failed orders in MySQL"
-description: "Build a MySQL query alert for failed orders with Nightingale: a bounded SQL window, numeric result fields, stable labels, recovery behavior and query-cost checks."
+description: "Build a MySQL query alert for failed orders in Nightingale: bounded SQL window, numeric fields, stable labels, zero-row recovery and query-cost checks."
 authors: [eric-qin]
 tags: [sql, alerting]
 image: /img/blog/sql-query-alerting-mysql.jpg

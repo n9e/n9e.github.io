@@ -1,5 +1,5 @@
 ---
-title: "Test fire a rule"
+title: "Test Fire an Alert Rule Before Going Live"
 sidebar_label: "Test fire a rule"
 description: "Fire a rule on demand to check the query, labels and the rendered notification before it goes live."
 last_reviewed: 2026-10-10

@@ -1,5 +1,5 @@
 ---
-title: "Import, export and reuse"
+title: "Import, Export & Reuse Alert Rules as JSON"
 sidebar_label: "Import, export and reuse"
 description: "Move rules between environments as JSON, and keep them in version control."
 last_reviewed: 2026-10-11

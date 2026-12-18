@@ -1,5 +1,5 @@
 ---
-title: "Labels, annotations and identity"
+title: "Alert Event Labels vs Annotations & Identity"
 sidebar_label: "Labels and annotations"
 description: "Labels decide which event this is; annotations decide what the notification says. They are not interchangeable."
 last_reviewed: 2026-10-10

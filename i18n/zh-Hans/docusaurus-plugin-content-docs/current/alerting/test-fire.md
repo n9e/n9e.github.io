@@ -1,5 +1,5 @@
 ---
-title: "测试触发"
+title: "夜莺告警规则测试触发与通知预览"
 sidebar_label: "测试触发"
 description: "手动触发一条规则，在上线前检查查询、标签和渲染出来的通知。"
 last_reviewed: 2026-10-10

@@ -1,5 +1,5 @@
 ---
-title: "规则模板与内置规则"
+title: "夜莺内置告警规则模板导入与自定义复用"
 sidebar_label: "规则模板与内置规则"
 description: "夜莺自带 MySQL、Redis、Kubernetes 等六十多个组件的规则模板，可导入任意业务组；自己的规则也能存为模板复用。"
 last_reviewed: 2026-10-10

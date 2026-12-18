@@ -1,7 +1,7 @@
 ---
 slug: mcp-server-for-alerting
 title: "MCP server for alerting: six design decisions"
-description: "How Nightingale's built-in MCP server handles permissions, write access and audit: RBAC inherited from the token, write tools unregistered by default, no delete tools, and one caveat."
+description: "How Nightingale's built-in MCP server handles permissions, write access and audit: token RBAC, opt-in write tools, no delete tools, and one caveat."
 authors: [eric-qin]
 tags: [ai, alerting]
 image: /img/blog/mcp-server-design.jpg

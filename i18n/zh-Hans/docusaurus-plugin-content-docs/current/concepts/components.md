@@ -1,5 +1,5 @@
 ---
-title: "Center、Alert、Edge、Pushgw 与 Categraf"
+title: "夜莺进程角色说明：Center、Alert、Edge 与 Pushgw"
 sidebar_label: "进程与角色"
 description: "绝大多数部署只需要 n9e 一个进程；n9e-alert、n9e-pushgw 是可拆出的角色，n9e-edge 给多机房用，Categraf 在采集侧。"
 last_reviewed: 2026-10-10

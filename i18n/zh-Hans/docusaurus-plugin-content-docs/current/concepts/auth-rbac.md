@@ -1,5 +1,5 @@
 ---
-title: "认证、Token 与 RBAC 模型"
+title: "夜莺监控认证、Token 与两层 RBAC 权限模型"
 sidebar_label: "认证与权限模型"
 description: "权限只有两层：角色决定能进哪些页面、调哪些接口，业务组成员关系决定能动哪些数据；界面、HTTP API 和 MCP 共用这一套。"
 last_reviewed: 2026-10-10

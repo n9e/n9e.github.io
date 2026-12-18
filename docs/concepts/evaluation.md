@@ -1,5 +1,5 @@
 ---
-title: "Evaluation, recovery and state changes"
+title: "Alert Evaluation, Recovery & State Machine Model"
 sidebar_label: "Evaluation and recovery"
 description: "A rule does not fire on the first high value: three timing parameters and a small state machine decide when it first fires, when it recovers and whether it flaps."
 last_reviewed: 2026-10-10

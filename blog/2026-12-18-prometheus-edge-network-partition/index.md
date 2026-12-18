@@ -1,7 +1,7 @@
 ---
 slug: prometheus-edge-network-partition
 title: "Two Prometheus sites, one rule, and a broken link"
-description: "We cut one site's connection to Nightingale, changed the alert threshold from 50 to 90 and compared the PromQL queries, local webhook deliveries and central event history."
+description: "We cut one site's link to Nightingale, raised an alert threshold from 50 to 90, and compared PromQL queries, local webhooks and central event history."
 authors: [eric-qin]
 tags: [prometheus, alerting, high-availability]
 image: /img/blog/prometheus-edge-network-partition.jpg

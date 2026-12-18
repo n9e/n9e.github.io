@@ -1,5 +1,5 @@
 ---
-title: "Inspect evaluation execution records"
+title: "Inspect Alert Rule Evaluation Execution Records"
 sidebar_label: "Inspect evaluation execution records"
 description: "Every evaluation leaves a record: see what the query returned and why an event did or did not fire."
 last_reviewed: 2026-10-10

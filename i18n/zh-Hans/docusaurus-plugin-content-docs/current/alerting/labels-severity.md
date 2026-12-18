@@ -1,5 +1,5 @@
 ---
-title: "标签、附加信息与级别"
+title: "告警规则标签、附加信息与 S1–S3 级别"
 sidebar_label: "标签、附加信息与级别"
 description: "给路由用的标签、在通知里读得顺的附加信息，以及有意识地选 S1 / S2 / S3。"
 last_reviewed: 2026-10-10

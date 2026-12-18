@@ -1,5 +1,5 @@
 ---
-title: "在线体验导览"
+title: "夜莺监控免登录在线体验导览（Live Demo）"
 sidebar_label: "在线体验导览"
 description: "免登录进入预置实时数据的公共演示环境，按从主机、指标与日志查询到告警判定、AI 根因分析与通知分派的顺序走完核心链路。"
 last_reviewed: 2026-12-18

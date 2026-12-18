@@ -1,5 +1,5 @@
 ---
-title: "Create the first rule"
+title: "Create Your First Alert Rule in Nightingale"
 sidebar_label: "Create the first rule"
 description: "A rule from scratch: pick the source, write the query, set severity, test fire it, and watch the event appear."
 last_reviewed: 2026-10-10

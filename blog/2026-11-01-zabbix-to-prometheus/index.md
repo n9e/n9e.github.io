@@ -1,7 +1,7 @@
 ---
 slug: migrate-zabbix-to-prometheus
 title: "Migrating from Zabbix to Prometheus"
-description: "A concept-by-concept map from Zabbix to Prometheus: hosts, items, triggers, LLD, dependencies, maintenance. Plus the gaps with no equivalent and a migration order that never turns Zabbix off."
+description: "Concept-by-concept Zabbix to Prometheus migration map: hosts, items, triggers, LLD and maintenance, plus key gaps and a rollout order without downtime."
 authors: [eric-qin]
 tags: [migration, prometheus, alerting]
 image: /img/blog/zabbix-to-prometheus.jpg
