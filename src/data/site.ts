@@ -26,6 +26,20 @@ export const SLACK_INVITE =
  *
  * docs/get-started/live-demo.md（中英两份）里写死了同一个地址，换域名时要一起改。
  */
-export const DEMO_URL = 'https://play.n9e.io/api/n9e/auth/demo-login';
+export const DEMO_URL = 'https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io';
+
+/**
+ * 为不同官网入口附加细分 UTM 参数，便于在演示站 Umami 中拆分导航栏、首页 Hero、
+ * 文档页与对比页各自的引流与自部署转化表现（Docusaurus 外链默认带 noreferrer，
+ * 必须靠 URL 参数保留跨站来源）。DEMO_URL 置空时同步返回空串。
+ */
+export function withDemoUtm(medium: string, content?: string): string {
+  if (!DEMO_URL) return '';
+  const url = new URL(DEMO_URL);
+  url.searchParams.set('utm_source', 'n9e.io');
+  if (medium) url.searchParams.set('utm_medium', medium);
+  if (content) url.searchParams.set('utm_content', content);
+  return url.toString();
+}
 
 export const FLASHDUTY_GUIDE = '/docs/notifications/flashduty';

@@ -4,7 +4,7 @@ import Link from '@docusaurus/Link';
 import { useHistory } from '@docusaurus/router';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { useCopy } from '@site/src/content';
-import { DEMO_URL } from '@site/src/data/site';
+import { DEMO_URL, withDemoUtm } from '@site/src/data/site';
 import repo from '@site/src/data/stats.json';
 import styles from './docsHome.module.css';
 
@@ -124,7 +124,7 @@ export default function DocsHome(): ReactElement {
             {page.ctaPrimary.label}
           </Link>
           {DEMO_URL && (
-            <Link className="n9e-btn n9e-btn--ghost" to={DEMO_URL}>
+            <Link className="n9e-btn n9e-btn--ghost" to={withDemoUtm('docs-home')}>
               {page.demoLabel}
             </Link>
           )}

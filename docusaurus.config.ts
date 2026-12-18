@@ -1,7 +1,7 @@
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import { themes as prismThemes } from 'prism-react-renderer';
-import { SLACK_INVITE, DEMO_URL, FLASHDUTY_GUIDE } from './src/data/site';
+import { SLACK_INVITE, DEMO_URL, withDemoUtm, FLASHDUTY_GUIDE } from './src/data/site';
 import { starCount } from './src/lib/format';
 import repo from './src/data/stats.json';
 import { redirectsForLocale } from './scripts/legacy-doc-urls.mjs';
@@ -408,7 +408,7 @@ const config: Config = {
           ],
         },
         // demo 站上线前 DEMO_URL 为空，这一项不进导航（设计文档 §6.1：导航栏常驻按钮）
-        ...(DEMO_URL ? [{ href: DEMO_URL, label: '在线体验', position: 'right' as const }] : []),
+        ...(DEMO_URL ? [{ href: withDemoUtm('navbar'), label: '在线体验', position: 'right' as const }] : []),
         {
           href: 'https://github.com/ccfos/nightingale',
           // 可观测同类（SigNoz、OpenObserve、HyperDX、Keep）都在这里放 star 数；数字来自构建时抓取的 stats.json

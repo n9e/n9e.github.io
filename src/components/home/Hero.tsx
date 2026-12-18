@@ -5,7 +5,7 @@ import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import { useCopy } from '@site/src/content';
 import { compact } from '@site/src/lib/format';
 import repo from '@site/src/data/stats.json';
-import { DEMO_URL } from '@site/src/data/site';
+import { DEMO_URL, withDemoUtm } from '@site/src/data/site';
 import HeroShader from './HeroShader';
 import styles from './home.module.css';
 
@@ -65,7 +65,7 @@ export default function Hero(): React.ReactElement {
           <div className={styles.ctas}>
             {hasDemo && (
               <div className={styles.ctaCol}>
-                <Link className="n9e-btn n9e-btn--primary n9e-btn--lg" to={DEMO_URL}>
+                <Link className="n9e-btn n9e-btn--primary n9e-btn--lg" to={withDemoUtm('home-hero')}>
                   {hero.demoLabel}
                 </Link>
                 <span className={styles.ctaNote}>{hero.demoNote}</span>

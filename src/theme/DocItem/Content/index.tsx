@@ -10,7 +10,7 @@ import Link from '@docusaurus/Link';
 import MDXContent from '@theme/MDXContent';
 import type { Props } from '@theme/DocItem/Content';
 import Planned from '@site/src/components/docs/Planned';
-import { DEMO_URL } from '@site/src/data/site';
+import { DEMO_URL, withDemoUtm } from '@site/src/data/site';
 
 /**
  * 覆盖官方 DocItem/Content（升级时对照 theme-classic/lib/theme/DocItem/Content 同步）。
@@ -110,7 +110,7 @@ export default function DocItemContent({ children }: Props): ReactNode {
                   {isZh ? '导入夜莺业务组' : 'Import in Nightingale'}
                 </Link>
                 {DEMO_URL && (
-                  <Link className="n9e-btn n9e-btn--ghost n9e-btn--sm" to={DEMO_URL}>
+                  <Link className="n9e-btn n9e-btn--ghost n9e-btn--sm" to={withDemoUtm('alert-rules', ruleService)}>
                     {isZh ? '在线体验' : 'Try live demo'}
                   </Link>
                 )}
@@ -122,7 +122,7 @@ export default function DocItemContent({ children }: Props): ReactNode {
                   {isZh ? '下载与安装' : 'Download & install'}
                 </Link>
                 {DEMO_URL && (
-                  <Link className="n9e-btn n9e-btn--ghost n9e-btn--sm" to={DEMO_URL}>
+                  <Link className="n9e-btn n9e-btn--ghost n9e-btn--sm" to={withDemoUtm('doc-header')}>
                     {isZh ? '免登录在线体验' : 'Try live demo'}
                   </Link>
                 )}

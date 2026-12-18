@@ -6,7 +6,7 @@ import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import { useCopy } from '@site/src/content';
 import type { CapabilityLevel } from '@site/src/content/types';
-import { DEMO_URL } from '@site/src/data/site';
+import { DEMO_URL, withDemoUtm } from '@site/src/data/site';
 import repo from '@site/src/data/stats.json';
 import { thousands } from '@site/src/lib/format';
 import AiSection from '@site/src/components/comparisons/AiSection';
@@ -100,7 +100,7 @@ export default function Comparisons(): React.ReactElement {
             <p className={styles.heroLead}>{page.lead}</p>
             <div className={styles.heroActions}>
               {hasDemo && (
-                <Link className="n9e-btn n9e-btn--primary n9e-btn--lg" to={DEMO_URL}>
+                <Link className="n9e-btn n9e-btn--primary n9e-btn--lg" to={withDemoUtm('comparisons', 'hero')}>
                   {page.demoLabel}
                 </Link>
               )}
@@ -294,7 +294,7 @@ export default function Comparisons(): React.ReactElement {
             <p className={styles.lead}>{page.closing.lead}</p>
             <div className={styles.heroActions}>
               {hasDemo && (
-                <Link className="n9e-btn n9e-btn--primary n9e-btn--lg" to={DEMO_URL}>
+                <Link className="n9e-btn n9e-btn--primary n9e-btn--lg" to={withDemoUtm('comparisons', 'closing')}>
                   {page.demoLabel}
                 </Link>
               )}
