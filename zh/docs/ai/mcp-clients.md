@@ -1,4 +1,4 @@
-# 接入 Claude Code / Cursor 等客户端
+# Claude Code 与 Cursor 接入夜莺监控 MCP Server 指南
 
 Claude Code、Cursor 等 MCP 客户端只需 /mcp 地址和一个 Token 即可接入；一条只读提示词就能验证连通。
 

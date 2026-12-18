@@ -1,4 +1,4 @@
-# Notification rules
+# Nightingale Notification Rules: Match Labels, Channels & Recipients
 
 Match events by label and severity, then pick the media type, the template and the recipients.
 

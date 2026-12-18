@@ -1,4 +1,4 @@
-# Email / Phone / SMS
+# Configure Nightingale Email (SMTP), Phone & SMS Alerts
 
 SMTP settings, and voice and SMS through Aliyun and Tencent Cloud.
 

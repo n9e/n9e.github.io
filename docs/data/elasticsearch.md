@@ -1,4 +1,4 @@
-# ElasticSearch / OpenSearch
+# Connect Elasticsearch & OpenSearch to Nightingale (Logs & Alerts)
 
 Connect an ES or OpenSearch cluster, choose index patterns and the timestamp field, and run a log query.
 
@@ -98,9 +98,32 @@ So if your workflow is "look at the logs, then decide what to alert on", registe
 
 **The version fetch fails on save.** From the Nightingale Center host, run `curl http://<es>:9200/_cluster/health`. No 200 means network or auth. ES 8.x ships a self-signed certificate, so turn on **Skip SSL verify**.
 
-**Indices are listed but no data comes back.** Check three things in order: the date field is the right one, the wildcard actually matches a real index, and the time range genuinely contains data.
+**Indices are listed but no data comes back.** Check three things in order: the date field is the right one, the wildcard actually matches a real index, and the time range genuinely contains data (if widening into the future makes logs appear, see the timezone section below).
 
 **Several clusters.** One data source per cluster. To span indices within one cluster, use a wildcard (`log-prod-*`).
+
+## Timezone offset: logs exist in ES, but "Last 15m" is empty and alerts never fire[​](#timezone "Direct link to Timezone offset: logs exist in ES, but \"Last 15m\" is empty and alerts never fire")
+
+Nightingale queries your Elasticsearch date field with **UTC Unix milliseconds (`format: "epoch_millis"`)** in both the Log explorer and log alert rules. Elasticsearch also stores every `date`-mapped field internally as UTC milliseconds.
+
+An 8-hour (or local-offset) mismatch happens when Logstash, Filebeat, Vector or your application writes a **local timestamp string without a timezone offset** — for example `"2026-12-18 18:00:00"` instead of `"2026-12-18T18:00:00+08:00"` or `"2026-12-18T10:00:00Z"`. Elasticsearch treats zone-less date strings as UTC (`+00:00`), placing `UTC+8` logs **8 hours in the future**, outside Nightingale's `now-15m .. now` window.
+
+**Verify in 10 seconds** by comparing the newest document's stored epoch milliseconds (`sort[0]`) with current UTC milliseconds:
+
+```
+curl -s -u elastic:<password> "http://<es>:9200/<index>/_search?size=1&sort=@timestamp:desc"
+
+python3 -c 'import time; print(int(time.time() * 1000))'
+```
+
+If `sort[0]` is roughly `28800000` ms (8 hours) ahead of current UTC milliseconds, fix the timestamp at ingest:
+
+1. **Emit ISO-8601 timestamps with an explicit offset** (`2026-12-18T18:00:00+08:00` or `Z` in UTC) from the application or collector;
+2. **Or declare `timezone` in your parsing stage**: set `timezone => "Asia/Shanghai"` in the Logstash `date` filter, or `"timezone": "Asia/Shanghai"` in an Elasticsearch Ingest Pipeline `date` processor, so zone-less local strings are converted to true UTC before indexing.
+
+note
+
+The **Time zone** selector inside an alert rule's **Effective configuration** only controls the daily schedule window (`HH:mm` start/end time) during which the rule runs — it does **not** shift Elasticsearch `epoch_millis` query ranges.
 
 ## Next[​](#next "Direct link to Next")
 

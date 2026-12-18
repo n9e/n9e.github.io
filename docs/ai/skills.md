@@ -1,4 +1,4 @@
-# Install, manage and write Skills
+# Nightingale AI Skills: Install, Manage & Author SKILL.md
 
 A skill is a procedure in a SKILL.md file: install one from the marketplace or write your own, scope it to teams, and the assistant uses it for matching questions.
 

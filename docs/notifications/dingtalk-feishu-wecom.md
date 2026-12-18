@@ -1,4 +1,4 @@
-# DingTalk / Feishu / WeCom
+# Send Nightingale Alerts to DingTalk, Feishu & WeCom
 
 Robot webhooks and card messages for the three major Chinese workplace apps.
 

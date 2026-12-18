@@ -1,4 +1,4 @@
-# Callback (generic webhook)
+# Nightingale Webhook Callback Notifications & Payload Templates
 
 POST events to any HTTP endpoint: the URL, headers and body template, the variables they can use, and when a call counts as delivered.
 

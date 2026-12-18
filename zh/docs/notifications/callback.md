@@ -1,4 +1,4 @@
-# Callback（通用 Webhook）
+# 夜莺监控 Webhook 回调通知（Callback 请求头与模板配置）
 
 把事件 POST 到任意 HTTP 接口：URL、请求头、请求体模板，模板里能用哪些变量，以及什么情况才算发送成功。
 

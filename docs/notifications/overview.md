@@ -1,4 +1,4 @@
-# Notifications
+# Nightingale Alert Notifications: Channels, Templates & Rules
 
 How an event reaches a person — media types, message templates and notification rules, and which of them ship configured.
 

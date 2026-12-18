@@ -1,4 +1,4 @@
-# Why is there an alert event but no notification?
+# Nightingale Alert Event Fired but No Notification Sent
 
 Event but no message: in the notification log, no record means a mute or notification rule stopped it; a failure points at the channel, a success at the receiver.
 

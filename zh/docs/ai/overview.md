@@ -1,4 +1,4 @@
-# AI 能力与 MCP
+# 夜莺监控 AI Agent、Skills 与内置 MCP Server 总览
 
 内置助手、Skills 市场，以及一个让 Claude Code、Cursor 以你本人的权限操作夜莺的 MCP 端点。
 

@@ -1,4 +1,4 @@
-# Enable the MCP endpoint
+# Nightingale MCP Server Endpoint (/mcp) Configuration
 
 The /mcp endpoint is built into the n9e process and on by default; list its tools with curl to confirm it is up, and restrict which toolsets it exposes in config.
 

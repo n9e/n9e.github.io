@@ -1,4 +1,4 @@
-# Connect Claude Code / Cursor / other clients
+# Connect Claude Code & Cursor to Nightingale MCP Server
 
 Claude Code, Cursor and other MCP clients connect with just the /mcp URL and a token; one read-only prompt confirms the connection works.
 

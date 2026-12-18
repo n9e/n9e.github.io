@@ -1,4 +1,4 @@
-# Slack / Telegram / Discord / Mattermost
+# Send Nightingale Alerts to Slack, Telegram, Discord & Mattermost
 
 Webhook-based chat channels, and how to format a message that survives each one's markdown.
 

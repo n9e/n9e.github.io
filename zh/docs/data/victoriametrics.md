@@ -1,4 +1,4 @@
-# VictoriaMetrics
+# VictoriaMetrics 接入夜莺监控（单机版与集群版数据源配置）
 
 VictoriaMetrics 按 Prometheus 类型接入，再把时序库类型设为 VictoriaMetrics；单机版与集群版的地址写法不同。
 

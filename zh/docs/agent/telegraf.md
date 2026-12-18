@@ -1,4 +1,4 @@
-# Telegraf 对接
+# Telegraf 接入夜莺监控：Remote Write 指标推送配置
 
 使用 Telegraf HTTP 输出与 Prometheus Remote Write 把指标写入夜莺，并核验认证、存储和实际数据。
 

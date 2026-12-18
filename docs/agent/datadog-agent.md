@@ -1,4 +1,4 @@
-# Connect Datadog Agent
+# Send Datadog Agent Metrics to Nightingale (v1 Series API)
 
 Send Datadog Agent v1 metric series to Nightingale, with the API-version and authentication boundaries made explicit.
 

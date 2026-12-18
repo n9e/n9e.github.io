@@ -475,22 +475,22 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 
 #### agent
 
-- [Datadog Agent 对接](https://n9e.io/zh/docs/agent/datadog-agent.md): 把 Datadog Agent 的 v1 series 指标写到夜莺；明确 v2 API、认证与其他 Datadog 数据类型的兼容边界。
-- [Telegraf 对接](https://n9e.io/zh/docs/agent/telegraf.md): 使用 Telegraf HTTP 输出与 Prometheus Remote Write 把指标写入夜莺，并核验认证、存储和实际数据。
+- [Datadog Agent 接入夜莺监控（v1 Series 指标写入）](https://n9e.io/zh/docs/agent/datadog-agent.md): 把 Datadog Agent 的 v1 series 指标写到夜莺；明确 v2 API、认证与其他 Datadog 数据类型的兼容边界。
+- [Telegraf 接入夜莺监控：Remote Write 指标推送配置](https://n9e.io/zh/docs/agent/telegraf.md): 使用 Telegraf HTTP 输出与 Prometheus Remote Write 把指标写入夜莺，并核验认证、存储和实际数据。
 
 #### ai
 
-- [A2A 端点](https://n9e.io/zh/docs/ai/a2a.md): A2A 端点把夜莺暴露成可被其他 Agent 平台发现和调用的 Agent，Agent Card 声明地址与支持的方法。
+- [夜莺监控 A2A（Agent-to-Agent）端点与 Agent Card 配置](https://n9e.io/zh/docs/ai/a2a.md): A2A 端点把夜莺暴露成可被其他 Agent 平台发现和调用的 Agent，Agent Card 声明地址与支持的方法。
 - [Agent 与对话历史](https://n9e.io/zh/docs/ai/agents.md): 对话历史保存在夜莺服务端，可查看和删除；开源版的「Agent」是内部绑定，不是可以自行创建的对象。
 - [安全的自动化模式](https://n9e.io/zh/docs/ai/automation.md): 安全的 AI 自动化都让人留在写入那一刻：助手提议、人确认，默认只读、单账号可写，或 AI 起草脚本、人来执行。
-- [配置大模型提供方](https://n9e.io/zh/docs/ai/llm-provider.md): 把夜莺指向 OpenAI 兼容、Anthropic 或自托管模型：密钥、地址与模型选择。
-- [接入 Claude Code / Cursor 等客户端](https://n9e.io/zh/docs/ai/mcp-clients.md): Claude Code、Cursor 等 MCP 客户端只需 /mcp 地址和一个 Token 即可接入；一条只读提示词就能验证连通。
-- [启用 MCP 端点](https://n9e.io/zh/docs/ai/mcp-endpoint.md): /mcp 端点内置在 n9e 进程里，默认开启；用 curl 列出工具清单即可确认存活，配置里可只放开部分工具集。
+- [夜莺监控大模型接入配置（OpenAI 兼容、Claude 与私有模型）](https://n9e.io/zh/docs/ai/llm-provider.md): 把夜莺指向 OpenAI 兼容、Anthropic 或自托管模型：密钥、地址与模型选择。
+- [Claude Code 与 Cursor 接入夜莺监控 MCP Server 指南](https://n9e.io/zh/docs/ai/mcp-clients.md): Claude Code、Cursor 等 MCP 客户端只需 /mcp 地址和一个 Token 即可接入；一条只读提示词就能验证连通。
+- [夜莺监控内置 MCP Server（/mcp 端点）启用与工具集配置](https://n9e.io/zh/docs/ai/mcp-endpoint.md): /mcp 端点内置在 n9e 进程里，默认开启；用 curl 列出工具清单即可确认存活，配置里可只放开部分工具集。
 - [Nightingale AI 概览](https://n9e.io/zh/docs/ai/nightingale-ai.md): Nightingale AI 是内置在页面里的助手，能查告警、指标和配置并起草改动；权限与提问的人完全一致。
 - [OAuth 2.1 与外部身份源](https://n9e.io/zh/docs/ai/oauth.md): 夜莺作为托管客户端的授权服务器，或作为 Keycloak、Entra ID、Okta 前面的资源服务器。
-- [AI 能力与 MCP](https://n9e.io/zh/docs/ai/overview.md): 内置助手、Skills 市场，以及一个让 Claude Code、Cursor 以你本人的权限操作夜莺的 MCP 端点。
+- [夜莺监控 AI Agent、Skills 与内置 MCP Server 总览](https://n9e.io/zh/docs/ai/overview.md): 内置助手、Skills 市场，以及一个让 Claude Code、Cursor 以你本人的权限操作夜莺的 MCP 端点。
 - [权限继承与 RBAC](https://n9e.io/zh/docs/ai/permissions.md): 每次 MCP 工具调用都是以 Token 用户身份发起的内部 API 调用，客户端的权限因此与该用户完全一致，业务组边界同样生效。
-- [安装、管理与编写 Skills](https://n9e.io/zh/docs/ai/skills.md): Skill 是一份用 SKILL.md 描述的排查方法，可从市场安装或自己编写，设定可见团队后由助手在对应问题上自动调用。
+- [夜莺监控 AI Skills：安装、权限管理与自定义 SKILL.md](https://n9e.io/zh/docs/ai/skills.md): Skill 是一份用 SKILL.md 描述的排查方法，可从市场安装或自己编写，设定可见团队后由助手在对应问题上自动调用。
 - [个人 Token 认证](https://n9e.io/zh/docs/ai/token-auth.md): 创建 Token、放进 X-User-Token 头，并理解客户端继承的正是该用户的权限。
 - [读写工具集](https://n9e.io/zh/docs/ai/toolsets.md): MCP 端点提供 13 个工具集共 74 个工具；六个工具集完全只读，没有删除工具，写工具需要单独开启。
 - [AI / Skill / MCP 排障](https://n9e.io/zh/docs/ai/troubleshooting.md): 按现象排查 AI 功能：助手不回答或半路中断、Skill 没被用上或装不上、MCP 客户端连不上——每条都能从产品日志核对。
@@ -537,18 +537,18 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 - [Categraf Prometheus Remote Write 与多写配置](https://n9e.io/zh/docs/data/categraf/remote-write.md): Categraf 攒批后按 Prometheus Remote Write 发出指标，可配多个写入目标同时写夜莺和另一个后端；写失败不重试。
 - [Categraf 主机心跳、标签与业务组归属](https://n9e.io/zh/docs/data/categraf/targets.md): Categraf 每 10 秒向夜莺发一次心跳，带上主机元信息完成注册；设备列表据此显示状态和标签，主机要手动归入业务组。
 - [Categraf 排障](https://n9e.io/zh/docs/data/categraf/troubleshooting.md): Categraf 的问题按现象分三类：主机不出现、主机在但没指标、某个插件没数据；答案几乎都在日志里，包括不以 E! 标记的错误。
-- [ClickHouse / Doris / IoTDB](https://n9e.io/zh/docs/data/clickhouse-doris-iotdb.md): ClickHouse、Doris、IoTDB 同属 SQL 类数据源：查询结果的数值列成为序列值，其余列成为标签，直接用于告警判定。
-- [ElasticSearch / OpenSearch](https://n9e.io/zh/docs/data/elasticsearch.md): 接入 ES 或 OpenSearch 集群，选择索引模式与时间字段，跑一条日志查询。
+- [ClickHouse、Apache Doris 与 IoTDB 数据源接入夜莺监控](https://n9e.io/zh/docs/data/clickhouse-doris-iotdb.md): ClickHouse、Doris、IoTDB 同属 SQL 类数据源：查询结果的数值列成为序列值，其余列成为标签，直接用于告警判定。
+- [Elasticsearch 与 OpenSearch 接入夜莺监控（索引、时区与日志查询）](https://n9e.io/zh/docs/data/elasticsearch.md): 接入 ES 或 OpenSearch 集群，选择索引模式与时间字段，跑一条日志查询。
 - [自动注册的内置时序库数据源](https://n9e.io/zh/docs/data/embedded-tsdb.md): 全新安装自动注册 embedded-tsdb 数据源（Prometheus 类型），Pushgw 收到的数据默认写入其中，查法与外置 Prometheus 相同。
 - [集成模板](https://n9e.io/zh/docs/data/integrations.md): 86 个模板把采集配置、仪表盘、告警规则打成一套，一个组件一次接完。
 - [安装采集配置](https://n9e.io/zh/docs/data/integrations/collector-config.md): 把模板里的采集配置放进 Categraf，开始采集该组件的指标。
-- [导入仪表盘与规则](https://n9e.io/zh/docs/data/integrations/import.md): 把模板附带的仪表盘和告警规则导入某个业务组，启用前调整阈值。
+- [夜莺监控集成模板导入：内置仪表盘与告警规则一键启用](https://n9e.io/zh/docs/data/integrations/import.md): 把模板附带的仪表盘和告警规则导入某个业务组，启用前调整阈值。
 - [验证数据到达](https://n9e.io/zh/docs/data/integrations/verify.md): 导入的规则不响可能只是数据没到；用集成模板列出的指标名在即时查询里查一次，两分钟就能确认组件指标已经到达。
 - [接入 Loki 与 VictoriaLogs 做日志查询和告警](https://n9e.io/zh/docs/data/loki-victorialogs.md): 注册日志存储，写 LogQL 或 LogsQL 查询，按条数或匹配结果告警。
-- [接入数据](https://n9e.io/zh/docs/data/overview.md): 夜莺在原地查询你的存储。十二种数据源共用一套规则体系；还没采集的部分交给 Categraf。
+- [夜莺监控数据源接入总览：Prometheus、日志库与 SQL 数据库](https://n9e.io/zh/docs/data/overview.md): 夜莺在原地查询你的存储。十二种数据源共用一套规则体系；还没采集的部分交给 Categraf。
 - [接入 Prometheus、Thanos 与 Mimir 数据源](https://n9e.io/zh/docs/data/prometheus.md): 注册 Prometheus 或 Thanos 地址，设置认证与超时，用一条查询验证。
-- [MySQL / PostgreSQL / TDengine](https://n9e.io/zh/docs/data/sql-databases.md): 直接对业务数据库告警：只读账号、规则执行的 SQL、以及怎么防慢查询。
-- [VictoriaMetrics](https://n9e.io/zh/docs/data/victoriametrics.md): VictoriaMetrics 按 Prometheus 类型接入，再把时序库类型设为 VictoriaMetrics；单机版与集群版的地址写法不同。
+- [MySQL、PostgreSQL 与 TDengine 数据源接入夜莺监控](https://n9e.io/zh/docs/data/sql-databases.md): 直接对业务数据库告警：只读账号、规则执行的 SQL、以及怎么防慢查询。
+- [VictoriaMetrics 接入夜莺监控（单机版与集群版数据源配置）](https://n9e.io/zh/docs/data/victoriametrics.md): VictoriaMetrics 按 Prometheus 类型接入，再把时序库类型设为 VictoriaMetrics；单机版与集群版的地址写法不同。
 
 #### events
 
@@ -622,15 +622,15 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 #### notifications
 
 - [通知架构](https://n9e.io/zh/docs/notifications/architecture.md): 一条通知经过三个对象：通知规则决定发给谁，媒介决定怎么发，模板决定发什么；三者靠媒介类型对上，缺一环通知就静默消失。
-- [Callback（通用 Webhook）](https://n9e.io/zh/docs/notifications/callback.md): 把事件 POST 到任意 HTTP 接口：URL、请求头、请求体模板，模板里能用哪些变量，以及什么情况才算发送成功。
-- [Slack / Telegram / Discord / Mattermost](https://n9e.io/zh/docs/notifications/chat.md): 基于 Webhook 的聊天媒介，以及怎么写一条各家 Markdown 都不吃掉的消息。
+- [夜莺监控 Webhook 回调通知（Callback 请求头与模板配置）](https://n9e.io/zh/docs/notifications/callback.md): 把事件 POST 到任意 HTTP 接口：URL、请求头、请求体模板，模板里能用哪些变量，以及什么情况才算发送成功。
+- [夜莺监控接入 Slack、Telegram、Discord 与 Mattermost 告警](https://n9e.io/zh/docs/notifications/chat.md): 基于 Webhook 的聊天媒介，以及怎么写一条各家 Markdown 都不吃掉的消息。
 - [重试与投递状态](https://n9e.io/zh/docs/notifications/delivery.md): 通知发送失败只对「连不上」自动重试，参数按发送类型各不相同；每条消息的投递结果在通知记录里可查，记录保留 7 天。
-- [钉钉 / 飞书 / 企业微信](https://n9e.io/zh/docs/notifications/dingtalk-feishu-wecom.md): 三大国内办公应用的机器人 Webhook 与卡片消息。
-- [邮件 / 电话 / 短信](https://n9e.io/zh/docs/notifications/email-phone-sms.md): SMTP 设置，以及通过阿里云、腾讯云发电话和短信。
+- [夜莺监控接入钉钉、飞书与企业微信告警机器人配置](https://n9e.io/zh/docs/notifications/dingtalk-feishu-wecom.md): 三大国内办公应用的机器人 Webhook 与卡片消息。
+- [夜莺监控邮件（SMTP）、语音电话与短信告警通知配置](https://n9e.io/zh/docs/notifications/email-phone-sms.md): SMTP 设置，以及通过阿里云、腾讯云发电话和短信。
 - [将夜莺告警接入 Flashduty](https://n9e.io/zh/docs/notifications/flashduty.md): 用夜莺内置的 Flashduty 通知媒介发送测试告警，验证认领和恢复。
 - [PagerDuty / FlashDuty / Jira](https://n9e.io/zh/docs/notifications/oncall-ticketing.md): 把事件交给值班平台或开工单，附各家要求的字段映射。
-- [通知](https://n9e.io/zh/docs/notifications/overview.md): 事件怎么送到人手里——通知媒介、消息模板、通知规则，以及哪些是开箱就有的。
-- [通知规则](https://n9e.io/zh/docs/notifications/rules.md): 按标签和级别匹配事件，再决定走哪个媒介、用哪份模板、发给谁。
+- [夜莺监控告警通知总览：通知媒介、消息模板与路由规则](https://n9e.io/zh/docs/notifications/overview.md): 事件怎么送到人手里——通知媒介、消息模板、通知规则，以及哪些是开箱就有的。
+- [夜莺监控通知规则配置：标签匹配、媒介选择与接收人路由](https://n9e.io/zh/docs/notifications/rules.md): 按标签和级别匹配事件，再决定走哪个媒介、用哪份模板、发给谁。
 - [脚本媒介](https://n9e.io/zh/docs/notifications/script.md): 把事件交给你自己的程序：脚本怎么保存和执行、stdin 里收到什么、成功和失败怎么记录。
 - [模板与变量](https://n9e.io/zh/docs/notifications/templates.md): 消息模板用 Go text/template，变量都挂在 $event 上；写错的变量不报错、只在消息里留空白，预览能提前发现。
 - [端到端测试一条通知](https://n9e.io/zh/docs/notifications/test.md): 在凌晨三点依赖它之前，先通过真实媒介从规则到手机完整发一条测试消息。
@@ -726,19 +726,19 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 按现象而不是按组件组织：找到和你看到的现象一致的那一条。
 
 - [排障](https://n9e.io/zh/docs/troubleshooting.md): 按现象而不是按组件组织：找到和你看到的现象一致的那一条。
-- [告警为什么反复触发或从不恢复？](https://n9e.io/zh/docs/troubleshooting/alert-flapping.md): 告警反复触发或从不恢复，多半是阈值贴着数据抖动、数据断流被当成恢复、标签集在两次判定间变了，或没设恢复条件。
-- [查询有结果，为什么告警不触发？](https://n9e.io/zh/docs/troubleshooting/alert-not-firing.md): 查询有数据却不触发，答案九成在判定记录里：持续时长未满、datasource_queries 选错、时间段或业务组不符、规则被禁用或被屏蔽。
+- [夜莺监控告警反复触发或从不恢复排障指南](https://n9e.io/zh/docs/troubleshooting/alert-flapping.md): 告警反复触发或从不恢复，多半是阈值贴着数据抖动、数据断流被当成恢复、标签集在两次判定间变了，或没设恢复条件。
+- [夜莺监控查询有数据但告警不触发排障指南](https://n9e.io/zh/docs/troubleshooting/alert-not-firing.md): 查询有数据却不触发，答案九成在判定记录里：持续时长未满、datasource_queries 选错、时间段或业务组不符、规则被禁用或被屏蔽。
 - [Categraf 对象为什么显示离线？](https://n9e.io/zh/docs/troubleshooting/categraf-offline.md): 设备显示离线意味着心跳没在期限内到达 Redis：常见原因是时钟偏差、心跳地址错误或网络策略；「更新时间」不能用来判断存活。
 - [Edge 为什么与中心失联？](https://n9e.io/zh/docs/troubleshooting/edge-disconnected.md): 用边缘心跳、规则查询、通知回执和中心历史区分连接故障、启动失败与事件上报失败。
 - [内置时序库的数据为什么断续或缺失？](https://n9e.io/zh/docs/troubleshooting/embedded-tsdb-data.md): 内置时序库出现断档多半不报错：保留期到了、磁盘压力、进程重启都是常见原因；三个时间戳指标能先分清断在写入侧还是查询侧。
 - [判定记录为什么缺失或被丢弃？](https://n9e.io/zh/docs/troubleshooting/evaluation-missing.md): 判定记录缺失有四种情况：没记录、没评估、查询被拒、周期被跳过；过载和数据源超时是主因，被跳过的周期没有任何指标能反映。
 - [MCP 认证为什么失败？](https://n9e.io/zh/docs/troubleshooting/mcp-auth.md): MCP 认证失败先看状态码是哪一层拒绝的：网关、Token 还是 OAuth；常见原因是头名写错、Token 过期、回调地址不匹配。
 - [MCP 工具为什么缺失或被拒绝？](https://n9e.io/zh/docs/troubleshooting/mcp-tools-missing.md): 「没有这个工具」有三种形状：写工具未开启、工具集被禁用、Token 用户缺少权限——tools/list 的返回先分出是哪一种。
-- [数据源连上了，为什么查不到数据？](https://n9e.io/zh/docs/troubleshooting/no-data.md): 数据源测试通过但查询为空，按写入 → 存储 → 查询逐层确认：数据没写进来、时间范围不含最近点、标签不匹配、查的不是同一个库。
-- [有告警事件，为什么收不到通知？](https://n9e.io/zh/docs/troubleshooting/no-notification.md): 有事件但没通知，先看通知记录：没有记录是被屏蔽规则或通知规则拦下，记录失败看媒介配置，记录成功但人没收到看对端。
+- [夜莺监控数据源连通却查不到数据排障（时间范围、ES 时区与标签）](https://n9e.io/zh/docs/troubleshooting/no-data.md): 数据源测试通过但查询为空，按写入 → 存储 → 查询逐层确认：数据没写进来、时间范围不含最近点、标签不匹配、查的不是同一个库。
+- [夜莺监控有告警事件却收不到通知排障指南](https://n9e.io/zh/docs/troubleshooting/no-notification.md): 有事件但没通知，先看通知记录：没有记录是被屏蔽规则或通知规则拦下，记录失败看媒介配置，记录成功但人没收到看对端。
 - [夜莺为什么变慢或出现积压？](https://n9e.io/zh/docs/troubleshooting/performance.md): 告警延迟、队列增长、数据库 CPU 高各对应一个能定位的内置指标；先按现象选指标，再从指标找根因。
 - [通知模板为什么渲染失败？](https://n9e.io/zh/docs/troubleshooting/template-errors.md): 消息正文变成报错或某个字段莫名为空，都是模板渲染问题，而且通知记录仍显示成功；用真实事件预览模板能提前发现。
-- [升级或数据库迁移为什么失败？](https://n9e.io/zh/docs/troubleshooting/upgrade-fails.md): 升级后出现 Unknown column、新功能页面空白或进程卡住，都说明表结构没有完整升上去，常见于数据库权限不足或迁移中断。
+- [夜莺监控版本升级与数据库迁移失败排障（Unknown column）](https://n9e.io/zh/docs/troubleshooting/upgrade-fails.md): 升级后出现 Unknown column、新功能页面空白或进程卡住，都说明表结构没有完整升上去，常见于数据库权限不足或迁移中断。
 - [工作流试跑成功，为什么生产执行失败？](https://n9e.io/zh/docs/troubleshooting/workflow-prod-fails.md): 试跑成功而线上失败，差别在事件和进程：真实事件可能缺标签，线上执行的是告警进程而非页面进程，权限和网络可达性都不同。
 - [Pipeline 为什么路由到了错误的目的地？](https://n9e.io/zh/docs/troubleshooting/wrong-routing.md): 通知发错人，通常是目的地在链路里被决定的位置和预期不一样：处理器顺序、匹配之前的标签改写、两个挂载点的作用域差异。
 
@@ -9674,7 +9674,7 @@ RELEASES AND HELP
 
 ---
 
-# Datadog Agent 对接
+# Datadog Agent 接入夜莺监控（v1 Series 指标写入）
 
 把 Datadog Agent 的 v1 series 指标写到夜莺；明确 v2 API、认证与其他 Datadog 数据类型的兼容边界。
 
@@ -9734,7 +9734,7 @@ sudo journalctl -u datadog-agent -n 100 --no-pager
 
 ---
 
-# Telegraf 对接
+# Telegraf 接入夜莺监控：Remote Write 指标推送配置
 
 使用 Telegraf HTTP 输出与 Prometheus Remote Write 把指标写入夜莺，并核验认证、存储和实际数据。
 
@@ -9836,7 +9836,7 @@ Telegraf 不会上报 Categraf 的 heartbeat 元信息；看到时序数据，�
 
 ---
 
-# A2A 端点
+# 夜莺监控 A2A（Agent-to-Agent）端点与 Agent Card 配置
 
 A2A 端点把夜莺暴露成可被其他 Agent 平台发现和调用的 Agent，Agent Card 声明地址与支持的方法。
 
@@ -10175,7 +10175,7 @@ chat id 就是对话地址的最后一段。删除会连同它的消息一起删
 
 ---
 
-# 配置大模型提供方
+# 夜莺监控大模型接入配置（OpenAI 兼容、Claude 与私有模型）
 
 把夜莺指向 OpenAI 兼容、Anthropic 或自托管模型：密钥、地址与模型选择。
 
@@ -10293,7 +10293,7 @@ Gemini 只认自定义参数里的 `thinking_config`，其余键忽略；另外�
 
 ---
 
-# 接入 Claude Code / Cursor 等客户端
+# Claude Code 与 Cursor 接入夜莺监控 MCP Server 指南
 
 Claude Code、Cursor 等 MCP 客户端只需 /mcp 地址和一个 Token 即可接入；一条只读提示词就能验证连通。
 
@@ -10384,7 +10384,7 @@ Claude Code、Claude Desktop、Cursor 这类客户端用的是同一种 JSON 结
 
 ---
 
-# 启用 MCP 端点
+# 夜莺监控内置 MCP Server（/mcp 端点）启用与工具集配置
 
 /mcp 端点内置在 n9e 进程里，默认开启；用 curl 列出工具清单即可确认存活，配置里可只放开部分工具集。
 
@@ -10735,7 +10735,7 @@ curl -s https://n9e.example.com/.well-known/oauth-protected-resource/mcp
 
 ---
 
-# AI 能力与 MCP
+# 夜莺监控 AI Agent、Skills 与内置 MCP Server 总览
 
 内置助手、Skills 市场，以及一个让 Claude Code、Cursor 以你本人的权限操作夜莺的 MCP 端点。
 
@@ -10935,7 +10935,7 @@ curl -s -X POST http://127.0.0.1:17000/mcp \
 
 ---
 
-# 安装、管理与编写 Skills
+# 夜莺监控 AI Skills：安装、权限管理与自定义 SKILL.md
 
 Skill 是一份用 SKILL.md 描述的排查方法，可从市场安装或自己编写，设定可见团队后由助手在对应问题上自动调用。
 
@@ -14825,7 +14825,7 @@ panic 会被兜住，reader 不会死，下个周期继续采。带上堆栈去 
 
 ---
 
-# ClickHouse / Doris / IoTDB
+# ClickHouse、Apache Doris 与 IoTDB 数据源接入夜莺监控
 
 ClickHouse、Doris、IoTDB 同属 SQL 类数据源：查询结果的数值列成为序列值，其余列成为标签，直接用于告警判定。
 
@@ -14948,7 +14948,7 @@ GROUP BY service
 2. **执行频率和查询代价匹配**。一条要扫十秒的 SQL 别配成 15 秒一次；
 3. **限制返回行数**。数据源表单里那个「单次请求允许检索的最大行数」就是最后一道闸， 默认 500，不要为了图省事调到几万。
 
-## 下一步[​](#下一步 "下一步的��直接链接")
+## 下一步[​](#下一步 "下一步的直接链接")
 
 * SQL 类规则怎么写：[SQL 类告警规则](https://n9e.io/zh/docs/alerting/sql-rules.md)
 * 阈值表达式的语法：[告警规则](https://n9e.io/zh/docs/alerting/overview.md)
@@ -14957,7 +14957,7 @@ GROUP BY service
 
 ---
 
-# ElasticSearch / OpenSearch
+# Elasticsearch 与 OpenSearch 接入夜莺监控（索引、时区与日志查询）
 
 接入 ES 或 OpenSearch 集群，选择索引模式与时间字段，跑一条日志查询。
 
@@ -15053,13 +15053,36 @@ OpenSearch fork 自 ES 7.10，接入表单几乎一样（超时默认值是 1000
 
 所以如果你的诉求是「先看日志再决定告警」，用 ElasticSearch 类型接入。
 
-## 排障[​](#排障 "排障的直接链接")
+## 排障[​](#排障 "排障的��直接链接")
 
 **保存时提示取不到版本。** 先在夜莺 Center 那台机器上 `curl http://<es>:9200/_cluster/health`：拿不到 200 就是网络或认证的问题； ES 8.x 默认自签证书，要打开「跳过 SSL 验证」。
 
-**能选到索引但查不到数据。** 三件事按顺序查：日期字段选对没有、 索引通配符有没有匹配到真实索引、时间范围里是不是真的没数据。
+**能选到索引但查不到数据。** 三件事按顺序查：日期字段选对没有、 索引通配符有没有匹配到真实索引、时间范围里是不是真的没数据（如果把结束时间往未来调 8 小时反而能查出日志，见下方时区排障）。
 
 **跨多个集群怎么办。** 一个集群一个数据源。同集群下跨索引查， 在索引里写通配符（`log-prod-*`）就行。
+
+## ES 时区问题：索引里有日志，但查“最近 15 分钟”为空且告警不触发[​](#timezone "ES 时区问题：索引里有日志，但查“最近 15 分钟”为空且告警不触发的直接链接")
+
+夜莺在「日志检索」、仪表盘和日志告警规则里，统一按 **UTC 毫秒时间戳（`format: "epoch_millis"`）** 对时间字段下发 `range` 查询；Elasticsearch 内部同样以 UTC 毫秒存储所有 `date` 类型字段。
+
+最常见的 **差 8 小时查不到数据 / 告警漏报**，根因是采集链路（Logstash、Filebeat、Vector 或业务日志）写入了**不带时区后缀的东八区本地时间字符串**（例如写成 `"2026-12-18 18:00:00"`，而不是 `"2026-12-18T18:00:00+08:00"` 或 `"2026-12-18T10:00:00Z"`）。ES 默认把无时区字符串当成 UTC（`+00:00`）入库，导致刚产生的日志在 ES 里落到了**未来 8 小时**，夜莺按当前真实时间查 `now-15m ~ now` 自然返回空。
+
+**10 秒定位方法**：取最新一条文档的底层毫秒值（返回结果里的 `sort[0]`）与当前真实时间戳对比：
+
+```
+curl -s -u elastic:<密码> "http://<es>:9200/<索引名>/_search?size=1&sort=@timestamp:desc"
+
+python3 -c 'import time; print(int(time.time() * 1000))'
+```
+
+如果 `sort[0]` 比当前毫秒时间戳大了约 `28800000`（整整 8 小时），在写入侧修正时区即可：
+
+1. **应用或采集器输出带时区的 ISO-8601 时间**：例如 `2026-12-18T18:00:00+08:00` 或统一转成 `Z` 结尾的 UTC 时间；
+2. **或在解析阶段显式声明 `timezone`**：Logstash 的 `date` 插件加 `timezone => "Asia/Shanghai"`，ES Ingest Pipeline 的 `date` processor 加 `"timezone": "Asia/Shanghai"`，让无后缀本地时间在入库时正确换算为 UTC。
+
+备注
+
+告警规则「生效配置」里的 **时区（Time zone）** 下拉框仅用于控制规则每天在什么起止时间段（`HH:mm`）生效，**不会**偏移下发给 Elasticsearch 的 `epoch_millis` 查询时间窗。
 
 ## 下一步[​](#下一步 "下一步的直接链接")
 
@@ -15306,7 +15329,7 @@ labels = { instance="n9e-10.2.3.4:3306" }
 
 ---
 
-# 导入仪表盘与规则
+# 夜莺监控集成模板导入：内置仪表盘与告警规则一键启用
 
 把模板附带的仪表盘和告警规则导入某个业务组，启用前调整阈值。
 
@@ -15626,7 +15649,7 @@ VictoriaLogs 的写法是查询出结果之后，用值字段挑出那一列数�
 
 ---
 
-# 接入数据
+# 夜莺监控数据源接入总览：Prometheus、日志库与 SQL 数据库
 
 夜莺在原地查询你的存储。十二种数据源共用一套规则体系；还没采集的部分交给 Categraf。
 
@@ -15792,7 +15815,7 @@ up
 
 ---
 
-# MySQL / PostgreSQL / TDengine
+# MySQL、PostgreSQL 与 TDengine 数据源接入夜莺监控
 
 直接对业务数据库告警：只读账号、规则执行的 SQL、以及怎么防慢查询。
 
@@ -15945,7 +15968,7 @@ $A.failed / $A.total * 100 > 5
 
 ---
 
-# VictoriaMetrics
+# VictoriaMetrics 接入夜莺监控（单机版与集群版数据源配置）
 
 VictoriaMetrics 按 Prometheus 类型接入，再把时序库类型设为 VictoriaMetrics；单机版与集群版的地址写法不同。
 
@@ -20314,7 +20337,7 @@ Token 等每条规则各自使用的输入，在媒介的参数配置中声明�
 
 ---
 
-# Callback（通用 Webhook）
+# 夜莺监控 Webhook 回调通知（Callback 请求头与模板配置）
 
 把事件 POST 到任意 HTTP 接口：URL、请求头、请求体模板，模板里能用哪些变量，以及什么情况才算发送成功。
 
@@ -20441,7 +20464,7 @@ URL、请求头的值、请求参数的值、请求体，用的是同一套变�
 
 ---
 
-# Slack / Telegram / Discord / Mattermost
+# 夜莺监控接入 Slack、Telegram、Discord 与 Mattermost 告警
 
 基于 Webhook 的聊天媒介，以及怎么写一条各家 Markdown 都不吃掉的消息。
 
@@ -20714,7 +20737,7 @@ CleanNotifyRecordDay = 30
 
 ---
 
-# 钉钉 / 飞书 / 企业微信
+# 夜莺监控接入钉钉、飞书与企业微信告警机器人配置
 
 三大国内办公应用的机器人 Webhook 与卡片消息。
 
@@ -20816,7 +20839,7 @@ CleanNotifyRecordDay = 30
 
 ---
 
-# 邮件 / 电话 / 短信
+# 夜莺监控邮件（SMTP）、语音电话与短信告警通知配置
 
 SMTP 设置，以及通过阿里云、腾讯云发电话和短信。
 
@@ -20892,7 +20915,7 @@ SMTP 配置这一块：
 
 阿里云的两张卡片还预置了 `Host` 请求头（`dysmsapi.aliyuncs.com` / `dyvmsapi.aliyuncs.com`）， **签名要用到它，不要删**。
 
-## 需要你替换的占位值[​](#需要你替换的占位值 "需要你替换的占位值的直接链接")
+## 需要你替换的占位值[​](#需要你替换的占��位值 "需要你替换的占位值的直接链接")
 
 新建时表单里预置的是中文占位提示，例如「需要改为实际的 access\_key\_id」「需要改为实际的模板 id」。 **一个都不能留**，逐个换成你在云控制台申请到的真值：
 
@@ -20926,7 +20949,7 @@ SMTP 配置这一块：
 
 失败详情在事件详情的**通知记录**里，见[重试与投递状态](https://n9e.io/zh/docs/notifications/delivery.md)。
 
-## 下一步[​](#下一步 "下一步的直接链��接")
+## 下一步[​](#下一步 "下一步的直接链接")
 
 * 群机器人的配法：[钉钉 / 飞书 / 企业微信](https://n9e.io/zh/docs/notifications/dingtalk-feishu-wecom.md)
 * 让 S1 打电话、S3 发邮件：[通知规则](https://n9e.io/zh/docs/notifications/rules.md)
@@ -21124,7 +21147,7 @@ PagerDuty 的 `dedup_key` 和 JSM 的 `alias` 用的都是夜莺的**事件哈�
 
 ---
 
-# 通知
+# 夜莺监控告警通知总览：通知媒介、消息模板与路由规则
 
 事件怎么送到人手里——通知媒介、消息模板、通知规则，以及哪些是开箱就有的。
 
@@ -21183,7 +21206,7 @@ PagerDuty 的 `dedup_key` 和 JSM 的 `alias` 用的都是夜莺的**事件哈�
 
 ---
 
-# 通知规则
+# 夜莺监控通知规则配置：标签匹配、媒介选择与接收人路由
 
 按标签和级别匹配事件，再决定走哪个媒介、用哪份模板、发给谁。
 
@@ -28043,7 +28066,7 @@ it renders as empty; check 变量配置 (system variable settings)
 
 ---
 
-# 告警为什么反复触发或从不恢复？
+# 夜莺监控告警反复触发或从不恢复排障指南
 
 告警反复触发或从不恢复，多半是阈值贴着数据抖动、数据断流被当成恢复、标签集在两次判定间变了，或没设恢复条件。
 
@@ -28147,7 +28170,7 @@ stalled, notify_repeat_step_matched(...) notify_max_number_not_matched(#5 / 5)
 
 ---
 
-# 查询有结果，为什么告警不触发？
+# 夜莺监控查询有数据但告警不触发排障指南
 
 查询有数据却不触发，答案九成在判定记录里：持续时长未满、datasource\_queries 选错、时间段或业务组不符、规则被禁用或被屏蔽。
 
@@ -28217,7 +28240,7 @@ for=180s elapsed=45s
 
 顺带一个容易搞错的点：**事件的业务组取自规则所属的业务组，不是对象所属的业务组。** 按业务组筛事件却筛不到，多半是这个原因。
 
-## 屏蔽把事件整个吃掉了[​](#屏蔽把事件整个吃掉了 "屏蔽把事件��整个吃掉了的直接链接")
+## 屏蔽把事件整个吃掉了[​](#屏蔽把事件整个吃掉了 "屏蔽��把事件整个吃掉了的直接链接")
 
 屏蔽规则有两种方式，行为差别很大：
 
@@ -29174,7 +29197,7 @@ WARNING [MCP] ignoring unknown toolset "alert"; valid names: [alert_subscribes a
 
 ---
 
-# 数据源连上了，为什么查不到数据？
+# 夜莺监控数据源连通却查不到数据排障（时间范围、ES 时区与标签）
 
 数据源测试通过但查询为空，按写入 → 存储 → 查询逐层确认：数据没写进来、时间范围不含最近点、标签不匹配、查的不是同一个库。
 
@@ -29240,6 +29263,8 @@ embedded tsdb append fail, dropped samples: 128, last error: too old sample
 
 顺带一句：`Pushgw.ForceUseServerTS` 默认是 `true`，走夜莺写入的样本时间戳会被改写成服务端时间， 时钟偏差在这条路上被抹平了；直连外部时序库的写入方不享受这个待遇。
 
+**Elasticsearch `@timestamp` 时区偏移（差 8 小时查不到日志）。** 夜莺按 UTC 毫秒（`epoch_millis`）查询 ES 时间字段；如果采集端写入了不带 `+08:00` 或 `Z` 的东八区本地时间字符串（如 `"2026-12-18 18:00:00"`），ES 会按 UTC 入库，导致日志落到“未来 8 小时”，查「最近 15 分钟」为空且日志告警不触发（告警规则生效配置里的「时区」仅管规则生效时段，不管 ES 查询时间窗）。验证命令与修复做法见 [ES 时区问题排障](https://n9e.io/zh/docs/data/elasticsearch.md#timezone)。
+
 ## 第三步：标签对不上[​](#第三步标签对不上 "第三步：标签对不上的直接链接")
 
 查询写对了、时间也对了，就该怀疑标签。
@@ -29295,7 +29320,7 @@ mem_used_percent{ident="n9e-web-01", region="trade"}
 
 ---
 
-# 有告警事件，为什么收不到通知？
+# 夜莺监控有告警事件却收不到通知排障指南
 
 有事件但没通知，先看通知记录：没有记录是被屏蔽规则或通知规则拦下，记录失败看媒介配置，记录成功但人没收到看对端。
 
@@ -29770,7 +29795,7 @@ failed to parse template: template: content:1: bad character U+007D '}'
 
 ---
 
-# 升级或数据库迁移为什么失败？
+# 夜莺监控版本升级与数据库迁移失败排障（Unknown column）
 
 升级后出现 Unknown column、新功能页面空白或进程卡住，都说明表结构没有完整升上去，常见于数据库权限不足或迁移中断。
 

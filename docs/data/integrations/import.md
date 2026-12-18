@@ -1,4 +1,4 @@
-# Import dashboards and rules
+# Import Nightingale Integration Dashboards & Alert Rules
 
 Import the bundled dashboards and alert rules into a business group, and adjust thresholds before enabling.
 

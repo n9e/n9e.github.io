@@ -1,4 +1,4 @@
-# Connect your data
+# Nightingale Data Sources: Prometheus, Logs & SQL Integration
 
 Nightingale queries your stores where they are. Twelve source types share one rule model; Categraf covers what nothing collects yet.
 

@@ -1,4 +1,4 @@
-# Why does an alert fire repeatedly or never recover?
+# Nightingale Alert Flapping or Never Recovering: Root Causes
 
 Flapping or never-recovering alerts usually come from a threshold sitting on the data, a data gap read as recovery, a changing label set, or no recovery condition.
 

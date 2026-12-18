@@ -1,4 +1,4 @@
-# VictoriaMetrics
+# Connect VictoriaMetrics to Nightingale (Single-Node & Cluster)
 
 There is no separate VictoriaMetrics type: register it as Prometheus and set the TSDB type to VictoriaMetrics; single-node and cluster endpoints differ.
 

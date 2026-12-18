@@ -1,4 +1,4 @@
-# A2A endpoint
+# Nightingale A2A Endpoint & Agent Card Configuration
 
 The A2A endpoint exposes Nightingale as an agent that other agent platforms can discover and call; the agent card declares the address and supported methods.
 

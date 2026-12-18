@@ -1,4 +1,4 @@
-# AI and MCP
+# Nightingale AI Agent, Skills & Built-In MCP Server
 
 The built-in assistant, the Skills marketplace, and an MCP endpoint that lets Claude Code or Cursor drive Nightingale with exactly your permissions.
 

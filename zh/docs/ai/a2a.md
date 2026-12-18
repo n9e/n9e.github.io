@@ -1,4 +1,4 @@
-# A2A 端点
+# 夜莺监控 A2A（Agent-to-Agent）端点与 Agent Card 配置
 
 A2A 端点把夜莺暴露成可被其他 Agent 平台发现和调用的 Agent，Agent Card 声明地址与支持的方法。
 

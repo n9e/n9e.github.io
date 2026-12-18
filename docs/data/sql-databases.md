@@ -1,4 +1,4 @@
-# MySQL / PostgreSQL / TDengine
+# Connect MySQL, PostgreSQL & TDengine Data Sources to Nightingale
 
 Alert on a business database directly: read-only credentials, the SQL a rule runs, and guarding against slow queries.
 

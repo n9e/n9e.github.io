@@ -1,4 +1,4 @@
-# MySQL / PostgreSQL / TDengine
+# MySQL、PostgreSQL 与 TDengine 数据源接入夜莺监控
 
 直接对业务数据库告警：只读账号、规则执行的 SQL、以及怎么防慢查询。
 

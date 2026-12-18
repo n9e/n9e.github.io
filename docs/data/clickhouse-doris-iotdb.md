@@ -1,4 +1,4 @@
-# ClickHouse / Doris / IoTDB
+# Connect ClickHouse, Apache Doris & IoTDB to Nightingale
 
 ClickHouse, Doris and IoTDB are one family in Nightingale: queried with SQL, one numeric column of the result becomes the series value and the rest become labels.
 

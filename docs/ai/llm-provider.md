@@ -1,4 +1,4 @@
-# Configure an LLM provider
+# Configure LLM Providers in Nightingale (OpenAI, Claude & Local)
 
 Point Nightingale at OpenAI-compatible, Anthropic or self-hosted models; keys, base URLs and model selection.
 

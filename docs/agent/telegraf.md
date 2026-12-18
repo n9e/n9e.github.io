@@ -1,4 +1,4 @@
-# Connect Telegraf
+# Send Telegraf Metrics to Nightingale via Remote Write
 
 Send Telegraf metrics to Nightingale with HTTP output and Prometheus Remote Write, then verify the stored data.
 

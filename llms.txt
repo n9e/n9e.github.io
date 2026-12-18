@@ -95,15 +95,15 @@ Symptom-based vs cause-based alerting with real Prometheus rules: error ratio, l
 
 ## categraf
 
-Categraf is an MIT-licensed metrics agent for hosts, middleware, databases, network devices and Kubernetes. It writes over Prometheus Remote Write. Install, configure, and compare it with Telegraf.
+Categraf is an MIT open-source metrics collector (100+ plugins for hosts, databases & Kubernetes) pushing via Prometheus Remote Write. Install & compare.
 
-- [Categraf](https://n9e.io/categraf.md): Categraf is an MIT-licensed metrics agent for hosts, middleware, databases, network devices and Kubernetes. It writes over Prometheus Remote Write. Install, configure, and compare it with Telegraf.
+- [Categraf](https://n9e.io/categraf.md): Categraf is an MIT open-source metrics collector (100+ plugins for hosts, databases & Kubernetes) pushing via Prometheus Remote Write. Install & compare.
 
 ## comparisons
 
-How Nightingale compares with Prometheus + Alertmanager, Zabbix and Grafana Alerting for open-source alerting: capability matrix, where each tool fits, and what migrating costs.
+Compare Nightingale (n9e) with Prometheus + Alertmanager, Zabbix and Grafana Alerting: capability matrix, best-fit scenarios and migration cost.
 
-- [Keep your storage. Change who owns alerting.](https://n9e.io/comparisons.md): How Nightingale compares with Prometheus + Alertmanager, Zabbix and Grafana Alerting for open-source alerting: capability matrix, where each tool fits, and what migrating costs.
+- [Keep your storage. Change who owns alerting.](https://n9e.io/comparisons.md): Compare Nightingale (n9e) with Prometheus + Alertmanager, Zabbix and Grafana Alerting: capability matrix, best-fit scenarios and migration cost.
 
 ### grafana-alerting
 
@@ -137,15 +137,15 @@ Prometheus, Nightingale, Grafana, Checkmk, Netdata, LibreNMS and SigNoz compared
 
 ## download
 
-Download the latest Nightingale release and install it with Docker Compose, Linux binaries, a Docker image or the Helm chart. Every package comes from a tagged GitHub release with SHA256 checksums.
+Download Nightingale (n9e) and deploy via Docker Compose, Linux binaries, Docker image or Kubernetes Helm chart from official GitHub releases with SHA256.
 
-- [Up in five minutes, or deployed the way production needs.](https://n9e.io/download.md): Download the latest Nightingale release and install it with Docker Compose, Linux binaries, a Docker image or the Helm chart. Every package comes from a tagged GitHub release with SHA256 checksums.
+- [Up in five minutes, or deployed the way production needs.](https://n9e.io/download.md): Download Nightingale (n9e) and deploy via Docker Compose, Linux binaries, Docker image or Kubernetes Helm chart from official GitHub releases with SHA256.
 
 ## integrations
 
-Every Nightingale integration in one list: data sources such as Prometheus, VictoriaMetrics, Elasticsearch and ClickHouse, collectors, notification channels, and built-in alert and dashboard templates.
+Browse 50+ Nightingale integrations: Prometheus, VictoriaMetrics, Elasticsearch and SQL data sources, Categraf collectors, 20 alert channels and templates.
 
-- [Plugs into what you already run](https://n9e.io/integrations.md): Every Nightingale integration in one list: data sources such as Prometheus, VictoriaMetrics, Elasticsearch and ClickHouse, collectors, notification channels, and built-in alert and dashboard templates.
+- [Plugs into what you already run](https://n9e.io/integrations.md): Browse 50+ Nightingale integrations: Prometheus, VictoriaMetrics, Elasticsearch and SQL data sources, Categraf collectors, 20 alert channels and templates.
 
 ### aliyun
 
@@ -559,22 +559,22 @@ Official Nightingale (n9e) v9 documentation: deploy via Docker or Helm, connect 
 
 ### agent
 
-- [Connect Datadog Agent](https://n9e.io/docs/agent/datadog-agent.md): Send Datadog Agent v1 metric series to Nightingale, with the API-version and authentication boundaries made explicit.
-- [Connect Telegraf](https://n9e.io/docs/agent/telegraf.md): Send Telegraf metrics to Nightingale with HTTP output and Prometheus Remote Write, then verify the stored data.
+- [Send Datadog Agent Metrics to Nightingale (v1 Series API)](https://n9e.io/docs/agent/datadog-agent.md): Send Datadog Agent v1 metric series to Nightingale, with the API-version and authentication boundaries made explicit.
+- [Send Telegraf Metrics to Nightingale via Remote Write](https://n9e.io/docs/agent/telegraf.md): Send Telegraf metrics to Nightingale with HTTP output and Prometheus Remote Write, then verify the stored data.
 
 ### ai
 
-- [A2A endpoint](https://n9e.io/docs/ai/a2a.md): The A2A endpoint exposes Nightingale as an agent that other agent platforms can discover and call; the agent card declares the address and supported methods.
+- [Nightingale A2A Endpoint & Agent Card Configuration](https://n9e.io/docs/ai/a2a.md): The A2A endpoint exposes Nightingale as an agent that other agent platforms can discover and call; the agent card declares the address and supported methods.
 - [Agents and conversation history](https://n9e.io/docs/ai/agents.md): Conversation history is stored server-side and can be reviewed or deleted; in the open-source build an agent is an internal binding, not something you create.
 - [Safe automation patterns](https://n9e.io/docs/ai/automation.md): Safe AI automation keeps a person in the loop at write time: the assistant proposes and you confirm, one account can write, or AI drafts a script that a human runs.
-- [Configure an LLM provider](https://n9e.io/docs/ai/llm-provider.md): Point Nightingale at OpenAI-compatible, Anthropic or self-hosted models; keys, base URLs and model selection.
-- [Connect Claude Code / Cursor / other clients](https://n9e.io/docs/ai/mcp-clients.md): Claude Code, Cursor and other MCP clients connect with just the /mcp URL and a token; one read-only prompt confirms the connection works.
-- [Enable the MCP endpoint](https://n9e.io/docs/ai/mcp-endpoint.md): The /mcp endpoint is built into the n9e process and on by default; list its tools with curl to confirm it is up, and restrict which toolsets it exposes in config.
+- [Configure LLM Providers in Nightingale (OpenAI, Claude & Local)](https://n9e.io/docs/ai/llm-provider.md): Point Nightingale at OpenAI-compatible, Anthropic or self-hosted models; keys, base URLs and model selection.
+- [Connect Claude Code & Cursor to Nightingale MCP Server](https://n9e.io/docs/ai/mcp-clients.md): Claude Code, Cursor and other MCP clients connect with just the /mcp URL and a token; one read-only prompt confirms the connection works.
+- [Nightingale MCP Server Endpoint (/mcp) Configuration](https://n9e.io/docs/ai/mcp-endpoint.md): The /mcp endpoint is built into the n9e process and on by default; list its tools with curl to confirm it is up, and restrict which toolsets it exposes in config.
 - [Nightingale AI: Built-in Assistant for Monitoring & Alert Investigation](https://n9e.io/docs/ai/nightingale-ai.md): Nightingale AI is the built-in monitoring and alert investigation assistant in Nightingale (n9e): it answers questions about alerts, metrics, logs and configuration, drafts changes safely, and enforces user permissions.
 - [OAuth 2.1 and external identity providers](https://n9e.io/docs/ai/oauth.md): Nightingale as authorization server for hosted clients, or as resource server in front of Keycloak, Entra ID or Okta.
-- [AI and MCP](https://n9e.io/docs/ai/overview.md): The built-in assistant, the Skills marketplace, and an MCP endpoint that lets Claude Code or Cursor drive Nightingale with exactly your permissions.
+- [Nightingale AI Agent, Skills & Built-In MCP Server](https://n9e.io/docs/ai/overview.md): The built-in assistant, the Skills marketplace, and an MCP endpoint that lets Claude Code or Cursor drive Nightingale with exactly your permissions.
 - [Permission inheritance and RBAC](https://n9e.io/docs/ai/permissions.md): Every MCP tool call is an internal API call made as the token's user, so a client never sees or changes more than that user; business groups apply unchanged.
-- [Install, manage and write Skills](https://n9e.io/docs/ai/skills.md): A skill is a procedure in a SKILL.md file: install one from the marketplace or write your own, scope it to teams, and the assistant uses it for matching questions.
+- [Nightingale AI Skills: Install, Manage & Author SKILL.md](https://n9e.io/docs/ai/skills.md): A skill is a procedure in a SKILL.md file: install one from the marketplace or write your own, scope it to teams, and the assistant uses it for matching questions.
 - [Personal token authentication](https://n9e.io/docs/ai/token-auth.md): Create a token, pass it in X-User-Token, and understand that the client inherits exactly that user's permissions.
 - [Read and write toolsets](https://n9e.io/docs/ai/toolsets.md): The MCP endpoint offers 74 tools in 13 toolsets; six toolsets are entirely read-only, there are no delete tools, and write tools must be enabled separately.
 - [AI / Skill / MCP troubleshooting](https://n9e.io/docs/ai/troubleshooting.md): Symptom-by-symptom fixes for the AI features: the assistant stays silent or stops halfway, a skill is ignored or fails to install, an MCP client cannot connect.
@@ -621,18 +621,18 @@ The mental model behind the product: which processes exist, how a data source be
 - [Categraf Prometheus Remote Write & Dual-Write Setup](https://n9e.io/docs/data/categraf/remote-write.md): Categraf batches metrics and ships them over Prometheus Remote Write; several writers can feed Nightingale and a second backend at once; failed writes are not retried.
 - [Categraf Host Heartbeat, Tags & Business Groups](https://n9e.io/docs/data/categraf/targets.md): Categraf sends a heartbeat with host metadata every ten seconds; the target list shows status and tags from it, and hosts are assigned to business groups by hand.
 - [Categraf troubleshooting](https://n9e.io/docs/data/categraf/troubleshooting.md): Categraf problems come in three symptoms — host missing, host present but no metrics, one plugin silent — and the log has the answer, even for errors not marked E!.
-- [ClickHouse / Doris / IoTDB](https://n9e.io/docs/data/clickhouse-doris-iotdb.md): ClickHouse, Doris and IoTDB are one family in Nightingale: queried with SQL, one numeric column of the result becomes the series value and the rest become labels.
-- [ElasticSearch / OpenSearch](https://n9e.io/docs/data/elasticsearch.md): Connect an ES or OpenSearch cluster, choose index patterns and the timestamp field, and run a log query.
+- [Connect ClickHouse, Apache Doris & IoTDB to Nightingale](https://n9e.io/docs/data/clickhouse-doris-iotdb.md): ClickHouse, Doris and IoTDB are one family in Nightingale: queried with SQL, one numeric column of the result becomes the series value and the rest become labels.
+- [Connect Elasticsearch & OpenSearch to Nightingale (Logs & Alerts)](https://n9e.io/docs/data/elasticsearch.md): Connect an ES or OpenSearch cluster, choose index patterns and the timestamp field, and run a log query.
 - [Auto-registered Embedded TSDB datasource](https://n9e.io/docs/data/embedded-tsdb.md): A fresh install auto-registers a Prometheus-type source named embedded-tsdb; Pushgw writes into it by default, and it is queried like any external Prometheus source.
 - [Integration templates](https://n9e.io/docs/data/integrations.md): 86 templates that bundle collector config, dashboards and alert rules so a component is onboarded as a set.
 - [Install collector configuration](https://n9e.io/docs/data/integrations/collector-config.md): Copy a template's collector config into Categraf and start collecting the component's metrics.
-- [Import dashboards and rules](https://n9e.io/docs/data/integrations/import.md): Import the bundled dashboards and alert rules into a business group, and adjust thresholds before enabling.
+- [Import Nightingale Integration Dashboards & Alert Rules](https://n9e.io/docs/data/integrations/import.md): Import the bundled dashboards and alert rules into a business group, and adjust thresholds before enabling.
 - [Verify incoming data](https://n9e.io/docs/data/integrations/verify.md): A quiet imported rule may just mean no data arrived; query the metric name the template lists in the Metrics explorer to confirm the component's metrics are in.
 - [Connect Loki & VictoriaLogs for Log Alerting](https://n9e.io/docs/data/loki-victorialogs.md): Register a log store, write a LogQL or LogsQL query, and alert on counts or matches.
-- [Connect your data](https://n9e.io/docs/data/overview.md): Nightingale queries your stores where they are. Twelve source types share one rule model; Categraf covers what nothing collects yet.
+- [Nightingale Data Sources: Prometheus, Logs & SQL Integration](https://n9e.io/docs/data/overview.md): Nightingale queries your stores where they are. Twelve source types share one rule model; Categraf covers what nothing collects yet.
 - [Connect Prometheus, Thanos & Mimir Data Sources](https://n9e.io/docs/data/prometheus.md): Register a Prometheus or Thanos endpoint, set auth and timeouts, and verify with a query.
-- [MySQL / PostgreSQL / TDengine](https://n9e.io/docs/data/sql-databases.md): Alert on a business database directly: read-only credentials, the SQL a rule runs, and guarding against slow queries.
-- [VictoriaMetrics](https://n9e.io/docs/data/victoriametrics.md): There is no separate VictoriaMetrics type: register it as Prometheus and set the TSDB type to VictoriaMetrics; single-node and cluster endpoints differ.
+- [Connect MySQL, PostgreSQL & TDengine Data Sources to Nightingale](https://n9e.io/docs/data/sql-databases.md): Alert on a business database directly: read-only credentials, the SQL a rule runs, and guarding against slow queries.
+- [Connect VictoriaMetrics to Nightingale (Single-Node & Cluster)](https://n9e.io/docs/data/victoriametrics.md): There is no separate VictoriaMetrics type: register it as Prometheus and set the TSDB type to VictoriaMetrics; single-node and cluster endpoints differ.
 
 ### events
 
@@ -706,15 +706,15 @@ Coming from another alerting stack, or from Nightingale v8: what maps to what, a
 ### notifications
 
 - [Notification architecture](https://n9e.io/docs/notifications/architecture.md): Three objects carry a notification: the rule picks recipients, the media type says how to send, the template says what to send; a missing link makes it vanish.
-- [Callback (generic webhook)](https://n9e.io/docs/notifications/callback.md): POST events to any HTTP endpoint: the URL, headers and body template, the variables they can use, and when a call counts as delivered.
-- [Slack / Telegram / Discord / Mattermost](https://n9e.io/docs/notifications/chat.md): Webhook-based chat channels, and how to format a message that survives each one's markdown.
+- [Nightingale Webhook Callback Notifications & Payload Templates](https://n9e.io/docs/notifications/callback.md): POST events to any HTTP endpoint: the URL, headers and body template, the variables they can use, and when a call counts as delivered.
+- [Send Nightingale Alerts to Slack, Telegram, Discord & Mattermost](https://n9e.io/docs/notifications/chat.md): Webhook-based chat channels, and how to format a message that survives each one's markdown.
 - [Retries and delivery status](https://n9e.io/docs/notifications/delivery.md): Failed sends are retried only for connection failures, with parameters per send type; the outcome of every message is in the notification log, kept for seven days.
-- [DingTalk / Feishu / WeCom](https://n9e.io/docs/notifications/dingtalk-feishu-wecom.md): Robot webhooks and card messages for the three major Chinese workplace apps.
-- [Email / Phone / SMS](https://n9e.io/docs/notifications/email-phone-sms.md): SMTP settings, and voice and SMS through Aliyun and Tencent Cloud.
+- [Send Nightingale Alerts to DingTalk, Feishu & WeCom](https://n9e.io/docs/notifications/dingtalk-feishu-wecom.md): Robot webhooks and card messages for the three major Chinese workplace apps.
+- [Configure Nightingale Email (SMTP), Phone & SMS Alerts](https://n9e.io/docs/notifications/email-phone-sms.md): SMTP settings, and voice and SMS through Aliyun and Tencent Cloud.
 - [Send Nightingale alerts to Flashduty](https://n9e.io/docs/notifications/flashduty.md): Use Nightingale's built-in Flashduty media type to deliver a test alert, acknowledge it, and check recovery.
 - [PagerDuty / FlashDuty / Jira](https://n9e.io/docs/notifications/oncall-ticketing.md): Hand events to an on-call platform or open a ticket, with the field mapping each one expects.
-- [Notifications](https://n9e.io/docs/notifications/overview.md): How an event reaches a person — media types, message templates and notification rules, and which of them ship configured.
-- [Notification rules](https://n9e.io/docs/notifications/rules.md): Match events by label and severity, then pick the media type, the template and the recipients.
+- [Nightingale Alert Notifications: Channels, Templates & Rules](https://n9e.io/docs/notifications/overview.md): How an event reaches a person — media types, message templates and notification rules, and which of them ship configured.
+- [Nightingale Notification Rules: Match Labels, Channels & Recipients](https://n9e.io/docs/notifications/rules.md): Match events by label and severity, then pick the media type, the template and the recipients.
 - [Script media type](https://n9e.io/docs/notifications/script.md): Hand events to your own program: how the script is stored and run, what arrives on stdin, and how success and failure are recorded.
 - [Templates and variables](https://n9e.io/docs/notifications/templates.md): Templates are Go text/template with every variable under $event; a misspelled variable raises no error and just leaves a hole in the message — preview catches it.
 - [Test a notification end to end](https://n9e.io/docs/notifications/test.md): Send a test message through a real channel, from rule to phone, before you rely on it at 3 a.m.
@@ -810,19 +810,19 @@ Who can see and change what, and how to harden a deployment that faces more than
 Organised by symptom, not by component: find the line that matches what you are seeing.
 
 - [Troubleshooting](https://n9e.io/docs/troubleshooting.md): Organised by symptom, not by component: find the line that matches what you are seeing.
-- [Why does an alert fire repeatedly or never recover?](https://n9e.io/docs/troubleshooting/alert-flapping.md): Flapping or never-recovering alerts usually come from a threshold sitting on the data, a data gap read as recovery, a changing label set, or no recovery condition.
-- [Why does the alert not fire when the query returns results?](https://n9e.io/docs/troubleshooting/alert-not-firing.md): Query has data but nothing fires: the evaluation records hold the answer — for-duration not met, wrong datasource_queries, group or window mismatch, disabled, muted.
+- [Nightingale Alert Flapping or Never Recovering: Root Causes](https://n9e.io/docs/troubleshooting/alert-flapping.md): Flapping or never-recovering alerts usually come from a threshold sitting on the data, a data gap read as recovery, a changing label set, or no recovery condition.
+- [Nightingale Alert Rule Not Firing When Query Has Results](https://n9e.io/docs/troubleshooting/alert-not-firing.md): Query has data but nothing fires: the evaluation records hold the answer — for-duration not met, wrong datasource_queries, group or window mismatch, disabled, muted.
 - [Why does a Categraf target show as offline?](https://n9e.io/docs/troubleshooting/categraf-offline.md): A target shows offline when its heartbeat has not reached Redis in time — clock skew, a wrong heartbeat URL or network policy; update time is not a liveness signal.
 - [Why does the edge lose contact with the center?](https://n9e.io/docs/troubleshooting/edge-disconnected.md): Use heartbeats, local evaluations, receiver logs and history to distinguish a lost center link from an edge that never started.
 - [Why is embedded TSDB data fragmented or missing?](https://n9e.io/docs/troubleshooting/embedded-tsdb-data.md): Gaps in the embedded TSDB rarely raise errors — retention, disk pressure or restarts; three timestamp metrics show whether the gap is on the write or the query side.
 - [Why are evaluation records missing or dropped?](https://n9e.io/docs/troubleshooting/evaluation-missing.md): Missing evaluation records mean one of four things: not recorded, not evaluated, query rejected or cycle skipped; overload and datasource timeouts are the usual causes.
 - [Why does MCP authentication fail?](https://n9e.io/docs/troubleshooting/mcp-auth.md): MCP authentication fails at the gateway, the token check or OAuth — the status code says which; usual causes: wrong header name, expired token, bad redirect URL.
 - [Why are MCP tools missing or denied?](https://n9e.io/docs/troubleshooting/mcp-tools-missing.md): "No such tool" has three shapes — write tools not enabled, toolset disabled, or the token's user lacks the permission — and the tools/list response tells them apart.
-- [Why does a data source connect but return no data?](https://n9e.io/docs/troubleshooting/no-data.md): A source passes its test but returns nothing: check write, store and query in turn — nothing written, time range past the last point, label mismatch, wrong store.
-- [Why is there an alert event but no notification?](https://n9e.io/docs/troubleshooting/no-notification.md): Event but no message: in the notification log, no record means a mute or notification rule stopped it; a failure points at the channel, a success at the receiver.
+- [Nightingale Data Source Connected but No Data (Time, Timezone & Labels)](https://n9e.io/docs/troubleshooting/no-data.md): A source passes its test but returns nothing: check write, store and query in turn — nothing written, time range past the last point, label mismatch, wrong store.
+- [Nightingale Alert Event Fired but No Notification Sent](https://n9e.io/docs/troubleshooting/no-notification.md): Event but no message: in the notification log, no record means a mute or notification rule stopped it; a failure points at the channel, a success at the receiver.
 - [Why is Nightingale slow or backlogged?](https://n9e.io/docs/troubleshooting/performance.md): Late alerts, growing queues and high database CPU each map to one built-in metric that localises the cause; pick the metric by symptom, then work back to the root.
 - [Why does notification template rendering fail?](https://n9e.io/docs/troubleshooting/template-errors.md): A message body that is error text, or a field that is empty, is a template rendering problem that still logs as success; preview against a real event to catch it.
-- [Why does an upgrade or database migration fail?](https://n9e.io/docs/troubleshooting/upgrade-fails.md): Unknown column errors, blank pages or a hung process after an upgrade mean the schema did not fully migrate — usually missing database privileges or an interrupted run.
+- [Nightingale Upgrade & Database Schema Migration Troubleshooting](https://n9e.io/docs/troubleshooting/upgrade-fails.md): Unknown column errors, blank pages or a hung process after an upgrade mean the schema did not fully migrate — usually missing database privileges or an interrupted run.
 - [Why does a workflow Try run succeed but production execution fail?](https://n9e.io/docs/troubleshooting/workflow-prod-fails.md): Try run passes, production fails: real events may lack labels the mock had, and the alert process — not the UI — runs the workflow with its own permissions and network.
 - [Why does the event pipeline route to the wrong destination?](https://n9e.io/docs/troubleshooting/wrong-routing.md): Wrong recipients usually mean the destination was decided earlier than expected: processor order, a label rewrite before the match, or the two mount points' scopes.
 
