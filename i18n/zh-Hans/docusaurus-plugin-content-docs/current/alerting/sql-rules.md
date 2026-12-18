@@ -1,5 +1,5 @@
 ---
-title: "SQL 规则"
+title: "夜莺监控 SQL 告警规则（MySQL、PostgreSQL 与 ClickHouse）"
 sidebar_label: "SQL 规则"
 description: "按计划对 MySQL、PostgreSQL、ClickHouse、Doris、TDengine、IoTDB 执行一条 SQL 的规则。"
 last_reviewed: 2026-10-10

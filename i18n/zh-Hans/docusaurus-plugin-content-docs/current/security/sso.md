@@ -1,5 +1,5 @@
 ---
-title: "SSO 与外部身份集成"
+title: "夜莺监控单点登录（SSO）配置：OIDC、OAuth2、LDAP 与飞书钉钉"
 sidebar_label: "SSO 与外部身份集成"
 description: "OIDC、OAuth2、LDAP、CAS、钉钉与飞书登录，以及把外部组映射到角色。"
 last_reviewed: 2026-10-10

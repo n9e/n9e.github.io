@@ -1,5 +1,5 @@
 ---
-title: "Mute rules"
+title: "Nightingale Mute Rules: Alert Silencing & Maintenance Windows"
 sidebar_label: "Mute rules"
 description: "Silence by label match, time window or maintenance schedule, and see what a mute rule is currently swallowing."
 last_reviewed: 2026-10-10

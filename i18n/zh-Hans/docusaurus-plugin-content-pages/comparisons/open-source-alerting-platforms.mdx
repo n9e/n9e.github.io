@@ -1,7 +1,7 @@
 ---
-title: 开源告警平台选型指南：Alertmanager、Grafana Alerting、夜莺怎么选
-description: 开源告警平台怎么选：先分清告警引擎、告警聚合层和值班分发三类工具，再按数据源、规则配置、降噪、通知与值班、权限、AI 六个维度对比 Alertmanager、Grafana Alerting、夜莺监控（Nightingale）、Keep、Alerta，并按团队画像给出推荐。
-keywords: [开源告警平台, 告警平台 选型, 开源告警系统, Alertmanager, Grafana Alerting, 夜莺监控, Nightingale, Keep, Alerta]
+title: "5 款开源告警管理平台与 Alertmanager 替代方案对比"
+description: "对比 5 款开源告警管理平台与 Alertmanager 替代方案（Prometheus + Alertmanager、Grafana Alerting、夜莺 Nightingale、Keep、Alerta）：覆盖多数据源、页面规则与业务组权限、降噪、电话短信通知与 AI。"
+keywords: [开源告警平台, 开源告警管理, Alertmanager 替代方案, 告警平台 选型, 开源告警系统, Alertmanager, Grafana Alerting, 夜莺监控, Nightingale, Keep, Alerta]
 ---
 
 import Head from '@docusaurus/Head';
@@ -11,7 +11,7 @@ export const faq = [
   { q: '告警平台和监控系统是一回事吗？', a: '不是。监控系统通常包含采集、存储、可视化和告警四层；这页说的告警平台只是最后一层：判定、降噪、分发。Prometheus 是存储加判定，Grafana 是可视化加告警模块，夜莺是专做告警这一层的引擎。' },
   { q: '夜莺能接收 Alertmanager 或 Zabbix 发来的告警吗？', a: '不能。夜莺是告警引擎，自己跑查询判定，没有入站告警接口。要汇聚多个系统已经产生的告警，看 Keep 或 Alerta 这类聚合层。' },
   { q: 'Alertmanager 有图形界面吗？', a: 'Alertmanager 自带一个 Web 界面，可以查看告警、创建静默；karma 或 Grafana 能在它之上提供更丰富的告警看板。但它们都不能编辑告警规则和路由，这些仍然写在 YAML 文件里。想在页面上管理规则、路由和屏蔽并带权限控制，就得换掉告警这一层本身，比如换成 Grafana Alerting 或夜莺。' },
-  { q: '开源版有电话和短信通知吗？', a: '夜莺有，电话和短信是开源版内置媒介。Alertmanager 和 Grafana 开源版都没有电话短信，要接 PagerDuty 这类第三方；Grafana OnCall 开源版已于 2026 年 3 月归档。' },
+  { q: '开源版有电话和短信通知吗？', a: '夜莺有，电话和短信是开源版内置媒介。Alertmanager 和 Grafana 开源版都没有电话短信，要接 GoAlert 等独立开源值班工具或 PagerDuty 这类第三方；Grafana OnCall 开源版已于 2026 年 3 月归档。' },
 ];
 
 <Head>
@@ -27,7 +27,7 @@ export const faq = [
 
 # 开源告警平台怎么选
 
-「告警平台」这个词指的是监控里最后一层：拿到数据之后，**谁来判定、怎么降噪、发给谁**。采集和存储不在这页的讨论范围，可视化也不在。这一层的开源选择不多，但差别很大。下面先把工具分成三类，再按六个问题逐个过。
+开源 IT 告警平台（常被搜索为**开源告警管理**或 **Alertmanager 替代方案**）在已有监控数据之上分三层对比：**规则判定引擎**（跨指标、日志、SQL 查询并按团队隔离权限）、**告警聚合层**（汇聚多套系统的告警做去重与关联）与**值班分发层**（排班、升级与电话短信叫醒）。下面先把主流开源工具按层级归类，再按六个关键问题逐项对照。
 
 ## 先分清三类工具
 
@@ -35,7 +35,7 @@ export const faq = [
 |---|---|---|
 | 告警引擎 | 自己跑查询、判定、降噪、分发 | Prometheus + Alertmanager、Grafana Alerting、夜莺 |
 | 告警聚合层 | 接收别的系统已经产生的告警，去重、关联、分发 | Keep、Alerta |
-| 值班分发 | 排班、升级、电话叫醒 | 多为商业产品；Grafana OnCall 开源版已归档 |
+| 值班分发 | 排班、升级、电话叫醒 | [GoAlert](https://github.com/target/goalert)（开源）；商业值班产品；Grafana OnCall 开源版已归档 |
 
 选型第一步是确定你缺的是哪一层。数据还没有告警，要引擎；已经有三套系统各自在报，要聚合层；告警已经够准只是没人接电话，要值班分发。
 
@@ -69,7 +69,7 @@ Prometheus 负责对 PromQL 规则求值并把告警发给 Alertmanager；配置
 
 ## 值班的人怎么被叫醒？
 
-开源告警引擎里只有夜莺内置电话和短信媒介，另有钉钉、飞书、企业微信、Slack、Telegram 等共 {figures.notificationChannels} 种。Alertmanager 的接收器以邮件、Slack、PagerDuty、webhook 为主；Grafana 的联系点覆盖主流 IM，也没有电话短信。三者都没有排班表：值班排班在开源世界基本只能靠商业产品，Grafana OnCall 开源版已于 2026 年 3 月归档。
+开源告警引擎里只有夜莺内置电话和短信媒介，另有钉钉、飞书、企业微信、Slack、Telegram 等共 {figures.notificationChannels} 种。Alertmanager 的接收器以邮件、Slack、PagerDuty、webhook 为主；Grafana 的联系点覆盖主流 IM，也没有电话短信。三款引擎都不内置排班表：需要自托管排班与升级时可搭配开源的 [GoAlert](https://github.com/target/goalert) 或商业值班产品（Grafana OnCall 开源版已于 2026 年 3 月归档）。
 
 ## 谁能改规则，权限边界在哪？
 

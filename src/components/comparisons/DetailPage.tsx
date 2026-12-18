@@ -264,6 +264,11 @@ export default function DetailPage({ slug }: { slug: string }): React.ReactEleme
               <li>
                 <Link to="/comparisons">{labels.hub} →</Link>
               </li>
+              {page.categoryGuides.map((g) => (
+                <li key={g.href}>
+                  <Link to={g.href}>{g.label} →</Link>
+                </li>
+              ))}
             </ul>
           </div>
         </section>

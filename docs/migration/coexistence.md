@@ -145,3 +145,4 @@ reliability.
 - How events are processed in Nightingale: [Noise reduction and routing model](../concepts/noise-routing.md)
 - The per-system guides: [From Prometheus + Alertmanager](./from-alertmanager.md),
   [From Zabbix](./from-zabbix.md), [From Grafana Alerting](./from-grafana-alerting.md)
+- Evaluating options before migrating: [7 open-source Zabbix alternatives](/comparisons/zabbix-alternatives) and [5 open-source alert management & Alertmanager alternatives](/comparisons/open-source-alerting-platforms)

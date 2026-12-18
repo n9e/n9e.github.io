@@ -2,6 +2,7 @@ import type { SiteCopy } from './types';
 import stats from '../data/stats.json';
 import { figures } from '../data/figures';
 import { FLASHDUTY_GUIDE, SLACK_INVITE } from '../data/site';
+import { thousands } from '../lib/format';
 
 /**
  * English copy. Phase 1 runs the curated-subset strategy (plan §4.4):
@@ -20,7 +21,7 @@ export const en: SiteCopy = {
     metaTitle: 'Nightingale (n9e) – Open-Source Monitoring & Alerting Engine',
     shareTitle: 'Nightingale (n9e): open-source alerting with a built-in AI agent',
     metaDescription:
-      'Nightingale (n9e) is an open-source alerting engine for Prometheus, VictoriaMetrics, Elasticsearch and ClickHouse, with a built-in AI agent, MCP server and A2A endpoint. Apache-2.0.',
+      `Nightingale (n9e) is an Apache-2.0 open-source alerting engine (${thousands(stats.stars)}+ GitHub stars) for Prometheus, logs and SQL, with AI agent, MCP and live demo.`,
     // 第一句点名项目全称和别名，给搜索引擎和 AI 做实体消歧；后面才是卖点
     lead: "Nightingale (n9e) is an open-source alerting engine. Run alert rules across Prometheus, VictoriaMetrics, Elasticsearch, ClickHouse and more from one place, and route alerts to Slack, PagerDuty or whatever your team already uses. A built-in AI agent writes rules from plain language, explains why a rule didn't fire, and can attach an AI summary to each notification.",
     // "20+" matches the 22 built-in skills in v9.3.0 (aiagent/skill/embedded/builtin)
@@ -526,7 +527,7 @@ export const en: SiteCopy = {
         verdictId: 'prometheus',
         metaTitle: 'Nightingale (n9e) vs Prometheus + Alertmanager: the alerting layer compared',
         metaDescription:
-          'Nightingale (n9e, 夜莺) versus Prometheus + Alertmanager: where rules live, how noise is cut, notification channels, permissions, AI, and how an alertmanager.yml maps onto Nightingale objects. Prometheus keeps storing; only the alerting layer changes.',
+          'Compare Nightingale (n9e) with Prometheus + Alertmanager across UI rule editing, business-group RBAC, noise reduction, phone/SMS delivery and migration.',
         heading: 'Nightingale vs Prometheus + Alertmanager',
         lead: 'Prometheus stays. The exporters stay. The Grafana panels stay. Alertmanager is the only component this comparison actually replaces: rules move from YAML into the UI, the routing tree is flattened into notification rules, and silences become mute rules with a business-group boundary.',
         tldr: [
@@ -608,7 +609,7 @@ export const en: SiteCopy = {
         verdictId: 'zabbix',
         metaTitle: 'Nightingale (n9e) vs Zabbix: architecture, alerting and migration cost',
         metaDescription:
-          'Nightingale (n9e, 夜莺) versus Zabbix: collection model, storage, triggers versus alert rules, notification channels, permissions, Kubernetes and network gear, and which Zabbix objects have an equivalent when you migrate.',
+          'Compare Nightingale (n9e) with Zabbix on collection, storage, PromQL rules vs triggers, Kubernetes, SNMP, phone/SMS alerts and side-by-side migration.',
         heading: 'Nightingale vs Zabbix',
         lead: 'Zabbix is built around hosts and items: it collects, stores and alerts on its own. Nightingale is built around queries: it evaluates on the Prometheus, VictoriaMetrics or Elasticsearch you already run, and Categraf fills only the gaps. This is not one product beating another; two architectures fit two kinds of infrastructure.',
         tldr: [
@@ -643,6 +644,11 @@ export const en: SiteCopy = {
           { label: 'AI / MCP', us: { level: 'full', text: `Built-in assistant and ${figures.mcpTools} MCP tools` }, them: { level: 'none', text: 'None' } },
           { label: 'License', us: { level: 'full', text: 'Apache-2.0' }, them: { level: 'partial', text: 'AGPL-3.0 since 7.0' } },
         ],
+        relatedNote: {
+          before: 'Evaluating the wider field beyond Nightingale? Compare ',
+          link: { label: '7 open-source Zabbix alternatives', href: '/comparisons/zabbix-alternatives' },
+          after: ' across license, collection model, alerting and upkeep.',
+        },
         migration: {
           lead: 'What each kind of Zabbix object is called in Nightingale, and which have no equivalent at all. The full table and the rebuild order that keeps Zabbix running throughout are in the migration guide.',
           fromLabel: 'Zabbix',
@@ -688,7 +694,7 @@ export const en: SiteCopy = {
         verdictId: 'grafana',
         metaTitle: 'Nightingale vs Grafana Alerting: Rule Scale, Routing & On-Call',
         metaDescription:
-          'Nightingale (n9e, 夜莺) versus Grafana Alerting: rule model, expression chains versus PromQL, notification policies and contact points, silences, no-data states, phone and SMS, AI, and how to keep dashboards in Grafana while Nightingale owns alerting.',
+          'Compare Nightingale (n9e) with Grafana Alerting: rule scale, PromQL vs expression chains, business-group RBAC, phone/SMS paging, and keeping Grafana charts.',
         heading: 'Nightingale vs Grafana Alerting',
         lead: 'The short answer: Grafana is a visualization platform that ships alerting as one module; Nightingale (n9e) is an open-source alerting engine that makes alerting the whole product. Nightingale does not try to replace Grafana dashboards, so the comparison is about the alerting layer, and for many teams the answer is both: chart in Grafana, alert in Nightingale.',
         tldr: [
@@ -888,6 +894,11 @@ export const en: SiteCopy = {
         },
       ],
     },
+    categoryGuidesLabel: 'Broader category guides',
+    categoryGuides: [
+      { label: '5 Open-Source Alert Management & Alertmanager Alternatives', href: '/comparisons/open-source-alerting-platforms' },
+      { label: '7 Open-Source Zabbix Alternatives Compared', href: '/comparisons/zabbix-alternatives' },
+    ],
     closing: {
       title: 'Not sure? Run both.',
       lead: 'Nightingale reads the storage you already have. Installing it changes nothing about the alerting you run today.',
@@ -1358,6 +1369,7 @@ export const en: SiteCopy = {
       { label: 'Release notes', href: 'https://github.com/ccfos/nightingale/releases' },
       { label: 'Comparisons', href: '/comparisons' },
       { label: 'Integrations', href: '/integrations' },
+      { label: 'Prometheus alert rules', href: '/alert-rules' },
       { label: 'Open an issue', href: 'https://github.com/ccfos/nightingale/issues' },
       { label: 'Slack', href: SLACK_INVITE },
     ],

@@ -1,5 +1,5 @@
 ---
-title: "Java 程序监控"
+title: "Java 与 Spring Boot 监控实战：Actuator、Micrometer 与 JMX 抓取"
 sidebar_label: "Java 程序监控"
 description: "按应用能力选择 Spring Boot Actuator、Micrometer、JMX Exporter 或组件自带指标，再用 Categraf 或现有 Prometheus 抓取。"
 last_reviewed: 2026-10-11
@@ -92,5 +92,6 @@ url_label_value = "{{.Host}}"
 
 ## 下一步 {#next}
 
+- [Java / JVM 集成模板](/integrations/java)与 [Spring Boot 集成模板](/integrations/springboot)
 - [Prometheus 数据源](../data/prometheus.md)
 - [进程监控](./proc.md)

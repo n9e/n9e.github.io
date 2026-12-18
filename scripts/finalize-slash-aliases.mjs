@@ -42,9 +42,9 @@ for await (const file of walk(root)) {
   let fixed = html
     .replace(/(<meta http-equiv="refresh" content="0; url=)[^"]+(")/, (_, start, end) => start + escape(canonical) + end)
     .replace(/(<link rel="canonical" href=")[^"]+("\s*\/>)/, (_, start, end) => start + canonical + end)
-    .replace(/window\.location\.href = ([^;]+);/, 'window.location.replace($1);');
+    .replace(/window\.location\.href = ['"][^'"]+['"]([^;]*);/, (_, tail) => `window.location.replace(${JSON.stringify(canonical)}${tail});`);
   if (!fixed.includes('<body')) {
-    fixed = fixed.replace(/\s*<\/html>/, `\n  <body><p><a href="${escape(to)}">${label}</a></p></body>\n</html>`);
+    fixed = fixed.replace(/\s*<\/html>/, `\n  <body><p><a href="${escape(canonical)}">${label}</a></p></body>\n</html>`);
   }
   const marked = `${marker}\n${fixed}`;
   await fs.writeFile(file, marked);

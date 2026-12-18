@@ -1,5 +1,5 @@
 ---
-title: "Alert subscriptions"
+title: "Nightingale Alert Subscriptions: Cross-Team Routing & Escalation"
 sidebar_label: "Alert subscriptions"
 description: "Let a team receive events from rules they do not own, with their own channel and severity filter."
 last_reviewed: 2026-10-10

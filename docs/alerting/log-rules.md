@@ -1,5 +1,5 @@
 ---
-title: "Log rules"
+title: "Log Alert Rules in Nightingale (Elasticsearch, Loki & VictoriaLogs)"
 sidebar_label: "Log rules"
 description: "Alert on log counts or matched patterns from ElasticSearch, OpenSearch, Loki and VictoriaLogs — all four alert, but only three can be previewed in the Log explorer."
 last_reviewed: 2026-10-10

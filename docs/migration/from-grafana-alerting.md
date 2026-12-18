@@ -146,6 +146,8 @@ rather than deletes: a deleted rule has to be rebuilt, a paused one comes back i
 ## Next
 
 - Deciding whether to switch at all: [Nightingale vs Grafana Alerting](/comparisons/grafana-alerting)
+- Comparing Grafana rules with Prometheus and Alertmanager: [Grafana Alerting vs Alertmanager](/blog/grafana-alerting-vs-alertmanager)
+- Broader alerting landscape: [5 open-source alert management & Alertmanager alternatives](/comparisons/open-source-alerting-platforms)
 - Living alongside Grafana for charts: [Use Grafana with Nightingale](../query/grafana.md)
 - The full route-tree flattening method: [From Prometheus + Alertmanager](./from-alertmanager.md)
 - Running both and cutting over: [Coexistence and rollback plan](./coexistence.md)

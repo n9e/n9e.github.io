@@ -1,7 +1,7 @@
 ---
 sidebar_label: 产品简介
-title: 夜莺监控（Nightingale）是什么
-description: "夜莺监控（Nightingale，n9e）是开源告警引擎：复用已有数据源做规则判定、降噪和分发，也可在小规模单 Center 部署中使用内置时序库。"
+title: "夜莺监控（Nightingale）架构定位、适用场景与核心边界"
+description: "了解夜莺监控（Nightingale，n9e）在监控体系中负责哪一层、如何与现有 Prometheus 和 Grafana 分工协作，以及内置时序库与外部存储的适用边界。"
 last_reviewed: 2026-10-15
 ---
 

@@ -1399,4 +1399,4 @@ Many rule expressions are adapted from [awesome-prometheus-alerts](https://githu
 - [Monitor Kubernetes with Nightingale](/integrations/kubernetes): collector config, dashboards and metric reference
 - [Monitor Linux with Nightingale](/integrations/linux): collector config, dashboards and metric reference
 - [Write a metric rule in Nightingale](/docs/alerting/metric-rules)
-- [All alert rules](/alert-rules)
+- [238 Prometheus alert rules with runbooks (YAML)](/alert-rules)

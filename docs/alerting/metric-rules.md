@@ -1,5 +1,5 @@
 ---
-title: "Metric rules"
+title: "PromQL Metric Alert Rules in Nightingale (n9e)"
 sidebar_label: "Metric rules"
 description: "Metric rules put the threshold inside the PromQL expression; one rule can carry several severities, and the labels the query returns land on the event for routing."
 last_reviewed: 2026-10-10
@@ -143,6 +143,7 @@ handful of exceptions would otherwise mean a handful of near-duplicate rules, no
 
 ## Next
 
+- Start from ready-to-use templates: [238 Prometheus alert rules with runbooks (YAML)](/alert-rules)
 - Get the timing right: [Evaluation interval and recovery](./evaluation.md)
 - Make the event readable: [Labels, annotations and severity](./labels-severity.md)
 - Make an expensive query cheap: [Recording rules](../query/recording-rules.md)

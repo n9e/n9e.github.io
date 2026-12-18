@@ -1,5 +1,5 @@
 ---
-title: "Pushgw 队列、写入器与双写"
+title: "夜莺 Pushgw 网关：写入队列、背压与多后端双写配置"
 sidebar_label: "Pushgw 队列、写入器与双写"
 description: "写入路径：队列大小、背压、多写入器、同时转发到两个后端。"
 last_reviewed: 2026-10-10

@@ -261,8 +261,8 @@ const config: Config = {
           // 每页 <lastmod> 取源文件最后一次提交的日期；CI 里 checkout 必须 fetch-depth: 0，
           // 浅克隆下所有页面都会写成构建当天，等于没有
           lastmod: 'date',
-          // 搜索结果页随 ?q= 变化、空页无内容，不进 sitemap（页面本身也打了 noindex，见 src/theme/SearchPage）
-          ignorePatterns: ['/search', '/zh/search'],
+          // 搜索结果页随 ?q= 变化、空页无内容，不进 sitemap；博客标签/归档/作者列表页仅有文章标题索引，撤出 sitemap 释放抓取预算
+          ignorePatterns: ['/search', '/zh/search', '/blog/tags', '/blog/tags/**', '/blog/archive', '/blog/authors'],
         },
       } satisfies Preset.Options,
     ],

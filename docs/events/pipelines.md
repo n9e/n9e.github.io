@@ -1,5 +1,5 @@
 ---
-title: "Event pipelines"
+title: "Nightingale Event Pipelines: Enrich, Rewrite & Drop Alerts"
 sidebar_label: "Event pipelines"
 description: "Ordered processors that transform, enrich, drop or route an event before notification."
 last_reviewed: 2026-10-10

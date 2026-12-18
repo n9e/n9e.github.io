@@ -1,5 +1,5 @@
 ---
-title: "Monitor processes"
+title: "Linux Process Monitoring Walkthrough: Categraf procstat & processes"
 sidebar_label: "Monitor processes"
 description: "Distinguish system process counts from a service’s resource usage and verify processes, procstat or application metrics."
 last_reviewed: 2026-10-11
@@ -61,5 +61,6 @@ Configuration reference: [procstat v0.5.17](https://github.com/flashcatcloud/cat
 
 ## Next {#next}
 
+- [Systemd service integration template](/integrations/systemd) and [Linux host template](/integrations/linux)
 - [Java application monitoring](./java.md)
 - [Metric alert rules](../alerting/metric-rules.md)

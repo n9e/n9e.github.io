@@ -1,5 +1,5 @@
 ---
-title: "Should high CPU load trigger an alert?"
+title: "High CPU Load Alerting Design: Thresholds, Impact & Runbooks"
 sidebar_label: "Should high CPU load trigger an alert?"
 description: "Decide CPU alert conditions, severity and delivery from business impact and a concrete response, then attach a runbook."
 last_reviewed: 2026-10-11
@@ -53,6 +53,7 @@ Maintain thresholds with the runbook; a changed workload can make the old thresh
 
 ## Next {#next}
 
+- [Linux Prometheus alert rules (CPU, memory & disk YAML)](/alert-rules/linux)
 - [Labels, annotations and identity](../concepts/labels-annotations.md)
 - [Alerting best practices](../alerting/best-practices.md)
 - [Notification rules](../notifications/rules.md)

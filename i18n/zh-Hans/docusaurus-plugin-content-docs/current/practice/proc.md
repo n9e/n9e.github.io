@@ -1,5 +1,5 @@
 ---
-title: "进程监控"
+title: "Linux 进程监控实战：Categraf procstat 与进程存活验证"
 sidebar_label: "进程监控"
 description: "区分系统进程总数和单个服务的资源占用，用 processes、procstat 或应用指标采集验证进程存活。"
 last_reviewed: 2026-10-11
@@ -61,5 +61,6 @@ Environment="PATH=/usr/lib/jvm/java-17-openjdk-amd64/bin:/usr/local/sbin:/usr/lo
 
 ## 下一步 {#next}
 
+- [Systemd 服务集成模板](/integrations/systemd)与 [Linux 主机集成模板](/integrations/linux)
 - [Java 程序监控](./java.md)
 - [指标告警规则](../alerting/metric-rules.md)

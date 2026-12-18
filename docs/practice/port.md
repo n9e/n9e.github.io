@@ -1,5 +1,5 @@
 ---
-title: "Probe ports and HTTP endpoints"
+title: "TCP, UDP & HTTP Probe Walkthrough: Categraf Endpoint & TLS Checks"
 sidebar_label: "Probe ports and HTTP endpoints"
 description: "Configure Categraf TCP, UDP and HTTP probes, then verify result codes, response content and certificate expiry metrics."
 last_reviewed: 2026-10-11
@@ -68,6 +68,7 @@ DNS, network access and probe permissions also affect results; a failed probe do
 
 ## Next {#next}
 
+- [TCP/UDP port probe template](/integrations/net-response) and [ICMP Ping template](/integrations/ping)
 - [Metric alert rules](../alerting/metric-rules.md)
 - [Import dashboards and rules](../data/integrations/import.md)
 

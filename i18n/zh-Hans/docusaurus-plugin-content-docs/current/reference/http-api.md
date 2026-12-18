@@ -1,5 +1,5 @@
 ---
-title: "HTTP API"
+title: "夜莺监控（n9e）HTTP API 接口参考与认证指南"
 sidebar_label: "HTTP API"
 description: "页面本身跑在上面的那套 API：认证、按对象分的端点、以及为什么没有 OpenAPI 文档。"
 last_reviewed: 2026-10-11

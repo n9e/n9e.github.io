@@ -1,5 +1,5 @@
 ---
-title: "Release notes"
+title: "Nightingale (n9e) Release Notes & Upgrade Impact"
 sidebar_label: "Release notes"
 description: "Curated notes per release with upgrade impact, in addition to the GitHub changelog."
 last_reviewed: 2026-10-15

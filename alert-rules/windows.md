@@ -264,4 +264,4 @@ The runbook steps and the remaining rules come from Nightingale's integration te
 
 - [Monitor Windows with Nightingale](/integrations/windows): collector config, dashboards and metric reference
 - [Write a metric rule in Nightingale](/docs/alerting/metric-rules)
-- [All alert rules](/alert-rules)
+- [238 Prometheus alert rules with runbooks (YAML)](/alert-rules)

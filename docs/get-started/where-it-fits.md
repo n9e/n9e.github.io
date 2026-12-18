@@ -26,7 +26,7 @@ that is what on-call platforms are for, and Nightingale can hand events to them.
 | node_exporter and friends | Keep being scraped by Prometheus; Nightingale queries Prometheus |
 | Alertmanager | This is the layer that gets replaced — rules, silences, routes and receivers become Nightingale objects |
 
-Alertmanager and the alerting built into your TSDB are the only real overlap. That overlap is the point.
+Alertmanager and the alerting built into your TSDB are the only real overlap. That overlap is the point — see [5 open-source alert management & Alertmanager alternatives](/comparisons/open-source-alerting-platforms) for how alerting engines, aggregation layers and on-call tools divide the work.
 
 ## One exception: the embedded TSDB
 

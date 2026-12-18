@@ -1,5 +1,5 @@
 ---
-title: "MySQL 监控"
+title: "MySQL 监控实战：Categraf 性能指标采集 vs 业务 SQL 告警"
 sidebar_label: "MySQL 监控"
 description: "用 Categraf MySQL 插件采集数据库运行指标，区分性能监控、业务 SQL 查询和夜莺自身的元数据库。"
 last_reviewed: 2026-10-11
@@ -58,5 +58,7 @@ labels = { instance = "mysql-local:3306" }
 
 ## 下一步 {#next}
 
+- [MySQL 集成模板（采集配置、仪表盘与指标字典）](/integrations/mysql)
+- [MySQL Prometheus 告警规则与处置步骤（YAML）](/alert-rules/mysql)
 - [输入插件](../data/categraf/plugins.md)
 - [SQL 告警规则](../alerting/sql-rules.md)

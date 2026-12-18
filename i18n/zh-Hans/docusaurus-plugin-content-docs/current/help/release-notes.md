@@ -1,5 +1,5 @@
 ---
-title: "发布说明"
+title: "夜莺监控（Nightingale）版本发布说明与升级变更"
 sidebar_label: "发布说明"
 description: "除 GitHub 变更记录之外，每个版本带升级影响说明的整理版。"
 last_reviewed: 2026-10-15

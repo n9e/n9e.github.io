@@ -1,5 +1,5 @@
 ---
-title: "Monitor Linux hosts"
+title: "Linux Host Monitoring Walkthrough: Categraf Heartbeat & Missing-Host Alerts"
 sidebar_label: "Monitor Linux hosts"
 description: "Collect Linux metrics with Categraf, distinguish heartbeat metadata from stored samples, and detect missing hosts."
 last_reviewed: 2026-10-11
@@ -63,5 +63,7 @@ Independent Ping or port probes are also useful, but measure reachability or ser
 
 ## Next {#next}
 
+- [Linux integration template (dashboards & metrics)](/integrations/linux)
+- [Linux Prometheus alert rules (YAML & runbooks)](/alert-rules/linux)
 - [Targets and heartbeat](../data/categraf/targets.md)
 - [Import dashboards and rules](../data/integrations/import.md)

@@ -1,5 +1,5 @@
 ---
-title: "Oracle 监控"
+title: "Oracle 监控实战：Categraf SQL 采集配置与权限验证"
 sidebar_label: "Oracle 监控"
 description: "配置 Categraf Oracle 实例与采集 SQL，将结果中的标签列和数值列转成指标，并验证数据库权限。"
 last_reviewed: 2026-10-11
@@ -69,5 +69,6 @@ FROM v$session GROUP BY status, type
 
 ## 下一步 {#next}
 
+- [Oracle 集成模板（采集配置、仪表盘与告警规则）](/integrations/oracle)
 - [输入插件](../data/categraf/plugins.md)
 - [导入仪表盘与规则](../data/integrations/import.md)

@@ -1,5 +1,5 @@
 ---
-title: "Redis 监控"
+title: "Redis 监控实战：Categraf 插件与 Redis Exporter 接入验证"
 sidebar_label: "Redis 监控"
 description: "配置 Categraf Redis 插件，或抓取已有 Redis Exporter，把运行指标写入时序库并查询验证。"
 last_reviewed: 2026-10-11
@@ -60,5 +60,7 @@ url_label_value = "{{.Host}}"
 
 ## 下一步 {#next}
 
+- [Redis 集成模板（采集配置、仪表盘与指标字典）](/integrations/redis)
+- [Redis Prometheus 告警规则与处置步骤（YAML）](/alert-rules/redis)
 - [导入仪表盘与规则](../data/integrations/import.md)
 - [Remote Write](../data/categraf/remote-write.md)

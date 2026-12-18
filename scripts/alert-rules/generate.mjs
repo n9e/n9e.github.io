@@ -76,7 +76,7 @@ const T = {
     licenseOwn: (idents) =>
       `The runbook steps and the remaining rules come from Nightingale's integration templates (${idents.map((i) => `[${i}](${UPSTREAM}/${i})`).join(', ')}, Apache-2.0). Corrections are welcome as pull requests there.`,
     related: 'Related',
-    relHub: '[All alert rules](/alert-rules)',
+    relHub: (n) => `[${n} Prometheus alert rules with runbooks (YAML)](/alert-rules)`,
     // ---------- 单条告警页 ----------
     seePage: (name, url) => `PromQL, common causes and runbook: [${name}](${url})`,
     alertTitle: (n) => `${n} alert: what it means and how to fix it`,
@@ -115,6 +115,10 @@ const T = {
     hubIntro: (n) =>
       `An alert rule is only half the job: when it fires at 3 a.m., someone needs to know what to check first. This library collects ${n} PromQL alert rules from Nightingale's integration templates, and every one of them comes with runbook steps written for the person on call. The rules use standard exporter metric names (node_exporter, kube-state-metrics, mysqld_exporter and so on), so they work with plain Prometheus as well as with Nightingale.`,
     hubCols: ['Service', 'Rules', 'Metrics from', 'Download'],
+    hubQuickHead: 'Load a rules file in 30 seconds',
+    hubQuickLead: 'Download any `.yml` bundle, validate it with `promtool`, and reference it under `rule_files:` in `prometheus.yml` (or pass `-rule=linux.yml` to `vmalert`):',
+    hubQuickCmd: 'curl -fsSLO https://n9e.io/alert-rules/linux.yml\npromtool check rules linux.yml',
+    hubQuickNote: 'Using Nightingale? Skip manual YAML management and [import the integration template into a business group](/docs/data/integrations/import) so runbook links travel with every alert notification.',
     hubFormatHead: 'Rule format',
     hubFormat: [
       'Each service page lists every rule with its PromQL condition, severity, `for` duration and runbook steps, grouped by the collector that produces the metrics. Standard alert names with their own page appear there as a short entry with a link.',
@@ -164,7 +168,7 @@ const T = {
     licenseOwn: (idents) =>
       `处置步骤和其余规则来自夜莺的集成模板（${idents.map((i) => `[${i}](${UPSTREAM}/${i})`).join('、')}，Apache-2.0），欢迎在那里提 PR 修正。`,
     related: '相关链接',
-    relHub: '[全部告警规则](/alert-rules)',
+    relHub: (n) => `[${n} 条 Prometheus 告警规则库（附处置步骤）](/alert-rules)`,
     seePage: (name, url) => `PromQL、常见原因与处置步骤：[${name}](${url})`,
     alertTitle: (n) => `${n} 告警：含义、常见原因与处置`,
     alertDescription: (n) => `Prometheus 告警 ${n} 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。`,
@@ -200,6 +204,10 @@ const T = {
     hubIntro: (n) =>
       `告警规则只做了一半的事：凌晨三点响起来的时候，值班的人还得知道先查什么。这个规则库收录了夜莺集成模板里的 ${n} 条 PromQL 告警规则，每一条都附有写给值班人的处置步骤。规则使用标准 exporter 的指标名（node_exporter、kube-state-metrics、mysqld_exporter 等），所以既能用在夜莺里，也能直接给 Prometheus 使用。`,
     hubCols: ['服务', '规则数', '指标来源', '下载'],
+    hubQuickHead: '30 秒快速加载示例',
+    hubQuickLead: '下载任意 `.yml` 规则文件，用 `promtool` 校验后挂入 `prometheus.yml` 的 `rule_files:`（或传给 `vmalert -rule=linux.yml`）：',
+    hubQuickCmd: 'curl -fsSLO https://n9e.io/alert-rules/linux.yml\npromtool check rules linux.yml',
+    hubQuickNote: '使用夜莺监控时无需手动维护 YAML，直接在集成中心[一键导入到业务组](/docs/data/integrations/import)，告警通知会自动携带对应的处置步骤。',
     hubFormatHead: '规则格式',
     hubFormat: [
       '每个服务一页，列出全部规则的 PromQL 触发条件、级别、持续时间和处置步骤，按产生指标的采集器分组。有单独页面的标准告警名，在服务页上只留简短条目和链接。',
@@ -278,7 +286,7 @@ function groupBySource(rules) {
   return [...groups.entries()].sort((a, b) => SOURCE_ORDER.indexOf(a[0]) - SOURCE_ORDER.indexOf(b[0]));
 }
 
-function renderService(lang, s, rules, position, fetchedAt) {
+function renderService(lang, s, rules, position, fetchedAt, totalRules) {
   const t = T[lang];
   const n = rules.length;
   const idents = [...new Set(s.from.map(([i]) => i))];
@@ -341,7 +349,7 @@ function renderService(lang, s, rules, position, fetchedAt) {
   out.push(`## ${t.related}`, '');
   for (const i of idents) out.push(`- ${t.relIntegration(i, integrationSlug(i))}`);
   if (lang === 'en' && s.slug === 'prometheus' && t.relForDuration) out.push(`- ${t.relForDuration}`);
-  out.push(`- ${t.relWrite}`, `- ${t.relHub}`, '');
+  out.push(`- ${t.relWrite}`, `- ${t.relHub(totalRules)}`, '');
   return out.join('\n').replace(/\n{3,}/g, '\n\n');
 }
 
@@ -365,6 +373,7 @@ function renderHub(lang, built, fetchedAt) {
     out.push(`| [${s.name}](/alert-rules/${s.slug}) | ${rules.length} | ${cell(s.exporter)} | [\`${s.slug}.yml\`](pathname:///alert-rules/${s.slug}.yml) |`);
   }
   out.push('');
+  out.push(`## ${t.hubQuickHead}`, '', t.hubQuickLead, '', fence(t.hubQuickCmd, 'bash'), '', t.hubQuickNote, '');
   const paged = built.filter((b) => b.groups?.length);
   if (paged.length) {
     out.push(`## ${t.hubByName}`, '', t.hubByNameLead, '');
@@ -634,18 +643,19 @@ async function main() {
     return null;
   };
 
+  const total = built.reduce((a, b) => a + b.rules.length, 0);
   for (const lang of ['en', 'zh']) {
     await writeFile(join(OUT[lang], 'index.md'), renderHub(lang, built, fetchedAt));
     for (const [i, { s, rules }] of built.entries()) {
       const paged = built[i].groups;
       if (!paged.length) {
-        await writeFile(join(OUT[lang], `${s.slug}.md`), renderService(lang, s, rules, i + 1, fetchedAt));
+        await writeFile(join(OUT[lang], `${s.slug}.md`), renderService(lang, s, rules, i + 1, fetchedAt, total));
         continue;
       }
       // 有单页的服务做成侧边栏分类：<slug>/index.md 是分类首页，地址不变
       const dir = join(OUT[lang], s.slug);
       await mkdir(dir, { recursive: true });
-      await writeFile(join(dir, 'index.md'), renderService(lang, s, rules, i + 1, fetchedAt));
+      await writeFile(join(dir, 'index.md'), renderService(lang, s, rules, i + 1, fetchedAt, total));
       if (lang === 'en') await writeFile(join(dir, '_category_.json'), `${JSON.stringify({ label: s.name, position: i + 1, collapsed: true }, null, 2)}\n`);
       for (const [j, group] of paged.entries()) {
         await writeFile(join(dir, `${alertSlug(baseName(group[0].name_en))}.md`), renderAlert(lang, s, group, j + 1, fetchedAt, findRule));
@@ -653,7 +663,6 @@ async function main() {
     }
   }
   for (const { s, rules } of built) await writeFile(join(OUT.yml, `${s.slug}.yml`), renderYaml(s, rules));
-  const total = built.reduce((a, b) => a + b.rules.length, 0);
   console.log(`已生成告警规则库：${built.length} 个服务、${total} 条规则、${report.pages} 个单条告警页（中英各一份）`);
   if (report.held.length) console.log(`未出单页：${report.held.join('、')}`);
 }

@@ -130,3 +130,4 @@ Zabbix 停掉 Action、Grafana 暂停规则。共同点是**保留判定**，这
 - 事件在夜莺里的处理顺序：[降噪与路由模型](../concepts/noise-routing.md)
 - 具体某一套系统怎么搬：[从 Prometheus + Alertmanager 迁移](./from-alertmanager.md)、
   [从 Zabbix 迁移](./from-zabbix.md)、[从 Grafana Alerting 迁移](./from-grafana-alerting.md)
+- 迁移前先做选型横评：[7 款开源 Zabbix 替代方案对比](/comparisons/zabbix-alternatives)与 [5 款开源告警管理平台与 Alertmanager 替代方案](/comparisons/open-source-alerting-platforms)

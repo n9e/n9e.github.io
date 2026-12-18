@@ -1,5 +1,5 @@
 ---
-title: "Monitor MySQL"
+title: "MySQL Monitoring Walkthrough: Categraf Runtime Metrics vs Business SQL Alerts"
 sidebar_label: "Monitor MySQL"
 description: "Collect MySQL runtime metrics with Categraf and distinguish them from business-SQL alerts and Nightingale metadata storage."
 last_reviewed: 2026-10-11
@@ -58,5 +58,7 @@ Use read-only credentials and bounded queries with timeouts so monitoring does n
 
 ## Next {#next}
 
+- [MySQL integration template (config, dashboards & metrics)](/integrations/mysql)
+- [MySQL Prometheus alert rules (YAML & runbooks)](/alert-rules/mysql)
 - [Input plugins](../data/categraf/plugins.md)
 - [SQL alert rules](../alerting/sql-rules.md)

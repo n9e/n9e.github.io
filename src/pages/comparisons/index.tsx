@@ -288,6 +288,21 @@ export default function Comparisons(): React.ReactElement {
           </div>
         </section>
 
+        <section className={styles.others} aria-labelledby="guides-title">
+          <div className="n9e-container">
+            <h2 id="guides-title" className={styles.subLabel} style={{ marginTop: 0 }}>
+              {page.categoryGuidesLabel}
+            </h2>
+            <ul className={styles.othersList}>
+              {page.categoryGuides.map((g) => (
+                <li key={g.href}>
+                  <Link to={g.href}>{g.label} →</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section className={styles.closing}>
           <div className="n9e-container">
             <h2 className={styles.bigTitle}>{page.closing.title}</h2>

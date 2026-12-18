@@ -1,7 +1,7 @@
 ---
 sidebar_label: Introduction
-title: What Nightingale (n9e) is
-description: "Nightingale (n9e) is an open-source alerting engine for existing data sources, with an embedded TSDB for small, single-Center deployments."
+title: "What Is Nightingale (n9e)? Alerting Scope & Architecture Fit"
+description: "Understand which monitoring layer Nightingale (n9e) owns, how it pairs with Prometheus and Grafana, and when to use its embedded TSDB versus external storage."
 last_reviewed: 2026-10-15
 ---
 

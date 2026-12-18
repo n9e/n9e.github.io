@@ -26,7 +26,7 @@ last_reviewed: 2026-10-10
 | node_exporter 等各类 exporter | 继续被你的 Prometheus 抓，夜莺查 Prometheus |
 | Alertmanager | 这一层会被替掉——规则、静默、路由、接收器都搬成夜莺的对象 |
 
-唯一真正重叠的是 Alertmanager 和各家时序库自带的告警功能。夜莺想替掉的就是这一层。
+唯一真正重叠的是 Alertmanager 和各家时序库自带的告警功能。夜莺想替掉的就是这一层——告警引擎、聚合层与值班工具的完整分工对比见 [5 款开源告警管理平台与 Alertmanager 替代方案](/comparisons/open-source-alerting-platforms)。
 
 ## 有一个例外：内置时序库
 

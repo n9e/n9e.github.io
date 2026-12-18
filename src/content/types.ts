@@ -418,6 +418,8 @@ export interface ComparisonsPage {
     title: string;
     items: FaqItem[];
   };
+  categoryGuidesLabel: string;
+  categoryGuides: LinkItem[];
   closing: {
     title: string;
     lead: string;

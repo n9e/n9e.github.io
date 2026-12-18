@@ -1,5 +1,5 @@
 ---
-title: "事件 Pipeline"
+title: "夜莺监控事件 Pipeline：告警标签改写、丰富与过滤"
 sidebar_label: "事件 Pipeline"
 description: "在通知之前按顺序对事件做变换、补充、丢弃或路由的处理器链。"
 last_reviewed: 2026-10-10

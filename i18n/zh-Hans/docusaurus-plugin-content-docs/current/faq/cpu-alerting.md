@@ -1,5 +1,5 @@
 ---
-title: "CPU 负载高，到底应不应该告警？"
+title: "主机 CPU 负载告警设计：阈值设定、业务影响与排查预案"
 sidebar_label: "CPU 负载高，到底应不应该告警？"
 description: "从业务影响和处理动作决定 CPU 告警条件、级别和通知方式，为每条需要处理的规则补上排查预案。"
 last_reviewed: 2026-10-11
@@ -53,6 +53,7 @@ load average 包含其他等待状态，不等于 CPU 使用百分比；不同�
 
 ## 下一步 {#next}
 
+- [Linux Prometheus 告警规则库（含 CPU、内存与磁盘 YAML）](/alert-rules/linux)
 - [标签、附加信息与事件身份](../concepts/labels-annotations.md)
 - [告警最佳实践](../alerting/best-practices.md)
 - [通知规则](../notifications/rules.md)

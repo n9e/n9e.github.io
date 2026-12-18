@@ -199,6 +199,8 @@ the historical data.
 ## Next
 
 - Deciding whether to switch at all: [Nightingale vs Prometheus + Alertmanager](/comparisons/prometheus-alertmanager)
+- Broader landscape (UI add-ons, aggregation layers and engines): [5 open-source alert management & Alertmanager alternatives](/comparisons/open-source-alerting-platforms)
+- Comparing rule ownership in the Prometheus stack: [Grafana Alerting vs Alertmanager](/blog/grafana-alerting-vs-alertmanager)
 - Running both sides and comparing them: [Coexistence and rollback plan](./coexistence.md)
 - The full order events are processed in: [Noise reduction and routing model](../concepts/noise-routing.md)
 - Which business group a rule belongs to: [Scope by business group and data source](../alerting/scope.md)

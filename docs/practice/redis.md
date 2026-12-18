@@ -1,5 +1,5 @@
 ---
-title: "Monitor Redis"
+title: "Redis Monitoring Walkthrough: Categraf Input vs Redis Exporter Verification"
 sidebar_label: "Monitor Redis"
 description: "Use the Categraf Redis input or scrape an existing Redis Exporter, then verify the stored runtime metrics."
 last_reviewed: 2026-10-11
@@ -59,5 +59,7 @@ The native input and Redis Exporter do not use identical metric names. Import da
 
 ## Next {#next}
 
+- [Redis integration template (config, dashboards & metrics)](/integrations/redis)
+- [Redis Prometheus alert rules (YAML & runbooks)](/alert-rules/redis)
 - [Import dashboards and rules](../data/integrations/import.md)
 - [Remote Write](../data/categraf/remote-write.md)

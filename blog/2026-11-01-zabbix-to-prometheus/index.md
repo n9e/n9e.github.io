@@ -112,4 +112,4 @@ Two Nightingale pages go deeper:
 - [From Zabbix](/docs/migration/from-zabbix): every Zabbix object mapped to a Nightingale one, including the ones with no equivalent.
 - [Coexistence and rollback plan](/docs/migration/coexistence): the daily comparison and channel-by-channel cutover in detail, with a rollback for each stage.
 
-If you are still choosing, see [Nightingale vs Zabbix](/comparisons/zabbix).
+If you are still choosing whether Prometheus is the right destination, compare [7 open-source Zabbix alternatives](/comparisons/zabbix-alternatives) or read [Nightingale vs Zabbix](/comparisons/zabbix).

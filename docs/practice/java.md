@@ -1,5 +1,5 @@
 ---
-title: "Monitor Java applications"
+title: "Java & Spring Boot Monitoring Walkthrough: Actuator, Micrometer & JMX"
 sidebar_label: "Monitor Java applications"
 description: "Choose Actuator, Micrometer, JMX Exporter or built-in application metrics, then scrape them with Categraf or Prometheus."
 last_reviewed: 2026-10-11
@@ -92,5 +92,6 @@ If Prometheus or vmagent already scrapes the application, register its store as 
 
 ## Next {#next}
 
+- [Java & JVM integration template](/integrations/java) and [Spring Boot integration template](/integrations/springboot)
 - [Prometheus datasource](../data/prometheus.md)
 - [Process monitoring](./proc.md)

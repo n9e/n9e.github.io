@@ -2,6 +2,7 @@ import type { SiteCopy } from './types';
 import stats from '../data/stats.json';
 import { figures } from '../data/figures';
 import { FLASHDUTY_GUIDE, SLACK_INVITE } from '../data/site';
+import { thousands } from '../lib/format';
 
 /**
  * 站点文案（中文为 source of truth，方案 §4.2）。
@@ -20,7 +21,7 @@ export const zh: SiteCopy = {
     metaTitle: '夜莺监控 Nightingale (n9e)：开源监控告警引擎',
     shareTitle: '夜莺监控 Nightingale：开源告警引擎，内置 AI Agent',
     metaDescription:
-      '夜莺监控（Nightingale，n9e）是开源监控告警引擎：对接 Prometheus、VictoriaMetrics、ElasticSearch、ClickHouse 等数据源，统一告警规则、降噪与分发。内置 AI Agent、MCP Server 与 A2A 接口，支持 OpenAI 兼容、Claude、Gemini 模型。自托管，Apache-2.0。',
+      `夜莺监控（Nightingale，n9e）是开源监控告警引擎（${thousands(stats.stars)}+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。`,
     lead: '夜莺监控（Nightingale，n9e）是一款开源告警引擎：接入你已有的 Prometheus、VictoriaMetrics、ElasticSearch、ClickHouse 等 10+ 数据源，统一告警规则、降噪与分发。内置 AI Agent，一句话就能建规则、查清规则为什么没触发，通知里还可以附上 AI 分析摘要。',
     // 「20+」对应 v9.3.0 内置的 22 个 skill（aiagent/skill/embedded/builtin），新增 skill 不用跟着改
     highlights: '20+ 内置 AI Skill · MCP / A2A 接口 · 模型自选',
@@ -594,6 +595,11 @@ export const zh: SiteCopy = {
           { label: 'AI / MCP', us: { level: 'full', text: `内置助手与 ${figures.mcpTools} 个 MCP 工具` }, them: { level: 'none', text: '无' } },
           { label: '许可证', us: { level: 'full', text: 'Apache-2.0' }, them: { level: 'partial', text: 'AGPL-3.0（7.0 起）' } },
         ],
+        relatedNote: {
+          before: '还在更大范围挑选替代品？参见 ',
+          link: { label: '7 款开源 Zabbix 替代方案横评', href: '/comparisons/zabbix-alternatives' },
+          after: '（含许可证、采集模型、告警与维护成本对比）。',
+        },
         migration: {
           lead: 'Zabbix 的每类对象在夜莺里叫什么，哪些根本没有对应物。完整映射表和「全程 Zabbix 不停机」的重建顺序见迁移文档。',
           fromLabel: 'Zabbix',
@@ -834,6 +840,11 @@ export const zh: SiteCopy = {
         },
       ],
     },
+    categoryGuidesLabel: '品类选型横评',
+    categoryGuides: [
+      { label: '5 款开源告警管理平台与 Alertmanager 替代方案', href: '/comparisons/open-source-alerting-platforms' },
+      { label: '7 款开源 Zabbix 替代方案横评', href: '/comparisons/zabbix-alternatives' },
+    ],
     closing: {
       title: '拿不准？两套一起跑。',
       lead: '夜莺读的是你现有的存储，装上不影响现在正在跑的告警。',
@@ -1296,6 +1307,7 @@ export const zh: SiteCopy = {
       { label: '发布说明', href: 'https://github.com/ccfos/nightingale/releases' },
       { label: '产品对比', href: '/comparisons' },
       { label: '集成生态', href: '/integrations' },
+      { label: 'Prometheus 告警规则库', href: '/alert-rules' },
       { label: '提交 Issue', href: 'https://github.com/ccfos/nightingale/issues' },
       { label: 'Slack 社区', href: SLACK_INVITE },
     ],

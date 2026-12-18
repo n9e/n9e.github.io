@@ -1,5 +1,5 @@
 ---
-title: "Custom collector scripts"
+title: "Categraf Custom Collector Scripts (exec Input) Walkthrough"
 sidebar_label: "Custom collector scripts"
 description: "Run a script with the Categraf exec input, emit Prometheus metrics, and verify permissions, timeouts and service execution."
 last_reviewed: 2026-10-11
@@ -62,5 +62,6 @@ Use Counter semantics for cumulative counts and Gauge semantics for current valu
 
 ## Next {#next}
 
+- [Exec custom script integration reference](/integrations/exec)
 - [Create your first alert](../alerting/first-rule.md)
 - [Connected datasource with no data](../troubleshooting/no-data.md)

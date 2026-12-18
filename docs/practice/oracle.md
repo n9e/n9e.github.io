@@ -1,5 +1,5 @@
 ---
-title: "Monitor Oracle"
+title: "Oracle Monitoring Walkthrough: Categraf SQL Collection & Permissions"
 sidebar_label: "Monitor Oracle"
 description: "Configure Categraf Oracle instances and SQL collection, map labels and values, and verify database permissions."
 last_reviewed: 2026-10-11
@@ -69,5 +69,6 @@ See the [Oracle configuration directory](https://github.com/flashcatcloud/categr
 
 ## Next {#next}
 
+- [Oracle integration template (config, dashboards & alert rules)](/integrations/oracle)
 - [Input plugins](../data/categraf/plugins.md)
 - [Import dashboards and rules](../data/integrations/import.md)

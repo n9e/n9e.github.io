@@ -87,9 +87,9 @@ async function checkBuild() {
         const alias = load(html);
         assert.equal(alias('meta[http-equiv="refresh"]').attr('content'), `0; url=${canonical}`, `Wrong refresh: ${file}`);
         assert.equal(alias('link[rel="canonical"]').attr('href'), canonical, `Wrong alias canonical: ${file}`);
-        assert(html.includes('window.location.replace('), `Alias adds a history entry: ${file}`);
+        assert(html.includes(`window.location.replace(${JSON.stringify(canonical)}`), `Alias adds a history entry or uses relative JS redirect: ${file}`);
         assert(html.includes('window.location.search + window.location.hash'), `Alias drops URL parameters: ${file}`);
-        assert.equal(alias('body a').attr('href'), to, `Missing manual fallback: ${file}`);
+        assert.equal(alias('body a').attr('href'), canonical, `Missing manual fallback: ${file}`);
         assert(!html.includes('hm.baidu.com') && !alias('script[src]').length, `Alias loads app or analytics: ${file}`);
       }
       if (item.action === 'redirect') assert(!indexed.has(from), `Redirect appears in sitemap: ${from}`);

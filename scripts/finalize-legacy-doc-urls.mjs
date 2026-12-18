@@ -80,8 +80,8 @@ for (const { locale, prefix } of legacyLocales) {
       html = original
         .replace(/(<meta http-equiv="refresh" content="0; url=)[^"]+(")/, (_, start, end) => start + escape(canonical) + end)
         .replace(/(<link rel="canonical" href=")[^"]+("\s*\/>)/, (_, start, end) => start + canonical + end)
-        .replace(/window\.location\.href = ([^;]+);/, 'window.location.replace($1);')
-        .replace(/(?:\s*<body>[\s\S]*<\/body>)?\s*<\/html>/, `\n  <body><p><a href="${escape(to)}">${label}</a></p></body>\n</html>`);
+        .replace(/window\.location\.href = ['"][^'"]+['"]([^;]*);/, (_, tail) => `window.location.replace(${JSON.stringify(canonical)}${tail});`)
+        .replace(/(?:\s*<body>[\s\S]*<\/body>)?\s*<\/html>/, `\n  <body><p><a href="${escape(canonical)}">${label}</a></p></body>\n</html>`);
     }
     const markedHtml = html.startsWith(marker) ? html : `${marker}\n${html}`;
     await fs.writeFile(alias, markedHtml);

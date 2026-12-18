@@ -1,5 +1,5 @@
 ---
-title: "HTTP API"
+title: "Nightingale (n9e) HTTP API Reference & Authentication"
 sidebar_label: "HTTP API"
 description: "The API the UI runs on: authentication, endpoints by object, and why there is no OpenAPI document."
 last_reviewed: 2026-10-11

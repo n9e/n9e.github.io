@@ -1,5 +1,5 @@
 ---
-title: "自定义采集脚本"
+title: "Categraf 自定义采集脚本（exec 插件）实战与验证"
 sidebar_label: "自定义采集脚本"
 description: "通过 Categraf exec 插件执行脚本，输出 Prometheus 指标，验证权限、超时和正式服务中的采集结果。"
 last_reviewed: 2026-10-11
@@ -62,5 +62,6 @@ data_format = "prometheus"
 
 ## 下一步 {#next}
 
+- [Exec 自定义脚本集成参考](/integrations/exec)
 - [创建第一条告警](../alerting/first-rule.md)
 - [数据源连上了，为什么查不到数据？](../troubleshooting/no-data.md)

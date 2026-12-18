@@ -1,5 +1,5 @@
 ---
-title: "Linux 机器监控"
+title: "Linux 主机监控实战：Categraf 心跳与失联告警排查"
 sidebar_label: "Linux 机器监控"
 description: "用 Categraf 采集 Linux 指标，区分心跳与时序写入，并排查机器可见但查询无数据和失联告警。"
 last_reviewed: 2026-10-11
@@ -63,5 +63,7 @@ Categraf 的 Remote Write 是主动推送，**不会自动产生 Prometheus 抓�
 
 ## 下一步 {#next}
 
+- [Linux 集成模板（指标字典与仪表盘）](/integrations/linux)
+- [Linux Prometheus 告警规则与处置步骤（YAML）](/alert-rules/linux)
 - [对象与心跳](../data/categraf/targets.md)
 - [导入仪表盘与规则](../data/integrations/import.md)

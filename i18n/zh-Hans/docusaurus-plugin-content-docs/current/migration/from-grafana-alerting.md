@@ -136,6 +136,7 @@ Grafana 全程不停，随时能退。
 ## 下一步
 
 - 还在纠结换不换：[夜莺 vs Grafana Alerting](/comparisons/grafana-alerting)
+- 更大范围的开源告警工具对比：[5 款开源告警管理平台与 Alertmanager 替代方案](/comparisons/open-source-alerting-platforms)
 - 仪表盘怎么和 Grafana 共存：[配合 Grafana 使用](../query/grafana.md)
 - 路由树拍平的完整方法：[从 Prometheus + Alertmanager 迁移](./from-alertmanager.md)
 - 两边同时跑、怎么切：[并行运行与回退方案](./coexistence.md)

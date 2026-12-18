@@ -1,5 +1,5 @@
 ---
-title: "Pushgw queue, writers and dual write"
+title: "Nightingale Pushgw: Write Queue, Backpressure & Dual Write"
 sidebar_label: "Pushgw queue, writers and dual write"
 description: "The write path: queue sizing, backpressure, multiple writers and forwarding to two backends."
 last_reviewed: 2026-10-10

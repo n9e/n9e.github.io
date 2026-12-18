@@ -218,4 +218,4 @@ elasticsearch_cluster_health_unassigned_shards > 0
 
 - [用夜莺监控 Elasticsearch](/integrations/elasticsearch)：采集配置、仪表盘与指标说明
 - [在夜莺里写指标告警规则](/docs/alerting/metric-rules)
-- [全部告警规则](/alert-rules)
+- [238 条 Prometheus 告警规则库（附处置步骤）](/alert-rules)
