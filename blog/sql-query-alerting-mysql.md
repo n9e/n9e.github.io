@@ -161,6 +161,10 @@ Finally attach a [notification rule](https://n9e.io/docs/notifications/rules.md)
 
 If you are choosing where to run these rules, [Grafana Alerting vs Alertmanager](https://n9e.io/blog/grafana-alerting-vs-alertmanager.md) explains evaluation and notification ownership. Nightingale's [SQL rule guide](https://n9e.io/docs/alerting/sql-rules.md) covers multiple value columns, joins and the other SQL-backed data sources.
 
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=sql-query-alerting-mysql)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
+
 **Tags:**
 
 * [SQL](https://n9e.io/blog/tags/sql.md "Alerting on business data with SQL queries.")

@@ -40,15 +40,15 @@ Compare kube-state-metrics and metrics-server, then see where cAdvisor and node_
 
 ### mcp-server-for-alerting
 
-How Nightingale's built-in MCP server handles permissions, write access and audit: RBAC inherited from the token, write tools unregistered by default, no delete tools, and one caveat.
+How Nightingale's built-in MCP server handles permissions, write access and audit: token RBAC, opt-in write tools, no delete tools, and one caveat.
 
-- [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md): How Nightingale's built-in MCP server handles permissions, write access and audit: RBAC inherited from the token, write tools unregistered by default, no delete tools, and one caveat.
+- [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md): How Nightingale's built-in MCP server handles permissions, write access and audit: token RBAC, opt-in write tools, no delete tools, and one caveat.
 
 ### migrate-zabbix-to-prometheus
 
-A concept-by-concept map from Zabbix to Prometheus: hosts, items, triggers, LLD, dependencies, maintenance. Plus the gaps with no equivalent and a migration order that never turns Zabbix off.
+Concept-by-concept Zabbix to Prometheus migration map: hosts, items, triggers, LLD and maintenance, plus key gaps and a rollout order without downtime.
 
-- [Migrating from Zabbix to Prometheus](https://n9e.io/blog/migrate-zabbix-to-prometheus.md): A concept-by-concept map from Zabbix to Prometheus: hosts, items, triggers, LLD, dependencies, maintenance. Plus the gaps with no equivalent and a migration order that never turns Zabbix off.
+- [Migrating from Zabbix to Prometheus](https://n9e.io/blog/migrate-zabbix-to-prometheus.md): Concept-by-concept Zabbix to Prometheus migration map: hosts, items, triggers, LLD and maintenance, plus key gaps and a rollout order without downtime.
 
 ### prometheus-alert-for-duration
 
@@ -58,27 +58,27 @@ We counted the for duration and severity of 692 alert rule templates. 44% use th
 
 ### prometheus-edge-network-partition
 
-We cut one site's connection to Nightingale, changed the alert threshold from 50 to 90 and compared the PromQL queries, local webhook deliveries and central event history.
+We cut one site's link to Nightingale, raised an alert threshold from 50 to 90, and compared PromQL queries, local webhooks and central event history.
 
-- [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md): We cut one site's connection to Nightingale, changed the alert threshold from 50 to 90 and compared the PromQL queries, local webhook deliveries and central event history.
+- [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md): We cut one site's link to Nightingale, raised an alert threshold from 50 to 90, and compared PromQL queries, local webhooks and central event history.
 
 ### prometheus-high-availability
 
-Running two Prometheus replicas solves half of high availability. How Alertmanager clustering, replica labels and Thanos, Mimir or VictoriaMetrics deduplication fit together.
+Running two Prometheus replicas is half of HA. See how Alertmanager clustering, replica labels and Thanos, Mimir or VictoriaMetrics deduplication fit.
 
-- [Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md): Running two Prometheus replicas solves half of high availability. How Alertmanager clustering, replica labels and Thanos, Mimir or VictoriaMetrics deduplication fit together.
+- [Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md): Running two Prometheus replicas is half of HA. See how Alertmanager clustering, replica labels and Thanos, Mimir or VictoriaMetrics deduplication fit.
 
 ### sql-query-alerting-mysql
 
-Build a MySQL query alert for failed orders with Nightingale: a bounded SQL window, numeric result fields, stable labels, recovery behavior and query-cost checks.
+Build a MySQL query alert for failed orders in Nightingale: bounded SQL window, numeric fields, stable labels, zero-row recovery and query-cost checks.
 
-- [SQL query alerting: monitor failed orders in MySQL](https://n9e.io/blog/sql-query-alerting-mysql.md): Build a MySQL query alert for failed orders with Nightingale: a bounded SQL window, numeric result fields, stable labels, recovery behavior and query-cost checks.
+- [SQL query alerting: monitor failed orders in MySQL](https://n9e.io/blog/sql-query-alerting-mysql.md): Build a MySQL query alert for failed orders in Nightingale: bounded SQL window, numeric fields, stable labels, zero-row recovery and query-cost checks.
 
 ### symptom-based-alerting
 
-Symptom-based vs cause-based alerting with real Prometheus rules: error ratio, latency and probe alerts that page, and where CPU, disk and certificate alerts still belong.
+Symptom-based vs cause-based alerting with PromQL examples: error ratio, latency and probe rules that page, plus where CPU, disk and cert alerts fit.
 
-- [Symptom-based alerting with Prometheus](https://n9e.io/blog/symptom-based-alerting.md): Symptom-based vs cause-based alerting with real Prometheus rules: error ratio, latency and probe alerts that page, and where CPU, disk and certificate alerts still belong.
+- [Symptom-based alerting with Prometheus](https://n9e.io/blog/symptom-based-alerting.md): Symptom-based vs cause-based alerting with PromQL examples: error ratio, latency and probe rules that page, plus where CPU, disk and cert alerts fit.
 
 ### tags
 
@@ -583,35 +583,35 @@ Official Nightingale (n9e) v9 documentation: deploy via Docker or Helm, connect 
 
 ### alerting
 
-- [Rule design best practices](https://n9e.io/docs/alerting/best-practices.md): Opinions on rule design: alert only on what needs a person, leave trends to dashboards, size a rule to one class of object, and review so the rule set does not rot.
-- [Evaluation interval and recovery](https://n9e.io/docs/alerting/evaluation.md): Four timing fields on a rule — interval, for-duration, observation window, recovery — decide when an event is created, when it recovers and when it re-notifies.
-- [Inspect evaluation execution records](https://n9e.io/docs/alerting/execution-records.md): Every evaluation leaves a record: see what the query returned and why an event did or did not fire.
-- [Create the first rule](https://n9e.io/docs/alerting/first-rule.md): A rule from scratch: pick the source, write the query, set severity, test fire it, and watch the event appear.
-- [Import, export and reuse](https://n9e.io/docs/alerting/import-export.md): Move rules between environments as JSON, and keep them in version control.
-- [Labels, annotations and severity](https://n9e.io/docs/alerting/labels-severity.md): Attach labels for routing, write annotations that read well in a notification, and choose S1 / S2 / S3 deliberately.
+- [Alert Rule Design & Review Best Practices](https://n9e.io/docs/alerting/best-practices.md): Opinions on rule design: alert only on what needs a person, leave trends to dashboards, size a rule to one class of object, and review so the rule set does not rot.
+- [Alert Rule Evaluation Interval, For & Recovery](https://n9e.io/docs/alerting/evaluation.md): Four timing fields on a rule — interval, for-duration, observation window, recovery — decide when an event is created, when it recovers and when it re-notifies.
+- [Inspect Alert Rule Evaluation Execution Records](https://n9e.io/docs/alerting/execution-records.md): Every evaluation leaves a record: see what the query returned and why an event did or did not fire.
+- [Create Your First Alert Rule in Nightingale](https://n9e.io/docs/alerting/first-rule.md): A rule from scratch: pick the source, write the query, set severity, test fire it, and watch the event appear.
+- [Import, Export & Reuse Alert Rules as JSON](https://n9e.io/docs/alerting/import-export.md): Move rules between environments as JSON, and keep them in version control.
+- [Alert Rule Labels, Annotations & S1–S3 Severity](https://n9e.io/docs/alerting/labels-severity.md): Attach labels for routing, write annotations that read well in a notification, and choose S1 / S2 / S3 deliberately.
 - [Log Alert Rules in Nightingale (Elasticsearch, Loki & VictoriaLogs)](https://n9e.io/docs/alerting/log-rules.md): Alert on log counts or matched patterns from ElasticSearch, OpenSearch, Loki and VictoriaLogs — all four alert, but only three can be previewed in the Log explorer.
 - [PromQL Metric Alert Rules in Nightingale (n9e)](https://n9e.io/docs/alerting/metric-rules.md): Metric rules put the threshold inside the PromQL expression; one rule can carry several severities, and the labels the query returns land on the event for routing.
 - [Nightingale Alert Rules: Metric, Log & SQL Alerting](https://n9e.io/docs/alerting/overview.md): Rules are configured in the UI, scoped by business group, graded S1 / S2 / S3, and can span several data sources. A library of common rules ships with the install.
-- [Scope by business group and data source](https://n9e.io/docs/alerting/scope.md): A rule has two scopes: the business group decides who may edit it and owns its events; the data source list decides which instances it queries, and can span several.
+- [Scope Alert Rules by Business Group & Datasource](https://n9e.io/docs/alerting/scope.md): A rule has two scopes: the business group decides who may edit it and owns its events; the data source list decides which instances it queries, and can span several.
 - [SQL Alert Rules in Nightingale (MySQL, PostgreSQL & ClickHouse)](https://n9e.io/docs/alerting/sql-rules.md): Rules that run a SQL statement against MySQL, PostgreSQL, ClickHouse, Doris, TDengine or IoTDB on a schedule.
-- [Rule templates and built-in rules](https://n9e.io/docs/alerting/templates.md): Nightingale ships rule templates for MySQL, Redis, Kubernetes and sixty other components; import them into any business group, and save your own rules as templates.
-- [Test fire a rule](https://n9e.io/docs/alerting/test-fire.md): Fire a rule on demand to check the query, labels and the rendered notification before it goes live.
+- [Built-in Alert Rule Templates in Nightingale](https://n9e.io/docs/alerting/templates.md): Nightingale ships rule templates for MySQL, Redis, Kubernetes and sixty other components; import them into any business group, and save your own rules as templates.
+- [Test Fire an Alert Rule Before Going Live](https://n9e.io/docs/alerting/test-fire.md): Fire a rule on demand to check the query, labels and the rendered notification before it goes live.
 
 ### concepts
 
 The mental model behind the product: which processes exist, how a data source becomes an alert, and how events are thinned out on their way to a person.
 
 - [Architecture and concepts](https://n9e.io/docs/concepts.md): The mental model behind the product: which processes exist, how a data source becomes an alert, and how events are thinned out on their way to a person.
-- [Alert lifecycle and S1 / S2 / S3 severity](https://n9e.io/docs/concepts/alert-lifecycle.md): An event is identified by rule plus label set and passes through firing, ongoing and recovered; S1 / S2 / S3 change nothing mechanically — they signal urgency.
+- [Alert Event Lifecycle and S1 / S2 / S3 Severity](https://n9e.io/docs/concepts/alert-lifecycle.md): An event is identified by rule plus label set and passes through firing, ongoing and recovered; S1 / S2 / S3 change nothing mechanically — they signal urgency.
 - [Nightingale System Architecture & Edge Deployment Model](https://n9e.io/docs/concepts/architecture.md): The core is one n9e process: no dependencies for testing, MySQL and Redis for production, several instances sharing them for a cluster, and n9e-edge for multi-site.
-- [Authentication, tokens and RBAC model](https://n9e.io/docs/concepts/auth-rbac.md): Two layers: roles decide which pages and endpoints are reachable, business-group membership decides which data can be touched; UI, HTTP API and MCP share the model.
-- [Business groups and resource ownership](https://n9e.io/docs/concepts/business-groups.md): Business groups are the permission boundary: every rule, target and dashboard belongs to one, and membership decides who can see or change it.
-- [Center, Alert, Edge, Pushgw and Categraf](https://n9e.io/docs/concepts/components.md): Most deployments need only the n9e process; n9e-alert and n9e-pushgw are roles that can be split out, n9e-edge serves multi-site setups, Categraf collects on hosts.
-- [Datasource → rule → event model](https://n9e.io/docs/concepts/data-model.md): The three objects everything else hangs off: a data source is queried by a rule, and a rule that trips produces an event.
-- [Evaluation, recovery and state changes](https://n9e.io/docs/concepts/evaluation.md): A rule does not fire on the first high value: three timing parameters and a small state machine decide when it first fires, when it recovers and whether it flaps.
-- [Labels, annotations and identity](https://n9e.io/docs/concepts/labels-annotations.md): Labels decide which event this is; annotations decide what the notification says. They are not interchangeable.
-- [Noise reduction and routing model](https://n9e.io/docs/concepts/noise-routing.md): Mute rules, subscriptions, pipelines and notification rules are not alternatives: they act on an event in a fixed order, which is why a muted alert can still page.
-- [Embedded TSDB and external storage](https://n9e.io/docs/concepts/storage.md): Nightingale ships with an embedded TSDB for onboarding; this page explains its limits and when to switch to Prometheus or VictoriaMetrics.
+- [Nightingale Authentication, Tokens & RBAC Model](https://n9e.io/docs/concepts/auth-rbac.md): Two layers: roles decide which pages and endpoints are reachable, business-group membership decides which data can be touched; UI, HTTP API and MCP share the model.
+- [Nightingale Business Groups & Resource Ownership](https://n9e.io/docs/concepts/business-groups.md): Business groups are the permission boundary: every rule, target and dashboard belongs to one, and membership decides who can see or change it.
+- [Nightingale Center, Alert, Edge & Pushgw Roles](https://n9e.io/docs/concepts/components.md): Most deployments need only the n9e process; n9e-alert and n9e-pushgw are roles that can be split out, n9e-edge serves multi-site setups, Categraf collects on hosts.
+- [Nightingale Core Model: Datasource, Rule & Event](https://n9e.io/docs/concepts/data-model.md): The three objects everything else hangs off: a data source is queried by a rule, and a rule that trips produces an event.
+- [Alert Evaluation, Recovery & State Machine Model](https://n9e.io/docs/concepts/evaluation.md): A rule does not fire on the first high value: three timing parameters and a small state machine decide when it first fires, when it recovers and whether it flaps.
+- [Alert Event Labels vs Annotations & Identity](https://n9e.io/docs/concepts/labels-annotations.md): Labels decide which event this is; annotations decide what the notification says. They are not interchangeable.
+- [Alert Noise Reduction & Routing Execution Order](https://n9e.io/docs/concepts/noise-routing.md): Mute rules, subscriptions, pipelines and notification rules are not alternatives: they act on an event in a fixed order, which is why a muted alert can still page.
+- [Embedded TSDB vs Prometheus & VictoriaMetrics](https://n9e.io/docs/concepts/storage.md): Nightingale ships with an embedded TSDB for onboarding; this page explains its limits and when to switch to Prometheus or VictoriaMetrics.
 
 ### data
 
@@ -665,8 +665,8 @@ Find CPU alerting advice, Prometheus rule imports, subscriptions and data troubl
 - [I already have Prometheus / VictoriaMetrics](https://n9e.io/docs/get-started/choose-your-path/existing-metrics.md): Register the store as a data source, keep scraping exactly as before, and get the first rule evaluating against it — no data moves.
 - [I want to enable Nightingale AI](https://n9e.io/docs/get-started/choose-your-path/nightingale-ai.md): Configure an LLM provider, turn on the built-in assistant and the MCP endpoint, and connect a client such as Claude Code.
 - [What Is Nightingale (n9e)? Alerting Scope & Architecture Fit](https://n9e.io/docs/get-started/introduction.md): Understand which monitoring layer Nightingale (n9e) owns, how it pairs with Prometheus and Grafana, and when to use its embedded TSDB versus external storage.
-- [Guided live demo](https://n9e.io/docs/get-started/live-demo.md): Explore a pre-loaded public Nightingale instance — from live hosts, PromQL and log queries to firing alert rules, AI triage and notification routing — with no install or sign-in.
-- [Production readiness checklist](https://n9e.io/docs/get-started/production-checklist.md): What to change before real traffic: default credentials, external database, TSDB choice, HA, backups and self-monitoring.
+- [Nightingale Guided Live Demo Tour (No Sign-In)](https://n9e.io/docs/get-started/live-demo.md): Explore a pre-loaded public Nightingale instance — from live hosts, PromQL and log queries to firing alert rules, AI triage and notification routing — with no install or sign-in.
+- [Nightingale Production Readiness Checklist](https://n9e.io/docs/get-started/production-checklist.md): What to change before real traffic: default credentials, external database, TSDB choice, HA, backups and self-monitoring.
 - [Bring up Nightingale in five minutes](https://n9e.io/docs/get-started/quick-start.md): One docker compose up -d brings up Nightingale with its dependencies; sign in on port 17000 as root, then register a data source, write a rule and add a channel.
 - [Where it fits in the observability stack](https://n9e.io/docs/get-started/where-it-fits.md): Of the six observability layers, Nightingale owns the middle three — rules, noise reduction, routing and delivery; collectors, storage and Grafana stay as they are.
 
@@ -855,7 +855,7 @@ Notes on alerting, Prometheus and Kubernetes monitoring from the Nightingale mai
 
 ## [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
-We cut one site's connection to Nightingale, changed the alert threshold from 50 to 90 and compared the PromQL queries, local webhook deliveries and central event history.
+We cut one site's link to Nightingale, raised an alert threshold from 50 to 90, and compared PromQL queries, local webhooks and central event history.
 
 Dec 18, 2026·6
 
@@ -902,7 +902,7 @@ min read
 
 ## [SQL query alerting: monitor failed orders in MySQL](https://n9e.io/blog/sql-query-alerting-mysql.md)
 
-Build a MySQL query alert for failed orders with Nightingale: a bounded SQL window, numeric result fields, stable labels, recovery behavior and query-cost checks.
+Build a MySQL query alert for failed orders in Nightingale: bounded SQL window, numeric fields, stable labels, zero-row recovery and query-cost checks.
 
 Nov 5, 2026·8
 
@@ -949,7 +949,7 @@ min read
 
 ## [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
 
-How Nightingale's built-in MCP server handles permissions, write access and audit: RBAC inherited from the token, write tools unregistered by default, no delete tools, and one caveat.
+How Nightingale's built-in MCP server handles permissions, write access and audit: token RBAC, opt-in write tools, no delete tools, and one caveat.
 
 Nov 1, 2026·7
 
@@ -964,7 +964,7 @@ min read
 
 ## [Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md)
 
-Running two Prometheus replicas solves half of high availability. How Alertmanager clustering, replica labels and Thanos, Mimir or VictoriaMetrics deduplication fit together.
+Running two Prometheus replicas is half of HA. See how Alertmanager clustering, replica labels and Thanos, Mimir or VictoriaMetrics deduplication fit.
 
 Nov 1, 2026·7
 
@@ -980,7 +980,7 @@ min read
 
 ## [Symptom-based alerting with Prometheus](https://n9e.io/blog/symptom-based-alerting.md)
 
-Symptom-based vs cause-based alerting with real Prometheus rules: error ratio, latency and probe alerts that page, and where CPU, disk and certificate alerts still belong.
+Symptom-based vs cause-based alerting with PromQL examples: error ratio, latency and probe rules that page, plus where CPU, disk and cert alerts fit.
 
 Nov 1, 2026·7
 
@@ -995,7 +995,7 @@ min read
 
 ## [Migrating from Zabbix to Prometheus](https://n9e.io/blog/migrate-zabbix-to-prometheus.md)
 
-A concept-by-concept map from Zabbix to Prometheus: hosts, items, triggers, LLD, dependencies, maintenance. Plus the gaps with no equivalent and a migration order that never turns Zabbix off.
+Concept-by-concept Zabbix to Prometheus migration map: hosts, items, triggers, LLD and maintenance, plus key gaps and a rollout order without downtime.
 
 Nov 1, 2026·7
 
@@ -1103,6 +1103,10 @@ Use Nightingale's built-in Flashduty media type, with the full push URL from a F
 | Recovery reached the same destination    | Confirm the same Flashduty incident resolves after the test window ends. |
 
 If you see a Nightingale event but no incident in Flashduty, check the notification record's response body, then check the integration's latest event time and default route. Once the test is complete, disable the CPU test rule. You can repeat the same checks for the alert your team actually relies on.
+
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=categraf-nightingale-flashduty)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
 
 **Tags:**
 
@@ -1263,6 +1267,10 @@ High availability needs a separate review. A working dashboard does not demonstr
 Nightingale is another evaluation option when rules need business-group ownership and a UI across metrics, logs and SQL sources. Its [Grafana Alerting comparison](https://n9e.io/comparisons/grafana-alerting.md) and [Prometheus + Alertmanager comparison](https://n9e.io/comparisons/prometheus-alertmanager.md) describe the relevant trade-offs. For a database example, see [SQL query alerting on failed MySQL orders](https://n9e.io/blog/sql-query-alerting-mysql.md).
 
 For the wider choice, the [open-source alerting platform guide](https://n9e.io/comparisons/open-source-alerting-platforms.md) separates rule evaluators, aggregation layers and on-call tools. Choose the layer that solves the operational requirement first.
+
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=grafana-alerting-vs-alertmanager)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
 
 **Tags:**
 
@@ -1440,6 +1448,10 @@ The full [Kubernetes rule set](https://n9e.io/alert-rules/kubernetes.md) is avai
 
 Nightingale does not replace any of these four components. It queries the store where their metrics already land, such as Prometheus or VictoriaMetrics, and runs alert rules against it. The [Kubernetes integration](https://n9e.io/integrations/kubernetes.md) ships the rules above, each with its runbook attached, and you can [import them into a business group](https://n9e.io/docs/data/integrations/import.md) in one step.
 
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
+
 **Tags:**
 
 * [Kubernetes](https://n9e.io/blog/tags/kubernetes.md "Monitoring and alerting on Kubernetes clusters.")
@@ -1602,6 +1614,10 @@ Then ask something you can check: *"Which alerts are firing right now? Group the
 
 More detail is in the docs: [Enable the MCP endpoint](https://n9e.io/docs/ai/mcp-endpoint.md), [Permission inheritance and RBAC](https://n9e.io/docs/ai/permissions.md), [Read and write toolsets](https://n9e.io/docs/ai/toolsets.md) and [Enable write tools safely](https://n9e.io/docs/ai/write-tools.md).
 
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=mcp-server-for-alerting)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
+
 **Tags:**
 
 * [AI and MCP](https://n9e.io/blog/tags/ai.md "AI assistants, MCP servers and how they touch production systems.")
@@ -1740,6 +1756,10 @@ Two Nightingale pages go deeper:
 * [Coexistence and rollback plan](https://n9e.io/docs/migration/coexistence.md): the daily comparison and channel-by-channel cutover in detail, with a rollback for each stage.
 
 If you are still choosing whether Prometheus is the right destination, compare [7 open-source Zabbix alternatives](https://n9e.io/comparisons/zabbix-alternatives.md) or read [Nightingale vs Zabbix](https://n9e.io/comparisons/zabbix.md).
+
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=migrate-zabbix-to-prometheus)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
 
 **Tags:**
 
@@ -1901,6 +1921,10 @@ Five rules have no rule-level severity. When seven rules in ten share a level, t
 
 Every rule in the [alert rule library](https://n9e.io/alert-rules.md) shows its severity and its `for` value ("Fires after"), and links to a runbook. You can download a whole rule set as a Prometheus rules file, or import it into Nightingale from the matching [integration](https://n9e.io/integrations.md).
 
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=prometheus-alert-for-duration)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
+
 **Tags:**
 
 * [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
@@ -2043,6 +2067,10 @@ Read the `query`, `webhook`, `history` and `offline trigger` lines together. A p
 * Keep receiver receipts and local evaluation logs for the outage window. After the link returns, check the actual PromQL and reconcile trigger times before trusting a count from the central UI.
 
 For the deployment steps and the trade-offs with GitOps, see [managing Prometheus alerts across data centers](https://n9e.io/docs/install/edge.md).
+
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=prometheus-edge-network-partition)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
 
 **Tags:**
 
@@ -2196,6 +2224,10 @@ Neither design is better in general. Duplicate evaluation with downstream dedupl
   The monitoring system is monitored from outside itself. A dead-man's-switch alert that always fires, and pages when it *stops* arriving, catches the case where the whole alerting path is down.
 
 The last item is the one most often skipped. Every check above runs inside the system it is checking.
+
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=prometheus-high-availability)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
 
 **Tags:**
 
@@ -2379,6 +2411,10 @@ Finally attach a [notification rule](https://n9e.io/docs/notifications/rules.md)
 
 If you are choosing where to run these rules, [Grafana Alerting vs Alertmanager](https://n9e.io/blog/grafana-alerting-vs-alertmanager.md) explains evaluation and notification ownership. Nightingale's [SQL rule guide](https://n9e.io/docs/alerting/sql-rules.md) covers multiple value columns, joins and the other SQL-backed data sources.
 
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=sql-query-alerting-mysql)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
+
 **Tags:**
 
 * [SQL](https://n9e.io/blog/tags/sql.md "Alerting on business data with SQL queries.")
@@ -2531,6 +2567,10 @@ For each rule that can page, ask: *if this fires and users are fine, would anyon
 Then look at the data. List the rules that fired most often in the last month and how many of those firings led to an action. Also list the rules that never fired in a year. They are usually broken rather than lucky: a renamed metric, a label that changed, a threshold that cannot be reached. Nightingale's built-in assistant can answer both questions directly ("which rules fired most often in the last 7 days, and which have never fired?"); see [Common investigation workflows](https://n9e.io/docs/ai/workflows.md#find-the-noise).
 
 For the rules that stay, the [rule design best practices](https://n9e.io/docs/alerting/best-practices.md) page covers naming, labels and how much one rule should cover.
+
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=symptom-based-alerting)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
 
 **Tags:**
 
@@ -3524,7 +3564,7 @@ Prometheus, Zabbix and Grafana each have their ground. Nightingale argues for on
 
 Based on the publicly documented capabilities of each project’s open-source edition as of August 2026. We try to state what the other tools are good at — advice you cannot trust is worth nothing to a community.
 
-* **13,591**GitHub stars
+* **13,592**GitHub stars
 * **10+**&#x44;ata source types
 * **20**Notification channels
 * **74**MCP tools
@@ -14188,7 +14228,7 @@ If what you actually want is "let the AI help me change configuration", note tha
 
 ---
 
-# Rule design best practices
+# Alert Rule Design & Review Best Practices
 
 Opinions on rule design: alert only on what needs a person, leave trends to dashboards, size a rule to one class of object, and review so the rule set does not rot.
 
@@ -14277,7 +14317,7 @@ Then look at the loudest rules specifically. Usually one or two rules account fo
 
 ---
 
-# Evaluation interval and recovery
+# Alert Rule Evaluation Interval, For & Recovery
 
 Four timing fields on a rule — interval, for-duration, observation window, recovery — decide when an event is created, when it recovers and when it re-notifies.
 
@@ -14398,7 +14438,7 @@ When the numbers are not doing what you expect, the answer is in [the evaluation
 
 ---
 
-# Inspect evaluation execution records
+# Inspect Alert Rule Evaluation Execution Records
 
 Every evaluation leaves a record: see what the query returned and why an event did or did not fire.
 
@@ -14524,7 +14564,7 @@ The credentials are the BasicAuth account configured under `HTTP.APIForService` 
 
 ---
 
-# Create the first rule
+# Create Your First Alert Rule in Nightingale
 
 A rule from scratch: pick the source, write the query, set severity, test fire it, and watch the event appear.
 
@@ -14641,7 +14681,7 @@ and set the frequency to `@every 60s` with a for-duration of `180`. Three minute
 
 ---
 
-# Import, export and reuse
+# Import, Export & Reuse Alert Rules as JSON
 
 Move rules between environments as JSON, and keep them in version control.
 
@@ -14762,7 +14802,7 @@ One caveat on batch edit: changing **Severity** only works on rules that have ex
 
 ---
 
-# Labels, annotations and severity
+# Alert Rule Labels, Annotations & S1–S3 Severity
 
 Attach labels for routing, write annotations that read well in a notification, and choose S1 / S2 / S3 deliberately.
 
@@ -15201,7 +15241,7 @@ Need ready-to-use templates? Browse and download [238 Prometheus alert rules wit
 
 ---
 
-# Scope by business group and data source
+# Scope Alert Rules by Business Group & Datasource
 
 A rule has two scopes: the business group decides who may edit it and owns its events; the data source list decides which instances it queries, and can span several.
 
@@ -15470,7 +15510,7 @@ Then [test fire](https://n9e.io/docs/alerting/test-fire.md) the rule to check th
 
 ---
 
-# Rule templates and built-in rules
+# Built-in Alert Rule Templates in Nightingale
 
 Nightingale ships rule templates for MySQL, Redis, Kubernetes and sixty other components; import them into any business group, and save your own rules as templates.
 
@@ -15554,7 +15594,7 @@ The directory defaults to `integrations` next to the working directory, and can 
 
 ---
 
-# Test fire a rule
+# Test Fire an Alert Rule Before Going Live
 
 Fire a rule on demand to check the query, labels and the rendered notification before it goes live.
 
@@ -15699,7 +15739,7 @@ The mental model behind the product: which processes exist, how a data source be
 
 ---
 
-# Alert lifecycle and S1 / S2 / S3 severity
+# Alert Event Lifecycle and S1 / S2 / S3 Severity
 
 An event is identified by rule plus label set and passes through firing, ongoing and recovered; S1 / S2 / S3 change nothing mechanically — they signal urgency.
 
@@ -15854,7 +15894,7 @@ See [Edge data centers](https://n9e.io/docs/install/edge.md).
 
 ---
 
-# Authentication, tokens and RBAC model
+# Nightingale Authentication, Tokens & RBAC Model
 
 Two layers: roles decide which pages and endpoints are reachable, business-group membership decides which data can be touched; UI, HTTP API and MCP share the model.
 
@@ -15922,7 +15962,7 @@ Worth doing in production:
 
 ---
 
-# Business groups and resource ownership
+# Nightingale Business Groups & Resource Ownership
 
 Business groups are the permission boundary: every rule, target and dashboard belongs to one, and membership decides who can see or change it.
 
@@ -15998,7 +16038,7 @@ Too fine, and writing a rule means switching groups constantly. Too coarse, and 
 
 ---
 
-# Center, Alert, Edge, Pushgw and Categraf
+# Nightingale Center, Alert, Edge & Pushgw Roles
 
 Most deployments need only the n9e process; n9e-alert and n9e-pushgw are roles that can be split out, n9e-edge serves multi-site setups, Categraf collects on hosts.
 
@@ -16061,7 +16101,7 @@ You do not have to use it. Your existing Prometheus, Telegraf, exporters and Dat
 
 ---
 
-# Datasource → rule → event model
+# Nightingale Core Model: Datasource, Rule & Event
 
 The three objects everything else hangs off: a data source is queried by a rule, and a rule that trips produces an event.
 
@@ -16120,7 +16160,7 @@ Every step is inspectable in the UI: evaluation records on the rule, the event o
 
 ---
 
-# Evaluation, recovery and state changes
+# Alert Evaluation, Recovery & State Machine Model
 
 A rule does not fire on the first high value: three timing parameters and a small state machine decide when it first fires, when it recovers and whether it flaps.
 
@@ -16207,7 +16247,7 @@ The rule page keeps **evaluation records**: one per cycle, holding what the quer
 
 ---
 
-# Labels, annotations and identity
+# Alert Event Labels vs Annotations & Identity
 
 Labels decide which event this is; annotations decide what the notification says. They are not interchangeable.
 
@@ -16276,7 +16316,7 @@ The test is simple: **will anything ever filter on this field?** If yes, it is a
 
 ---
 
-# Noise reduction and routing model
+# Alert Noise Reduction & Routing Execution Order
 
 Mute rules, subscriptions, pipelines and notification rules are not alternatives: they act on an event in a fixed order, which is why a muted alert can still page.
 
@@ -16357,7 +16397,7 @@ That is different from adding one more recipient to somebody else's notification
 
 ---
 
-# Embedded TSDB and external storage
+# Embedded TSDB vs Prometheus & VictoriaMetrics
 
 Nightingale ships with an embedded TSDB for onboarding; this page explains its limits and when to switch to Prometheus or VictoriaMetrics.
 
@@ -20234,7 +20274,7 @@ Next: [Quick start](https://n9e.io/docs/get-started/quick-start.md).
 
 ---
 
-# Guided live demo
+# Nightingale Guided Live Demo Tour (No Sign-In)
 
 Explore a pre-loaded public Nightingale instance — from live hosts, PromQL and log queries to firing alert rules, AI triage and notification routing — with no install or sign-in.
 
@@ -20276,7 +20316,7 @@ Click **Self-Host** in the top bar of the demo to copy a 5-minute **Docker Compo
 
 ---
 
-# Production readiness checklist
+# Nightingale Production Readiness Checklist
 
 What to change before real traffic: default credentials, external database, TSDB choice, HA, backups and self-monitoring.
 

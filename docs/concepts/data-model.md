@@ -1,4 +1,4 @@
-# Datasource → rule → event model
+# Nightingale Core Model: Datasource, Rule & Event
 
 The three objects everything else hangs off: a data source is queried by a rule, and a rule that trips produces an event.
 

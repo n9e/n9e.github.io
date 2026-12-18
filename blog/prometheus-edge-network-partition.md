@@ -122,6 +122,10 @@ Read the `query`, `webhook`, `history` and `offline trigger` lines together. A p
 
 For the deployment steps and the trade-offs with GitOps, see [managing Prometheus alerts across data centers](https://n9e.io/docs/install/edge.md).
 
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=prometheus-edge-network-partition)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
+
 **Tags:**
 
 * [Prometheus](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")

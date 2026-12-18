@@ -119,6 +119,10 @@ Two Nightingale pages go deeper:
 
 If you are still choosing whether Prometheus is the right destination, compare [7 open-source Zabbix alternatives](https://n9e.io/comparisons/zabbix-alternatives.md) or read [Nightingale vs Zabbix](https://n9e.io/comparisons/zabbix.md).
 
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=migrate-zabbix-to-prometheus)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
+
 **Tags:**
 
 * [Migration](https://n9e.io/blog/tags/migration.md "Moving between monitoring and alerting systems.")

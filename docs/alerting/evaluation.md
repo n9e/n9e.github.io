@@ -1,4 +1,4 @@
-# Evaluation interval and recovery
+# Alert Rule Evaluation Interval, For & Recovery
 
 Four timing fields on a rule — interval, for-duration, observation window, recovery — decide when an event is created, when it recovers and when it re-notifies.
 

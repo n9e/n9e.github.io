@@ -1,4 +1,4 @@
-# Authentication, tokens and RBAC model
+# Nightingale Authentication, Tokens & RBAC Model
 
 Two layers: roles decide which pages and endpoints are reachable, business-group membership decides which data can be touched; UI, HTTP API and MCP share the model.
 

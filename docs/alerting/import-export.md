@@ -1,4 +1,4 @@
-# Import, export and reuse
+# Import, Export & Reuse Alert Rules as JSON
 
 Move rules between environments as JSON, and keep them in version control.
 

@@ -10,7 +10,7 @@ Notes on alerting, Prometheus and Kubernetes monitoring from the Nightingale mai
 
 ## [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
-We cut one site's connection to Nightingale, changed the alert threshold from 50 to 90 and compared the PromQL queries, local webhook deliveries and central event history.
+We cut one site's link to Nightingale, raised an alert threshold from 50 to 90, and compared PromQL queries, local webhooks and central event history.
 
 Dec 18, 2026·6
 
@@ -57,7 +57,7 @@ min read
 
 ## [SQL query alerting: monitor failed orders in MySQL](https://n9e.io/blog/sql-query-alerting-mysql.md)
 
-Build a MySQL query alert for failed orders with Nightingale: a bounded SQL window, numeric result fields, stable labels, recovery behavior and query-cost checks.
+Build a MySQL query alert for failed orders in Nightingale: bounded SQL window, numeric fields, stable labels, zero-row recovery and query-cost checks.
 
 Nov 5, 2026·8
 
@@ -104,7 +104,7 @@ min read
 
 ## [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
 
-How Nightingale's built-in MCP server handles permissions, write access and audit: RBAC inherited from the token, write tools unregistered by default, no delete tools, and one caveat.
+How Nightingale's built-in MCP server handles permissions, write access and audit: token RBAC, opt-in write tools, no delete tools, and one caveat.
 
 Nov 1, 2026·7
 
@@ -119,7 +119,7 @@ min read
 
 ## [Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md)
 
-Running two Prometheus replicas solves half of high availability. How Alertmanager clustering, replica labels and Thanos, Mimir or VictoriaMetrics deduplication fit together.
+Running two Prometheus replicas is half of HA. See how Alertmanager clustering, replica labels and Thanos, Mimir or VictoriaMetrics deduplication fit.
 
 Nov 1, 2026·7
 
@@ -135,7 +135,7 @@ min read
 
 ## [Symptom-based alerting with Prometheus](https://n9e.io/blog/symptom-based-alerting.md)
 
-Symptom-based vs cause-based alerting with real Prometheus rules: error ratio, latency and probe alerts that page, and where CPU, disk and certificate alerts still belong.
+Symptom-based vs cause-based alerting with PromQL examples: error ratio, latency and probe rules that page, plus where CPU, disk and cert alerts fit.
 
 Nov 1, 2026·7
 
@@ -150,7 +150,7 @@ min read
 
 ## [Migrating from Zabbix to Prometheus](https://n9e.io/blog/migrate-zabbix-to-prometheus.md)
 
-A concept-by-concept map from Zabbix to Prometheus: hosts, items, triggers, LLD, dependencies, maintenance. Plus the gaps with no equivalent and a migration order that never turns Zabbix off.
+Concept-by-concept Zabbix to Prometheus migration map: hosts, items, triggers, LLD and maintenance, plus key gaps and a rollout order without downtime.
 
 Nov 1, 2026·7
 

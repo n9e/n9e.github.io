@@ -133,6 +133,10 @@ Then look at the data. List the rules that fired most often in the last month an
 
 For the rules that stay, the [rule design best practices](https://n9e.io/docs/alerting/best-practices.md) page covers naming, labels and how much one rule should cover.
 
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=symptom-based-alerting)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
+
 **Tags:**
 
 * [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")

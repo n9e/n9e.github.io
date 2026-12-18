@@ -143,6 +143,10 @@ Five rules have no rule-level severity. When seven rules in ten share a level, t
 
 Every rule in the [alert rule library](https://n9e.io/alert-rules.md) shows its severity and its `for` value ("Fires after"), and links to a runbook. You can download a whole rule set as a Prometheus rules file, or import it into Nightingale from the matching [integration](https://n9e.io/integrations.md).
 
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=prometheus-alert-for-duration)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
+
 **Tags:**
 
 * [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")

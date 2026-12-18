@@ -1,4 +1,4 @@
-# Alert lifecycle and S1 / S2 / S3 severity
+# Alert Event Lifecycle and S1 / S2 / S3 Severity
 
 An event is identified by rule plus label set and passes through firing, ongoing and recovered; S1 / S2 / S3 change nothing mechanically — they signal urgency.
 

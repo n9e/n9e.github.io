@@ -1,4 +1,4 @@
-# Noise reduction and routing model
+# Alert Noise Reduction & Routing Execution Order
 
 Mute rules, subscriptions, pipelines and notification rules are not alternatives: they act on an event in a fixed order, which is why a muted alert can still page.
 

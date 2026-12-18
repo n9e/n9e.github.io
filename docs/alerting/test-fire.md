@@ -1,4 +1,4 @@
-# Test fire a rule
+# Test Fire an Alert Rule Before Going Live
 
 Fire a rule on demand to check the query, labels and the rendered notification before it goes live.
 

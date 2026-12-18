@@ -1,4 +1,4 @@
-# Rule design best practices
+# Alert Rule Design & Review Best Practices
 
 Opinions on rule design: alert only on what needs a person, leave trends to dashboards, size a rule to one class of object, and review so the rule set does not rot.
 

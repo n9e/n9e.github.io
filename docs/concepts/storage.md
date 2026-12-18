@@ -1,4 +1,4 @@
-# Embedded TSDB and external storage
+# Embedded TSDB vs Prometheus & VictoriaMetrics
 
 Nightingale ships with an embedded TSDB for onboarding; this page explains its limits and when to switch to Prometheus or VictoriaMetrics.
 

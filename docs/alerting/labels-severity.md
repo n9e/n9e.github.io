@@ -1,4 +1,4 @@
-# Labels, annotations and severity
+# Alert Rule Labels, Annotations & S1–S3 Severity
 
 Attach labels for routing, write annotations that read well in a notification, and choose S1 / S2 / S3 deliberately.
 

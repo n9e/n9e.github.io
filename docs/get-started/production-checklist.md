@@ -1,4 +1,4 @@
-# Production readiness checklist
+# Nightingale Production Readiness Checklist
 
 What to change before real traffic: default credentials, external database, TSDB choice, HA, backups and self-monitoring.
 

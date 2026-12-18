@@ -1,4 +1,4 @@
-# Evaluation, recovery and state changes
+# Alert Evaluation, Recovery & State Machine Model
 
 A rule does not fire on the first high value: three timing parameters and a small state machine decide when it first fires, when it recovers and whether it flaps.
 

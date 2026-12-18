@@ -1,4 +1,4 @@
-# Create the first rule
+# Create Your First Alert Rule in Nightingale
 
 A rule from scratch: pick the source, write the query, set severity, test fire it, and watch the event appear.
 

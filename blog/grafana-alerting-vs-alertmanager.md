@@ -140,6 +140,10 @@ Nightingale is another evaluation option when rules need business-group ownershi
 
 For the wider choice, the [open-source alerting platform guide](https://n9e.io/comparisons/open-source-alerting-platforms.md) separates rule evaluators, aggregation layers and on-call tools. Choose the layer that solves the operational requirement first.
 
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=grafana-alerting-vs-alertmanager)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
+
 **Tags:**
 
 * [Prometheus](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")

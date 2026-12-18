@@ -1,4 +1,4 @@
-# Inspect evaluation execution records
+# Inspect Alert Rule Evaluation Execution Records
 
 Every evaluation leaves a record: see what the query returned and why an event did or did not fire.
 

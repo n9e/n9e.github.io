@@ -1,4 +1,4 @@
-# Business groups and resource ownership
+# Nightingale Business Groups & Resource Ownership
 
 Business groups are the permission boundary: every rule, target and dashboard belongs to one, and membership decides who can see or change it.
 

@@ -13,7 +13,7 @@
         <id>https://n9e.io/blog/prometheus-edge-network-partition</id>
         <link href="https://n9e.io/blog/prometheus-edge-network-partition"/>
         <updated>2026-12-18T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[We cut one site's connection to Nightingale, changed the alert threshold from 50 to 90 and compared the PromQL queries, local webhook deliveries and central event history.]]></summary>
+        <summary type="html"><![CDATA[We cut one site's link to Nightingale, raised an alert threshold from 50 to 90, and compared PromQL queries, local webhooks and central event history.]]></summary>
         <content type="html"><![CDATA[<p>Both Prometheus servers had a reading of <strong>75</strong>. Site A sent an alert. Site B stayed quiet.
 They were running the same rule ID, edited once at the center. Only B had received the edit.</p>
 <p><img decoding="async" loading="lazy" alt="Nightingale updates the threshold to 90. The isolated site still evaluates 75 against 50, while the connected site evaluates it against 90." src="https://n9e.io/assets/images/prometheus-edge-network-partition-0a3f96e7327e7f1d2f675c0bf912e6e4.webp" width="2400" height="1260" class="img_ev3q"></p>
@@ -180,7 +180,7 @@ check the actual PromQL and reconcile trigger times before trusting a count from
         <id>https://n9e.io/blog/sql-query-alerting-mysql</id>
         <link href="https://n9e.io/blog/sql-query-alerting-mysql"/>
         <updated>2026-11-05T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Build a MySQL query alert for failed orders with Nightingale: a bounded SQL window, numeric result fields, stable labels, recovery behavior and query-cost checks.]]></summary>
+        <summary type="html"><![CDATA[Build a MySQL query alert for failed orders in Nightingale: bounded SQL window, numeric fields, stable labels, zero-row recovery and query-cost checks.]]></summary>
         <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" alt="A MySQL order-outcomes table feeds a five-minute count query, a threshold and a notification" src="https://n9e.io/assets/images/sql-query-alerting-mysql-1a36bfcd85b83b15713a2d585902f4b7.webp" width="2400" height="1260" class="img_ev3q"></p>
 <p><strong>SQL query alerting runs a query on a schedule and checks a numeric result against a condition.</strong> It is useful when the number you care about already lives in a business database: failed orders, overdue jobs or a queue that has stopped draining.</p>
 <p>This example counts failed orders in MySQL over the last five minutes and configures Nightingale to alert when that count stays at five or more for two minutes. It also handles the quiet case: no failed orders should produce a numeric zero that lets the alert recover.</p>
@@ -407,7 +407,7 @@ check the actual PromQL and reconcile trigger times before trusting a count from
         <id>https://n9e.io/blog/mcp-server-for-alerting</id>
         <link href="https://n9e.io/blog/mcp-server-for-alerting"/>
         <updated>2026-11-01T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[How Nightingale's built-in MCP server handles permissions, write access and audit: RBAC inherited from the token, write tools unregistered by default, no delete tools, and one caveat.]]></summary>
+        <summary type="html"><![CDATA[How Nightingale's built-in MCP server handles permissions, write access and audit: token RBAC, opt-in write tools, no delete tools, and one caveat.]]></summary>
         <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" alt="An AI client asking which alerts are firing, connected with a user&amp;#39;s token to Nightingale&amp;#39;s MCP endpoint" src="https://n9e.io/assets/images/mcp-server-design-c8e30bb02b115a796a5092ccdd548d47.webp" width="2400" height="1260" class="img_ev3q"></p>
 <p>Since v9, the Nightingale process is also an MCP server. Claude Code, Cursor or any other MCP client can connect to <code>/mcp</code> and ask which alerts are firing, which rules are noisiest, or what a metric did over the last hour.</p>
 <p>The tool list was the easy part. The hard questions were about trust. Whose permissions does the AI client have? What can it change? How do you find out afterwards what it did? This post walks through the six decisions we made, and one caveat we haven't solved.</p>
@@ -470,7 +470,7 @@ check the actual PromQL and reconcile trigger times before trusting a count from
         <id>https://n9e.io/blog/prometheus-high-availability</id>
         <link href="https://n9e.io/blog/prometheus-high-availability"/>
         <updated>2026-11-01T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Running two Prometheus replicas solves half of high availability. How Alertmanager clustering, replica labels and Thanos, Mimir or VictoriaMetrics deduplication fit together.]]></summary>
+        <summary type="html"><![CDATA[Running two Prometheus replicas is half of HA. See how Alertmanager clustering, replica labels and Thanos, Mimir or VictoriaMetrics deduplication fit.]]></summary>
         <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" alt="Two Prometheus replicas writing to deduplicated storage and sending alerts to a clustered Alertmanager" src="https://n9e.io/assets/images/prometheus-high-availability-116818454807068016c0d755e596c981.webp" width="2400" height="1260" class="img_ev3q"></p>
 <p>Ask how to make Prometheus highly available and the usual answer is "run two of them". That is correct, and it is only half the job. Two replicas give you two copies of every alert and two slightly different copies of every time series. Each needs its own fix, and the fixes don't share a configuration.</p>
 <p>This post separates the two problems: keeping alerts flowing exactly once, and keeping the data queryable without gaps. It ends with a checklist.</p>
@@ -540,7 +540,7 @@ check the actual PromQL and reconcile trigger times before trusting a count from
         <id>https://n9e.io/blog/symptom-based-alerting</id>
         <link href="https://n9e.io/blog/symptom-based-alerting"/>
         <updated>2026-11-01T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Symptom-based vs cause-based alerting with real Prometheus rules: error ratio, latency and probe alerts that page, and where CPU, disk and certificate alerts still belong.]]></summary>
+        <summary type="html"><![CDATA[Symptom-based vs cause-based alerting with PromQL examples: error ratio, latency and probe rules that page, plus where CPU, disk and cert alerts fit.]]></summary>
         <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" alt="A greyed-out CPU alert next to a highlighted checkout error-rate alert" src="https://n9e.io/assets/images/symptom-based-alerting-f69a35ab01ce77da6511c872a7877225.webp" width="2400" height="1260" class="img_ev3q"></p>
 <p>At 3 a.m. an alert says CPU is at 92% on <code>db-3</code>. The on-call engineer opens the dashboards. Checkout is fast, errors are flat, and nobody is affected. The alert was true and useless.</p>
 <p>A week later, checkout fails for 20 minutes because a dependency returns errors. CPU is fine, memory is fine, every host looks healthy. No alert fires.</p>
@@ -609,7 +609,7 @@ check the actual PromQL and reconcile trigger times before trusting a count from
         <id>https://n9e.io/blog/migrate-zabbix-to-prometheus</id>
         <link href="https://n9e.io/blog/migrate-zabbix-to-prometheus"/>
         <updated>2026-11-01T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[A concept-by-concept map from Zabbix to Prometheus: hosts, items, triggers, LLD, dependencies, maintenance. Plus the gaps with no equivalent and a migration order that never turns Zabbix off.]]></summary>
+        <summary type="html"><![CDATA[Concept-by-concept Zabbix to Prometheus migration map: hosts, items, triggers, LLD and maintenance, plus key gaps and a rollout order without downtime.]]></summary>
         <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" alt="From Zabbix hosts, items and triggers to Prometheus targets, metrics and one alert rule covering every host" src="https://n9e.io/assets/images/zabbix-to-prometheus-ab76e9ac8ebf08826765513529b49986.webp" width="2400" height="1260" class="img_ev3q"></p>
 <p>Moving from Zabbix to Prometheus is not a data migration. There is no export file that turns into rule files, and no tool that converts triggers into PromQL. The two systems model monitoring differently. Most of the work is translating concepts, then rebuilding a smaller set of rules on top of them.</p>
 <p>This post maps each Zabbix concept to its Prometheus counterpart, lists the parts that have no equivalent, and suggests an order of work that keeps Zabbix running until the end.</p>

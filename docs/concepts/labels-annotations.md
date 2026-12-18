@@ -1,4 +1,4 @@
-# Labels, annotations and identity
+# Alert Event Labels vs Annotations & Identity
 
 Labels decide which event this is; annotations decide what the notification says. They are not interchangeable.
 

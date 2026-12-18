@@ -1,4 +1,4 @@
-# Center, Alert, Edge, Pushgw and Categraf
+# Nightingale Center, Alert, Edge & Pushgw Roles
 
 Most deployments need only the n9e process; n9e-alert and n9e-pushgw are roles that can be split out, n9e-edge serves multi-site setups, Categraf collects on hosts.
 

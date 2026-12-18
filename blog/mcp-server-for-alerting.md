@@ -141,6 +141,10 @@ Then ask something you can check: *"Which alerts are firing right now? Group the
 
 More detail is in the docs: [Enable the MCP endpoint](https://n9e.io/docs/ai/mcp-endpoint.md), [Permission inheritance and RBAC](https://n9e.io/docs/ai/permissions.md), [Read and write toolsets](https://n9e.io/docs/ai/toolsets.md) and [Enable write tools safely](https://n9e.io/docs/ai/write-tools.md).
 
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=mcp-server-for-alerting)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
+
 **Tags:**
 
 * [AI and MCP](https://n9e.io/blog/tags/ai.md "AI assistants, MCP servers and how they touch production systems.")
