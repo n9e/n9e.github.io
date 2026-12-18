@@ -1,4 +1,4 @@
-# SSO / external identity integration
+# Nightingale SSO Login: OIDC, OAuth2, LDAP, CAS & Feishu/DingTalk
 
 OIDC, OAuth2, LDAP, CAS, DingTalk and Feishu login, and mapping external groups to roles.
 

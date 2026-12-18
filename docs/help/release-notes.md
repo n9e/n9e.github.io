@@ -1,4 +1,4 @@
-# Release notes
+# Nightingale (n9e) Release Notes & Upgrade Impact
 
 Curated notes per release with upgrade impact, in addition to the GitHub changelog.
 

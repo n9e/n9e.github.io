@@ -1,4 +1,4 @@
-# 指标规则
+# 夜莺监控指标告警规则（PromQL 多级阈值与路由标签）
 
 指标规则把阈值写在 PromQL 里，一条规则可带 S1 / S2 / S3 多档级别，查询返回的标签会落到事件上供路由使用。
 
@@ -114,6 +114,7 @@ mem_used_percent{ident="$hosts"} > $threshold
 
 ## 下一步[​](#下一步 "下一步的直接链接")
 
+* 直接复用现成规则模板：[238 条 Prometheus 告警规则库（附处置步骤与 YAML）](https://n9e.io/zh/alert-rules.md)
 * 把时间参数配对：[判定周期与恢复](https://n9e.io/zh/docs/alerting/evaluation.md)
 * 让事件读得懂：[标签、附加信息与级别](https://n9e.io/zh/docs/alerting/labels-severity.md)
 * 把贵的查询变便宜：[记录规则](https://n9e.io/zh/docs/query/recording-rules.md)

@@ -194,6 +194,15 @@ When should I not switch?
 
 At moderate scale, with a GitOps-comfortable team and a rule count you can hold in your head, Prometheus + Alertmanager is enough. For network gear and SNMP-first estates, Zabbix is still home ground.
 
+## Broader category guides
+
+* [5 Open-Source Alert Management & Alertmanager Alternatives](https://n9e.io/comparisons/open-source-alerting-platforms.md)
+  <!-- -->
+  [ →](https://n9e.io/comparisons/open-source-alerting-platforms.md)
+* [7 Open-Source Zabbix Alternatives Compared](https://n9e.io/comparisons/zabbix-alternatives.md)
+  <!-- -->
+  [ →](https://n9e.io/comparisons/zabbix-alternatives.md)
+
 ## Not sure? Run both.
 
 Nightingale reads the storage you already have. Installing it changes nothing about the alerting you run today.

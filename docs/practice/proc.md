@@ -1,4 +1,4 @@
-# Monitor processes
+# Linux Process Monitoring Walkthrough: Categraf procstat & processes
 
 Distinguish system process counts from a service’s resource usage and verify processes, procstat or application metrics.
 
@@ -58,5 +58,6 @@ Restart and inspect the logs. Replace the example path if that JDK is not instal
 
 ## Next[​](#next "Direct link to Next")
 
+* [Systemd service integration template](https://n9e.io/integrations/systemd.md) and [Linux host template](https://n9e.io/integrations/linux.md)
 * [Java application monitoring](https://n9e.io/docs/practice/java.md)
 * [Metric alert rules](https://n9e.io/docs/alerting/metric-rules.md)

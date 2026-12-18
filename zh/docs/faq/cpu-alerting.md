@@ -1,4 +1,4 @@
-# CPU 负载高，到底应不应该告警？
+# 主机 CPU 负载告警设计：阈值设定、业务影响与排查预案
 
 从业务影响和处理动作决定 CPU 告警条件、级别和通知方式，为每条需要处理的规则补上排查预案。
 
@@ -48,6 +48,7 @@ CPU 使用率、load average、运行队列和容器 CPU throttling 描述的是
 
 ## 下一步[​](#next "下一步的直接链接")
 
+* [Linux Prometheus 告警规则库（含 CPU、内存与磁盘 YAML）](https://n9e.io/zh/alert-rules/linux.md)
 * [标签、附加信息与事件身份](https://n9e.io/zh/docs/concepts/labels-annotations.md)
 * [告警最佳实践](https://n9e.io/zh/docs/alerting/best-practices.md)
 * [通知规则](https://n9e.io/zh/docs/notifications/rules.md)

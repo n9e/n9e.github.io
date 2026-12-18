@@ -1,4 +1,4 @@
-# Log rules
+# Log Alert Rules in Nightingale (Elasticsearch, Loki & VictoriaLogs)
 
 Alert on log counts or matched patterns from ElasticSearch, OpenSearch, Loki and VictoriaLogs — all four alert, but only three can be previewed in the Log explorer.
 

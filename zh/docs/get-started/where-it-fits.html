@@ -46,8 +46,8 @@
 <script>!function(){try{var e=window.location,t=e.pathname;if(!!!document.querySelector('link[rel="canonical"][href$="/404.html"]')&&t.length>1&&"/"===t.charAt(t.length-1)&&"/zh/"!==t)return void e.replace(t.replace(/\/+$/,"")+e.search+e.hash);var n,a=new URLSearchParams(e.search),r=window.self!==window.top;try{n=window.sessionStorage}catch(s){}function o(e){try{return n&&n.getItem(e)}catch(e){return null}}function c(e,t){try{n&&n.setItem(e,t)}catch(e){}}if(!(a.has("onlyContent")||r&&"1"===o("n9e-embed")))return;var h=a.get("theme");if("dark"!==h&&"light"!==h&&(h=r?o("n9e-embed-theme"):null),r&&(c("n9e-embed","1"),h&&c("n9e-embed-theme",h)),document.documentElement.setAttribute("data-n9e-embed",""),e.hash){var i=decodeURIComponent(e.hash.slice(1));window.addEventListener("load",function(){setTimeout(function(){var e=document.getElementById(i);e&&e.scrollIntoView({behavior:"instant",block:"start"})},0)})}h&&!a.has("docusaurus-theme")&&(a.set("docusaurus-theme",h),history.replaceState(history.state,"",t+"?"+a.toString()+e.hash))}catch(d){}}()</script>
 <script>var _hmt=_hmt||[];!function(){var e=document.createElement("script");e.src="https://hm.baidu.com/hm.js?9d7cc507a7aae60b28b5e04bb995492a",e.async=!0;var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t)}()</script>
 <script>!function(e,n,t,s,a){e=e[a]=e[a]||{q:[],onReady:function(n){e.q.push(n)}},(a=n.createElement(t)).async=1,a.src=s,(s=n.getElementsByTagName(t)[0]).parentNode.insertBefore(a,s)}(window,document,"script","https://static.flashcat.cloud/browser-sdk/latest/flashcat-rum.js","FC_RUM"),window.FC_RUM.onReady(function(){window.FC_RUM.init({applicationId:"pLv2kwrFR3CRPDsytJacum",clientToken:"36992fb5787e5c70941e5d1d0f47032a973",service:"n9e-site",env:"prod",version:"1.0.0",sessionSampleRate:100,sessionReplaySampleRate:0,trackAnonymousUser:!0})})</script><link rel="stylesheet" href="/zh/assets/css/styles.904fc4d7.css">
-<script src="/zh/assets/js/runtime~main.0e0c3326.js" defer="defer"></script>
-<script src="/zh/assets/js/main.938bd1b4.js" defer="defer"></script>
+<script src="/zh/assets/js/runtime~main.f92c0016.js" defer="defer"></script>
+<script src="/zh/assets/js/main.93a9bbcf.js" defer="defer"></script>
 <link rel="alternate" type="text/markdown" href="https://n9e.io/zh/docs/get-started/where-it-fits.md"><link rel="describedby" href="https://n9e.io/zh/llms.txt"></head>
 <body>
 <svg style="display: none;"><defs>
@@ -61,7 +61,7 @@
 夜莺可以把事件交给它们）。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="哪些东西不用换">哪些东西不用换<a href="#哪些东西不用换" class="hash-link" aria-label="哪些东西不用换的直接链接" title="哪些东西不用换的直接链接" translate="no">​</a></h2>
 <table><thead><tr><th>你现在在用</th><th>接入夜莺之后</th></tr></thead><tbody><tr><td>Prometheus / VictoriaMetrics / Thanos / Mimir</td><td>注册成数据源，抓取配置一行不改</td></tr><tr><td>ElasticSearch / OpenSearch / Loki / VictoriaLogs</td><td>注册成数据源，用同一套规则体系做日志告警</td></tr><tr><td>MySQL / PostgreSQL / ClickHouse / TDengine</td><td>注册成数据源，让规则直接跑 SQL</td></tr><tr><td>Grafana</td><td>继续看图。夜莺自带仪表盘，但不要求你搬走</td></tr><tr><td>node_exporter 等各类 exporter</td><td>继续被你的 Prometheus 抓，夜莺查 Prometheus</td></tr><tr><td>Alertmanager</td><td>这一层会被替掉——规则、静默、路由、接收器都搬成夜莺的对象</td></tr></tbody></table>
-<p>唯一真正重叠的是 Alertmanager 和各家时序库自带的告警功能。夜莺想替掉的就是这一层。</p>
+<p>唯一真正重叠的是 Alertmanager 和各家时序库自带的告警功能。夜莺想替掉的就是这一层——告警引擎、聚合层与值班工具的完整分工对比见 <a class="" href="/zh/comparisons/open-source-alerting-platforms">5 款开源告警管理平台与 Alertmanager 替代方案</a>。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="有一个例外内置时序库">有一个例外：内置时序库<a href="#有一个例外内置时序库" class="hash-link" aria-label="有一个例外：内置时序库的直接链接" title="有一个例外：内置时序库的直接链接" translate="no">​</a></h2>
 <p>夜莺自带一个时序库（默认开启），让你不装任何外部组件就能跑通全流程。
 它存在的意义是「开箱即用」，不是「又一个时序库」：数据落在<strong>单个 Center 进程的本地磁盘</strong>上，

@@ -1,4 +1,4 @@
-# Build a dashboard
+# Nightingale Dashboards: Templates, Panel Types & JSON Export
 
 A dashboard belongs to a business group; build it from an integration template or from scratch with twelve panel types, and export it whole to hand to someone else.
 

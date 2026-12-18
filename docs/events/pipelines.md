@@ -1,4 +1,4 @@
-# Event pipelines
+# Nightingale Event Pipelines: Enrich, Rewrite & Drop Alerts
 
 Ordered processors that transform, enrich, drop or route an event before notification.
 

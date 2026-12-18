@@ -1,4 +1,4 @@
-# Mute rules
+# Nightingale Mute Rules: Alert Silencing & Maintenance Windows
 
 Silence by label match, time window or maintenance schedule, and see what a mute rule is currently swallowing.
 

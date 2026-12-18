@@ -1,14 +1,14 @@
 # How to choose an open-source alerting platform
 
-"Alerting platform" — often searched as **open-source alert management** or **Alertmanager alternatives** — means the last layer of monitoring: once the data exists, **who evaluates it, how noise is cut, and who gets told**. Collection and storage are out of scope here, and so is visualization. The open-source choices at this layer are few, but they differ a lot. First the tools are sorted into three kinds, then six questions are asked of each.
+IT alerting platforms — often searched as **open-source alert management** or **Alertmanager alternatives** — compare across three layers once telemetry exists: **rule evaluation** (querying metrics, logs and SQL with team RBAC), **alert aggregation** (deduplicating and correlating events across tools), and **on-call delivery** (schedules, escalations and voice/SMS wake-ups). Below, the leading open-source choices are grouped by layer and compared across six operational questions.
 
 ## Three kinds of tool[​](#three-kinds-of-tool "Direct link to Three kinds of tool")
 
-| Kind              | What it does                                                                       | Examples                                                 |
-| ----------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| Alerting engine   | Runs queries itself, evaluates, cuts noise, delivers                               | Prometheus + Alertmanager, Grafana Alerting, Nightingale |
-| Aggregation layer | Receives alerts other systems already produced; deduplicates, correlates, delivers | Keep, Alerta                                             |
-| On-call delivery  | Schedules, escalations, phone wake-ups                                             | Mostly commercial; Grafana OnCall OSS is archived        |
+| Kind              | What it does                                                                       | Examples                                                                                                     |
+| ----------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Alerting engine   | Runs queries itself, evaluates, cuts noise, delivers                               | Prometheus + Alertmanager, Grafana Alerting, Nightingale                                                     |
+| Aggregation layer | Receives alerts other systems already produced; deduplicates, correlates, delivers | Keep, Alerta                                                                                                 |
+| On-call delivery  | Schedules, escalations, phone wake-ups                                             | [GoAlert](https://github.com/target/goalert) (open source); commercial tools; Grafana OnCall OSS is archived |
 
 Step one is deciding which layer you lack. Data with no alerts yet: an engine. Three systems each already alerting: an aggregation layer. Alerts accurate enough but nobody answering the phone: on-call delivery.
 
@@ -50,7 +50,7 @@ If the on-call flow depends on seeing a group of alerts in one message, the Aler
 
 ## How does the on-call person get woken up?[​](#how-does-the-on-call-person-get-woken-up "Direct link to How does the on-call person get woken up?")
 
-Among the open-source engines only Nightingale ships phone and SMS media types, alongside DingTalk, Feishu, WeCom, Slack, Telegram and others, <!-- -->20<!-- --> channels in total. Alertmanager receivers are email, Slack, PagerDuty and webhooks first; Grafana contact points cover the main chat tools and also lack phone and SMS. None of the three has a schedule: on-call rotation in the open-source world is mostly left to commercial products, and Grafana OnCall OSS was archived in March 2026.
+Among the open-source engines only Nightingale ships phone and SMS media types, alongside DingTalk, Feishu, WeCom, Slack, Telegram and others, <!-- -->20<!-- --> channels in total. Alertmanager receivers are email, Slack, PagerDuty and webhooks first; Grafana contact points cover the main chat tools and also lack phone and SMS. None of the three engines includes on-call rotation schedules: teams needing self-hosted rotations pair them with an open-source scheduler such as [GoAlert](https://github.com/target/goalert) or a commercial on-call product, as Grafana OnCall OSS was archived in March 2026.
 
 ## Who can change a rule, and where is the boundary?[​](#who-can-change-a-rule-and-where-is-the-boundary "Direct link to Who can change a rule, and where is the boundary?")
 
@@ -100,7 +100,7 @@ Alertmanager ships a web UI for viewing alerts and creating silences, and karma 
 
 **Do the open-source editions have phone and SMS?**
 
-Nightingale does; phone and SMS are built-in media types in its open-source edition. Alertmanager and Grafana OSS have neither and rely on third parties such as PagerDuty; Grafana OnCall OSS was archived in March 2026.
+Nightingale does; phone and SMS are built-in media types in its open-source edition. Alertmanager and Grafana OSS have neither and rely on third parties or a separate open-source on-call tool such as GoAlert; Grafana OnCall OSS was archived in March 2026.
 
 ***
 

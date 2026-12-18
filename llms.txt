@@ -28,9 +28,9 @@ Follow a single CPU alert from Categraf collection through Nightingale evaluatio
 
 ### grafana-alerting-vs-alertmanager
 
-Compare Grafana Alerting with Prometheus and Alertmanager: rule ownership, data sources, notification routing, coexistence and a practical way to choose.
+Grafana Alerting vs Alertmanager (Grafana alerts vs Prometheus alerts): compare rule evaluation, routing, external Alertmanager forwarding and coexistence.
 
-- [Grafana Alerting vs Alertmanager: rules, routing and coexistence](https://n9e.io/blog/grafana-alerting-vs-alertmanager.md): Compare Grafana Alerting with Prometheus and Alertmanager: rule ownership, data sources, notification routing, coexistence and a practical way to choose.
+- [Grafana Alerting vs Alertmanager: rules, routing and coexistence](https://n9e.io/blog/grafana-alerting-vs-alertmanager.md): Grafana Alerting vs Alertmanager (Grafana alerts vs Prometheus alerts): compare rule evaluation, routing, external Alertmanager forwarding and coexistence.
 
 ### kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter
 
@@ -101,27 +101,27 @@ How Nightingale compares with Prometheus + Alertmanager, Zabbix and Grafana Aler
 
 ### grafana-alerting
 
-Nightingale (n9e, 夜莺) versus Grafana Alerting: rule model, expression chains versus PromQL, notification policies and contact points, silences, no-data states, phone and SMS, AI, and how to keep dashboards in Grafana while Nightingale owns alerting.
+Compare Nightingale (n9e) with Grafana Alerting: rule scale, PromQL vs expression chains, business-group RBAC, phone/SMS paging, and keeping Grafana charts.
 
-- [Nightingale vs Grafana Alerting](https://n9e.io/comparisons/grafana-alerting.md): Nightingale (n9e, 夜莺) versus Grafana Alerting: rule model, expression chains versus PromQL, notification policies and contact points, silences, no-data states, phone and SMS, AI, and how to keep dashboards in Grafana while Nightingale owns alerting.
+- [Nightingale vs Grafana Alerting](https://n9e.io/comparisons/grafana-alerting.md): Compare Nightingale (n9e) with Grafana Alerting: rule scale, PromQL vs expression chains, business-group RBAC, phone/SMS paging, and keeping Grafana charts.
 
 ### open-source-alerting-platforms
 
-Compare open-source alerting platforms, alert management systems and Alertmanager alternatives: Prometheus + Alertmanager, Grafana Alerting, Nightingale (n9e), Keep and Alerta across data sources, UI rule editing, noise reduction, RBAC, on-call delivery and AI.
+Compare 5 open-source alert management platforms and Alertmanager alternatives: Prometheus + Alertmanager, Grafana Alerting, Nightingale, Keep and Alerta.
 
-- [How to choose an open-source alerting platform](https://n9e.io/comparisons/open-source-alerting-platforms.md): Compare open-source alerting platforms, alert management systems and Alertmanager alternatives: Prometheus + Alertmanager, Grafana Alerting, Nightingale (n9e), Keep and Alerta across data sources, UI rule editing, noise reduction, RBAC, on-call delivery and AI.
+- [How to choose an open-source alerting platform](https://n9e.io/comparisons/open-source-alerting-platforms.md): Compare 5 open-source alert management platforms and Alertmanager alternatives: Prometheus + Alertmanager, Grafana Alerting, Nightingale, Keep and Alerta.
 
 ### prometheus-alertmanager
 
-Nightingale (n9e, 夜莺) versus Prometheus + Alertmanager: where rules live, how noise is cut, notification channels, permissions, AI, and how an alertmanager.yml maps onto Nightingale objects. Prometheus keeps storing; only the alerting layer changes.
+Compare Nightingale (n9e) with Prometheus + Alertmanager across UI rule editing, business-group RBAC, noise reduction, phone/SMS delivery and migration.
 
-- [Nightingale vs Prometheus + Alertmanager](https://n9e.io/comparisons/prometheus-alertmanager.md): Nightingale (n9e, 夜莺) versus Prometheus + Alertmanager: where rules live, how noise is cut, notification channels, permissions, AI, and how an alertmanager.yml maps onto Nightingale objects. Prometheus keeps storing; only the alerting layer changes.
+- [Nightingale vs Prometheus + Alertmanager](https://n9e.io/comparisons/prometheus-alertmanager.md): Compare Nightingale (n9e) with Prometheus + Alertmanager across UI rule editing, business-group RBAC, noise reduction, phone/SMS delivery and migration.
 
 ### zabbix
 
-Nightingale (n9e, 夜莺) versus Zabbix: collection model, storage, triggers versus alert rules, notification channels, permissions, Kubernetes and network gear, and which Zabbix objects have an equivalent when you migrate.
+Compare Nightingale (n9e) with Zabbix on collection, storage, PromQL rules vs triggers, Kubernetes, SNMP, phone/SMS alerts and side-by-side migration.
 
-- [Nightingale vs Zabbix](https://n9e.io/comparisons/zabbix.md): Nightingale (n9e, 夜莺) versus Zabbix: collection model, storage, triggers versus alert rules, notification channels, permissions, Kubernetes and network gear, and which Zabbix objects have an equivalent when you migrate.
+- [Nightingale vs Zabbix](https://n9e.io/comparisons/zabbix.md): Compare Nightingale (n9e) with Zabbix on collection, storage, PromQL rules vs triggers, Kubernetes, SNMP, phone/SMS alerts and side-by-side migration.
 
 ### zabbix-alternatives
 
@@ -547,9 +547,9 @@ Categraf reports the same metric names on Windows as on Linux, so host dashboard
 
 ## docs
 
-Start here. Find the task you are trying to finish — connecting a data source, writing a rule, cutting noise, delivering to on-call, deploying to production, or wiring up MCP.
+Official Nightingale (n9e) v9 documentation: deploy via Docker or Helm, connect Prometheus, logs and SQL data sources, write alert rules, cut noise and configure MCP.
 
-- [Nightingale docs](https://n9e.io/docs.md): Start here. Find the task you are trying to finish — connecting a data source, writing a rule, cutting noise, delivering to on-call, deploying to production, or wiring up MCP.
+- [Nightingale docs](https://n9e.io/docs.md): Official Nightingale (n9e) v9 documentation: deploy via Docker or Helm, connect Prometheus, logs and SQL data sources, write alert rules, cut noise and configure MCP.
 
 ### agent
 
@@ -583,11 +583,11 @@ Start here. Find the task you are trying to finish — connecting a data source,
 - [Create the first rule](https://n9e.io/docs/alerting/first-rule.md): A rule from scratch: pick the source, write the query, set severity, test fire it, and watch the event appear.
 - [Import, export and reuse](https://n9e.io/docs/alerting/import-export.md): Move rules between environments as JSON, and keep them in version control.
 - [Labels, annotations and severity](https://n9e.io/docs/alerting/labels-severity.md): Attach labels for routing, write annotations that read well in a notification, and choose S1 / S2 / S3 deliberately.
-- [Log rules](https://n9e.io/docs/alerting/log-rules.md): Alert on log counts or matched patterns from ElasticSearch, OpenSearch, Loki and VictoriaLogs — all four alert, but only three can be previewed in the Log explorer.
-- [Metric rules](https://n9e.io/docs/alerting/metric-rules.md): Metric rules put the threshold inside the PromQL expression; one rule can carry several severities, and the labels the query returns land on the event for routing.
-- [Alert rules](https://n9e.io/docs/alerting/overview.md): Rules are configured in the UI, scoped by business group, graded S1 / S2 / S3, and can span several data sources. A library of common rules ships with the install.
+- [Log Alert Rules in Nightingale (Elasticsearch, Loki & VictoriaLogs)](https://n9e.io/docs/alerting/log-rules.md): Alert on log counts or matched patterns from ElasticSearch, OpenSearch, Loki and VictoriaLogs — all four alert, but only three can be previewed in the Log explorer.
+- [PromQL Metric Alert Rules in Nightingale (n9e)](https://n9e.io/docs/alerting/metric-rules.md): Metric rules put the threshold inside the PromQL expression; one rule can carry several severities, and the labels the query returns land on the event for routing.
+- [Nightingale Alert Rules: Metric, Log & SQL Alerting](https://n9e.io/docs/alerting/overview.md): Rules are configured in the UI, scoped by business group, graded S1 / S2 / S3, and can span several data sources. A library of common rules ships with the install.
 - [Scope by business group and data source](https://n9e.io/docs/alerting/scope.md): A rule has two scopes: the business group decides who may edit it and owns its events; the data source list decides which instances it queries, and can span several.
-- [SQL-backed rules](https://n9e.io/docs/alerting/sql-rules.md): Rules that run a SQL statement against MySQL, PostgreSQL, ClickHouse, Doris, TDengine or IoTDB on a schedule.
+- [SQL Alert Rules in Nightingale (MySQL, PostgreSQL & ClickHouse)](https://n9e.io/docs/alerting/sql-rules.md): Rules that run a SQL statement against MySQL, PostgreSQL, ClickHouse, Doris, TDengine or IoTDB on a schedule.
 - [Rule templates and built-in rules](https://n9e.io/docs/alerting/templates.md): Nightingale ships rule templates for MySQL, Redis, Kubernetes and sixty other components; import them into any business group, and save your own rules as templates.
 - [Test fire a rule](https://n9e.io/docs/alerting/test-fire.md): Fire a rule on demand to check the query, labels and the rendered notification before it goes live.
 
@@ -634,14 +634,14 @@ The mental model behind the product: which processes exist, how a data source be
 - [Event aggregation and deduplication](https://n9e.io/docs/events/aggregation.md): One rule plus one label set is one event, so repeated evaluations never create a second; the aggregation view folds hundreds of active events into a few cards.
 - [AI summary processor](https://n9e.io/docs/events/ai-summary.md): Have an LLM write a short summary onto each event before it is notified: model setup, the prompt template, where the result lands, and what happens when the call fails.
 - [Inspect workflow execution records](https://n9e.io/docs/events/execution-records.md): Execution records trace each event through every processor: what each one changed, whether the event was dropped, and where it was sent.
-- [Mute rules](https://n9e.io/docs/events/mute-rules.md): Silence by label match, time window or maintenance schedule, and see what a mute rule is currently swallowing.
+- [Nightingale Mute Rules: Alert Silencing & Maintenance Windows](https://n9e.io/docs/events/mute-rules.md): Silence by label match, time window or maintenance schedule, and see what a mute rule is currently swallowing.
 - [Noise reduction patterns](https://n9e.io/docs/events/noise-patterns.md): Recipes that hold up in production: flapping, storms during deploys, duplicate sources, and what should never page a human.
-- [Events, noise reduction and routing](https://n9e.io/docs/events/overview.md): What happens to an event between the rule that fired it and the person who receives it — mute rules, subscriptions, event pipelines, and self-healing.
-- [Event pipelines](https://n9e.io/docs/events/pipelines.md): Ordered processors that transform, enrich, drop or route an event before notification.
+- [Nightingale Alert Noise Reduction & Routing (Mutes, Subscriptions & Pipelines)](https://n9e.io/docs/events/overview.md): What happens to an event between the rule that fired it and the person who receives it — mute rules, subscriptions, event pipelines, and self-healing.
+- [Nightingale Event Pipelines: Enrich, Rewrite & Drop Alerts](https://n9e.io/docs/events/pipelines.md): Ordered processors that transform, enrich, drop or route an event before notification.
 - [Rewrite labels and enrich context](https://n9e.io/docs/events/relabel-enrich.md): Rename or add labels, or call your own service and write what it returns back onto the event.
 - [Conditional routing](https://n9e.io/docs/events/routing.md): Send an event to different channels or teams depending on its labels and severity.
 - [Trigger self-healing with ibex / webhook](https://n9e.io/docs/events/self-healing.md): Run a script on the affected host through ibex, or call a webhook, when a specific event fires.
-- [Alert subscriptions](https://n9e.io/docs/events/subscriptions.md): Let a team receive events from rules they do not own, with their own channel and severity filter.
+- [Nightingale Alert Subscriptions: Cross-Team Routing & Escalation](https://n9e.io/docs/events/subscriptions.md): Let a team receive events from rules they do not own, with their own channel and severity filter.
 - [Try a workflow with a mock event](https://n9e.io/docs/events/try-workflow.md): Run a pipeline against a hand-written event and see each processor's output before anything is live.
 
 ### faq
@@ -649,7 +649,7 @@ The mental model behind the product: which processes exist, how a data source be
 Find CPU alerting advice, Prometheus rule imports, subscriptions and data troubleshooting.
 
 - [Frequently asked questions](https://n9e.io/docs/faq.md): Find CPU alerting advice, Prometheus rule imports, subscriptions and data troubleshooting.
-- [Should high CPU load trigger an alert?](https://n9e.io/docs/faq/cpu-alerting.md): Decide CPU alert conditions, severity and delivery from business impact and a concrete response, then attach a runbook.
+- [High CPU Load Alerting Design: Thresholds, Impact & Runbooks](https://n9e.io/docs/faq/cpu-alerting.md): Decide CPU alert conditions, severity and delivery from business impact and a concrete response, then attach a runbook.
 
 ### get-started
 
@@ -658,7 +658,7 @@ Find CPU alerting advice, Prometheus rule imports, subscriptions and data troubl
 - [I already have logs or databases](https://n9e.io/docs/get-started/choose-your-path/existing-logs-databases.md): Alert on ElasticSearch, Loki, ClickHouse, MySQL and the other SQL-queried stores using the same rule model as metrics.
 - [I already have Prometheus / VictoriaMetrics](https://n9e.io/docs/get-started/choose-your-path/existing-metrics.md): Register the store as a data source, keep scraping exactly as before, and get the first rule evaluating against it — no data moves.
 - [I want to enable Nightingale AI](https://n9e.io/docs/get-started/choose-your-path/nightingale-ai.md): Configure an LLM provider, turn on the built-in assistant and the MCP endpoint, and connect a client such as Claude Code.
-- [What Nightingale (n9e) is](https://n9e.io/docs/get-started/introduction.md): Nightingale (n9e) is an open-source alerting engine for existing data sources, with an embedded TSDB for small, single-Center deployments.
+- [What Is Nightingale (n9e)? Alerting Scope & Architecture Fit](https://n9e.io/docs/get-started/introduction.md): Understand which monitoring layer Nightingale (n9e) owns, how it pairs with Prometheus and Grafana, and when to use its embedded TSDB versus external storage.
 - [Guided live demo](https://n9e.io/docs/get-started/live-demo.md): Explore a pre-loaded public Nightingale instance — from live hosts, PromQL and log queries to firing alert rules, AI triage and notification routing — with no install or sign-in.
 - [Production readiness checklist](https://n9e.io/docs/get-started/production-checklist.md): What to change before real traffic: default credentials, external database, TSDB choice, HA, backups and self-monitoring.
 - [Bring up Nightingale in five minutes](https://n9e.io/docs/get-started/quick-start.md): One docker compose up -d brings up Nightingale with its dependencies; sign in on port 17000 as root, then register a data source, write a rule and add a channel.
@@ -667,7 +667,7 @@ Find CPU alerting advice, Prometheus rule imports, subscriptions and data troubl
 ### help
 
 - [Deprecations and EOL policy](https://n9e.io/docs/help/deprecations.md): Features, fields and UI items marked deprecated, with their replacements; the project publishes no removal schedule, and GitHub releases are the version record.
-- [Release notes](https://n9e.io/docs/help/release-notes.md): Curated notes per release with upgrade impact, in addition to the GitHub changelog.
+- [Nightingale (n9e) Release Notes & Upgrade Impact](https://n9e.io/docs/help/release-notes.md): Curated notes per release with upgrade impact, in addition to the GitHub changelog.
 
 ### install
 
@@ -726,7 +726,7 @@ Keeping Nightingale itself healthy: topology, capacity, backups, upgrades, and k
 - [Embedded TSDB single-Center limits](https://n9e.io/docs/operations/embedded-tsdb-limits.md): The embedded store lives inside one Center process: what that rules out and when to move off it.
 - [Built-in metrics and health checks](https://n9e.io/docs/operations/health.md): The /metrics and health endpoints each process exposes, and the handful worth graphing.
 - [High availability and failure domains](https://n9e.io/docs/operations/high-availability.md): Which failures a multi-instance deployment survives, which it does not, and how to test it.
-- [Pushgw queue, writers and dual write](https://n9e.io/docs/operations/pushgw.md): The write path: queue sizing, backpressure, multiple writers and forwarding to two backends.
+- [Nightingale Pushgw: Write Queue, Backpressure & Dual Write](https://n9e.io/docs/operations/pushgw.md): The write path: queue sizing, backpressure, multiple writers and forwarding to two backends.
 - [Rollback and recovery](https://n9e.io/docs/operations/rollback.md): Undo an upgrade or a bad config push, and recover from a corrupted metadata database.
 - [Monitor Nightingale itself](https://n9e.io/docs/operations/self-monitoring.md): Rules that page you when the alerting system is the thing that is down.
 - [Production topology](https://n9e.io/docs/operations/topology.md): Reference layouts for one team, one company, and multi-site with edge alerting.
@@ -737,14 +737,14 @@ Keeping Nightingale itself healthy: topology, capacity, backups, upgrades, and k
 Choose collection and verification guides for hosts, databases, processes, ports, Java and custom scripts.
 
 - [Monitoring practice](https://n9e.io/docs/practice.md): Choose collection and verification guides for hosts, databases, processes, ports, Java and custom scripts.
-- [Custom collector scripts](https://n9e.io/docs/practice/exec.md): Run a script with the Categraf exec input, emit Prometheus metrics, and verify permissions, timeouts and service execution.
-- [Monitor Java applications](https://n9e.io/docs/practice/java.md): Choose Actuator, Micrometer, JMX Exporter or built-in application metrics, then scrape them with Categraf or Prometheus.
-- [Monitor Linux hosts](https://n9e.io/docs/practice/linux.md): Collect Linux metrics with Categraf, distinguish heartbeat metadata from stored samples, and detect missing hosts.
-- [Monitor MySQL](https://n9e.io/docs/practice/mysql.md): Collect MySQL runtime metrics with Categraf and distinguish them from business-SQL alerts and Nightingale metadata storage.
-- [Monitor Oracle](https://n9e.io/docs/practice/oracle.md): Configure Categraf Oracle instances and SQL collection, map labels and values, and verify database permissions.
-- [Probe ports and HTTP endpoints](https://n9e.io/docs/practice/port.md): Configure Categraf TCP, UDP and HTTP probes, then verify result codes, response content and certificate expiry metrics.
-- [Monitor processes](https://n9e.io/docs/practice/proc.md): Distinguish system process counts from a service’s resource usage and verify processes, procstat or application metrics.
-- [Monitor Redis](https://n9e.io/docs/practice/redis.md): Use the Categraf Redis input or scrape an existing Redis Exporter, then verify the stored runtime metrics.
+- [Categraf Custom Collector Scripts (exec Input) Walkthrough](https://n9e.io/docs/practice/exec.md): Run a script with the Categraf exec input, emit Prometheus metrics, and verify permissions, timeouts and service execution.
+- [Java & Spring Boot Monitoring Walkthrough: Actuator, Micrometer & JMX](https://n9e.io/docs/practice/java.md): Choose Actuator, Micrometer, JMX Exporter or built-in application metrics, then scrape them with Categraf or Prometheus.
+- [Linux Host Monitoring Walkthrough: Categraf Heartbeat & Missing-Host Alerts](https://n9e.io/docs/practice/linux.md): Collect Linux metrics with Categraf, distinguish heartbeat metadata from stored samples, and detect missing hosts.
+- [MySQL Monitoring Walkthrough: Categraf Runtime Metrics vs Business SQL Alerts](https://n9e.io/docs/practice/mysql.md): Collect MySQL runtime metrics with Categraf and distinguish them from business-SQL alerts and Nightingale metadata storage.
+- [Oracle Monitoring Walkthrough: Categraf SQL Collection & Permissions](https://n9e.io/docs/practice/oracle.md): Configure Categraf Oracle instances and SQL collection, map labels and values, and verify database permissions.
+- [TCP, UDP & HTTP Probe Walkthrough: Categraf Endpoint & TLS Checks](https://n9e.io/docs/practice/port.md): Configure Categraf TCP, UDP and HTTP probes, then verify result codes, response content and certificate expiry metrics.
+- [Linux Process Monitoring Walkthrough: Categraf procstat & processes](https://n9e.io/docs/practice/proc.md): Distinguish system process counts from a service’s resource usage and verify processes, procstat or application metrics.
+- [Redis Monitoring Walkthrough: Categraf Input vs Redis Exporter Verification](https://n9e.io/docs/practice/redis.md): Use the Categraf Redis input or scrape an existing Redis Exporter, then verify the stored runtime metrics.
 
 ### prologue
 
@@ -756,7 +756,7 @@ Look at the data before you alert on it: the metrics and log explorers, built-in
 
 - [Query and dashboards](https://n9e.io/docs/query.md): Look at the data before you alert on it: the metrics and log explorers, built-in views, and dashboards you can share or embed.
 - [Built-in metric views](https://n9e.io/docs/query/built-in-views.md): Pre-built views for hosts, containers and common middleware, and how to add your own.
-- [Build a dashboard](https://n9e.io/docs/query/dashboards.md): A dashboard belongs to a business group; build it from an integration template or from scratch with twelve panel types, and export it whole to hand to someone else.
+- [Nightingale Dashboards: Templates, Panel Types & JSON Export](https://n9e.io/docs/query/dashboards.md): A dashboard belongs to a business group; build it from an integration template or from scratch with twelve panel types, and export it whole to hand to someone else.
 - [Share, embed and integrate external systems](https://n9e.io/docs/query/embedding.md): Embed Nightingale into an existing portal, hide menus selectively, and pass identity through.
 - [Use Grafana with Nightingale](https://n9e.io/docs/query/grafana.md): Keep Grafana for visualisation: point it at the same stores, and hand alerting to Nightingale.
 - [Log explorer and index patterns](https://n9e.io/docs/query/log-explorer.md): Search ElasticSearch, Loki and VictoriaLogs sources, define index patterns, and pivot from a log line to a rule.
@@ -773,7 +773,7 @@ Look at the data before you alert on it: the metrics and log explorers, built-in
 - [Compatibility matrix](https://n9e.io/docs/reference/compatibility.md): What is known to work with which versions, and why there is no official support matrix here.
 - [Configuration reference](https://n9e.io/docs/reference/configuration.md): Every key in config.toml and etc/edge/edge.toml, with defaults and which process reads it.
 - [Environment variables](https://n9e.io/docs/reference/environment-variables.md): The environment variables Nightingale reads, and why config keys cannot be overridden that way.
-- [HTTP API](https://n9e.io/docs/reference/http-api.md): The API the UI runs on: authentication, endpoints by object, and why there is no OpenAPI document.
+- [Nightingale (n9e) HTTP API Reference & Authentication](https://n9e.io/docs/reference/http-api.md): The API the UI runs on: authentication, endpoints by object, and why there is no OpenAPI document.
 - [Integration manifest and payload schema](https://n9e.io/docs/reference/integration-schema.md): The file layout of an integration template, so you can write and contribute one.
 - [Limits and defaults](https://n9e.io/docs/reference/limits.md): Hard limits, soft limits and default sizes: queue lengths, timeouts, retention.
 - [MCP tool reference](https://n9e.io/docs/reference/mcp-tools.md): All 74 tools across 13 toolsets with parameters, and which are read versus write.
@@ -794,7 +794,7 @@ Who can see and change what, and how to harden a deployment that faces more than
 - [Network and TLS hardening](https://n9e.io/docs/security/network-tls.md): Terminate TLS, restrict the write endpoints, and which ports must not face the internet.
 - [Roles and permission matrix](https://n9e.io/docs/security/roles.md): Built-in roles, custom roles, and which menu and API operations each grants.
 - [Secret management](https://n9e.io/docs/security/secrets.md): Keep database passwords, channel tokens and LLM keys out of config files.
-- [SSO / external identity integration](https://n9e.io/docs/security/sso.md): OIDC, OAuth2, LDAP, CAS, DingTalk and Feishu login, and mapping external groups to roles.
+- [Nightingale SSO Login: OIDC, OAuth2, LDAP, CAS & Feishu/DingTalk](https://n9e.io/docs/security/sso.md): OIDC, OAuth2, LDAP, CAS, DingTalk and Feishu login, and mapping external groups to roles.
 - [Tokens and credential rotation](https://n9e.io/docs/security/tokens.md): Personal tokens, service accounts for MCP and the API, and rotating them without downtime.
 - [Users and teams](https://n9e.io/docs/security/users-teams.md): Create users, group them into teams, and use teams as notification recipients.
 - [Site and user variable settings](https://n9e.io/docs/security/variables.md): Site-wide settings and encrypted variables that templates and integrations can reference.

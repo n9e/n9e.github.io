@@ -1,4 +1,4 @@
-# 端口与 HTTP 探测
+# TCP、UDP 与 HTTP 拨测实战：Categraf 端口连通性与证书到期监控
 
 配置 Categraf TCP、UDP、HTTP 探测，验证结果码、响应内容及 TLS 证书到期指标。
 
@@ -70,6 +70,7 @@ http_response_cert_expire_timestamp - time()
 
 ## 下一步[​](#next "下一步的直接链接")
 
+* [TCP/UDP 端口拨测集成模板](https://n9e.io/zh/integrations/net-response.md)与 [ICMP Ping 集成模板](https://n9e.io/zh/integrations/ping.md)
 * [指标告警规则](https://n9e.io/zh/docs/alerting/metric-rules.md)
 * [导入仪表盘与规则](https://n9e.io/zh/docs/data/integrations/import.md)
 

@@ -1,4 +1,4 @@
-# 自定义采集脚本
+# Categraf 自定义采集脚本（exec 插件）实战与验证
 
 通过 Categraf exec 插件执行脚本，输出 Prometheus 指标，验证权限、超时和正式服务中的采集结果。
 
@@ -58,5 +58,6 @@ data_format = "prometheus"
 
 ## 下一步[​](#next "下一步的直接链接")
 
+* [Exec 自定义脚本集成参考](https://n9e.io/zh/integrations/exec.md)
 * [创建第一条告警](https://n9e.io/zh/docs/alerting/first-rule.md)
 * [数据源连上了，为什么查不到数据？](https://n9e.io/zh/docs/troubleshooting/no-data.md)

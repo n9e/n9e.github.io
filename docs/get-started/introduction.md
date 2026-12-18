@@ -1,6 +1,6 @@
-# What Nightingale (n9e) is
+# What Is Nightingale (n9e)? Alerting Scope & Architecture Fit
 
-Nightingale (n9e) is an open-source alerting engine for existing data sources, with an embedded TSDB for small, single-Center deployments.
+Understand which monitoring layer Nightingale (n9e) owns, how it pairs with Prometheus and Grafana, and when to use its embedded TSDB versus external storage.
 
 Last reviewed 2026-10-15
 

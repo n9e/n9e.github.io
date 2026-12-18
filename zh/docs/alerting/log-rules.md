@@ -1,4 +1,4 @@
-# 日志规则
+# 夜莺监控日志告警规则（Elasticsearch、Loki 与 VictoriaLogs）
 
 对 ElasticSearch、OpenSearch、Loki、VictoriaLogs 的日志条数或匹配做告警——四种都能告警，但只有三种能在日志检索里预览。
 

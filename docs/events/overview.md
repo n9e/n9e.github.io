@@ -1,4 +1,4 @@
-# Events, noise reduction and routing
+# Nightingale Alert Noise Reduction & Routing (Mutes, Subscriptions & Pipelines)
 
 What happens to an event between the rule that fired it and the person who receives it — mute rules, subscriptions, event pipelines, and self-healing.
 

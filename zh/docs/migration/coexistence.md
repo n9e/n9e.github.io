@@ -108,3 +108,4 @@
 * 上线前的完整检查项：[生产上线检查清单](https://n9e.io/zh/docs/get-started/production-checklist.md)
 * 事件在夜莺里的处理顺序：[降噪与路由模型](https://n9e.io/zh/docs/concepts/noise-routing.md)
 * 具体某一套系统怎么搬：[从 Prometheus + Alertmanager 迁移](https://n9e.io/zh/docs/migration/from-alertmanager.md)、 [从 Zabbix 迁移](https://n9e.io/zh/docs/migration/from-zabbix.md)、[从 Grafana Alerting 迁移](https://n9e.io/zh/docs/migration/from-grafana-alerting.md)
+* 迁移前先做选型横评：[7 款开源 Zabbix 替代方案对比](https://n9e.io/zh/comparisons/zabbix-alternatives.md)与 [5 款开源告警管理平台与 Alertmanager 替代方案](https://n9e.io/zh/comparisons/open-source-alerting-platforms.md)

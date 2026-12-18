@@ -157,6 +157,12 @@ Alertmanager 的告警分组在夜莺里怎么办？
 * [产品对比](https://n9e.io/zh/comparisons.md)
   <!-- -->
   [ →](https://n9e.io/zh/comparisons.md)
+* [5 款开源告警管理平台与 Alertmanager 替代方案](https://n9e.io/zh/comparisons/open-source-alerting-platforms.md)
+  <!-- -->
+  [ →](https://n9e.io/zh/comparisons/open-source-alerting-platforms.md)
+* [7 款开源 Zabbix 替代方案横评](https://n9e.io/zh/comparisons/zabbix-alternatives.md)
+  <!-- -->
+  [ →](https://n9e.io/zh/comparisons/zabbix-alternatives.md)
 
 ## 拿不准？两套一起跑。
 

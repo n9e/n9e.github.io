@@ -1,4 +1,4 @@
-# Custom collector scripts
+# Categraf Custom Collector Scripts (exec Input) Walkthrough
 
 Run a script with the Categraf exec input, emit Prometheus metrics, and verify permissions, timeouts and service execution.
 
@@ -58,5 +58,6 @@ Avoid random IDs, timestamps and full error messages as labels; they create unbo
 
 ## Next[​](#next "Direct link to Next")
 
+* [Exec custom script integration reference](https://n9e.io/integrations/exec.md)
 * [Create your first alert](https://n9e.io/docs/alerting/first-rule.md)
 * [Connected datasource with no data](https://n9e.io/docs/troubleshooting/no-data.md)

@@ -141,6 +141,8 @@ After step 8, roll back by putting the `rule_files` entries back, reloading Prom
 ## Next[​](#next "Direct link to Next")
 
 * Deciding whether to switch at all: [Nightingale vs Prometheus + Alertmanager](https://n9e.io/comparisons/prometheus-alertmanager.md)
+* Broader landscape (UI add-ons, aggregation layers and engines): [5 open-source alert management & Alertmanager alternatives](https://n9e.io/comparisons/open-source-alerting-platforms.md)
+* Comparing rule ownership in the Prometheus stack: [Grafana Alerting vs Alertmanager](https://n9e.io/blog/grafana-alerting-vs-alertmanager.md)
 * Running both sides and comparing them: [Coexistence and rollback plan](https://n9e.io/docs/migration/coexistence.md)
 * The full order events are processed in: [Noise reduction and routing model](https://n9e.io/docs/concepts/noise-routing.md)
 * Which business group a rule belongs to: [Scope by business group and data source](https://n9e.io/docs/alerting/scope.md)

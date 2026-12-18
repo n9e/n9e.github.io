@@ -1,4 +1,4 @@
-# Metric rules
+# PromQL Metric Alert Rules in Nightingale (n9e)
 
 Metric rules put the threshold inside the PromQL expression; one rule can carry several severities, and the labels the query returns land on the event for routing.
 
@@ -114,6 +114,7 @@ Variables cost performance: the rule expands into one query per combination. Use
 
 ## Next[​](#next "Direct link to Next")
 
+* Start from ready-to-use templates: [238 Prometheus alert rules with runbooks (YAML)](https://n9e.io/alert-rules.md)
 * Get the timing right: [Evaluation interval and recovery](https://n9e.io/docs/alerting/evaluation.md)
 * Make the event readable: [Labels, annotations and severity](https://n9e.io/docs/alerting/labels-severity.md)
 * Make an expensive query cheap: [Recording rules](https://n9e.io/docs/query/recording-rules.md)

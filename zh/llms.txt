@@ -5,9 +5,9 @@
 
 ## zh
 
-夜莺监控（Nightingale，n9e）是开源监控告警引擎：对接 Prometheus、VictoriaMetrics、ElasticSearch、ClickHouse 等数据源，统一告警规则、降噪与分发。内置 AI Agent、MCP Server 与 A2A 接口，支持 OpenAI 兼容、Claude、Gemini 模型。自托管，Apache-2.0。
+夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,591+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
 
-- [开源监控告警专家](https://n9e.io/zh/index.md): 夜莺监控（Nightingale，n9e）是开源监控告警引擎：对接 Prometheus、VictoriaMetrics、ElasticSearch、ClickHouse 等数据源，统一告警规则、降噪与分发。内置 AI Agent、MCP Server 与 A2A 接口，支持 OpenAI 兼容、Claude、Gemini 模型。自托管，Apache-2.0。
+- [开源监控告警专家](https://n9e.io/zh/index.md): 夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,591+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
 
 ### categraf
 
@@ -29,9 +29,9 @@ Categraf 是 MIT 协议开源的指标采集器，覆盖操作系统、中间件
 
 #### open-source-alerting-platforms
 
-开源告警平台怎么选：先分清告警引擎、告警聚合层和值班分发三类工具，再按数据源、规则配置、降噪、通知与值班、权限、AI 六个维度对比 Alertmanager、Grafana Alerting、夜莺监控（Nightingale）、Keep、Alerta，并按团队画像给出推荐。
+对比 5 款开源告警管理平台与 Alertmanager 替代方案（Prometheus + Alertmanager、Grafana Alerting、夜莺 Nightingale、Keep、Alerta）：覆盖多数据源、页面规则与业务组权限、降噪、电话短信通知与 AI。
 
-- [开源告警平台怎么选](https://n9e.io/zh/comparisons/open-source-alerting-platforms.md): 开源告警平台怎么选：先分清告警引擎、告警聚合层和值班分发三类工具，再按数据源、规则配置、降噪、通知与值班、权限、AI 六个维度对比 Alertmanager、Grafana Alerting、夜莺监控（Nightingale）、Keep、Alerta，并按团队画像给出推荐。
+- [开源告警平台怎么选](https://n9e.io/zh/comparisons/open-source-alerting-platforms.md): 对比 5 款开源告警管理平台与 Alertmanager 替代方案（Prometheus + Alertmanager、Grafana Alerting、夜莺 Nightingale、Keep、Alerta）：覆盖多数据源、页面规则与业务组权限、降噪、电话短信通知与 AI。
 
 #### prometheus-alertmanager
 
@@ -469,9 +469,9 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 
 ### docs
 
-从这里开始。按你要办的事进去——接数据源、写告警规则、降噪、把告警送到值班人、部署到生产，或者接上 MCP。
+夜莺监控（Nightingale v9）官方文档：Docker 与 Helm 部署、接入 Prometheus / 日志 / SQL 数据源、配置告警规则与屏蔽订阅降噪、通知媒介及 MCP 接入指南。
 
-- [夜莺文档](https://n9e.io/zh/docs.md): 从这里开始。按你要办的事进去——接数据源、写告警规则、降噪、把告警送到值班人、部署到生产，或者接上 MCP。
+- [夜莺文档](https://n9e.io/zh/docs.md): 夜莺监控（Nightingale v9）官方文档：Docker 与 Helm 部署、接入 Prometheus / 日志 / SQL 数据源、配置告警规则与屏蔽订阅降噪、通知媒介及 MCP 接入指南。
 
 #### agent
 
@@ -505,11 +505,11 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 - [创建第一条规则](https://n9e.io/zh/docs/alerting/first-rule.md): 从零写一条规则：选数据源、写查询、定级别、测试触发、看事件出现。
 - [导入、导出与复用](https://n9e.io/zh/docs/alerting/import-export.md): 以 JSON 在环境之间搬运规则，并纳入版本控制。
 - [标签、附加信息与级别](https://n9e.io/zh/docs/alerting/labels-severity.md): 给路由用的标签、在通知里读得顺的附加信息，以及有意识地选 S1 / S2 / S3。
-- [日志规则](https://n9e.io/zh/docs/alerting/log-rules.md): 对 ElasticSearch、OpenSearch、Loki、VictoriaLogs 的日志条数或匹配做告警——四种都能告警，但只有三种能在日志检索里预览。
-- [指标规则](https://n9e.io/zh/docs/alerting/metric-rules.md): 指标规则把阈值写在 PromQL 里，一条规则可带 S1 / S2 / S3 多档级别，查询返回的标签会落到事件上供路由使用。
-- [告警规则](https://n9e.io/zh/docs/alerting/overview.md): 规则在页面上配、按业务组分权限、分 S1 / S2 / S3 三级，一条规则可同时作用于多个数据源。装完就带一批常用规则。
+- [夜莺监控日志告警规则（Elasticsearch、Loki 与 VictoriaLogs）](https://n9e.io/zh/docs/alerting/log-rules.md): 对 ElasticSearch、OpenSearch、Loki、VictoriaLogs 的日志条数或匹配做告警——四种都能告警，但只有三种能在日志检索里预览。
+- [夜莺监控指标告警规则（PromQL 多级阈值与路由标签）](https://n9e.io/zh/docs/alerting/metric-rules.md): 指标规则把阈值写在 PromQL 里，一条规则可带 S1 / S2 / S3 多档级别，查询返回的标签会落到事件上供路由使用。
+- [夜莺监控告警规则配置：指标、日志与 SQL 统一告警](https://n9e.io/zh/docs/alerting/overview.md): 规则在页面上配、按业务组分权限、分 S1 / S2 / S3 三级，一条规则可同时作用于多个数据源。装完就带一批常用规则。
 - [按业务组与数据源划定范围](https://n9e.io/zh/docs/alerting/scope.md): 每条规则有两个独立的范围：归属的业务组决定谁能改、事件算谁的；数据源列表决定查询打到哪些实例，一条规则可跨多个。
-- [SQL 规则](https://n9e.io/zh/docs/alerting/sql-rules.md): 按计划对 MySQL、PostgreSQL、ClickHouse、Doris、TDengine、IoTDB 执行一条 SQL 的规则。
+- [夜莺监控 SQL 告警规则（MySQL、PostgreSQL 与 ClickHouse）](https://n9e.io/zh/docs/alerting/sql-rules.md): 按计划对 MySQL、PostgreSQL、ClickHouse、Doris、TDengine、IoTDB 执行一条 SQL 的规则。
 - [规则模板与内置规则](https://n9e.io/zh/docs/alerting/templates.md): 夜莺自带 MySQL、Redis、Kubernetes 等六十多个组件的规则模板，可导入任意业务组；自己的规则也能存为模板复用。
 - [测试触发](https://n9e.io/zh/docs/alerting/test-fire.md): 手动触发一条规则，在上线前检查查询、标签和渲染出来的通知。
 
@@ -556,14 +556,14 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 - [事件聚合与去重](https://n9e.io/zh/docs/events/aggregation.md): 同一规则 + 同一标签集只对应一个事件，重复判定不会再建一条；聚合视图按表达式把上百条活跃事件折成几张卡片。
 - [AI 摘要处理器](https://n9e.io/zh/docs/events/ai-summary.md): 通知之前让大模型给每个事件写一段摘要：模型怎么接、提示词模板怎么写、结果落在哪、调用失败会怎样。
 - [查看 Pipeline 执行记录](https://n9e.io/zh/docs/events/execution-records.md): Pipeline 执行记录逐事件记下每个处理器改了什么、事件是否被丢弃、最终送到了哪里。
-- [屏蔽规则](https://n9e.io/zh/docs/events/mute-rules.md): 按标签匹配、时间窗或维护计划屏蔽，并看到一条屏蔽规则现在吞掉了什么。
+- [夜莺监控告警屏蔽规则：维护期与按标签静默配置](https://n9e.io/zh/docs/events/mute-rules.md): 按标签匹配、时间窗或维护计划屏蔽，并看到一条屏蔽规则现在吞掉了什么。
 - [降噪模式](https://n9e.io/zh/docs/events/noise-patterns.md): 经得起生产考验的套路：抖动、发布期间的风暴、重复数据源，以及什么根本不该叫醒人。
-- [事件、降噪与路由](https://n9e.io/zh/docs/events/overview.md): 事件从触发它的规则到接收它的人之间会经历什么——屏蔽规则、订阅、事件 Pipeline，以及自愈。
-- [事件 Pipeline](https://n9e.io/zh/docs/events/pipelines.md): 在通知之前按顺序对事件做变换、补充、丢弃或路由的处理器链。
+- [夜莺监控告警降噪与事件路由（屏蔽、订阅与 Pipeline）](https://n9e.io/zh/docs/events/overview.md): 事件从触发它的规则到接收它的人之间会经历什么——屏蔽规则、订阅、事件 Pipeline，以及自愈。
+- [夜莺监控事件 Pipeline：告警标签改写、丰富与过滤](https://n9e.io/zh/docs/events/pipelines.md): 在通知之前按顺序对事件做变换、补充、丢弃或路由的处理器链。
 - [改写标签与补充上下文](https://n9e.io/zh/docs/events/relabel-enrich.md): 重命名或新增标签，或者调用你自己的接口，把返回的内容写回事件。
 - [条件路由](https://n9e.io/zh/docs/events/routing.md): 根据标签和级别把事件送到不同的媒介或团队。
 - [用 ibex / Webhook 触发自愈](https://n9e.io/zh/docs/events/self-healing.md): 特定事件触发时，通过 ibex 在受影响主机上跑脚本，或调用一个 Webhook。
-- [订阅规则](https://n9e.io/zh/docs/events/subscriptions.md): 让一个团队接收不属于自己的规则产生的事件，用自己的媒介和级别筛选。
+- [夜莺监控告警订阅规则：跨团队抄送与超时升级](https://n9e.io/zh/docs/events/subscriptions.md): 让一个团队接收不属于自己的规则产生的事件，用自己的媒介和级别筛选。
 - [用模拟事件试跑](https://n9e.io/zh/docs/events/try-workflow.md): 对一条手写的事件跑一遍 Pipeline，在上线前看每个处理器的输出。
 
 #### faq
@@ -571,7 +571,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 按问题进入 CPU 告警、Prometheus 规则导入、订阅和数据排查的当前说明。
 
 - [常见问题入口](https://n9e.io/zh/docs/faq.md): 按问题进入 CPU 告警、Prometheus 规则导入、订阅和数据排查的当前说明。
-- [CPU 负载高，到底应不应该告警？](https://n9e.io/zh/docs/faq/cpu-alerting.md): 从业务影响和处理动作决定 CPU 告警条件、级别和通知方式，为每条需要处理的规则补上排查预案。
+- [主机 CPU 负载告警设计：阈值设定、业务影响与排查预案](https://n9e.io/zh/docs/faq/cpu-alerting.md): 从业务影响和处理动作决定 CPU 告警条件、级别和通知方式，为每条需要处理的规则补上排查预案。
 
 #### get-started
 
@@ -580,7 +580,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 - [已有日志库或数据库](https://n9e.io/zh/docs/get-started/choose-your-path/existing-logs-databases.md): 用和指标同一套规则体系，对 ElasticSearch、Loki、ClickHouse、MySQL 这类日志库和数据库做告警。
 - [已有 Prometheus / VictoriaMetrics](https://n9e.io/zh/docs/get-started/choose-your-path/existing-metrics.md): 把现有存储注册为数据源，抓取配置原样保留，让第一条规则在它上面跑起来——数据不用搬。
 - [想启用 Nightingale AI](https://n9e.io/zh/docs/get-started/choose-your-path/nightingale-ai.md): 配置一个大模型提供方，打开内置助手和 MCP 端点，再接上 Claude Code 这类客户端。
-- [夜莺监控（Nightingale）是什么](https://n9e.io/zh/docs/get-started/introduction.md): 夜莺监控（Nightingale，n9e）是开源告警引擎：复用已有数据源做规则判定、降噪和分发，也可在小规模单 Center 部署中使用内置时序库。
+- [夜莺监控（Nightingale）架构定位、适用场景与核心边界](https://n9e.io/zh/docs/get-started/introduction.md): 了解夜莺监控（Nightingale，n9e）在监控体系中负责哪一层、如何与现有 Prometheus 和 Grafana 分工协作，以及内置时序库与外部存储的适用边界。
 - [在线体验导览](https://n9e.io/zh/docs/get-started/live-demo.md): 免登录进入预置实时数据的公共演示环境，按从主机、指标与日志查询到告警判定、AI 根因分析与通知分派的顺序走完核心链路。
 - [上生产前的检查清单](https://n9e.io/zh/docs/get-started/production-checklist.md): 真正上线前要改掉的东西：默认密码、外置数据库、时序库选型、高可用、备份与自监控。
 - [五分钟拉起夜莺](https://n9e.io/zh/docs/get-started/quick-start.md): docker compose up -d 一条命令拉起夜莺及依赖，以 root 登录 17000 端口，然后接数据源、写规则、配通知。
@@ -589,7 +589,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 #### help
 
 - [弃用与生命周期](https://n9e.io/zh/docs/help/deprecations.md): 被夜莺标记为弃用的功能、字段和界面项及各自的替代方案；项目未公布移除时间表，版本信息以 GitHub Release 为准。
-- [发布说明](https://n9e.io/zh/docs/help/release-notes.md): 除 GitHub 变更记录之外，每个版本带升级影响说明的整理版。
+- [夜莺监控（Nightingale）版本发布说明与升级变更](https://n9e.io/zh/docs/help/release-notes.md): 除 GitHub 变更记录之外，每个版本带升级影响说明的整理版。
 
 #### install
 
@@ -648,7 +648,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 - [内置时序库的单 Center 限制](https://n9e.io/zh/docs/operations/embedded-tsdb-limits.md): 内置时序库只活在一个 Center 进程里：这排除了什么，什么时候该迁走。
 - [内置指标与健康检查](https://n9e.io/zh/docs/operations/health.md): 每个进程暴露的 /metrics 与健康检查端点，以及值得画出来的那几个。
 - [高可用与故障域](https://n9e.io/zh/docs/operations/high-availability.md): 多实例部署能扛住哪些故障、扛不住哪些，以及怎么演练。
-- [Pushgw 队列、写入器与双写](https://n9e.io/zh/docs/operations/pushgw.md): 写入路径：队列大小、背压、多写入器、同时转发到两个后端。
+- [夜莺 Pushgw 网关：写入队列、背压与多后端双写配置](https://n9e.io/zh/docs/operations/pushgw.md): 写入路径：队列大小、背压、多写入器、同时转发到两个后端。
 - [回滚与恢复](https://n9e.io/zh/docs/operations/rollback.md): 撤销一次升级或一次配置改动，以及元数据库损坏之后怎么恢复。
 - [监控夜莺自身](https://n9e.io/zh/docs/operations/self-monitoring.md): 当告警系统本身挂了的时候，能叫醒你的那几条规则。
 - [生产拓扑](https://n9e.io/zh/docs/operations/topology.md): 单团队、单公司、多机房带边缘告警的参考布局。
@@ -659,14 +659,14 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 按 Linux、数据库、进程、端口、Java 和自定义脚本选择具体的采集与验证方法。
 
 - [监控实践](https://n9e.io/zh/docs/practice.md): 按 Linux、数据库、进程、端口、Java 和自定义脚本选择具体的采集与验证方法。
-- [自定义采集脚本](https://n9e.io/zh/docs/practice/exec.md): 通过 Categraf exec 插件执行脚本，输出 Prometheus 指标，验证权限、超时和正式服务中的采集结果。
-- [Java 程序监控](https://n9e.io/zh/docs/practice/java.md): 按应用能力选择 Spring Boot Actuator、Micrometer、JMX Exporter 或组件自带指标，再用 Categraf 或现有 Prometheus 抓取。
-- [Linux 机器监控](https://n9e.io/zh/docs/practice/linux.md): 用 Categraf 采集 Linux 指标，区分心跳与时序写入，并排查机器可见但查询无数据和失联告警。
-- [MySQL 监控](https://n9e.io/zh/docs/practice/mysql.md): 用 Categraf MySQL 插件采集数据库运行指标，区分性能监控、业务 SQL 查询和夜莺自身的元数据库。
-- [Oracle 监控](https://n9e.io/zh/docs/practice/oracle.md): 配置 Categraf Oracle 实例与采集 SQL，将结果中的标签列和数值列转成指标，并验证数据库权限。
-- [端口与 HTTP 探测](https://n9e.io/zh/docs/practice/port.md): 配置 Categraf TCP、UDP、HTTP 探测，验证结果码、响应内容及 TLS 证书到期指标。
-- [进程监控](https://n9e.io/zh/docs/practice/proc.md): 区分系统进程总数和单个服务的资源占用，用 processes、procstat 或应用指标采集验证进程存活。
-- [Redis 监控](https://n9e.io/zh/docs/practice/redis.md): 配置 Categraf Redis 插件，或抓取已有 Redis Exporter，把运行指标写入时序库并查询验证。
+- [Categraf 自定义采集脚本（exec 插件）实战与验证](https://n9e.io/zh/docs/practice/exec.md): 通过 Categraf exec 插件执行脚本，输出 Prometheus 指标，验证权限、超时和正式服务中的采集结果。
+- [Java 与 Spring Boot 监控实战：Actuator、Micrometer 与 JMX 抓取](https://n9e.io/zh/docs/practice/java.md): 按应用能力选择 Spring Boot Actuator、Micrometer、JMX Exporter 或组件自带指标，再用 Categraf 或现有 Prometheus 抓取。
+- [Linux 主机监控实战：Categraf 心跳与失联告警排查](https://n9e.io/zh/docs/practice/linux.md): 用 Categraf 采集 Linux 指标，区分心跳与时序写入，并排查机器可见但查询无数据和失联告警。
+- [MySQL 监控实战：Categraf 性能指标采集 vs 业务 SQL 告警](https://n9e.io/zh/docs/practice/mysql.md): 用 Categraf MySQL 插件采集数据库运行指标，区分性能监控、业务 SQL 查询和夜莺自身的元数据库。
+- [Oracle 监控实战：Categraf SQL 采集配置与权限验证](https://n9e.io/zh/docs/practice/oracle.md): 配置 Categraf Oracle 实例与采集 SQL，将结果中的标签列和数值列转成指标，并验证数据库权限。
+- [TCP、UDP 与 HTTP 拨测实战：Categraf 端口连通性与证书到期监控](https://n9e.io/zh/docs/practice/port.md): 配置 Categraf TCP、UDP、HTTP 探测，验证结果码、响应内容及 TLS 证书到期指标。
+- [Linux 进程监控实战：Categraf procstat 与进程存活验证](https://n9e.io/zh/docs/practice/proc.md): 区分系统进程总数和单个服务的资源占用，用 processes、procstat 或应用指标采集验证进程存活。
+- [Redis 监控实战：Categraf 插件与 Redis Exporter 接入验证](https://n9e.io/zh/docs/practice/redis.md): 配置 Categraf Redis 插件，或抓取已有 Redis Exporter，把运行指标写入时序库并查询验证。
 
 #### prologue
 
@@ -678,7 +678,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 
 - [查询与仪表盘](https://n9e.io/zh/docs/query.md): 先看数据再做告警：即时查询与日志检索、内置视图，以及可分享、可嵌入的仪表盘。
 - [内置指标视图](https://n9e.io/zh/docs/query/built-in-views.md): 面向主机、容器和常见中间件的预置视图，以及怎么加自己的。
-- [创建仪表盘](https://n9e.io/zh/docs/query/dashboards.md): 仪表盘归属业务组，可从集成模板导入或从空白建起，有十二种面板类型，能整块导出交给别人。
+- [夜莺监控仪表盘配置：模板导入、面板类型与导出复用](https://n9e.io/zh/docs/query/dashboards.md): 仪表盘归属业务组，可从集成模板导入或从空白建起，有十二种面板类型，能整块导出交给别人。
 - [嵌入与被集成](https://n9e.io/zh/docs/query/embedding.md): 把夜莺嵌进既有门户、按需隐藏菜单、把身份透传过去。
 - [与 Grafana 配合](https://n9e.io/zh/docs/query/grafana.md): 可视化继续用 Grafana：指向同一批存储，把告警交给夜莺。
 - [日志检索与索引模式](https://n9e.io/zh/docs/query/log-explorer.md): 检索 ElasticSearch、Loki、VictoriaLogs，定义索引模式，从一条日志跳到一条规则。
@@ -695,7 +695,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 - [兼容性矩阵](https://n9e.io/zh/docs/reference/compatibility.md): 各依赖组件的版本情况，以及为什么这里没有一张官方的「支持版本」表。
 - [配置项](https://n9e.io/zh/docs/reference/configuration.md): config.toml 与 etc/edge/edge.toml 的每一个键：默认值、由哪个进程读取。
 - [环境变量](https://n9e.io/zh/docs/reference/environment-variables.md): 夜莺读的环境变量，以及为什么配置项本身不能用环境变量覆盖。
-- [HTTP API](https://n9e.io/zh/docs/reference/http-api.md): 页面本身跑在上面的那套 API：认证、按对象分的端点、以及为什么没有 OpenAPI 文档。
+- [夜莺监控（n9e）HTTP API 接口参考与认证指南](https://n9e.io/zh/docs/reference/http-api.md): 页面本身跑在上面的那套 API：认证、按对象分的端点、以及为什么没有 OpenAPI 文档。
 - [集成模板清单与结构](https://n9e.io/zh/docs/reference/integration-schema.md): 集成模板的文件结构，照着就能自己写一个并贡献回来。
 - [限制与默认值](https://n9e.io/zh/docs/reference/limits.md): 硬限制、软限制与默认大小：队列长度、超时、保留期。
 - [MCP 工具](https://n9e.io/zh/docs/reference/mcp-tools.md): 13 个工具集共 74 个工具的参数，以及读写之分。
@@ -716,7 +716,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 - [网络与 TLS 加固](https://n9e.io/zh/docs/security/network-tls.md): 终结 TLS、限制写入端点、哪些端口绝不能暴露到公网。
 - [角色与权限矩阵](https://n9e.io/zh/docs/security/roles.md): 内置角色、自定义角色，以及各自授予哪些菜单和 API 操作。
 - [密钥管理](https://n9e.io/zh/docs/security/secrets.md): 把数据库密码、媒介 Token、大模型密钥挪出配置文件。
-- [SSO 与外部身份集成](https://n9e.io/zh/docs/security/sso.md): OIDC、OAuth2、LDAP、CAS、钉钉与飞书登录，以及把外部组映射到角色。
+- [夜莺监控单点登录（SSO）配置：OIDC、OAuth2、LDAP 与飞书钉钉](https://n9e.io/zh/docs/security/sso.md): OIDC、OAuth2、LDAP、CAS、钉钉与飞书登录，以及把外部组映射到角色。
 - [Token 与凭据轮换](https://n9e.io/zh/docs/security/tokens.md): 个人 Token、给 MCP 和 API 用的服务账号，以及不停机地轮换它们。
 - [用户与团队](https://n9e.io/zh/docs/security/users-teams.md): 创建用户、组成团队、把团队作为通知接收方。
 - [站点与用户变量](https://n9e.io/zh/docs/security/variables.md): 全站设置，以及模板和集成可以引用的加密变量。

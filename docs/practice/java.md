@@ -1,4 +1,4 @@
-# Monitor Java applications
+# Java & Spring Boot Monitoring Walkthrough: Actuator, Micrometer & JMX
 
 Choose Actuator, Micrometer, JMX Exporter or built-in application metrics, then scrape them with Categraf or Prometheus.
 
@@ -96,5 +96,6 @@ url_label_value = "{{.Host}}"
 
 ## Next[​](#next "Direct link to Next")
 
+* [Java & JVM integration template](https://n9e.io/integrations/java.md) and [Spring Boot integration template](https://n9e.io/integrations/springboot.md)
 * [Prometheus datasource](https://n9e.io/docs/data/prometheus.md)
 * [Process monitoring](https://n9e.io/docs/practice/proc.md)

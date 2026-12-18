@@ -1331,4 +1331,4 @@ Many rule expressions are adapted from [kubernetes-mixin](https://github.com/kub
 
 * [Monitor Kubernetes with Nightingale](https://n9e.io/integrations/kubernetes.md): collector config, dashboards and metric reference
 * [Write a metric rule in Nightingale](https://n9e.io/docs/alerting/metric-rules.md)
-* [All alert rules](https://n9e.io/alert-rules.md)
+* [238 Prometheus alert rules with runbooks (YAML)](https://n9e.io/alert-rules.md)

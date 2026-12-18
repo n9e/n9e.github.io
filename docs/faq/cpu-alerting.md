@@ -1,4 +1,4 @@
-# Should high CPU load trigger an alert?
+# High CPU Load Alerting Design: Thresholds, Impact & Runbooks
 
 Decide CPU alert conditions, severity and delivery from business impact and a concrete response, then attach a runbook.
 
@@ -48,6 +48,7 @@ Put SOP and dashboard URLs in rule annotations so the recipient can reach the co
 
 ## Next[​](#next "Direct link to Next")
 
+* [Linux Prometheus alert rules (CPU, memory & disk YAML)](https://n9e.io/alert-rules/linux.md)
 * [Labels, annotations and identity](https://n9e.io/docs/concepts/labels-annotations.md)
 * [Alerting best practices](https://n9e.io/docs/alerting/best-practices.md)
 * [Notification rules](https://n9e.io/docs/notifications/rules.md)

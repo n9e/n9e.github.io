@@ -571,4 +571,4 @@ increase(prometheus_tsdb_reloads_failures_total{job="prometheus-k8s",namespace="
 
 * [用夜莺监控 Kubernetes](https://n9e.io/zh/integrations/kubernetes.md)：采集配置、仪表盘与指标说明
 * [在夜莺里写指标告警规则](https://n9e.io/zh/docs/alerting/metric-rules.md)
-* [全部告警规则](https://n9e.io/zh/alert-rules.md)
+* [238 条 Prometheus 告警规则库（附处置步骤）](https://n9e.io/zh/alert-rules.md)

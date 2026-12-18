@@ -28,4 +28,4 @@ REFERENCE
 
 RELEASES AND HELP
 
-[Release notes](https://github.com/ccfos/nightingale/releases)[Comparisons](https://n9e.io/comparisons.md)[Integrations](https://n9e.io/integrations.md)[Open an issue](https://github.com/ccfos/nightingale/issues)[Slack](https://join.slack.com/t/n9e/shared_invite/zt-4ejx42fd0-S9aVULH4FTdH~jEAz80U7g)
+[Release notes](https://github.com/ccfos/nightingale/releases)[Comparisons](https://n9e.io/comparisons.md)[Integrations](https://n9e.io/integrations.md)[Prometheus alert rules](https://n9e.io/alert-rules.md)[Open an issue](https://github.com/ccfos/nightingale/issues)[Slack](https://join.slack.com/t/n9e/shared_invite/zt-4ejx42fd0-S9aVULH4FTdH~jEAz80U7g)

@@ -1,4 +1,4 @@
-# Oracle 监控
+# Oracle 监控实战：Categraf SQL 采集配置与权限验证
 
 配置 Categraf Oracle 实例与采集 SQL，将结果中的标签列和数值列转成指标，并验证数据库权限。
 
@@ -80,5 +80,6 @@ FROM v$session GROUP BY status, type
 
 ## 下一步[​](#next "下一步的直接链接")
 
+* [Oracle 集成模板（采集配置、仪表盘与告警规则）](https://n9e.io/zh/integrations/oracle.md)
 * [输入插件](https://n9e.io/zh/docs/data/categraf/plugins.md)
 * [导入仪表盘与规则](https://n9e.io/zh/docs/data/integrations/import.md)

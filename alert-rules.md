@@ -17,6 +17,18 @@ An alert rule is only half the job: when it fires at 3 a.m., someone needs to kn
 | [MongoDB](https://n9e.io/alert-rules/mongodb.md)             | 8     | mongodb\_exporter                                 | [`mongodb.yml`](https://n9e.io/alert-rules/mongodb.yml)             |
 | [Windows](https://n9e.io/alert-rules/windows.md)             | 13    | windows\_exporter, Categraf                       | [`windows.yml`](https://n9e.io/alert-rules/windows.yml)             |
 
+## Load a rules file in 30 seconds[​](#load-a-rules-file-in-30-seconds "Direct link to Load a rules file in 30 seconds")
+
+Download any `.yml` bundle, validate it with `promtool`, and reference it under `rule_files:` in `prometheus.yml` (or pass `-rule=linux.yml` to `vmalert`):
+
+```
+curl -fsSLO https://n9e.io/alert-rules/linux.yml
+
+promtool check rules linux.yml
+```
+
+Using Nightingale? Skip manual YAML management and [import the integration template into a business group](https://n9e.io/docs/data/integrations/import.md) so runbook links travel with every alert notification.
+
 ## Runbooks by alert name[​](#runbooks-by-alert-name "Direct link to Runbooks by alert name")
 
 These standard alert names, used by kubernetes-mixin and kube-prometheus, each have their own page with the meaning, common causes, the rule and the runbook.

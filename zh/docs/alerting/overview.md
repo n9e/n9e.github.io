@@ -1,8 +1,10 @@
-# 告警规则
+# 夜莺监控告警规则配置：指标、日志与 SQL 统一告警
 
 规则在页面上配、按业务组分权限、分 S1 / S2 / S3 三级，一条规则可同时作用于多个数据源。装完就带一批常用规则。
 
 最后校对于 2026-10-10
+
+需要开箱即用的规则模板？直接浏览并下载 [238 条 Prometheus 告警规则库（附处置步骤与 YAML）](https://n9e.io/zh/alert-rules.md)，覆盖 Kubernetes、Linux、MySQL、Redis 等常见服务。
 
 ## [创建第一条规则](https://n9e.io/zh/docs/alerting/first-rule.md)
 

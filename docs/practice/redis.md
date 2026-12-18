@@ -1,4 +1,4 @@
-# Monitor Redis
+# Redis Monitoring Walkthrough: Categraf Input vs Redis Exporter Verification
 
 Use the Categraf Redis input or scrape an existing Redis Exporter, then verify the stored runtime metrics.
 
@@ -62,5 +62,7 @@ The native input and Redis Exporter do not use identical metric names. Import da
 
 ## Next[​](#next "Direct link to Next")
 
+* [Redis integration template (config, dashboards & metrics)](https://n9e.io/integrations/redis.md)
+* [Redis Prometheus alert rules (YAML & runbooks)](https://n9e.io/alert-rules/redis.md)
 * [Import dashboards and rules](https://n9e.io/docs/data/integrations/import.md)
 * [Remote Write](https://n9e.io/docs/data/categraf/remote-write.md)

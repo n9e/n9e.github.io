@@ -21,7 +21,7 @@ Layers 1 and 2 stay yours: your collectors keep running, your stores keep storin
 | node\_exporter and friends                       | Keep being scraped by Prometheus; Nightingale queries Prometheus                                        |
 | Alertmanager                                     | This is the layer that gets replaced — rules, silences, routes and receivers become Nightingale objects |
 
-Alertmanager and the alerting built into your TSDB are the only real overlap. That overlap is the point.
+Alertmanager and the alerting built into your TSDB are the only real overlap. That overlap is the point — see [5 open-source alert management & Alertmanager alternatives](https://n9e.io/comparisons/open-source-alerting-platforms.md) for how alerting engines, aggregation layers and on-call tools divide the work.
 
 ## One exception: the embedded TSDB[​](#one-exception-the-embedded-tsdb "Direct link to One exception: the embedded TSDB")
 

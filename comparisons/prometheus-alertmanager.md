@@ -159,6 +159,12 @@ Only as the final step. Everything before it runs with Prometheus and Alertmanag
 * [Comparisons](https://n9e.io/comparisons.md)
   <!-- -->
   [ →](https://n9e.io/comparisons.md)
+* [5 Open-Source Alert Management & Alertmanager Alternatives](https://n9e.io/comparisons/open-source-alerting-platforms.md)
+  <!-- -->
+  [ →](https://n9e.io/comparisons/open-source-alerting-platforms.md)
+* [7 Open-Source Zabbix Alternatives Compared](https://n9e.io/comparisons/zabbix-alternatives.md)
+  <!-- -->
+  [ →](https://n9e.io/comparisons/zabbix-alternatives.md)
 
 ## Not sure? Run both.
 

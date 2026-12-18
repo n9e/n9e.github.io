@@ -28,4 +28,4 @@ REFERENCE
 
 RELEASES AND HELP
 
-[发布说明](https://github.com/ccfos/nightingale/releases)[产品对比](https://n9e.io/zh/comparisons.md)[集成生态](https://n9e.io/zh/integrations.md)[提交 Issue](https://github.com/ccfos/nightingale/issues)[Slack 社区](https://join.slack.com/t/n9e/shared_invite/zt-4ejx42fd0-S9aVULH4FTdH~jEAz80U7g)
+[发布说明](https://github.com/ccfos/nightingale/releases)[产品对比](https://n9e.io/zh/comparisons.md)[集成生态](https://n9e.io/zh/integrations.md)[Prometheus 告警规则库](https://n9e.io/zh/alert-rules.md)[提交 Issue](https://github.com/ccfos/nightingale/issues)[Slack 社区](https://join.slack.com/t/n9e/shared_invite/zt-4ejx42fd0-S9aVULH4FTdH~jEAz80U7g)

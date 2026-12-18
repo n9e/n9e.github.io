@@ -1,4 +1,4 @@
-# Alert subscriptions
+# Nightingale Alert Subscriptions: Cross-Team Routing & Escalation
 
 Let a team receive events from rules they do not own, with their own channel and severity filter.
 

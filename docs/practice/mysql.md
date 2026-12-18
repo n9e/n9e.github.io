@@ -1,4 +1,4 @@
-# Monitor MySQL
+# MySQL Monitoring Walkthrough: Categraf Runtime Metrics vs Business SQL Alerts
 
 Collect MySQL runtime metrics with Categraf and distinguish them from business-SQL alerts and Nightingale metadata storage.
 
@@ -58,5 +58,7 @@ Order counts and failed jobs are not MySQL server-status metrics. Use custom SQL
 
 ## Next[​](#next "Direct link to Next")
 
+* [MySQL integration template (config, dashboards & metrics)](https://n9e.io/integrations/mysql.md)
+* [MySQL Prometheus alert rules (YAML & runbooks)](https://n9e.io/alert-rules/mysql.md)
 * [Input plugins](https://n9e.io/docs/data/categraf/plugins.md)
 * [SQL alert rules](https://n9e.io/docs/alerting/sql-rules.md)

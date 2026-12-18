@@ -1,4 +1,4 @@
-# Pushgw queue, writers and dual write
+# Nightingale Pushgw: Write Queue, Backpressure & Dual Write
 
 The write path: queue sizing, backpressure, multiple writers and forwarding to two backends.
 

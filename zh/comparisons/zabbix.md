@@ -89,6 +89,8 @@ Zabbix 二十多年的积累在传统 IT 一体化监控上非常成熟：网络
 
 基于各项目 2026 年 8 月开源版本的公开能力，只作选型参考。我们尽量把对方的长处写清楚——选型建议不老实，社区口碑也就没了。
 
+还在更大范围挑选替代品？参见 [7 款开源 Zabbix 替代方案横评](https://n9e.io/zh/comparisons/zabbix-alternatives.md)（含许可证、采集模型、告警与维护成本对比）。
+
 ## 对象怎么对应
 
 Zabbix 的每类对象在夜莺里叫什么，哪些根本没有对应物。完整映射表和「全程 Zabbix 不停机」的重建顺序见迁移文档。
@@ -142,6 +144,12 @@ Zabbix 的六档严重性怎么对应？
 * [产品对比](https://n9e.io/zh/comparisons.md)
   <!-- -->
   [ →](https://n9e.io/zh/comparisons.md)
+* [5 款开源告警管理平台与 Alertmanager 替代方案](https://n9e.io/zh/comparisons/open-source-alerting-platforms.md)
+  <!-- -->
+  [ →](https://n9e.io/zh/comparisons/open-source-alerting-platforms.md)
+* [7 款开源 Zabbix 替代方案横评](https://n9e.io/zh/comparisons/zabbix-alternatives.md)
+  <!-- -->
+  [ →](https://n9e.io/zh/comparisons/zabbix-alternatives.md)
 
 ## 拿不准？两套一起跑。
 

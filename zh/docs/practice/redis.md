@@ -1,4 +1,4 @@
-# Redis 监控
+# Redis 监控实战：Categraf 插件与 Redis Exporter 接入验证
 
 配置 Categraf Redis 插件，或抓取已有 Redis Exporter，把运行指标写入时序库并查询验证。
 
@@ -62,5 +62,7 @@ url_label_value = "{{.Host}}"
 
 ## 下一步[​](#next "下一步的直接链接")
 
+* [Redis 集成模板（采集配置、仪表盘与指标字典）](https://n9e.io/zh/integrations/redis.md)
+* [Redis Prometheus 告警规则与处置步骤（YAML）](https://n9e.io/zh/alert-rules/redis.md)
 * [导入仪表盘与规则](https://n9e.io/zh/docs/data/integrations/import.md)
 * [Remote Write](https://n9e.io/zh/docs/data/categraf/remote-write.md)

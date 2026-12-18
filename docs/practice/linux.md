@@ -1,4 +1,4 @@
-# Monitor Linux hosts
+# Linux Host Monitoring Walkthrough: Categraf Heartbeat & Missing-Host Alerts
 
 Collect Linux metrics with Categraf, distinguish heartbeat metadata from stored samples, and detect missing hosts.
 
@@ -54,5 +54,7 @@ Use a **Host-type rule** in Nightingale for missing-target detection. Select the
 
 ## Next[​](#next "Direct link to Next")
 
+* [Linux integration template (dashboards & metrics)](https://n9e.io/integrations/linux.md)
+* [Linux Prometheus alert rules (YAML & runbooks)](https://n9e.io/alert-rules/linux.md)
 * [Targets and heartbeat](https://n9e.io/docs/data/categraf/targets.md)
 * [Import dashboards and rules](https://n9e.io/docs/data/integrations/import.md)

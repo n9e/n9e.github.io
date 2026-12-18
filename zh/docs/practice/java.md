@@ -1,4 +1,4 @@
-# Java 程序监控
+# Java 与 Spring Boot 监控实战：Actuator、Micrometer 与 JMX 抓取
 
 按应用能力选择 Spring Boot Actuator、Micrometer、JMX Exporter 或组件自带指标，再用 Categraf 或现有 Prometheus 抓取。
 
@@ -96,5 +96,6 @@ url_label_value = "{{.Host}}"
 
 ## 下一步[​](#next "下一步的直接链接")
 
+* [Java / JVM 集成模板](https://n9e.io/zh/integrations/java.md)与 [Spring Boot 集成模板](https://n9e.io/zh/integrations/springboot.md)
 * [Prometheus 数据源](https://n9e.io/zh/docs/data/prometheus.md)
 * [进程监控](https://n9e.io/zh/docs/practice/proc.md)

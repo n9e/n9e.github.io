@@ -107,6 +107,8 @@ After step 7, rolling back means un-pausing the Grafana rules. That is exactly w
 ## Next[​](#next "Direct link to Next")
 
 * Deciding whether to switch at all: [Nightingale vs Grafana Alerting](https://n9e.io/comparisons/grafana-alerting.md)
+* Comparing Grafana rules with Prometheus and Alertmanager: [Grafana Alerting vs Alertmanager](https://n9e.io/blog/grafana-alerting-vs-alertmanager.md)
+* Broader alerting landscape: [5 open-source alert management & Alertmanager alternatives](https://n9e.io/comparisons/open-source-alerting-platforms.md)
 * Living alongside Grafana for charts: [Use Grafana with Nightingale](https://n9e.io/docs/query/grafana.md)
 * The full route-tree flattening method: [From Prometheus + Alertmanager](https://n9e.io/docs/migration/from-alertmanager.md)
 * Running both and cutting over: [Coexistence and rollback plan](https://n9e.io/docs/migration/coexistence.md)

@@ -1,4 +1,4 @@
-# HTTP API
+# Nightingale (n9e) HTTP API Reference & Authentication
 
 The API the UI runs on: authentication, endpoints by object, and why there is no OpenAPI document.
 

@@ -1,4 +1,4 @@
-# Monitor Oracle
+# Oracle Monitoring Walkthrough: Categraf SQL Collection & Permissions
 
 Configure Categraf Oracle instances and SQL collection, map labels and values, and verify database permissions.
 
@@ -80,5 +80,6 @@ Put queries required by every instance in `metric.toml`; keep special queries un
 
 ## Next[​](#next "Direct link to Next")
 
+* [Oracle integration template (config, dashboards & alert rules)](https://n9e.io/integrations/oracle.md)
 * [Input plugins](https://n9e.io/docs/data/categraf/plugins.md)
 * [Import dashboards and rules](https://n9e.io/docs/data/integrations/import.md)

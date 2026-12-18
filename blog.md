@@ -25,7 +25,7 @@ min read
 
 ## [Grafana Alerting vs Alertmanager: rules, routing and coexistence](https://n9e.io/blog/grafana-alerting-vs-alertmanager.md)
 
-Compare Grafana Alerting with Prometheus and Alertmanager: rule ownership, data sources, notification routing, coexistence and a practical way to choose.
+Grafana Alerting vs Alertmanager (Grafana alerts vs Prometheus alerts): compare rule evaluation, routing, external Alertmanager forwarding and coexistence.
 
 Nov 5, 2026·8
 

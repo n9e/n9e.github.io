@@ -1,4 +1,4 @@
-# Linux 机器监控
+# Linux 主机监控实战：Categraf 心跳与失联告警排查
 
 用 Categraf 采集 Linux 指标，区分心跳与时序写入，并排查机器可见但查询无数据和失联告警。
 
@@ -54,5 +54,7 @@ sudo journalctl -u categraf.service -n 100 --no-pager
 
 ## 下一步[​](#next "下一步的直接链接")
 
+* [Linux 集成模板（指标字典与仪表盘）](https://n9e.io/zh/integrations/linux.md)
+* [Linux Prometheus 告警规则与处置步骤（YAML）](https://n9e.io/zh/alert-rules/linux.md)
 * [对象与心跳](https://n9e.io/zh/docs/data/categraf/targets.md)
 * [导入仪表盘与规则](https://n9e.io/zh/docs/data/integrations/import.md)

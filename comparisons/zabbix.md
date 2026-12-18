@@ -89,6 +89,8 @@ Categraf fills only the gaps
 
 Based on the publicly documented capabilities of each project’s open-source edition as of August 2026. We try to state what the other tools are good at — advice you cannot trust is worth nothing to a community.
 
+Evaluating the wider field beyond Nightingale? Compare [7 open-source Zabbix alternatives](https://n9e.io/comparisons/zabbix-alternatives.md) across license, collection model, alerting and upkeep.
+
 ## How the objects map
 
 What each kind of Zabbix object is called in Nightingale, and which have no equivalent at all. The full table and the rebuild order that keeps Zabbix running throughout are in the migration guide.
@@ -142,6 +144,12 @@ Never. Install Categraf, settle the storage, import built-in templates, translat
 * [Comparisons](https://n9e.io/comparisons.md)
   <!-- -->
   [ →](https://n9e.io/comparisons.md)
+* [5 Open-Source Alert Management & Alertmanager Alternatives](https://n9e.io/comparisons/open-source-alerting-platforms.md)
+  <!-- -->
+  [ →](https://n9e.io/comparisons/open-source-alerting-platforms.md)
+* [7 Open-Source Zabbix Alternatives Compared](https://n9e.io/comparisons/zabbix-alternatives.md)
+  <!-- -->
+  [ →](https://n9e.io/comparisons/zabbix-alternatives.md)
 
 ## Not sure? Run both.
 

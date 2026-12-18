@@ -108,3 +108,4 @@ With all four true, go to tier 4, then walk the [production checklist](https://n
 * Everything to check before going live: [Production checklist](https://n9e.io/docs/get-started/production-checklist.md)
 * How events are processed in Nightingale: [Noise reduction and routing model](https://n9e.io/docs/concepts/noise-routing.md)
 * The per-system guides: [From Prometheus + Alertmanager](https://n9e.io/docs/migration/from-alertmanager.md), [From Zabbix](https://n9e.io/docs/migration/from-zabbix.md), [From Grafana Alerting](https://n9e.io/docs/migration/from-grafana-alerting.md)
+* Evaluating options before migrating: [7 open-source Zabbix alternatives](https://n9e.io/comparisons/zabbix-alternatives.md) and [5 open-source alert management & Alertmanager alternatives](https://n9e.io/comparisons/open-source-alerting-platforms.md)

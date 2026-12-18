@@ -17,6 +17,18 @@
 | [MongoDB](https://n9e.io/zh/alert-rules/mongodb.md)             | 8      | mongodb\_exporter                                 | [`mongodb.yml`](https://n9e.io/zh/alert-rules/mongodb.yml)             |
 | [Windows](https://n9e.io/zh/alert-rules/windows.md)             | 13     | windows\_exporter, Categraf                       | [`windows.yml`](https://n9e.io/zh/alert-rules/windows.yml)             |
 
+## 30 秒快速加载示例[​](#30-秒快速加载示例 "30 秒快速加载示例的直接链接")
+
+下载任意 `.yml` 规则文件，用 `promtool` 校验后挂入 `prometheus.yml` 的 `rule_files:`（或传给 `vmalert -rule=linux.yml`）：
+
+```
+curl -fsSLO https://n9e.io/alert-rules/linux.yml
+
+promtool check rules linux.yml
+```
+
+使用夜莺监控时无需手动维护 YAML，直接在集成中心[一键导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)，告警通知会自动携带对应的处置步骤。
+
 ## 按告警名查处置手册[​](#按告警名查处置手册 "按告警名查处置手册的直接链接")
 
 下面这些是 kubernetes-mixin 和 kube-prometheus 使用的标准告警名，每个都有单独一页，写明含义、常见原因、规则和处置步骤。

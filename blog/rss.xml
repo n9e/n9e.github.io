@@ -30,11 +30,12 @@
             <link>https://n9e.io/blog/grafana-alerting-vs-alertmanager</link>
             <guid>https://n9e.io/blog/grafana-alerting-vs-alertmanager</guid>
             <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
-            <description><![CDATA[Compare Grafana Alerting with Prometheus and Alertmanager: rule ownership, data sources, notification routing, coexistence and a practical way to choose.]]></description>
+            <description><![CDATA[Grafana Alerting vs Alertmanager (Grafana alerts vs Prometheus alerts): compare rule evaluation, routing, external Alertmanager forwarding and coexistence.]]></description>
             <content:encoded><![CDATA[<p><img decoding="async" loading="lazy" alt="Two alerting paths: Prometheus rules and Grafana-managed rules can both send alerts to an external Alertmanager" src="https://n9e.io/assets/images/grafana-alerting-vs-alertmanager-41493bc27d0f814667ae50923227c1ad.webp" width="2400" height="1260" class="img_ev3q"></p>
 <p><strong>Choose Prometheus with Alertmanager when your rules belong with your metrics and are maintained as code. Choose Grafana-managed alerting when you need Grafana to evaluate queries across supported data sources and manage conditions through its UI or provisioning tools.</strong> You can also keep Prometheus rules, add Grafana-managed rules for other data, and use the same external Alertmanager for notification delivery.</p>
 <p>The important decision is where a rule runs and who owns its notifications. Here is how to make those choices without evaluating the same condition twice.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-you-are-comparing">What you are comparing<a href="https://n9e.io/blog/grafana-alerting-vs-alertmanager#what-you-are-comparing" class="hash-link" aria-label="Direct link to What you are comparing" title="Direct link to What you are comparing" translate="no">​</a></h2>
+<p>Teams comparing <strong>Grafana alerts vs Prometheus alerts</strong> are comparing two separate jobs: who evaluates the rule condition and who routes the notification.</p>
 <p>Prometheus evaluates PromQL alerting rules. When an expression produces a matching label set, Prometheus tracks that alert's state and, once its pending period has elapsed, sends a firing alert downstream. <strong>Alertmanager handles the delivery side:</strong> deduplication, grouping, routing, silences and inhibition. It does not query your metrics or evaluate the PromQL threshold. See the official <a href="https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/" target="_blank" rel="noopener noreferrer" class="">alerting rules</a> and <a href="https://prometheus.io/docs/alerting/latest/alertmanager/" target="_blank" rel="noopener noreferrer" class="">Alertmanager overview</a>.</p>
 <p>Grafana Alerting includes a rule evaluator and notification management. With a <strong>Grafana-managed rule</strong>, Grafana executes the queries, evaluates the condition and produces alert instances. Its notification configuration then decides where those alerts go. The data source must support backend alerting; a query that works on a dashboard is not sufficient proof. <a href="https://grafana.com/docs/grafana/latest/alerting/alerting-rules/create-grafana-managed-rule/" target="_blank" rel="noopener noreferrer" class="">Grafana documents that requirement here</a>.</p>
 <p>Two common paths therefore look like this:</p>
@@ -559,7 +560,7 @@
 <li class=""><a class="" href="https://n9e.io/docs/migration/from-zabbix">From Zabbix</a>: every Zabbix object mapped to a Nightingale one, including the ones with no equivalent.</li>
 <li class=""><a class="" href="https://n9e.io/docs/migration/coexistence">Coexistence and rollback plan</a>: the daily comparison and channel-by-channel cutover in detail, with a rollback for each stage.</li>
 </ul>
-<p>If you are still choosing, see <a class="" href="https://n9e.io/comparisons/zabbix">Nightingale vs Zabbix</a>.</p>]]></content:encoded>
+<p>If you are still choosing whether Prometheus is the right destination, compare <a class="" href="https://n9e.io/comparisons/zabbix-alternatives">7 open-source Zabbix alternatives</a> or read <a class="" href="https://n9e.io/comparisons/zabbix">Nightingale vs Zabbix</a>.</p>]]></content:encoded>
             <category>Migration</category>
             <category>Prometheus</category>
             <category>Alerting</category>

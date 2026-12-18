@@ -1,4 +1,4 @@
-# 进程监控
+# Linux 进程监控实战：Categraf procstat 与进程存活验证
 
 区分系统进程总数和单个服务的资源占用，用 processes、procstat 或应用指标采集验证进程存活。
 
@@ -58,5 +58,6 @@ Environment="PATH=/usr/lib/jvm/java-17-openjdk-amd64/bin:/usr/local/sbin:/usr/lo
 
 ## 下一步[​](#next "下一步的直接链接")
 
+* [Systemd 服务集成模板](https://n9e.io/zh/integrations/systemd.md)与 [Linux 主机集成模板](https://n9e.io/zh/integrations/linux.md)
 * [Java 程序监控](https://n9e.io/zh/docs/practice/java.md)
 * [指标告警规则](https://n9e.io/zh/docs/alerting/metric-rules.md)

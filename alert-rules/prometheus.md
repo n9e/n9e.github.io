@@ -572,4 +572,4 @@ Many rule expressions are adapted from [kube-prometheus](https://github.com/prom
 * [Monitor Kubernetes with Nightingale](https://n9e.io/integrations/kubernetes.md): collector config, dashboards and metric reference
 * [How long should a Prometheus alert wait? Data from 692 rules](https://n9e.io/blog/prometheus-alert-for-duration.md)
 * [Write a metric rule in Nightingale](https://n9e.io/docs/alerting/metric-rules.md)
-* [All alert rules](https://n9e.io/alert-rules.md)
+* [238 Prometheus alert rules with runbooks (YAML)](https://n9e.io/alert-rules.md)

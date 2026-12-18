@@ -194,6 +194,15 @@ Alertmanager 的规则能迁过来吗？
 
 规模不大、团队习惯 GitOps、规则数量能记在脑子里，Prometheus + Alertmanager 就够了。以网络设备和 SNMP 为主的传统 IT 监控，Zabbix 仍然是主场。
 
+## 品类选型横评
+
+* [5 款开源告警管理平台与 Alertmanager 替代方案](https://n9e.io/zh/comparisons/open-source-alerting-platforms.md)
+  <!-- -->
+  [ →](https://n9e.io/zh/comparisons/open-source-alerting-platforms.md)
+* [7 款开源 Zabbix 替代方案横评](https://n9e.io/zh/comparisons/zabbix-alternatives.md)
+  <!-- -->
+  [ →](https://n9e.io/zh/comparisons/zabbix-alternatives.md)
+
 ## 拿不准？两套一起跑。
 
 夜莺读的是你现有的存储，装上不影响现在正在跑的告警。

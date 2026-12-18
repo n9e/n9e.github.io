@@ -141,6 +141,7 @@ route:
 ## 下一步[​](#下一步 "下一步的直接链接")
 
 * 还在纠结换不换：[夜莺 vs Prometheus + Alertmanager](https://n9e.io/zh/comparisons/prometheus-alertmanager.md)
+* 更大范围的开源告警工具对比：[5 款开源告警管理平台与 Alertmanager 替代方案](https://n9e.io/zh/comparisons/open-source-alerting-platforms.md)
 * 两边同时跑、怎么对比：[并行运行与回退方案](https://n9e.io/zh/docs/migration/coexistence.md)
 * 事件在夜莺里被处理的完整顺序：[降噪与路由模型](https://n9e.io/zh/docs/concepts/noise-routing.md)
 * 规则该归哪个业务组：[业务组与数据源范围](https://n9e.io/zh/docs/alerting/scope.md)

@@ -1,4 +1,4 @@
-# SQL-backed rules
+# SQL Alert Rules in Nightingale (MySQL, PostgreSQL & ClickHouse)
 
 Rules that run a SQL statement against MySQL, PostgreSQL, ClickHouse, Doris, TDengine or IoTDB on a schedule.
 

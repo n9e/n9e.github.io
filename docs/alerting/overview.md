@@ -1,8 +1,10 @@
-# Alert rules
+# Nightingale Alert Rules: Metric, Log & SQL Alerting
 
 Rules are configured in the UI, scoped by business group, graded S1 / S2 / S3, and can span several data sources. A library of common rules ships with the install.
 
 Last reviewed 2026-10-10
+
+Need ready-to-use templates? Browse and download [238 Prometheus alert rules with runbooks (free YAML)](https://n9e.io/alert-rules.md) for Kubernetes, Linux, MySQL, Redis and more.
 
 ## [Create the first rule](https://n9e.io/docs/alerting/first-rule.md)
 

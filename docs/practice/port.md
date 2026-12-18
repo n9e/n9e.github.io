@@ -1,4 +1,4 @@
-# Probe ports and HTTP endpoints
+# TCP, UDP & HTTP Probe Walkthrough: Categraf Endpoint & TLS Checks
 
 Configure Categraf TCP, UDP and HTTP probes, then verify result codes, response content and certificate expiry metrics.
 
@@ -70,6 +70,7 @@ Verify the metric exists before enabling an expiry threshold. DNS, network acces
 
 ## Next[​](#next "Direct link to Next")
 
+* [TCP/UDP port probe template](https://n9e.io/integrations/net-response.md) and [ICMP Ping template](https://n9e.io/integrations/ping.md)
 * [Metric alert rules](https://n9e.io/docs/alerting/metric-rules.md)
 * [Import dashboards and rules](https://n9e.io/docs/data/integrations/import.md)
 

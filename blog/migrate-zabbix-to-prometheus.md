@@ -117,7 +117,7 @@ Two Nightingale pages go deeper:
 * [From Zabbix](https://n9e.io/docs/migration/from-zabbix.md): every Zabbix object mapped to a Nightingale one, including the ones with no equivalent.
 * [Coexistence and rollback plan](https://n9e.io/docs/migration/coexistence.md): the daily comparison and channel-by-channel cutover in detail, with a rollback for each stage.
 
-If you are still choosing, see [Nightingale vs Zabbix](https://n9e.io/comparisons/zabbix.md).
+If you are still choosing whether Prometheus is the right destination, compare [7 open-source Zabbix alternatives](https://n9e.io/comparisons/zabbix-alternatives.md) or read [Nightingale vs Zabbix](https://n9e.io/comparisons/zabbix.md).
 
 **Tags:**
 

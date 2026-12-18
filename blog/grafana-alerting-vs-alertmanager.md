@@ -16,6 +16,8 @@ The important decision is where a rule runs and who owns its notifications. Here
 
 ## What you are comparing[​](#what-you-are-comparing "Direct link to What you are comparing")
 
+Teams comparing **Grafana alerts vs Prometheus alerts** are comparing two separate jobs: who evaluates the rule condition and who routes the notification.
+
 Prometheus evaluates PromQL alerting rules. When an expression produces a matching label set, Prometheus tracks that alert's state and, once its pending period has elapsed, sends a firing alert downstream. **Alertmanager handles the delivery side:** deduplication, grouping, routing, silences and inhibition. It does not query your metrics or evaluate the PromQL threshold. See the official [alerting rules](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/) and [Alertmanager overview](https://prometheus.io/docs/alerting/latest/alertmanager/).
 
 Grafana Alerting includes a rule evaluator and notification management. With a **Grafana-managed rule**, Grafana executes the queries, evaluates the condition and produces alert instances. Its notification configuration then decides where those alerts go. The data source must support backend alerting; a query that works on a dashboard is not sufficient proof. [Grafana documents that requirement here](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/create-grafana-managed-rule/).
