@@ -1,0 +1,61 @@
+# Each site can resolve its own "fixture" and "cache". Only center joins both.
+x-edge: &edge
+  image: flashcatcloud/nightingale:9.4.0
+  entrypoint: ["/bin/sh", "-ec"]
+  command:
+    - |
+      sed -i -e 's/^Level = "DEBUG"/Level = "INFO"/' -e "s|^IP = .*|IP = \"$$ENGINE\"|" -e "s|127.0.0.1:17000|center:17000|" \
+             -e "s|127.0.0.1:6379|cache:6379|" \
+             -e "s|^EngineName = .*|EngineName = \"$$ENGINE\"|" \
+             -e "s|^BasicAuthPass = .*|BasicAuthPass = \"$$LAB_KEY\"|" etc/edge/edge.toml
+      exec /app/n9e-edge --configs etc/edge
+  volumes: ["${EDGE_BIN:?set by run.py}:/app/n9e-edge:ro"]
+x-prom: &prom
+  image: prom/prometheus:v2.54.1
+  environment: [NO_PROXY=*, no_proxy=*]
+  volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+x-fixture: &fixture
+  image: python:3.13-alpine
+  environment: [NO_PROXY=*, no_proxy=*]
+  command: ["python", "-u", "/fixture.py"]
+  volumes: ["./fixture.py:/fixture.py:ro", "./configure.py:/configure.py:ro"]
+services:
+  center:
+    image: flashcatcloud/nightingale:9.4.0
+    networks: [a, b]
+    environment: [LAB_KEY, NO_PROXY=*, no_proxy=*]
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        sed -i -e 's/^PrintAccessLog = false/PrintAccessLog = true/' -e '/^\[Ibex\]$/,+1s/Enable = true/Enable = false/' -e 's/^IP = ""/IP = "center"/' -e '/^\[HTTP.APIForService\]$/,+1s/Enable = false/Enable = true/' \
+               -e "s|^user001 = .*|user001 = \"$$LAB_KEY\"|" etc/config.toml
+        exec /app/n9e
+  cache-a:
+    image: redis:7-alpine
+    networks: {a: {aliases: [cache]}}
+  cache-b:
+    image: redis:7-alpine
+    networks: {b: {aliases: [cache]}}
+  prom-a:
+    <<: *prom
+    networks: [a]
+  prom-b:
+    <<: *prom
+    networks: [b]
+  probe-a:
+    <<: *fixture
+    networks: {a: {aliases: [fixture]}}
+  probe-b:
+    <<: *fixture
+    networks: {b: {aliases: [fixture]}}
+  edge-a:
+    <<: *edge
+    networks: [a]
+    environment: [LAB_KEY, NO_PROXY=*, no_proxy=*, ENGINE=edge-a]
+  edge-b:
+    <<: *edge
+    networks: [b]
+    environment: [LAB_KEY, NO_PROXY=*, no_proxy=*, ENGINE=edge-b]
+networks:
+  a: {internal: true}
+  b: {internal: true}

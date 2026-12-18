@@ -22,7 +22,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 NS = "{http://www.w3.org/2000/svg}"
 ET.register_namespace("", NS[1:-1])
 ROOT = Path(__file__).resolve().parents[2]
-COVERS = ("grafana-alerting-vs-alertmanager", "sql-query-alerting-mysql")
+COVERS = ("grafana-alerting-vs-alertmanager", "sql-query-alerting-mysql", "prometheus-edge-network-partition")
 
 
 def load_fonts(directory):
@@ -31,6 +31,7 @@ def load_fonts(directory):
         ("hand", "Caveat", 600),
         ("body", "Inter", 400),
         ("mono", "JetBrainsMono", 400),
+        ("mono-bold", "JetBrainsMono", 700),
     ):
         font = TTFont(directory / f"{name}.ttf")
         axes = {"wght": weight}
@@ -53,7 +54,7 @@ def outline_text(source, destination, fonts):
             if node.tag != NS + "text":
                 continue
             classes = node.get("class", "").split()
-            key = "hand" if "hand" in classes else "mono" if "mono" in classes else "body"
+            key = next((name for name in classes if name in fonts), "body")
             font, shaped_font, upem = fonts[key]
             text = "".join(node.itertext())
             scale = float(node.get("font-size", "16")) / upem
@@ -89,11 +90,12 @@ def outline_text(source, destination, fonts):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--font-dir", type=Path, required=True)
+    parser.add_argument("--cover", choices=COVERS, help="Render only this cover")
     args = parser.parse_args()
     fonts = load_fonts(args.font_dir)
     with TemporaryDirectory(prefix="n9e-blog-covers-") as scratch:
         temporary = Path(scratch)
-        for name in COVERS:
+        for name in ([args.cover] if args.cover else COVERS):
             svg = temporary / f"{name}.svg"
             outline_text(ROOT / "scripts/blog-covers" / f"{name}.svg", svg, fonts)
             png, large = temporary / f"{name}.png", temporary / f"{name}-2x.png"

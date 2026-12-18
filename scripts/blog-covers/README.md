@@ -8,7 +8,9 @@ Render with Playwright at deviceScaleFactor 1 (JPEG, quality 86) for `og:image`,
 in-post image (PNG → `cwebp -q 80`). Outputs go to `static/img/blog/<name>.jpg` and `.webp`.
 Fonts load from Google Fonts at render time only; nothing here ships with the site.
 
-The two `*.svg` covers use the same paper palette and Caveat/Inter typography.
+Most SVG covers use the paper palette and Caveat/Inter typography. The two-site
+Prometheus diagram uses a dark grid, JetBrains Mono and dashed site boundaries,
+following the [Cocoon AI architecture diagram reference](https://github.com/Cocoon-AI/architecture-diagram-generator).
 `render-svg.py` shapes their text and converts it to paths in temporary SVGs,
 so font fallback cannot change the layout. It renders the JPEG at 1200×630
 (quality 86) and the WebP at 2400×1260 (`cwebp -q 80`).
@@ -23,3 +25,6 @@ uv run --no-project --with fonttools --with uharfbuzz python \
 ```
 
 Fonts and temporary outlined SVGs are not published with the site.
+
+To render just the two-site experiment, append `--cover prometheus-edge-network-partition` to the command above.
+Then run `python3 examples/edge-partition/package_lab.py` to refresh the diagram in the lab ZIP.

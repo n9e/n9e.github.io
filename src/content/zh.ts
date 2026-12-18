@@ -505,6 +505,7 @@ export const zh: SiteCopy = {
           { label: '数据源', us: { level: 'full', text: '指标、日志、SQL，10+ 类型' }, them: { level: 'none', text: '只判定 Prometheus 自身的数据' } },
           { label: '规则在哪配', us: { level: 'full', text: '页面配置，按业务组归属，可整份导入 rules.yml' }, them: { level: 'none', text: 'YAML 文件 + reload，没有页面编辑' } },
           { label: '规则语法', us: { level: 'full', text: 'PromQL 不变，阈值写在表达式里' }, them: { level: 'full', text: 'PromQL' } },
+          { label: '多机房本地判定', us: { level: 'full', text: '各机房的 n9e-edge 用本地数据执行已同步的规则' }, them: { level: 'full', text: '各机房的 Prometheus 执行已加载的规则，由本地 Alertmanager 路由通知' } },
           { label: '通知聚合', us: { level: 'none', text: '一次通知一个事件，不按标签合并成一条消息' }, them: { level: 'full', text: 'group_by / group_wait / group_interval' } },
           { label: '跨规则抑制', us: { level: 'partial', text: '同一规则多档阈值内置抑制；跨规则要用事件 Pipeline 改写' }, them: { level: 'full', text: 'inhibit_rules' } },
           { label: '静默 / 屏蔽', us: { level: 'full', text: '固定时间与周期时间，可只屏蔽通知保留事件，带业务组边界' }, them: { level: 'partial', text: '一次性 Silence；周期静默靠路由上的 mute_time_intervals' } },
@@ -516,6 +517,18 @@ export const zh: SiteCopy = {
           { label: 'AI / MCP', us: { level: 'full', text: `内置助手与 ${figures.mcpTools} 个 MCP 工具` }, them: { level: 'none', text: '无' } },
           { label: '许可证', us: { level: 'full', text: 'Apache-2.0' }, them: { level: 'full', text: 'Apache-2.0，CNCF 毕业项目' } },
         ],
+        distribution: {
+          heading: '分布式告警架构怎么选？',
+          choices: [
+            '要在链路中断时发现单个机房的故障，就把判定放在机房内。已有 GitOps 流程时，可以把 YAML 分发到各地的 Prometheus，由本地 Alertmanager 负责分组、抑制和路由。',
+            '多个业务团队需要在网页上按权限改规则时，可以用夜莺中心统一管理，每个机房部署 n9e-edge，绑定当地的 Prometheus。断链时，运行中的引擎沿用上一次同步的规则。通知接收端也必须能从当地访问。',
+            '跨机房总错误率仍需要各地数据。把这类全局规则和机房内的可用性规则分开，断链演练时分别核对查询日志、通知回执和中心历史。',
+          ],
+          links: [
+            { label: '多机房 Prometheus 部署指南', href: '/docs/install/edge' },
+            { label: '两机房断网实测与日志', href: '/docs/operations/edge-partition#lab' },
+          ],
+        },
         migration: {
           lead: '一份 rules.yml 加一份 alertmanager.yml，拆开后每一项落到哪里。完整的逐条对应、拍平路由树的方法和四个不对称之处，见迁移文档。',
           fromLabel: 'Prometheus / Alertmanager',

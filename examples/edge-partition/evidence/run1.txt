@@ -1,0 +1,76 @@
+09:23:10Z verified v9.4.0 arm64 d1c60150e9154e311db241f84e084f8dbd05a8daab169d6f677979330cd7737c
+09:23:19Z center datasources {'prom-b': 3, 'prom-a': 2} notify 1
+rule 1 lab_pressure > 50 notify [1]
+09:23:19Z redis Redis server v=7.4.11 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=dc395baf3ab4da8b
+09:23:20Z prometheus prometheus, version 2.54.1 (branch: HEAD, revision: e6cfa720fbe6280153fab13090a483dbd40bece3)
+09:24:06Z query a 2026-12-18T09:24:06.016Z lab_pressure > 50 client 192.168.117.6
+09:24:06Z query b 2026-12-18T09:24:06.016Z lab_pressure > 50 client 192.168.107.6
+09:24:06Z history []
+09:24:06Z center disconnect site A; site B remains connected
+09:24:06Z delay before first test 0
+09:24:07Z sample a 75
+09:24:12Z webhook a {"ts":"2026-12-18T09:24:11+00:00","peer":"192.168.117.6","state":"firing","event_id":"0","trigger":"1797585851"}
+09:24:13Z sample a 0
+09:24:17Z webhook a {"ts":"2026-12-18T09:24:16+00:00","peer":"192.168.117.6","state":"recovered","event_id":"0","trigger":"1797585851"}
+09:24:17Z center rule 1 lab_pressure > 90 notify [1]
+09:24:33Z query b 2026-12-18T09:24:33.002Z lab_pressure > 90 client 192.168.107.6
+09:24:35Z sample ab 75
+09:24:41Z query a 2026-12-18T09:24:41.002Z lab_pressure > 50 client 192.168.117.6
+09:24:43Z query b 2026-12-18T09:24:43.002Z lab_pressure > 90 client 192.168.107.6
+09:24:43Z webhook a {"ts":"2026-12-18T09:24:36+00:00","peer":"192.168.117.6","state":"firing","event_id":"0","trigger":"1797585876"}
+09:24:43Z B quiet at 75; raising B only
+09:24:45Z sample b 100
+09:24:48Z webhook b {"ts":"2026-12-18T09:24:48+00:00","peer":"192.168.107.6","state":"firing","event_id":"1","trigger":"1797585888"}
+09:24:50Z sample ab 0
+09:24:54Z webhook b {"ts":"2026-12-18T09:24:53+00:00","peer":"192.168.107.6","state":"recovered","event_id":"2","trigger":"1797585888"}
+09:24:54Z webhook a {"ts":"2026-12-18T09:24:51+00:00","peer":"192.168.117.6","state":"recovered","event_id":"0","trigger":"1797585876"}
+09:24:54Z edge-a persistence failures 4 ['failed to post data to center after 3 rounds']
+09:24:54Z history [{"id":2,"datasource_id":3,"is_recovered":1,"rule_name":"PartitionLab","trigger_time":1797585888,"recover_time":1797585893,"prom_ql":"lab_pressure > 90","trigger_value":"100.00"},{"id":1,"datasource_id":3,"is_recovered":0,"rule_name":"PartitionLab","trigger_time":1797585888,"recover_time":0,"prom_ql":"lab_pressure > 90","trigger_value":"100.00"}]
+09:24:54Z center connect site A; site B remains connected
+09:25:09Z query a 2026-12-18T09:25:09.002Z lab_pressure > 90 client 192.168.117.6
+09:25:10Z sample a 75
+09:25:19Z query a 2026-12-18T09:25:19.002Z lab_pressure > 90 client 192.168.117.6
+09:25:20Z history [{"id":2,"datasource_id":3,"is_recovered":1,"rule_name":"PartitionLab","trigger_time":1797585888,"recover_time":1797585893,"prom_ql":"lab_pressure > 90","trigger_value":"100.00"},{"id":1,"datasource_id":3,"is_recovered":0,"rule_name":"PartitionLab","trigger_time":1797585888,"recover_time":0,"prom_ql":"lab_pressure > 90","trigger_value":"100.00"}]
+09:25:20Z A quiet at 75; raising A only
+09:25:20Z sample a 100
+09:25:25Z webhook a {"ts":"2026-12-18T09:25:24+00:00","peer":"192.168.117.6","state":"firing","event_id":"3","trigger":"1797585924"}
+09:25:25Z sample a 0
+09:25:30Z webhook a {"ts":"2026-12-18T09:25:29+00:00","peer":"192.168.117.6","state":"recovered","event_id":"4","trigger":"1797585924"}
+09:25:30Z history [{"id":4,"datasource_id":2,"is_recovered":1,"rule_name":"PartitionLab","trigger_time":1797585924,"recover_time":1797585929,"prom_ql":"lab_pressure > 90","trigger_value":"100.00"},{"id":3,"datasource_id":2,"is_recovered":0,"rule_name":"PartitionLab","trigger_time":1797585924,"recover_time":0,"prom_ql":"lab_pressure > 90","trigger_value":"100.00"},{"id":2,"datasource_id":3,"is_recovered":1,"rule_name":"PartitionLab","trigger_time":1797585888,"recover_time":1797585893,"prom_ql":"lab_pressure > 90","trigger_value":"100.00"},{"id":1,"datasource_id":3,"is_recovered":0,"rule_name":"PartitionLab","trigger_time":1797585888,"recover_time":0,"prom_ql":"lab_pressure > 90","trigger_value":"100.00"}]
+09:25:30Z offline trigger 1797585851 center IDs at final check []
+09:25:30Z offline trigger 1797585876 center IDs at final check []
+09:25:30Z evidence a 2026-12-18T09:24:06.016Z 192.168.117.6 lab_pressure > 50
+09:25:30Z evidence a 2026-12-18T09:24:11.004Z 192.168.117.6 lab_pressure > 50
+09:25:30Z evidence a 2026-12-18T09:24:16.007Z 192.168.117.6 lab_pressure > 50
+09:25:30Z evidence a 2026-12-18T09:24:21.005Z 192.168.117.6 lab_pressure > 50
+09:25:30Z evidence a 2026-12-18T09:24:26.001Z 192.168.117.6 lab_pressure > 50
+09:25:30Z evidence a 2026-12-18T09:24:31.004Z 192.168.117.6 lab_pressure > 50
+09:25:30Z evidence a 2026-12-18T09:24:36.005Z 192.168.117.6 lab_pressure > 50
+09:25:30Z evidence a 2026-12-18T09:24:41.002Z 192.168.117.6 lab_pressure > 50
+09:25:30Z evidence a 2026-12-18T09:24:46.002Z 192.168.117.6 lab_pressure > 50
+09:25:30Z evidence a 2026-12-18T09:24:51.005Z 192.168.117.6 lab_pressure > 50
+09:25:30Z evidence a 2026-12-18T09:24:56.003Z 192.168.117.6 lab_pressure > 50
+09:25:30Z evidence a 2026-12-18T09:25:01.008Z 192.168.117.6 lab_pressure > 50
+09:25:30Z evidence a 2026-12-18T09:25:09.002Z 192.168.117.6 lab_pressure > 90
+09:25:30Z evidence a 2026-12-18T09:25:14.002Z 192.168.117.6 lab_pressure > 90
+09:25:30Z evidence a 2026-12-18T09:25:19.002Z 192.168.117.6 lab_pressure > 90
+09:25:30Z evidence a 2026-12-18T09:25:24.003Z 192.168.117.6 lab_pressure > 90
+09:25:30Z evidence a 2026-12-18T09:25:29.002Z 192.168.117.6 lab_pressure > 90
+09:25:30Z evidence b 2026-12-18T09:24:06.016Z 192.168.107.6 lab_pressure > 50
+09:25:30Z evidence b 2026-12-18T09:24:11.008Z 192.168.107.6 lab_pressure > 50
+09:25:30Z evidence b 2026-12-18T09:24:16.007Z 192.168.107.6 lab_pressure > 50
+09:25:30Z evidence b 2026-12-18T09:24:21.005Z 192.168.107.6 lab_pressure > 50
+09:25:30Z evidence b 2026-12-18T09:24:26.003Z 192.168.107.6 lab_pressure > 50
+09:25:30Z evidence b 2026-12-18T09:24:33.002Z 192.168.107.6 lab_pressure > 90
+09:25:30Z evidence b 2026-12-18T09:24:38.003Z 192.168.107.6 lab_pressure > 90
+09:25:30Z evidence b 2026-12-18T09:24:43.002Z 192.168.107.6 lab_pressure > 90
+09:25:30Z evidence b 2026-12-18T09:24:48.002Z 192.168.107.6 lab_pressure > 90
+09:25:30Z evidence b 2026-12-18T09:24:53.002Z 192.168.107.6 lab_pressure > 90
+09:25:30Z evidence b 2026-12-18T09:24:58.019Z 192.168.107.6 lab_pressure > 90
+09:25:30Z evidence b 2026-12-18T09:25:03.003Z 192.168.107.6 lab_pressure > 90
+09:25:30Z evidence b 2026-12-18T09:25:08.001Z 192.168.107.6 lab_pressure > 90
+09:25:30Z evidence b 2026-12-18T09:25:13.003Z 192.168.107.6 lab_pressure > 90
+09:25:30Z evidence b 2026-12-18T09:25:18.002Z 192.168.107.6 lab_pressure > 90
+09:25:30Z evidence b 2026-12-18T09:25:23.002Z 192.168.107.6 lab_pressure > 90
+09:25:30Z evidence b 2026-12-18T09:25:28.001Z 192.168.107.6 lab_pressure > 90
+09:25:30Z PASS: four A deliveries during partition; both sites now use threshold 90

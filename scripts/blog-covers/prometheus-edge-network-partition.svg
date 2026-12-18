@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Prometheus alerting across two sites</title>
+  <desc id="desc">The Nightingale center raised the threshold to 90. Both sites read 75. The disconnected edge at site A still evaluates the old threshold of 50 and sends a webhook. Site B is in sync and stays quiet.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1e293b" stroke-width="1" opacity=".64"/>
+    </pattern>
+    <style>
+      .mono, .mono-bold { font-family: "JetBrains Mono", monospace; }
+      .mono-bold { font-weight: 700; }
+      .muted { fill: #aab9ce; }
+      .cyan { fill: #67e8f9; }
+      .green { fill: #6ee7b7; }
+      .rose { fill: #fb8499; }
+      .amber { fill: #fbbf24; }
+      .zone { fill: none; stroke: #dba93e; stroke-width: 1.5; stroke-dasharray: 8 5; }
+      .engine { fill: #082e2c; stroke: #34d399; stroke-width: 2; }
+      .prom { fill: #241941; stroke: #a78bfa; stroke-width: 2; }
+      .receiver { fill: #121e31; stroke: #8091aa; stroke-width: 1.7; }
+      .wire { fill: none; stroke: #94a3b8; stroke-width: 2.4; }
+    </style>
+  </defs>
+  <rect width="1200" height="630" fill="#020617"/>
+  <rect x="28" y="94" width="1144" height="508" rx="14" fill="#0a1120" stroke="#223048"/>
+  <rect x="28" y="94" width="1144" height="508" rx="14" fill="url(#grid)"/>
+
+  <g fill="#f1f5f9">
+    <circle cx="48" cy="50" r="7" fill="#22d3ee"/>
+    <text class="mono-bold" x="74" y="63" font-size="35">Prometheus alerting across two sites</text>
+    <text class="mono muted" x="1050" y="58" font-size="18" text-anchor="middle">Nightingale v9.4.0</text>
+
+    <!-- Configuration paths. The gap at A is the only failed link. -->
+    <path class="wire" d="M322 348H350V470H509"/>
+    <path d="M350 348V226H401 M435 226H510" fill="none" stroke="#fb7185" stroke-width="2.6" stroke-dasharray="8 6"/>
+    <path d="M410 218L426 234M426 218L410 234" fill="none" stroke="#fb7185" stroke-width="3.6"/>
+    <circle cx="350" cy="348" r="4.5" fill="#94a3b8"/>
+    <path d="M500 463L515 470L500 477Z" fill="#94a3b8"/>
+    <text class="mono rose" x="411" y="203" font-size="19" text-anchor="middle">Link down</text>
+    <text class="mono muted" x="411" y="451" font-size="19" text-anchor="middle">In sync</text>
+
+    <rect x="51" y="270" width="271" height="156" rx="7" fill="#062637" stroke="#22d3ee" stroke-width="2"/>
+    <text class="mono-bold" x="186" y="310" font-size="21" text-anchor="middle">Nightingale center</text>
+    <text class="mono muted" x="186" y="348" font-size="18" text-anchor="middle">Updated rule</text>
+    <text class="mono-bold cyan" x="186" y="391" font-size="22" text-anchor="middle">lab_pressure &gt; 90</text>
+
+    <!-- Each closed network contains its own data source, evaluator and receiver. -->
+    <g transform="translate(0 226)">
+      <rect class="zone" x="479" y="-98" width="663" height="196" rx="12"/>
+      <rect x="504" y="-113" width="102" height="30" fill="#0a1120"/>
+      <text class="mono-bold amber" x="555" y="-91" font-size="21" text-anchor="middle">Site A</text>
+      <path class="wire" d="M903 -44H728"/>
+      <path d="M735 -51L720 -44L735 -37Z" fill="#94a3b8"/>
+      <path d="M718 44H899" stroke="#fb7185" stroke-width="2.5"/>
+      <path d="M888 37L903 44L888 51Z" fill="#fb7185"/>
+      <text class="mono-bold" x="811" y="-56" font-size="26" text-anchor="middle">75</text>
+      <text class="mono-bold rose" x="811" y="31" font-size="20" text-anchor="middle">FIRING</text>
+      <rect class="engine" x="515" y="-66" width="204" height="132" rx="7"/>
+      <text class="mono-bold" x="617" y="-29" font-size="24" text-anchor="middle">n9e-edge</text>
+      <text class="mono muted" x="617" y="1" font-size="17" text-anchor="middle">+ local Redis</text>
+      <text class="mono" x="576" y="40" font-size="19" text-anchor="middle">Rule</text>
+      <text class="mono-bold green" x="654" y="42" font-size="29" text-anchor="middle">&gt; 50</text>
+      <rect class="prom" x="903" y="-78" width="209" height="62" rx="7"/>
+      <text class="mono-bold" x="1007" y="-39" font-size="22" text-anchor="middle">Prometheus</text>
+      <rect class="receiver" x="903" y="16" width="209" height="63" rx="7"/>
+      <text class="mono" x="1007" y="55" font-size="19" text-anchor="middle">Webhook received</text>
+    </g>
+    <g transform="translate(0 470)">
+      <rect class="zone" x="479" y="-98" width="663" height="196" rx="12"/>
+      <rect x="504" y="-113" width="102" height="30" fill="#0a1120"/>
+      <text class="mono-bold amber" x="555" y="-91" font-size="21" text-anchor="middle">Site B</text>
+      <path class="wire" d="M903 -44H728"/>
+      <path d="M735 -51L720 -44L735 -37Z" fill="#94a3b8"/>
+      <path d="M718 44H903" stroke="#475569" stroke-width="2" stroke-dasharray="3 6"/>
+      <text class="mono-bold" x="811" y="-56" font-size="26" text-anchor="middle">75</text>
+      <text class="mono-bold muted" x="811" y="31" font-size="20" text-anchor="middle">QUIET</text>
+      <rect class="engine" x="515" y="-66" width="204" height="132" rx="7"/>
+      <text class="mono-bold" x="617" y="-29" font-size="24" text-anchor="middle">n9e-edge</text>
+      <text class="mono muted" x="617" y="1" font-size="17" text-anchor="middle">+ local Redis</text>
+      <text class="mono" x="576" y="40" font-size="19" text-anchor="middle">Rule</text>
+      <text class="mono-bold green" x="654" y="42" font-size="29" text-anchor="middle">&gt; 90</text>
+      <rect class="prom" x="903" y="-78" width="209" height="62" rx="7"/>
+      <text class="mono-bold" x="1007" y="-39" font-size="22" text-anchor="middle">Prometheus</text>
+      <rect class="receiver" x="903" y="16" width="209" height="63" rx="7"/>
+      <text class="mono muted" x="1007" y="55" font-size="19" text-anchor="middle">No notification</text>
+    </g>
+  </g>
+</svg>

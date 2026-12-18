@@ -342,6 +342,11 @@ export interface ComparisonDetail {
   /** 对手列的列头；夜莺列头用 detailLabels.usColumn */
   themColumn: string;
   rows: DetailRow[];
+  distribution?: {
+    heading: string;
+    choices: string[];
+    links: LinkItem[];
+  };
   /** 可选延伸阅读内链（例如英文页链向对应专题博客，中文无博客时省略） */
   relatedNote?: {
     before: string;

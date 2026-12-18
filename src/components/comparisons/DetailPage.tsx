@@ -204,6 +204,28 @@ export default function DetailPage({ slug }: { slug: string }): React.ReactEleme
           </div>
         </section>
 
+        {detail.distribution && (
+          <section className={styles.mapping} aria-labelledby="multi-site">
+            <div className="n9e-container">
+              <h2 id="multi-site" className={styles.sectionTitle}>
+                {detail.distribution.heading}
+              </h2>
+              {detail.distribution.choices.map((choice) => (
+                <p key={choice} className={styles.lead}>
+                  {choice}
+                </p>
+              ))}
+              <p className={styles.mappingLinks}>
+                {detail.distribution.links.map(({ href, label }) => (
+                  <Link key={href} to={href}>
+                    {label} →
+                  </Link>
+                ))}
+              </p>
+            </div>
+          </section>
+        )}
+
         <section className={styles.mapping} aria-labelledby="mapping-title">
           <div className="n9e-container">
             <h2 id="mapping-title" className={styles.sectionTitle}>

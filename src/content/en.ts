@@ -549,6 +549,7 @@ export const en: SiteCopy = {
           { label: 'Data sources', us: { level: 'full', text: 'Metrics, logs and SQL stores, 10+ types' }, them: { level: 'none', text: 'Evaluates Prometheus data only' } },
           { label: 'Where rules live', us: { level: 'full', text: 'In the UI, owned by a business group; a whole rules.yml can be imported' }, them: { level: 'none', text: 'YAML files and a reload; no UI editing' } },
           { label: 'Rule language', us: { level: 'full', text: 'Same PromQL, threshold inside the expression' }, them: { level: 'full', text: 'PromQL' } },
+          { label: 'Local evaluation across sites', us: { level: 'full', text: 'Each n9e-edge evaluates synced rules against local data' }, them: { level: 'full', text: 'Each Prometheus evaluates its loaded rules and sends alerts to a local Alertmanager' } },
           { label: 'Notification grouping', us: { level: 'none', text: 'One event per notification; no label-based batching into one message' }, them: { level: 'full', text: 'group_by / group_wait / group_interval' } },
           { label: 'Cross-rule inhibition', us: { level: 'partial', text: 'Built in across severity tiers of one rule; across rules it is an event pipeline rewrite' }, them: { level: 'full', text: 'inhibit_rules' } },
           { label: 'Silences / mutes', us: { level: 'full', text: 'Fixed and recurring windows, mute-notifications-only, scoped to a business group' }, them: { level: 'partial', text: 'One-off silences; recurring windows via mute_time_intervals on routes' } },
@@ -564,6 +565,18 @@ export const en: SiteCopy = {
           before: 'Still deciding between Grafana and Alertmanager for rule evaluation and notification routing? Read ',
           link: { label: 'Grafana Alerting vs Alertmanager', href: '/blog/grafana-alerting-vs-alertmanager' },
           after: '.',
+        },
+        distribution: {
+          heading: 'Where should distributed alerts run?',
+          choices: [
+            'If a site must detect local outages during a network partition, evaluate the rule there. With GitOps, ship YAML to each Prometheus and use a local Alertmanager for grouping, inhibition and routing.',
+            'If teams need a shared UI with separate permissions, manage rules in Nightingale and bind each local Prometheus to its own n9e-edge cluster. A running edge keeps the last synced rules during a partition. It still needs a working path to the receiver.',
+            'A global error rate needs data from all sites. Keep that rule separate from local availability checks. During a partition drill, compare the actual queries, receiver logs and central history.',
+          ],
+          links: [
+            { label: 'Deploy n9e-edge across Prometheus sites', href: '/docs/install/edge' },
+            { label: 'Two-site partition test and logs', href: '/blog/prometheus-edge-network-partition' },
+          ],
         },
         migration: {
           lead: 'Take a rules.yml and an alertmanager.yml apart, and here is where each piece lands. The entry-by-entry mapping, the method for flattening the routing tree and the four asymmetries are in the migration guide.',

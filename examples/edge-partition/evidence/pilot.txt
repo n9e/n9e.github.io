@@ -1,0 +1,48 @@
+09:20:52Z query a 2026-12-18T09:20:52.011Z lab_pressure > 50 client 192.168.117.6
+09:20:52Z query b 2026-12-18T09:20:52.011Z lab_pressure > 50 client 192.168.107.6
+09:20:53Z history []
+09:20:53Z center disconnect site A; site B remains connected
+09:20:54Z sample a 75
+09:21:01Z webhook a {"ts":"2026-12-18T09:21:01+00:00","peer":"192.168.117.6","state":"firing","event_id":"0"}
+09:21:03Z sample a 0
+09:21:08Z webhook a {"ts":"2026-12-18T09:21:07+00:00","peer":"192.168.117.6","state":"recovered","event_id":"0"}
+09:21:08Z center rule 1 lab_pressure > 90 notify [1]
+09:21:19Z query b 2026-12-18T09:21:19.002Z lab_pressure > 90 client 192.168.107.6
+09:21:21Z sample ab 75
+09:21:27Z query a 2026-12-18T09:21:27.005Z lab_pressure > 50 client 192.168.117.6
+09:21:29Z query b 2026-12-18T09:21:29.003Z lab_pressure > 90 client 192.168.107.6
+09:21:29Z webhook a {"ts":"2026-12-18T09:21:22+00:00","peer":"192.168.117.6","state":"firing","event_id":"0"}
+09:21:29Z B quiet at 75; raising B only
+09:21:30Z sample b 100
+09:21:34Z webhook b {"ts":"2026-12-18T09:21:34+00:00","peer":"192.168.107.6","state":"firing","event_id":"1"}
+09:21:36Z sample ab 0
+09:21:40Z webhook b {"ts":"2026-12-18T09:21:39+00:00","peer":"192.168.107.6","state":"recovered","event_id":"2"}
+09:21:40Z webhook a {"ts":"2026-12-18T09:21:37+00:00","peer":"192.168.117.6","state":"recovered","event_id":"0"}
+09:21:40Z history [{"id":2,"datasource_id":3,"is_recovered":1,"rule_name":"PartitionLab","trigger_time":1797585694},{"id":1,"datasource_id":3,"is_recovered":0,"rule_name":"PartitionLab","trigger_time":1797585694}]
+09:21:40Z center connect site A; site B remains connected
+09:21:55Z query a 2026-12-18T09:21:55.001Z lab_pressure > 90 client 192.168.117.6
+09:21:56Z sample a 75
+09:22:05Z query a 2026-12-18T09:22:05.003Z lab_pressure > 90 client 192.168.117.6
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "run.py", line 122, in experiment
+    assert len(sink("a"))==4
+AssertionError
+[{"id": 5, "datasource_id": 2, "is_recovered": 1, "rule_name": "PartitionLab", "trigger_time": 1797585657}, {"id": 2, "datasource_id": 3, "is_recovered": 1, "rule_name": "PartitionLab", "trigger_time": 1797585694}, {"id": 1, "datasource_id": 3, "is_recovered": 0, "rule_name": "PartitionLab", "trigger_time": 1797585694}, {"id": 4, "datasource_id": 2, "is_recovered": 0, "rule_name": "PartitionLab", "trigger_time": 1797585657}, {"id": 3, "datasource_id": 2, "is_recovered": 0, "rule_name": "PartitionLab", "trigger_time": 1797585657}]
+probe-a-1  | {"ts": "2026-12-18T09:21:01+00:00", "peer": "192.168.117.6", "state": "firing", "event_id": "0"}
+probe-a-1  | {"ts": "2026-12-18T09:21:07+00:00", "peer": "192.168.117.6", "state": "recovered", "event_id": "0"}
+probe-a-1  | {"ts": "2026-12-18T09:21:22+00:00", "peer": "192.168.117.6", "state": "firing", "event_id": "0"}
+probe-a-1  | {"ts": "2026-12-18T09:21:37+00:00", "peer": "192.168.117.6", "state": "recovered", "event_id": "0"}
+probe-a-1  | {"ts": "2026-12-18T09:21:55+00:00", "peer": "192.168.117.6", "state": "recovered", "event_id": "5"}
+ 2026-12-18 09:20:59.105653 WARNING poster/post.go:319 failed to post data to center, url: http://center:17000/v1/n9e/event-persist, err: failed to fetch from url: Post "http://center:17000/v1/n9e/event-persist": context deadline exceeded
+ 2026-12-18 09:21:01.208241 WARNING poster/post.go:319 failed to post data to center, url: http://center:17000/v1/n9e/event-persist, err: failed to fetch from url: Post "http://center:17000/v1/n9e/event-persist": context deadline exceeded
+ 2026-12-18 09:21:01.412417 WARNING poster/post.go:319 failed to post data to center, url: http://center:17000/v1/n9e/event-persist, err: failed to fetch from url: Post "http://center:17000/v1/n9e/event-persist": dial tcp: lookup center on 127.0.0.11:53: server misbehaving
+ 2026-12-18 09:21:07.100397 WARNING poster/post.go:319 failed to post data to center, url: http://center:17000/v1/n9e/event-persist, err: failed to fetch from url: Post "http://center:17000/v1/n9e/event-persist": dial tcp: lookup center on 127.0.0.11:53: server misbehaving
+ 2026-12-18 09:21:07.202427 WARNING poster/post.go:319 failed to post data to center, url: http://center:17000/v1/n9e/event-persist, err: failed to fetch from url: Post "http://center:17000/v1/n9e/event-persist": dial tcp: lookup center on 127.0.0.11:53: server misbehaving
+ 2026-12-18 09:21:07.405191 WARNING poster/post.go:319 failed to post data to center, url: http://center:17000/v1/n9e/event-persist, err: failed to fetch from url: Post "http://center:17000/v1/n9e/event-persist": dial tcp: lookup center on 127.0.0.11:53: server misbehaving
+ 2026-12-18 09:21:22.028602 WARNING poster/post.go:319 failed to post data to center, url: http://center:17000/v1/n9e/event-persist, err: failed to fetch from url: Post "http://center:17000/v1/n9e/event-persist": dial tcp: lookup center on 127.0.0.11:53: server misbehaving
+ 2026-12-18 09:21:22.130136 WARNING poster/post.go:319 failed to post data to center, url: http://center:17000/v1/n9e/event-persist, err: failed to fetch from url: Post "http://center:17000/v1/n9e/event-persist": dial tcp: lookup center on 127.0.0.11:53: server misbehaving
+ 2026-12-18 09:21:22.332493 WARNING poster/post.go:319 failed to post data to center, url: http://center:17000/v1/n9e/event-persist, err: failed to fetch from url: Post "http://center:17000/v1/n9e/event-persist": dial tcp: lookup center on 127.0.0.11:53: server misbehaving
+ 2026-12-18 09:21:37.063495 WARNING poster/post.go:319 failed to post data to center, url: http://center:17000/v1/n9e/event-persist, err: failed to fetch from url: Post "http://center:17000/v1/n9e/event-persist": dial tcp: lookup center on 127.0.0.11:53: server misbehaving
+ 2026-12-18 09:21:37.164589 WARNING poster/post.go:319 failed to post data to center, url: http://center:17000/v1/n9e/event-persist, err: failed to fetch from url: Post "http://center:17000/v1/n9e/event-persist": dial tcp: lookup center on 127.0.0.11:53: server misbehaving
+ 2026-12-18 09:21:37.367256 WARNING poster/post.go:319 failed to post data to center, url: http://center:17000/v1/n9e/event-persist, err: failed to fetch from url: Post "http://center:17000/v1/n9e/event-persist": dial tcp: lookup center on 127.0.0.11:53: server misbehaving
