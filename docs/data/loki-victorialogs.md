@@ -1,5 +1,5 @@
 ---
-title: "Loki / VictoriaLogs"
+title: "Connect Loki & VictoriaLogs for Log Alerting"
 sidebar_label: "Loki / VictoriaLogs"
 description: "Register a log store, write a LogQL or LogsQL query, and alert on counts or matches."
 last_reviewed: 2026-10-10

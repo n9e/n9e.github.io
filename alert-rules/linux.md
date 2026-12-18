@@ -1,5 +1,5 @@
 ---
-title: "Linux alert rules for Prometheus: 76 rules with runbooks"
+title: "76 Linux Prometheus Alert Rules with Runbooks (YAML)"
 sidebar_label: "Linux"
 sidebar_position: 3
 description: "76 ready-to-use Linux alert rules in PromQL, each with severity, duration and runbook steps. Metrics from node_exporter, Categraf, Telegraf. Download as a Prometheus rules file or import into Nightingale."

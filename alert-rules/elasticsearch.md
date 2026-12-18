@@ -1,5 +1,5 @@
 ---
-title: "Elasticsearch alert rules for Prometheus: 11 rules with runbooks"
+title: "11 Elasticsearch Prometheus Alert Rules with Runbooks (YAML)"
 sidebar_label: "Elasticsearch"
 sidebar_position: 6
 description: "11 ready-to-use Elasticsearch alert rules in PromQL, each with severity, duration and runbook steps. Metrics from elasticsearch_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale."

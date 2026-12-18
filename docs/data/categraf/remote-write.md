@@ -1,5 +1,5 @@
 ---
-title: "Remote write"
+title: "Categraf Prometheus Remote Write & Dual-Write Setup"
 sidebar_label: "Remote write"
 description: "Categraf batches metrics and ships them over Prometheus Remote Write; several writers can feed Nightingale and a second backend at once; failed writes are not retried."
 last_reviewed: 2026-10-10

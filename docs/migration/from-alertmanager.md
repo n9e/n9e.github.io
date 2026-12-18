@@ -1,5 +1,5 @@
 ---
-title: "From Prometheus + Alertmanager"
+title: "Migrate from Prometheus Alertmanager to Nightingale"
 sidebar_label: "From Prometheus + Alertmanager"
 description: "Keep Prometheus for storage and scraping; move rules, routes, silences and receivers into Nightingale objects."
 last_reviewed: 2026-10-10

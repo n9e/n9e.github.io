@@ -1,5 +1,5 @@
 ---
-title: "Targets and heartbeat"
+title: "Categraf Host Heartbeat, Tags & Business Groups"
 sidebar_label: "Targets and heartbeat"
 description: "Categraf sends a heartbeat with host metadata every ten seconds; the target list shows status and tags from it, and hosts are assigned to business groups by hand."
 last_reviewed: 2026-10-10

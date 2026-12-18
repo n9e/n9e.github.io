@@ -1,5 +1,5 @@
 ---
-title: "二进制包"
+title: "夜莺监控 Linux 二进制包安装部署（systemd）"
 sidebar_label: "二进制包"
 description: "下载 GitHub Release 的 Linux amd64 / arm64 包，校验解压，接上已有的 MySQL 和 Redis，用 systemd 托管 n9e。"
 last_reviewed: 2026-10-10

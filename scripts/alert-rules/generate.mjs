@@ -40,7 +40,7 @@ const T = {
     title: (s, n) =>
       s.slug === 'prometheus'
         ? `${n} Prometheus Self-Monitoring Alert Rules with Runbooks`
-        : `${s.name} alert rules for Prometheus: ${n} rules with runbooks`,
+        : `${n} ${s.name} Prometheus Alert Rules with Runbooks (YAML)`,
     description: (s, n) =>
       s.slug === 'prometheus'
         ? `${n} ready-to-use Prometheus self-monitoring alert rules in PromQL, each with severity, duration and runbook steps. Metrics from ${s.exporter}. Download as a Prometheus rules file or import into Nightingale.`
@@ -109,7 +109,7 @@ const T = {
     relWrite: '[Write a metric rule in Nightingale](/docs/alerting/metric-rules)',
     relForDuration: '[How long should a Prometheus alert wait? Data from 692 rules](/blog/prometheus-alert-for-duration)',
     // ---------- 目录页 ----------
-    hubTitle: 'Prometheus alert rules with runbooks',
+    hubTitle: (n) => `${n} Prometheus Alert Rules with Runbooks (Free YAML)`,
     hubDescription: (n, k) =>
       `${n} Prometheus alert rules for ${k} services, including Kubernetes, Linux, MySQL and Redis. Every rule has a PromQL condition, a severity, a duration and runbook steps. Free to download as Prometheus rules files.`,
     hubIntro: (n) =>
@@ -194,7 +194,7 @@ const T = {
     hubByNameLead: '下面这些是 kubernetes-mixin 和 kube-prometheus 使用的标准告警名，每个都有单独一页，写明含义、常见原因、规则和处置步骤。',
     relIntegration: (n, slug) => `[用夜莺监控 ${n}](/integrations/${slug})：采集配置、仪表盘与指标说明`,
     relWrite: '[在夜莺里写指标告警规则](/docs/alerting/metric-rules)',
-    hubTitle: 'Prometheus 告警规则库：附处置步骤',
+    hubTitle: (n) => `${n} 条 Prometheus 告警规则库（附处置步骤与 YAML 下载）`,
     hubDescription: (n, k) =>
       `${k} 个服务的 ${n} 条 Prometheus 告警规则，涵盖 Kubernetes、Linux、MySQL、Redis 等。每条都有 PromQL 触发条件、级别、持续时间和处置步骤，可免费下载为 Prometheus 规则文件。`,
     hubIntro: (n) =>
@@ -350,7 +350,7 @@ function renderHub(lang, built, fetchedAt) {
   const total = built.reduce((a, b) => a + b.rules.length, 0);
   const out = [];
   out.push('---');
-  out.push(`title: ${yamlStr(t.hubTitle)}`);
+  out.push(`title: ${yamlStr(typeof t.hubTitle === 'function' ? t.hubTitle(total) : t.hubTitle)}`);
   out.push(`sidebar_label: ${yamlStr(lang === 'en' ? 'Overview' : '概览')}`);
   out.push('sidebar_position: 0');
   out.push('slug: /');

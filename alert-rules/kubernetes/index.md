@@ -1,5 +1,5 @@
 ---
-title: "Kubernetes alert rules for Prometheus: 77 rules with runbooks"
+title: "77 Kubernetes Prometheus Alert Rules with Runbooks (YAML)"
 sidebar_label: "Kubernetes"
 sidebar_position: 1
 description: "77 ready-to-use Kubernetes alert rules in PromQL, each with severity, duration and runbook steps. Metrics from kube-state-metrics, cAdvisor (kubelet), apiserver. Download as a Prometheus rules file or import into Nightingale."

@@ -1,5 +1,5 @@
 ---
-title: "从 Zabbix 迁移"
+title: "从 Zabbix 平滑迁移到夜莺监控（并行共存指南）"
 sidebar_label: "从 Zabbix 迁移"
 description: "从 Zabbix 迁移是重建而非搬迁：主机对应对象、模板对应集成、触发器对应规则，部分概念没有对应物，全程 Zabbix 不停机。"
 last_reviewed: 2026-10-10

@@ -686,7 +686,7 @@ export const en: SiteCopy = {
       {
         slug: 'grafana-alerting',
         verdictId: 'grafana',
-        metaTitle: 'Nightingale vs Grafana Alerting: the differences, and when to use both',
+        metaTitle: 'Nightingale vs Grafana Alerting: Rule Scale, Routing & On-Call',
         metaDescription:
           'Nightingale (n9e, 夜莺) versus Grafana Alerting: rule model, expression chains versus PromQL, notification policies and contact points, silences, no-data states, phone and SMS, AI, and how to keep dashboards in Grafana while Nightingale owns alerting.',
         heading: 'Nightingale vs Grafana Alerting',
@@ -722,6 +722,11 @@ export const en: SiteCopy = {
           { label: 'Rule versioning and provisioning', us: { level: 'partial', text: 'Export JSON into version control' }, them: { level: 'full', text: 'Version history; file, API and Terraform provisioning' } },
           { label: 'License', us: { level: 'full', text: 'Apache-2.0' }, them: { level: 'partial', text: 'AGPL-3.0' } },
         ],
+        relatedNote: {
+          before: 'Comparing Grafana-managed rules with Prometheus and Alertmanager instead? Read ',
+          link: { label: 'Grafana Alerting vs Alertmanager', href: '/blog/grafana-alerting-vs-alertmanager' },
+          after: ' for rule ownership, routing and how to forward Grafana alerts to an external Alertmanager.',
+        },
         migration: {
           lead: 'Where each part of Grafana unified alerting lands once it is taken apart. Dashboards, panels and variables are not touched.',
           fromLabel: 'Grafana',

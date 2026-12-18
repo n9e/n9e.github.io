@@ -1,5 +1,5 @@
 ---
-title: "From Zabbix"
+title: "Migrate from Zabbix to Nightingale (Coexistence Guide)"
 sidebar_label: "From Zabbix"
 description: "Moving from Zabbix is a rebuild: hosts map to targets, templates to integrations, triggers to rules; some concepts have no equivalent, and Zabbix never has to stop."
 last_reviewed: 2026-10-10

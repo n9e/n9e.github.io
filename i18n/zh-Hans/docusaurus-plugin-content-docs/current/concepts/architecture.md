@@ -1,5 +1,5 @@
 ---
-title: "系统架构"
+title: "夜莺监控系统架构与边缘机房模式"
 sidebar_label: "系统架构"
 description: "夜莺的核心是一个 n9e 进程：测试零依赖，生产加 MySQL 和 Redis，多实例共享同一套库即为集群，多机房用 n9e-edge。"
 last_reviewed: 2026-10-10

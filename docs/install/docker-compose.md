@@ -1,5 +1,5 @@
 ---
-title: "Docker Compose"
+title: "Run Nightingale with Docker Compose (One-Command Stack)"
 sidebar_label: "Docker Compose"
 description: "Bring up Nightingale with its database and time-series store in one command; what the bundle contains and how to change it."
 last_reviewed: 2026-10-10

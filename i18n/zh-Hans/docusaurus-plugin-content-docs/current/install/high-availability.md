@@ -1,5 +1,5 @@
 ---
-title: "高可用"
+title: "夜莺监控高可用集群部署指南"
 sidebar_label: "高可用"
 description: "在负载均衡后面跑多个 Center 和 Alert 实例，以及哪些部分仍然必须单实例。"
 last_reviewed: 2026-10-10

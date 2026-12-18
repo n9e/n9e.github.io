@@ -1,5 +1,5 @@
 ---
-title: "From Grafana Alerting"
+title: "Migrate from Grafana Alerting to Nightingale"
 sidebar_label: "From Grafana Alerting"
 description: "Keep Grafana dashboards; move alert rules and contact points, and what to do about unified alerting state."
 last_reviewed: 2026-10-10

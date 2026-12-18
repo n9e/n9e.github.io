@@ -1,5 +1,5 @@
 ---
-title: "MySQL alert rules for Prometheus: 11 rules with runbooks"
+title: "11 MySQL Prometheus Alert Rules with Runbooks (YAML)"
 sidebar_label: "MySQL"
 sidebar_position: 4
 description: "11 ready-to-use MySQL alert rules in PromQL, each with severity, duration and runbook steps. Metrics from mysqld_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale."

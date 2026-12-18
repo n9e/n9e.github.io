@@ -1,7 +1,7 @@
 ---
-title: "安装与注册"
+title: "Categraf 采集器安装与注册（Linux / Windows）"
 sidebar_label: "安装与注册"
-description: "安装 agent、填夜莺的写入地址、确认主机出现在对象列表里。"
+description: "在 Linux 或 Windows 上安装 Categraf 采集器，配置夜莺写入地址并确认主机注册到设备列表。"
 last_reviewed: 2026-10-10
 ---
 

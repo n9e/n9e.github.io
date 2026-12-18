@@ -1,5 +1,5 @@
 ---
-title: "Prometheus"
+title: "Connect Prometheus, Thanos & Mimir Data Sources"
 sidebar_label: "Prometheus"
 description: "Register a Prometheus or Thanos endpoint, set auth and timeouts, and verify with a query."
 last_reviewed: 2026-10-10

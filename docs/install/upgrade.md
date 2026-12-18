@@ -1,5 +1,5 @@
 ---
-title: "Upgrade"
+title: "Upgrade Nightingale: Backup, Binary Swap & Verification"
 sidebar_label: "Upgrade"
 description: "Upgrade between minor versions and across v8 → v9: back up first, read the database changes, roll the binaries."
 last_reviewed: 2026-10-10

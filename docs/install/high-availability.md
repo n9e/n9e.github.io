@@ -1,5 +1,5 @@
 ---
-title: "High availability"
+title: "Nightingale High-Availability Cluster Deployment"
 sidebar_label: "High availability"
 description: "Run multiple Center and Alert instances behind a load balancer, and what still needs to be a singleton."
 last_reviewed: 2026-10-10

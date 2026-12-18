@@ -1,5 +1,5 @@
 ---
-title: "MongoDB alert rules for Prometheus: 8 rules with runbooks"
+title: "8 MongoDB Prometheus Alert Rules with Runbooks (YAML)"
 sidebar_label: "MongoDB"
 sidebar_position: 7
 description: "8 ready-to-use MongoDB alert rules in PromQL, each with severity, duration and runbook steps. Metrics from mongodb_exporter. Download as a Prometheus rules file or import into Nightingale."

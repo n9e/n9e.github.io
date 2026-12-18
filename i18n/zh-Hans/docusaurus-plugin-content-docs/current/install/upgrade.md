@@ -1,5 +1,5 @@
 ---
-title: "升级"
+title: "夜莺监控版本升级与备份验证指南"
 sidebar_label: "升级"
 description: "小版本升级与 v8 → v9 跨版本升级：先备份、读数据库变更说明、再滚动替换二进制。"
 last_reviewed: 2026-10-10

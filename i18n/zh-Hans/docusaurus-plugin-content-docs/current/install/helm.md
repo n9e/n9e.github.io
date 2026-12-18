@@ -1,5 +1,5 @@
 ---
-title: "Helm / Kubernetes"
+title: "夜莺监控 Kubernetes Helm Chart 安装部署"
 sidebar_label: "Helm / Kubernetes"
 description: "社区维护的 Helm chart 在 Kubernetes 里拉起夜莺连同 MySQL、Redis、Prometheus 和 Categraf；values 可改为指向集群外数据库。"
 last_reviewed: 2026-12-04

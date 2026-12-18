@@ -1,5 +1,5 @@
 ---
-title: "Windows alert rules for Prometheus: 13 rules with runbooks"
+title: "13 Windows Prometheus Alert Rules with Runbooks (YAML)"
 sidebar_label: "Windows"
 sidebar_position: 8
 description: "13 ready-to-use Windows alert rules in PromQL, each with severity, duration and runbook steps. Metrics from windows_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale."

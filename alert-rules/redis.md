@@ -1,5 +1,5 @@
 ---
-title: "Redis alert rules for Prometheus: 12 rules with runbooks"
+title: "12 Redis Prometheus Alert Rules with Runbooks (YAML)"
 sidebar_label: "Redis"
 sidebar_position: 5
 description: "12 ready-to-use Redis alert rules in PromQL, each with severity, duration and runbook steps. Metrics from redis_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale."

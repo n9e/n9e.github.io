@@ -1,7 +1,7 @@
 ---
-title: "Install and register"
+title: "Install Categraf Collector (Linux, Windows & One-Click)"
 sidebar_label: "Install and register"
-description: "Install the agent, set the Nightingale write URL, and confirm the host shows up under Targets."
+description: "Install the Categraf collector on Linux or Windows, configure the Nightingale Remote Write URL, and verify the host appears under Infrastructure → Hosts."
 last_reviewed: 2026-10-10
 ---
 

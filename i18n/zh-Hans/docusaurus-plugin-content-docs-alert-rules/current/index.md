@@ -1,5 +1,5 @@
 ---
-title: "Prometheus 告警规则库：附处置步骤"
+title: "238 条 Prometheus 告警规则库（附处置步骤与 YAML 下载）"
 sidebar_label: "概览"
 sidebar_position: 0
 slug: /

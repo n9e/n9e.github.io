@@ -1,5 +1,5 @@
 ---
-title: "Prometheus alert rules with runbooks"
+title: "238 Prometheus Alert Rules with Runbooks (Free YAML)"
 sidebar_label: "Overview"
 sidebar_position: 0
 slug: /

@@ -1,5 +1,5 @@
 ---
-title: "对象与心跳"
+title: "Categraf 主机心跳、标签与业务组归属"
 sidebar_label: "对象与心跳"
 description: "Categraf 每 10 秒向夜莺发一次心跳，带上主机元信息完成注册；设备列表据此显示状态和标签，主机要手动归入业务组。"
 last_reviewed: 2026-10-10

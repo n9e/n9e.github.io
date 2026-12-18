@@ -1,5 +1,5 @@
 ---
-title: "Docker Compose"
+title: "夜莺监控 Docker Compose 一键安装部署"
 sidebar_label: "Docker Compose"
 description: "一条命令把夜莺连同数据库、时序库一起拉起；编排里有什么、怎么改。"
 last_reviewed: 2026-10-10
