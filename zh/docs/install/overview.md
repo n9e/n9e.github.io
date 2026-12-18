@@ -54,7 +54,7 @@
 
 ## [边缘机房](https://n9e.io/zh/docs/install/edge.md)
 
-[给与中心链路不稳的机房用的本地告警引擎，以及那个会让它悄无声息失效的参数。](https://n9e.io/zh/docs/install/edge.md)
+[对比中心判定、GitOps 分发和夜莺 n9e-edge。以两个机房为例，配置本地 Prometheus、独立 Redis 和通知通路，验证与中心失联时哪一版规则生效。](https://n9e.io/zh/docs/install/edge.md)
 
 ## [升级](https://n9e.io/zh/docs/install/upgrade.md)
 

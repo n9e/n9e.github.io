@@ -88,6 +88,7 @@ One rule, two ways to write it
 | Data sources                    | Built in<!-- -->: Metrics, logs and SQL stores, 10+ types                                                               | Not available<!-- -->: Evaluates Prometheus data only                                                                                  |
 | Where rules live                | Built in<!-- -->: In the UI, owned by a business group; a whole rules.yml can be imported                               | Not available<!-- -->: YAML files and a reload; no UI editing                                                                          |
 | Rule language                   | Built in<!-- -->: Same PromQL, threshold inside the expression                                                          | Built in<!-- -->: PromQL                                                                                                               |
+| Local evaluation across sites   | Built in<!-- -->: Each n9e-edge evaluates synced rules against local data                                               | Built in<!-- -->: Each Prometheus evaluates its loaded rules and sends alerts to a local Alertmanager                                  |
 | Notification grouping           | Not available<!-- -->: One event per notification; no label-based batching into one message                             | Built in<!-- -->: group\_by / group\_wait / group\_interval                                                                            |
 | Cross-rule inhibition           | Partial or via add-on<!-- -->: Built in across severity tiers of one rule; across rules it is an event pipeline rewrite | Built in<!-- -->: inhibit\_rules                                                                                                       |
 | Silences / mutes                | Built in<!-- -->: Fixed and recurring windows, mute-notifications-only, scoped to a business group                      | Partial or via add-on<!-- -->: One-off silences; recurring windows via mute\_time\_intervals on routes                                 |
@@ -106,6 +107,16 @@ One rule, two ways to write it
 Based on the publicly documented capabilities of each project’s open-source edition as of August 2026. We try to state what the other tools are good at — advice you cannot trust is worth nothing to a community.
 
 Still deciding between Grafana and Alertmanager for rule evaluation and notification routing? Read [Grafana Alerting vs Alertmanager](https://n9e.io/blog/grafana-alerting-vs-alertmanager.md).
+
+## Where should distributed alerts run?
+
+If a site must detect local outages during a network partition, evaluate the rule there. With GitOps, ship YAML to each Prometheus and use a local Alertmanager for grouping, inhibition and routing.
+
+If teams need a shared UI with separate permissions, manage rules in Nightingale and bind each local Prometheus to its own n9e-edge cluster. A running edge keeps the last synced rules during a partition. It still needs a working path to the receiver.
+
+A global error rate needs data from all sites. Keep that rule separate from local availability checks. During a partition drill, compare the actual queries, receiver logs and central history.
+
+[Deploy n9e-edge across Prometheus sites<!-- --> →](https://n9e.io/docs/install/edge.md)[Two-site partition test and logs<!-- --> →](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
 ## How the objects map
 

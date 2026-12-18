@@ -597,7 +597,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 - [配置文件布局](https://n9e.io/zh/docs/install/configuration.md): 配置是一个目录：config.toml 供 n9e、alert、pushgw 读取，etc/edge 供 n9e-edge 读取；环境变量只填空缺，不覆盖已有配置。
 - [MySQL / PostgreSQL / SQLite 与 Redis](https://n9e.io/zh/docs/install/databases.md): 元数据库可选 MySQL、PostgreSQL 或 SQLite（仅测试），表结构由进程首次启动时自动建好；Redis 存放心跳等运行时状态。
 - [夜莺监控 Docker Compose 一键安装部署](https://n9e.io/zh/docs/install/docker-compose.md): 一条命令把夜莺连同数据库、时序库一起拉起；编排里有什么、怎么改。
-- [边缘机房](https://n9e.io/zh/docs/install/edge.md): 给与中心链路不稳的机房用的本地告警引擎，以及那个会让它悄无声息失效的参数。
+- [多机房 Prometheus 告警如何统一管理？断网期间如何保证本地告警？](https://n9e.io/zh/docs/install/edge.md): 对比中心判定、GitOps 分发和夜莺 n9e-edge。以两个机房为例，配置本地 Prometheus、独立 Redis 和通知通路，验证与中心失联时哪一版规则生效。
 - [内置时序库：开箱与小规模](https://n9e.io/zh/docs/install/embedded-tsdb.md): 零额外组件先跑起来：内置时序库的保留期、容量，以及单 Center 的限制。
 - [外置时序库与双写迁移](https://n9e.io/zh/docs/install/external-tsdb.md): 借助 Pushgw 双写，从内置时序库无缝切换到 Prometheus 或 VictoriaMetrics。
 - [夜莺监控 Kubernetes Helm Chart 安装部署](https://n9e.io/zh/docs/install/helm.md): 社区维护的 Helm chart 在 Kubernetes 里拉起夜莺连同 MySQL、Redis、Prometheus 和 Categraf；values 可改为指向集群外数据库。
@@ -729,7 +729,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 - [告警为什么反复触发或从不恢复？](https://n9e.io/zh/docs/troubleshooting/alert-flapping.md): 告警反复触发或从不恢复，多半是阈值贴着数据抖动、数据断流被当成恢复、标签集在两次判定间变了，或没设恢复条件。
 - [查询有结果，为什么告警不触发？](https://n9e.io/zh/docs/troubleshooting/alert-not-firing.md): 查询有数据却不触发，答案九成在判定记录里：持续时长未满、datasource_queries 选错、时间段或业务组不符、规则被禁用或被屏蔽。
 - [Categraf 对象为什么显示离线？](https://n9e.io/zh/docs/troubleshooting/categraf-offline.md): 设备显示离线意味着心跳没在期限内到达 Redis：常见原因是时钟偏差、心跳地址错误或网络策略；「更新时间」不能用来判断存活。
-- [Edge 为什么与中心失联？](https://n9e.io/zh/docs/troubleshooting/edge-disconnected.md): 边缘断网期间判定和通知照常在本地进行，但事件不会回传中心——这是预期行为；从未连上过才是配置错误，两者的判断方法不同。
+- [Edge 为什么与中心失联？](https://n9e.io/zh/docs/troubleshooting/edge-disconnected.md): 用边缘心跳、规则查询、通知回执和中心历史区分连接故障、启动失败与事件上报失败。
 - [内置时序库的数据为什么断续或缺失？](https://n9e.io/zh/docs/troubleshooting/embedded-tsdb-data.md): 内置时序库出现断档多半不报错：保留期到了、磁盘压力、进程重启都是常见原因；三个时间戳指标能先分清断在写入侧还是查询侧。
 - [判定记录为什么缺失或被丢弃？](https://n9e.io/zh/docs/troubleshooting/evaluation-missing.md): 判定记录缺失有四种情况：没记录、没评估、查询被拒、周期被跳过；过载和数据源超时是主因，被跳过的周期没有任何指标能反映。
 - [MCP 认证为什么失败？](https://n9e.io/zh/docs/troubleshooting/mcp-auth.md): MCP 认证失败先看状态码是哪一层拒绝的：网关、Token 还是 OAuth；常见原因是头名写错、Token 过期、回调地址不匹配。

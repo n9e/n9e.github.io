@@ -1,6 +1,6 @@
 # How to choose an open-source alerting platform
 
-IT alerting platforms — often searched as **open-source alert management** or **Alertmanager alternatives** — compare across three layers once telemetry exists: **rule evaluation** (querying metrics, logs and SQL with team RBAC), **alert aggregation** (deduplicating and correlating events across tools), and **on-call delivery** (schedules, escalations and voice/SMS wake-ups). Below, the leading open-source choices are grouped by layer and compared across six operational questions.
+IT alerting platforms — often searched as **open-source alert management** or **Alertmanager alternatives** — compare across three layers once telemetry exists: **rule evaluation** (querying metrics, logs and SQL with team RBAC), **alert aggregation** (deduplicating and correlating events across tools), and **on-call delivery** (schedules, escalations and voice/SMS wake-ups). Below, the leading open-source choices are grouped by layer and compared by deployment and operating requirements.
 
 ## Three kinds of tool[​](#three-kinds-of-tool "Direct link to Three kinds of tool")
 
@@ -36,6 +36,18 @@ For the evaluation and delivery choices within the Prometheus ecosystem, see [Gr
 Prometheus evaluates PromQL rules and sends firing alerts to Alertmanager; Grafana-managed rules and Loki or Mimir rulers can also forward alerts into a configured external Alertmanager for unified grouping and routing (see [Grafana's external Alertmanager configuration](https://grafana.com/docs/grafana/latest/alerting/set-up/configure-alertmanager/)). Alertmanager itself does not query any data source. Grafana Alerting spans any data source it supports alerting on. Nightingale registers Prometheus, VictoriaMetrics, Elasticsearch, Loki, ClickHouse, MySQL and others, <!-- -->10+<!-- --> types, so metric, log and SQL rules all live in one place. Keep and Alerta do not query data; they only receive alerts.
 
 For a concrete business-database example, [SQL query alerting with MySQL](https://n9e.io/blog/sql-query-alerting-mysql.md) covers counting failed orders, preserving zero values and checking recovery.
+
+## Can a site still alert if it loses the link to the center?[​](#multi-site "Direct link to Can a site still alert if it loses the link to the center?")
+
+For a rule such as “the local API is down”, check where the query runs and whether the receiver is reachable from that site.
+
+| Architecture                                                      | What happens during a partition?                                                                                | When to choose it                                                                |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| A central evaluator queries remote Prometheus servers             | The center can no longer query the isolated site. A failed query alone cannot tell you whether the API is down. | Rules need a global view and the link is reliable.                               |
+| GitOps distributes rules to each local Prometheus                 | Each site keeps evaluating its loaded rules. A local Alertmanager can deliver to reachable receivers.           | The team already reviews and ships YAML through Git.                             |
+| Nightingale manages rules centrally, with `n9e-edge` at each site | A running edge continues with its last synced rules and local data. New edits wait for reconnection.            | Teams want a shared web UI with business-group permissions and local evaluation. |
+
+In our [two-site test](https://n9e.io/blog/prometheus-edge-network-partition.md), both sites read 75. The isolated site fired at its old threshold of 50, while the connected site had already switched to 90. The [edge deployment guide](https://n9e.io/docs/install/edge.md) covers local dependencies, cold starts and gaps in central history.
 
 ## What cuts the noise: grouping, inhibition, mutes, subscriptions[​](#what-cuts-the-noise-grouping-inhibition-mutes-subscriptions "Direct link to What cuts the noise: grouping, inhibition, mutes, subscriptions")
 
@@ -112,6 +124,7 @@ On this page
 * [Do rules live in files or in a UI?](#do-rules-live-in-files-or-in-a-ui)
 * [Alertmanager alternatives: UI add-on vs replacing the alerting layer](#alertmanager-alternatives-ui-add-on-vs-replacing-the-alerting-layer)
 * [Is the data in one place or several?](#is-the-data-in-one-place-or-several)
+* [Can a site still alert if it loses the link to the center?](#multi-site)
 * [What cuts the noise: grouping, inhibition, mutes, subscriptions](#what-cuts-the-noise-grouping-inhibition-mutes-subscriptions)
 * [How does the on-call person get woken up?](#how-does-the-on-call-person-get-woken-up)
 * [Who can change a rule, and where is the boundary?](#who-can-change-a-rule-and-where-is-the-boundary)

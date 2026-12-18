@@ -56,6 +56,12 @@ We counted the for duration and severity of 692 alert rule templates. 44% use th
 
 - [How long should a Prometheus alert wait? Data from 692 rules](https://n9e.io/blog/prometheus-alert-for-duration.md): We counted the for duration and severity of 692 alert rule templates. 44% use the 60s default. Here is when for: 0, 60s, 15m and 1h are the right choice.
 
+### prometheus-edge-network-partition
+
+We cut one site's connection to Nightingale, changed the alert threshold from 50 to 90 and compared the PromQL queries, local webhook deliveries and central event history.
+
+- [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md): We cut one site's connection to Nightingale, changed the alert threshold from 50 to 90 and compared the PromQL queries, local webhook deliveries and central event history.
+
 ### prometheus-high-availability
 
 Running two Prometheus replicas solves half of high availability. How Alertmanager clustering, replica labels and Thanos, Mimir or VictoriaMetrics deduplication fit together.
@@ -78,13 +84,13 @@ Symptom-based vs cause-based alerting with real Prometheus rules: error ratio, l
 
 - [Tags](https://n9e.io/blog/tags.md)
 - [One post tagged with "AI and MCP"](https://n9e.io/blog/tags/ai.md): AI assistants, MCP servers and how they touch production systems.
-- [9 posts tagged with "Alerting"](https://n9e.io/blog/tags/alerting.md): Designing alert rules that page for the right reasons.
+- [10 posts tagged with "Alerting"](https://n9e.io/blog/tags/alerting.md): Designing alert rules that page for the right reasons.
 - [One post tagged with "Data"](https://n9e.io/blog/tags/data.md): Posts built on numbers from Nightingale's own templates and rule library.
 - [One post tagged with "Grafana"](https://n9e.io/blog/tags/grafana.md): Grafana Alerting, data sources and notification workflows.
-- [One post tagged with "High availability"](https://n9e.io/blog/tags/high-availability.md): Keeping monitoring and alerting up when parts of it fail.
+- [2 posts tagged with "High availability"](https://n9e.io/blog/tags/high-availability.md): Keeping monitoring and alerting up when parts of it fail.
 - [One post tagged with "Kubernetes"](https://n9e.io/blog/tags/kubernetes.md): Monitoring and alerting on Kubernetes clusters.
 - [One post tagged with "Migration"](https://n9e.io/blog/tags/migration.md): Moving between monitoring and alerting systems.
-- [7 posts tagged with "Prometheus"](https://n9e.io/blog/tags/prometheus.md): Prometheus metrics, rules and operations.
+- [8 posts tagged with "Prometheus"](https://n9e.io/blog/tags/prometheus.md): Prometheus metrics, rules and operations.
 - [One post tagged with "SQL"](https://n9e.io/blog/tags/sql.md): Alerting on business data with SQL queries.
 
 ## categraf
@@ -675,7 +681,7 @@ Find CPU alerting advice, Prometheus rule imports, subscriptions and data troubl
 - [Configuration layout](https://n9e.io/docs/install/configuration.md): Configuration is a directory: config.toml is read by n9e, alert and pushgw, etc/edge by n9e-edge; environment variables fill in blanks but never override set keys.
 - [MySQL / PostgreSQL / SQLite and Redis](https://n9e.io/docs/install/databases.md): The metadata store is MySQL, PostgreSQL or SQLite (testing only); the process creates the schema on first start, and Redis holds runtime state such as heartbeats.
 - [Run Nightingale with Docker Compose (One-Command Stack)](https://n9e.io/docs/install/docker-compose.md): Bring up Nightingale with its database and time-series store in one command; what the bundle contains and how to change it.
-- [Edge data centers](https://n9e.io/docs/install/edge.md): A local alerting engine for sites whose link to the center is unreliable, and the one flag that silently breaks it.
+- [Centralized Prometheus Alert Management with Local Rule Evaluation Across Multiple Data Centers](https://n9e.io/docs/install/edge.md): Compare central evaluation, GitOps and Nightingale. Configure n9e-edge at two Prometheus sites and verify which rules run and which notifications arrive during a network partition.
 - [Embedded TSDB for onboarding and small scale](https://n9e.io/docs/install/embedded-tsdb.md): Use the built-in store to get going with zero extra components; retention, capacity and the single-Center constraint.
 - [External TSDB and dual-write migration](https://n9e.io/docs/install/external-tsdb.md): Move from the embedded store to Prometheus or VictoriaMetrics without a gap, using Pushgw dual write.
 - [Deploy Nightingale on Kubernetes with Helm](https://n9e.io/docs/install/helm.md): A community-maintained Helm chart deploys Nightingale on Kubernetes with MySQL, Redis, Prometheus and Categraf; values can point it at databases outside the cluster.
@@ -807,7 +813,7 @@ Organised by symptom, not by component: find the line that matches what you are 
 - [Why does an alert fire repeatedly or never recover?](https://n9e.io/docs/troubleshooting/alert-flapping.md): Flapping or never-recovering alerts usually come from a threshold sitting on the data, a data gap read as recovery, a changing label set, or no recovery condition.
 - [Why does the alert not fire when the query returns results?](https://n9e.io/docs/troubleshooting/alert-not-firing.md): Query has data but nothing fires: the evaluation records hold the answer — for-duration not met, wrong datasource_queries, group or window mismatch, disabled, muted.
 - [Why does a Categraf target show as offline?](https://n9e.io/docs/troubleshooting/categraf-offline.md): A target shows offline when its heartbeat has not reached Redis in time — clock skew, a wrong heartbeat URL or network policy; update time is not a liveness signal.
-- [Why does the edge lose contact with the center?](https://n9e.io/docs/troubleshooting/edge-disconnected.md): During a partition the edge keeps alerting locally but its events never reach the center — that is expected; an edge that never connected is a misconfiguration.
+- [Why does the edge lose contact with the center?](https://n9e.io/docs/troubleshooting/edge-disconnected.md): Use heartbeats, local evaluations, receiver logs and history to distinguish a lost center link from an edge that never started.
 - [Why is embedded TSDB data fragmented or missing?](https://n9e.io/docs/troubleshooting/embedded-tsdb-data.md): Gaps in the embedded TSDB rarely raise errors — retention, disk pressure or restarts; three timestamp metrics show whether the gap is on the write or the query side.
 - [Why are evaluation records missing or dropped?](https://n9e.io/docs/troubleshooting/evaluation-missing.md): Missing evaluation records mean one of four things: not recorded, not evaluated, query rejected or cycle skipped; overload and datasource timeouts are the usual causes.
 - [Why does MCP authentication fail?](https://n9e.io/docs/troubleshooting/mcp-auth.md): MCP authentication fails at the gateway, the token check or OAuth — the status code says which; usual causes: wrong header name, expired token, bad redirect URL.

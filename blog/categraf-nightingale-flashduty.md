@@ -34,6 +34,10 @@ If you see a Nightingale event but no incident in Flashduty, check the notificat
 
 [Edit this page](https://github.com/n9e/n9e.github.io/edit/main/blog/2026-12-04-categraf-nightingale-flashduty/index.md)[Report a problem](https://github.com/n9e/n9e.github.io/issues/new?title=Docs%20feedback%3A%20%2Fblog%2Fcategraf-nightingale-flashduty\&body=Page%3A%20https%3A%2F%2Fn9e.io%2Fblog%2Fcategraf-nightingale-flashduty%0A%0A)
 
+[Newer post](https://n9e.io/blog/prometheus-edge-network-partition.md)
+
+[Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
+
 [Older post](https://n9e.io/blog/grafana-alerting-vs-alertmanager.md)
 
 [Grafana Alerting vs Alertmanager: rules, routing and coexistence](https://n9e.io/blog/grafana-alerting-vs-alertmanager.md)

@@ -1,8 +1,30 @@
-# 7 posts tagged with "Prometheus"
+# 8 posts tagged with "Prometheus"
 
 Prometheus metrics, rules and operations.
 
 [View all tags](https://n9e.io/blog/tags.md)
+
+## [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
+
+December 18, 2026 ·
+
+<!-- -->
+
+6 min read
+
+Eric Qin
+
+Both Prometheus servers had a reading of **75**. Site A sent an alert. Site B stayed quiet. They were running the same rule ID, edited once at the center. Only B had received the edit.
+
+![Nightingale updates the threshold to 90. The isolated site still evaluates 75 against 50, while the connected site evaluates it against 90.](https://n9e.io/assets/images/prometheus-edge-network-partition-0a3f96e7327e7f1d2f675c0bf912e6e4.webp)
+
+**Tags:**
+
+* [Prometheus](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")
+* [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
+* [High availability](https://n9e.io/blog/tags/high-availability.md "Keeping monitoring and alerting up when parts of it fail.")
+
+[**Read more**](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
 ## [From a Categraf CPU metric to an on-call alert in Flashduty](https://n9e.io/blog/categraf-nightingale-flashduty.md)
 

@@ -47,7 +47,7 @@ Organised by symptom, not by component: find the line that matches what you are 
 
 ## [Why does the edge lose contact with the center?](https://n9e.io/docs/troubleshooting/edge-disconnected.md)
 
-[During a partition the edge keeps alerting locally but its events never reach the center — that is expected; an edge that never connected is a misconfiguration.](https://n9e.io/docs/troubleshooting/edge-disconnected.md)
+[Use heartbeats, local evaluations, receiver logs and history to distinguish a lost center link from an edge that never started.](https://n9e.io/docs/troubleshooting/edge-disconnected.md)
 
 ## [Why does MCP authentication fail?](https://n9e.io/docs/troubleshooting/mcp-auth.md)
 

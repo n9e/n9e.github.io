@@ -47,7 +47,7 @@
 
 ## [Edge 为什么与中心失联？](https://n9e.io/zh/docs/troubleshooting/edge-disconnected.md)
 
-[边缘断网期间判定和通知照常在本地进行，但事件不会回传中心——这是预期行为；从未连上过才是配置错误，两者的判断方法不同。](https://n9e.io/zh/docs/troubleshooting/edge-disconnected.md)
+[用边缘心跳、规则查询、通知回执和中心历史区分连接故障、启动失败与事件上报失败。](https://n9e.io/zh/docs/troubleshooting/edge-disconnected.md)
 
 ## [MCP 认证为什么失败？](https://n9e.io/zh/docs/troubleshooting/mcp-auth.md)
 

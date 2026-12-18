@@ -54,7 +54,7 @@ See the [download page](https://n9e.io/download.md) for the exact commands per m
 
 ## [Edge data centers](https://n9e.io/docs/install/edge.md)
 
-[A local alerting engine for sites whose link to the center is unreliable, and the one flag that silently breaks it.](https://n9e.io/docs/install/edge.md)
+[Compare central evaluation, GitOps and Nightingale. Configure n9e-edge at two Prometheus sites and verify which rules run and which notifications arrive during a network partition.](https://n9e.io/docs/install/edge.md)
 
 ## [Upgrade](https://n9e.io/docs/install/upgrade.md)
 

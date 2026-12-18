@@ -56,6 +56,12 @@ We counted the for duration and severity of 692 alert rule templates. 44% use th
 
 - [How long should a Prometheus alert wait? Data from 692 rules](https://n9e.io/blog/prometheus-alert-for-duration.md): We counted the for duration and severity of 692 alert rule templates. 44% use the 60s default. Here is when for: 0, 60s, 15m and 1h are the right choice.
 
+### prometheus-edge-network-partition
+
+We cut one site's connection to Nightingale, changed the alert threshold from 50 to 90 and compared the PromQL queries, local webhook deliveries and central event history.
+
+- [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md): We cut one site's connection to Nightingale, changed the alert threshold from 50 to 90 and compared the PromQL queries, local webhook deliveries and central event history.
+
 ### prometheus-high-availability
 
 Running two Prometheus replicas solves half of high availability. How Alertmanager clustering, replica labels and Thanos, Mimir or VictoriaMetrics deduplication fit together.
@@ -78,13 +84,13 @@ Symptom-based vs cause-based alerting with real Prometheus rules: error ratio, l
 
 - [Tags](https://n9e.io/blog/tags.md)
 - [One post tagged with "AI and MCP"](https://n9e.io/blog/tags/ai.md): AI assistants, MCP servers and how they touch production systems.
-- [9 posts tagged with "Alerting"](https://n9e.io/blog/tags/alerting.md): Designing alert rules that page for the right reasons.
+- [10 posts tagged with "Alerting"](https://n9e.io/blog/tags/alerting.md): Designing alert rules that page for the right reasons.
 - [One post tagged with "Data"](https://n9e.io/blog/tags/data.md): Posts built on numbers from Nightingale's own templates and rule library.
 - [One post tagged with "Grafana"](https://n9e.io/blog/tags/grafana.md): Grafana Alerting, data sources and notification workflows.
-- [One post tagged with "High availability"](https://n9e.io/blog/tags/high-availability.md): Keeping monitoring and alerting up when parts of it fail.
+- [2 posts tagged with "High availability"](https://n9e.io/blog/tags/high-availability.md): Keeping monitoring and alerting up when parts of it fail.
 - [One post tagged with "Kubernetes"](https://n9e.io/blog/tags/kubernetes.md): Monitoring and alerting on Kubernetes clusters.
 - [One post tagged with "Migration"](https://n9e.io/blog/tags/migration.md): Moving between monitoring and alerting systems.
-- [7 posts tagged with "Prometheus"](https://n9e.io/blog/tags/prometheus.md): Prometheus metrics, rules and operations.
+- [8 posts tagged with "Prometheus"](https://n9e.io/blog/tags/prometheus.md): Prometheus metrics, rules and operations.
 - [One post tagged with "SQL"](https://n9e.io/blog/tags/sql.md): Alerting on business data with SQL queries.
 
 ## categraf
@@ -675,7 +681,7 @@ Find CPU alerting advice, Prometheus rule imports, subscriptions and data troubl
 - [Configuration layout](https://n9e.io/docs/install/configuration.md): Configuration is a directory: config.toml is read by n9e, alert and pushgw, etc/edge by n9e-edge; environment variables fill in blanks but never override set keys.
 - [MySQL / PostgreSQL / SQLite and Redis](https://n9e.io/docs/install/databases.md): The metadata store is MySQL, PostgreSQL or SQLite (testing only); the process creates the schema on first start, and Redis holds runtime state such as heartbeats.
 - [Run Nightingale with Docker Compose (One-Command Stack)](https://n9e.io/docs/install/docker-compose.md): Bring up Nightingale with its database and time-series store in one command; what the bundle contains and how to change it.
-- [Edge data centers](https://n9e.io/docs/install/edge.md): A local alerting engine for sites whose link to the center is unreliable, and the one flag that silently breaks it.
+- [Centralized Prometheus Alert Management with Local Rule Evaluation Across Multiple Data Centers](https://n9e.io/docs/install/edge.md): Compare central evaluation, GitOps and Nightingale. Configure n9e-edge at two Prometheus sites and verify which rules run and which notifications arrive during a network partition.
 - [Embedded TSDB for onboarding and small scale](https://n9e.io/docs/install/embedded-tsdb.md): Use the built-in store to get going with zero extra components; retention, capacity and the single-Center constraint.
 - [External TSDB and dual-write migration](https://n9e.io/docs/install/external-tsdb.md): Move from the embedded store to Prometheus or VictoriaMetrics without a gap, using Pushgw dual write.
 - [Deploy Nightingale on Kubernetes with Helm](https://n9e.io/docs/install/helm.md): A community-maintained Helm chart deploys Nightingale on Kubernetes with MySQL, Redis, Prometheus and Categraf; values can point it at databases outside the cluster.
@@ -807,7 +813,7 @@ Organised by symptom, not by component: find the line that matches what you are 
 - [Why does an alert fire repeatedly or never recover?](https://n9e.io/docs/troubleshooting/alert-flapping.md): Flapping or never-recovering alerts usually come from a threshold sitting on the data, a data gap read as recovery, a changing label set, or no recovery condition.
 - [Why does the alert not fire when the query returns results?](https://n9e.io/docs/troubleshooting/alert-not-firing.md): Query has data but nothing fires: the evaluation records hold the answer — for-duration not met, wrong datasource_queries, group or window mismatch, disabled, muted.
 - [Why does a Categraf target show as offline?](https://n9e.io/docs/troubleshooting/categraf-offline.md): A target shows offline when its heartbeat has not reached Redis in time — clock skew, a wrong heartbeat URL or network policy; update time is not a liveness signal.
-- [Why does the edge lose contact with the center?](https://n9e.io/docs/troubleshooting/edge-disconnected.md): During a partition the edge keeps alerting locally but its events never reach the center — that is expected; an edge that never connected is a misconfiguration.
+- [Why does the edge lose contact with the center?](https://n9e.io/docs/troubleshooting/edge-disconnected.md): Use heartbeats, local evaluations, receiver logs and history to distinguish a lost center link from an edge that never started.
 - [Why is embedded TSDB data fragmented or missing?](https://n9e.io/docs/troubleshooting/embedded-tsdb-data.md): Gaps in the embedded TSDB rarely raise errors — retention, disk pressure or restarts; three timestamp metrics show whether the gap is on the write or the query side.
 - [Why are evaluation records missing or dropped?](https://n9e.io/docs/troubleshooting/evaluation-missing.md): Missing evaluation records mean one of four things: not recorded, not evaluated, query rejected or cycle skipped; overload and datasource timeouts are the usual causes.
 - [Why does MCP authentication fail?](https://n9e.io/docs/troubleshooting/mcp-auth.md): MCP authentication fails at the gateway, the token check or OAuth — the status code says which; usual causes: wrong header name, expired token, bad redirect URL.
@@ -843,7 +849,23 @@ BLOG
 
 Notes on alerting, Prometheus and Kubernetes monitoring from the Nightingale maintainers: data from our rule library, migration guides and design write-ups.
 
-[Alerting](https://n9e.io/blog/tags/alerting.md)[Prometheus](https://n9e.io/blog/tags/prometheus.md)[Grafana](https://n9e.io/blog/tags/grafana.md)[SQL](https://n9e.io/blog/tags/sql.md)[Data](https://n9e.io/blog/tags/data.md)[Kubernetes](https://n9e.io/blog/tags/kubernetes.md)[AI and MCP](https://n9e.io/blog/tags/ai.md)[High availability](https://n9e.io/blog/tags/high-availability.md)[Migration](https://n9e.io/blog/tags/migration.md)
+[Alerting](https://n9e.io/blog/tags/alerting.md)[Prometheus](https://n9e.io/blog/tags/prometheus.md)[High availability](https://n9e.io/blog/tags/high-availability.md)[Grafana](https://n9e.io/blog/tags/grafana.md)[SQL](https://n9e.io/blog/tags/sql.md)[Data](https://n9e.io/blog/tags/data.md)[AI and MCP](https://n9e.io/blog/tags/ai.md)[Kubernetes](https://n9e.io/blog/tags/kubernetes.md)[Migration](https://n9e.io/blog/tags/migration.md)
+
+[![](https://n9e.io/img/blog/prometheus-edge-network-partition.webp)](https://n9e.io/blog/prometheus-edge-network-partition.md)
+
+## [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
+
+We cut one site's connection to Nightingale, changed the alert threshold from 50 to 90 and compared the PromQL queries, local webhook deliveries and central event history.
+
+Dec 18, 2026·6
+
+<!-- -->
+
+min read
+
+* [Prometheus](https://n9e.io/blog/tags/prometheus.md)
+* [Alerting](https://n9e.io/blog/tags/alerting.md)
+* [High availability](https://n9e.io/blog/tags/high-availability.md)
 
 [![](https://n9e.io/img/og-en.png)](https://n9e.io/blog/categraf-nightingale-flashduty.md)
 
@@ -907,6 +929,21 @@ min read
 * [Prometheus](https://n9e.io/blog/tags/prometheus.md)
 * [Data](https://n9e.io/blog/tags/data.md)
 
+[![](https://n9e.io/img/blog/mcp-server-design.webp)](https://n9e.io/blog/mcp-server-for-alerting.md)
+
+## [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
+
+How Nightingale's built-in MCP server handles permissions, write access and audit: RBAC inherited from the token, write tools unregistered by default, no delete tools, and one caveat.
+
+Nov 1, 2026·7
+
+<!-- -->
+
+min read
+
+* [AI and MCP](https://n9e.io/blog/tags/ai.md)
+* [Alerting](https://n9e.io/blog/tags/alerting.md)
+
 [![](https://n9e.io/img/blog/kubernetes-metrics-sources.webp)](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
 ## [kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
@@ -921,21 +958,6 @@ min read
 
 * [Kubernetes](https://n9e.io/blog/tags/kubernetes.md)
 * [Prometheus](https://n9e.io/blog/tags/prometheus.md)
-* [Alerting](https://n9e.io/blog/tags/alerting.md)
-
-[![](https://n9e.io/img/blog/mcp-server-design.webp)](https://n9e.io/blog/mcp-server-for-alerting.md)
-
-## [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
-
-How Nightingale's built-in MCP server handles permissions, write access and audit: RBAC inherited from the token, write tools unregistered by default, no delete tools, and one caveat.
-
-Nov 1, 2026·7
-
-<!-- -->
-
-min read
-
-* [AI and MCP](https://n9e.io/blog/tags/ai.md)
 * [Alerting](https://n9e.io/blog/tags/alerting.md)
 
 [![](https://n9e.io/img/blog/prometheus-high-availability.webp)](https://n9e.io/blog/prometheus-high-availability.md)
@@ -1005,16 +1027,16 @@ min read
   [ - ](https://n9e.io/blog/prometheus-high-availability.md)
   <!-- -->
   [Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md)
-* [November 1](https://n9e.io/blog/mcp-server-for-alerting.md)
-  <!-- -->
-  [ - ](https://n9e.io/blog/mcp-server-for-alerting.md)
-  <!-- -->
-  [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
 * [November 1](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
   <!-- -->
   [ - ](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
   <!-- -->
   [kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
+* [November 1](https://n9e.io/blog/mcp-server-for-alerting.md)
+  <!-- -->
+  [ - ](https://n9e.io/blog/mcp-server-for-alerting.md)
+  <!-- -->
+  [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
 * [November 1](https://n9e.io/blog/prometheus-alert-for-duration.md)
   <!-- -->
   [ - ](https://n9e.io/blog/prometheus-alert-for-duration.md)
@@ -1035,6 +1057,11 @@ min read
   [ - ](https://n9e.io/blog/categraf-nightingale-flashduty.md)
   <!-- -->
   [From a Categraf CPU metric to an on-call alert in Flashduty](https://n9e.io/blog/categraf-nightingale-flashduty.md)
+* [December 18](https://n9e.io/blog/prometheus-edge-network-partition.md)
+  <!-- -->
+  [ - ](https://n9e.io/blog/prometheus-edge-network-partition.md)
+  <!-- -->
+  [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
 
 ---
@@ -1043,7 +1070,7 @@ min read
 
 * ## Eric Qin
 
-  9
+  10
 
 
 ---
@@ -1083,6 +1110,10 @@ If you see a Nightingale event but no incident in Flashduty, check the notificat
 * [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
 
 [Edit this page](https://github.com/n9e/n9e.github.io/edit/main/blog/2026-12-04-categraf-nightingale-flashduty/index.md)[Report a problem](https://github.com/n9e/n9e.github.io/issues/new?title=Docs%20feedback%3A%20%2Fblog%2Fcategraf-nightingale-flashduty\&body=Page%3A%20https%3A%2F%2Fn9e.io%2Fblog%2Fcategraf-nightingale-flashduty%0A%0A)
+
+[Newer post](https://n9e.io/blog/prometheus-edge-network-partition.md)
+
+[Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
 [Older post](https://n9e.io/blog/grafana-alerting-vs-alertmanager.md)
 
@@ -1417,13 +1448,13 @@ Nightingale does not replace any of these four components. It queries the store 
 
 [Edit this page](https://github.com/n9e/n9e.github.io/edit/main/blog/2026-11-01-kubernetes-metrics-sources/index.md)[Report a problem](https://github.com/n9e/n9e.github.io/issues/new?title=Docs%20feedback%3A%20%2Fblog%2Fkube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter\&body=Page%3A%20https%3A%2F%2Fn9e.io%2Fblog%2Fkube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter%0A%0A)
 
-[Newer post](https://n9e.io/blog/prometheus-alert-for-duration.md)
-
-[How long should a Prometheus alert wait? Data from 692 rules](https://n9e.io/blog/prometheus-alert-for-duration.md)
-
-[Older post](https://n9e.io/blog/mcp-server-for-alerting.md)
+[Newer post](https://n9e.io/blog/mcp-server-for-alerting.md)
 
 [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
+
+[Older post](https://n9e.io/blog/prometheus-high-availability.md)
+
+[Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md)
 
 
 ---
@@ -1578,13 +1609,13 @@ More detail is in the docs: [Enable the MCP endpoint](https://n9e.io/docs/ai/mcp
 
 [Edit this page](https://github.com/n9e/n9e.github.io/edit/main/blog/2026-11-01-mcp-server-design/index.md)[Report a problem](https://github.com/n9e/n9e.github.io/issues/new?title=Docs%20feedback%3A%20%2Fblog%2Fmcp-server-for-alerting\&body=Page%3A%20https%3A%2F%2Fn9e.io%2Fblog%2Fmcp-server-for-alerting%0A%0A)
 
-[Newer post](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
+[Newer post](https://n9e.io/blog/prometheus-alert-for-duration.md)
+
+[How long should a Prometheus alert wait? Data from 692 rules](https://n9e.io/blog/prometheus-alert-for-duration.md)
+
+[Older post](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
 [kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
-
-[Older post](https://n9e.io/blog/prometheus-high-availability.md)
-
-[Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md)
 
 
 ---
@@ -1882,9 +1913,148 @@ Every rule in the [alert rule library](https://n9e.io/alert-rules.md) shows its 
 
 [SQL query alerting: monitor failed orders in MySQL](https://n9e.io/blog/sql-query-alerting-mysql.md)
 
-[Older post](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
+[Older post](https://n9e.io/blog/mcp-server-for-alerting.md)
 
-[kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
+[MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
+
+
+---
+
+# Two Prometheus sites, one rule, and a broken link
+
+December 18, 2026 ·
+
+<!-- -->
+
+6 min read
+
+Eric Qin
+
+Both Prometheus servers had a reading of **75**. Site A sent an alert. Site B stayed quiet. They were running the same rule ID, edited once at the center. Only B had received the edit.
+
+![Nightingale updates the threshold to 90. The isolated site still evaluates 75 against 50, while the connected site evaluates it against 90.](https://n9e.io/assets/images/prometheus-edge-network-partition-0a3f96e7327e7f1d2f675c0bf912e6e4.webp)
+
+The harder question came after we reconnected A. Could we reconstruct the incident from the central event list? We counted the notifications at each receiver first, then looked up the corresponding events at the center. The two records disagreed.
+
+## What we disconnected[​](#what-we-disconnected "Direct link to What we disconnected")
+
+We ran [Nightingale v9.4.0](https://github.com/ccfos/nightingale/releases/tag/v9.4.0) on one ARM64 Docker host. Two isolated networks stood in for two data centers. The center joined both. Each network had its own **n9e-edge**, **Prometheus 2.54.1**, **Redis 7.4.11** and a small Python service. That service exposed a gauge for Prometheus to scrape and a webhook that logged each notification. No messages went to people.
+
+```
+                        n9e center
+
+                   rule + event history
+
+                  /                    \
+
+       link removed                     link kept
+
+               /                          \
+
+       edge-a + Redis A             edge-b + Redis B
+
+          |          |                 |          |
+
+     Prometheus A   hook A        Prometheus B   hook B
+```
+
+The edges pulled configuration from the center. Each queried its local Prometheus and sent notifications directly to its local webhook. Both used `http://fixture:8080/hook`, a name that resolved to a different container on each network.
+
+We registered `prom-a` with the `edge-a` engine cluster and `prom-b` with `edge-b`. We selected both data sources in a single rule, evaluated every five seconds with no pending period. Prometheus scraped the gauge every second.
+
+```
+lab_pressure > 50
+```
+
+The lab waited until **both** [Prometheus query logs](https://prometheus.io/docs/guides/query-log/) showed that expression. It then disconnected the center container from network A. Neither edge restarted. The local networks, scrapers and receivers stayed up.
+
+## How we proved which version ran[​](#how-we-proved-which-version-ran "Direct link to How we proved which version ran")
+
+The first test at A went from 0 to 75 and back to 0. Its receiver got a firing notification and a recovery. Both carried event ID `0`. The edge had failed to get a stored event ID from the center.
+
+We edited the same rule through the center API, changing the threshold to 90. Once B actually queried the new expression, we set **both** gauges to 75. Here's the sequence from the first complete run on December 18, 2026, in UTC. Times use the query log or receiver clock when available.
+
+| Time                | Observation                                                                  |
+| ------------------- | ---------------------------------------------------------------------------- |
+| 09:24:06            | Both sites query the original rule. We cut the link to A.                    |
+| 09:24:11 / 09:24:16 | A's webhook receives the first firing and recovery.                          |
+| 09:24:17            | The center confirms the edit to `lab_pressure > 90`.                         |
+| 09:24:33            | B queries the new rule.                                                      |
+| 09:24:35            | Both Prometheus servers report 75.                                           |
+| 09:24:36 / 09:24:38 | A queries `> 50` and sends a notification. B queries `> 90` and stays quiet. |
+| 09:24:48            | Raising B alone to 100 produces a notification with event ID 1.              |
+| 09:24:51 / 09:24:53 | After both gauges return to 0, A and B each deliver a recovery.              |
+| 09:24:54            | We reconnect A. The center has just two rows, both from B.                   |
+| 09:25:09            | A first queries `> 90`. It stays quiet at 75 for two more evaluations.       |
+| 09:25:24 / 09:25:29 | A fires at 100 and recovers at 0. The center assigns IDs 3 and 4.            |
+
+The positive test at B matters. A missed notification at 75 could also mean a broken webhook. Seeing B query `> 90` and then deliver at 100 checks both the expression and the delivery path.
+
+Selected observations from the runner, with the polling timestamps and container addresses omitted:
+
+```
+09:24:36.005Z  A  lab_pressure > 50
+
+09:24:38.003Z  B  lab_pressure > 90
+
+09:24:56.003Z  A  lab_pressure > 50
+
+09:25:01.008Z  A  lab_pressure > 50
+
+09:25:09.002Z  A  lab_pressure > 90
+```
+
+A ran the old rule twice **after** the link came back. We observed about 15 seconds from reconnection to the first new query, and about 14 seconds in a second run that waited 30 seconds before the first fault stimulus. These are observations from this configuration. The [configuration refresh](https://github.com/ccfos/nightingale/blob/v9.4.0/memsto/alert_rule_cache.go) and [worker schedule](https://github.com/ccfos/nightingale/blob/v9.4.0/alert/eval/alert_rule.go) run independently. A new heartbeat alone cannot tell you when the new threshold took effect.
+
+## Four local deliveries missing from history[​](#four-local-deliveries-missing-from-history "Direct link to Four local deliveries missing from history")
+
+During each complete run A delivered two firing notifications and two recoveries while disconnected. The edge logged four failures after exhausting three rounds of event persistence. At the final check we found **zero** matching history rows for A's two offline trigger times. The four rows we did find were B's online firing and recovery and A's pair after reconnection.
+
+An earlier pilot turned up a different failure mode. Our initial check assumed the receiver count at A would still be four after reconnection. It was **five**. The extra delivery was a recovery. Two central firing rows shared the first offline trigger time, followed by one recovery. There was no matching pair for the second offline trigger. We kept the failed check in the lab bundle.
+
+A request timeout does not prove the server discarded the request. The [retry code](https://github.com/ccfos/nightingale/blob/v9.4.0/pkg/poster/post.go) allows a repeated write, and the [event handler](https://github.com/ccfos/nightingale/blob/v9.4.0/models/alert_his_event.go#L363-L380) inserts a history row on every persistence attempt it processes. We did not trace the two requests end to end, so the precise cause of the pilot duplicates remains open. Neither outcome shows reliable replay.
+
+## Reproduce the test[​](#reproduce-the-test "Direct link to Reproduce the test")
+
+Download the [scripts, Compose topology and three log files](https://n9e.io/labs/n9e-edge-v9.4.0.zip). On a machine with Python 3.9+, Docker Compose, curl and unzip, run these commands from the directory containing the ZIP. The script checks the official Linux archive against its expected SHA-256 before extracting the edge binary.
+
+```
+unzip n9e-edge-v9.4.0.zip
+
+cd n9e-edge-v9.4.0
+
+arch=$(docker version --format '{{.Server.Arch}}')
+
+pkg="n9e-v9.4.0-linux-${arch}.tar.gz"
+
+curl -fLO "https://github.com/ccfos/nightingale/releases/download/v9.4.0/$pkg"
+
+python3 run.py "$pkg"
+
+SETTLE_SECONDS=30 python3 run.py "$pkg"
+```
+
+Read the `query`, `webhook`, `history` and `offline trigger` lines together. A passing run checks local delivery, the split in rule versions, and new events after reconnection. It reports late history rows separately. The runner tears down its own containers, networks and volumes on exit.
+
+## Before relying on this in production[​](#before-relying-on-this-in-production "Direct link to Before relying on this in production")
+
+* Keep a working path from each site to its data source, Redis and receiver. We tested a local webhook. We did not disconnect the site's internet uplink or test external chat delivery.
+* Keep the edge running. A cold start [requires a successful sync](https://github.com/ccfos/nightingale/blob/v9.4.0/memsto/alert_rule_cache.go#L85-L102).
+* Keep receiver receipts and local evaluation logs for the outage window. After the link returns, check the actual PromQL and reconcile trigger times before trusting a count from the central UI.
+
+For the deployment steps and the trade-offs with GitOps, see [managing Prometheus alerts across data centers](https://n9e.io/docs/install/edge.md).
+
+**Tags:**
+
+* [Prometheus](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")
+* [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
+* [High availability](https://n9e.io/blog/tags/high-availability.md "Keeping monitoring and alerting up when parts of it fail.")
+
+[Edit this page](https://github.com/n9e/n9e.github.io/edit/main/blog/2026-12-18-prometheus-edge-network-partition/index.md)[Report a problem](https://github.com/n9e/n9e.github.io/issues/new?title=Docs%20feedback%3A%20%2Fblog%2Fprometheus-edge-network-partition\&body=Page%3A%20https%3A%2F%2Fn9e.io%2Fblog%2Fprometheus-edge-network-partition%0A%0A)
+
+[Older post](https://n9e.io/blog/categraf-nightingale-flashduty.md)
+
+[From a Categraf CPU metric to an on-call alert in Flashduty](https://n9e.io/blog/categraf-nightingale-flashduty.md)
 
 
 ---
@@ -2035,9 +2205,9 @@ The last item is the one most often skipped. Every check above runs inside the s
 
 [Edit this page](https://github.com/n9e/n9e.github.io/edit/main/blog/2026-11-01-prometheus-high-availability/index.md)[Report a problem](https://github.com/n9e/n9e.github.io/issues/new?title=Docs%20feedback%3A%20%2Fblog%2Fprometheus-high-availability\&body=Page%3A%20https%3A%2F%2Fn9e.io%2Fblog%2Fprometheus-high-availability%0A%0A)
 
-[Newer post](https://n9e.io/blog/mcp-server-for-alerting.md)
+[Newer post](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
-[MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
+[kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
 [Older post](https://n9e.io/blog/symptom-based-alerting.md)
 
@@ -2385,7 +2555,7 @@ For the rules that stay, the [rule design best practices](https://n9e.io/docs/al
 ## A[​](#A "Direct link to A")
 
 * [AI and MCP1](https://n9e.io/blog/tags/ai.md "AI assistants, MCP servers and how they touch production systems.")
-* [Alerting9](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
+* [Alerting10](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
 
 ***
 
@@ -2403,7 +2573,7 @@ For the rules that stay, the [rule design best practices](https://n9e.io/docs/al
 
 ## H[​](#H "Direct link to H")
 
-* [High availability1](https://n9e.io/blog/tags/high-availability.md "Keeping monitoring and alerting up when parts of it fail.")
+* [High availability2](https://n9e.io/blog/tags/high-availability.md "Keeping monitoring and alerting up when parts of it fail.")
 
 ***
 
@@ -2421,7 +2591,7 @@ For the rules that stay, the [rule design best practices](https://n9e.io/docs/al
 
 ## P[​](#P "Direct link to P")
 
-* [Prometheus7](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")
+* [Prometheus8](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")
 
 ***
 
@@ -2466,11 +2636,33 @@ The tool list was the easy part. The hard questions were about trust. Whose perm
 
 ---
 
-# 9 posts tagged with "Alerting"
+# 10 posts tagged with "Alerting"
 
 Designing alert rules that page for the right reasons.
 
 [View all tags](https://n9e.io/blog/tags.md)
+
+## [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
+
+December 18, 2026 ·
+
+<!-- -->
+
+6 min read
+
+Eric Qin
+
+Both Prometheus servers had a reading of **75**. Site A sent an alert. Site B stayed quiet. They were running the same rule ID, edited once at the center. Only B had received the edit.
+
+![Nightingale updates the threshold to 90. The isolated site still evaluates 75 against 50, while the connected site evaluates it against 90.](https://n9e.io/assets/images/prometheus-edge-network-partition-0a3f96e7327e7f1d2f675c0bf912e6e4.webp)
+
+**Tags:**
+
+* [Prometheus](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")
+* [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
+* [High availability](https://n9e.io/blog/tags/high-availability.md "Keeping monitoring and alerting up when parts of it fail.")
+
+[**Read more**](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
 ## [From a Categraf CPU metric to an on-call alert in Flashduty](https://n9e.io/blog/categraf-nightingale-flashduty.md)
 
@@ -2562,6 +2754,29 @@ We wanted to know how often that happens, so we counted. Nightingale ships alert
 
 [**Read more**](https://n9e.io/blog/prometheus-alert-for-duration.md)
 
+## [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
+
+November 1, 2026 ·
+
+<!-- -->
+
+7 min read
+
+Eric Qin
+
+![An AI client asking which alerts are firing, connected with a user\&#39;s token to Nightingale\&#39;s MCP endpoint](https://n9e.io/assets/images/mcp-server-design-c8e30bb02b115a796a5092ccdd548d47.webp)
+
+Since v9, the Nightingale process is also an MCP server. Claude Code, Cursor or any other MCP client can connect to `/mcp` and ask which alerts are firing, which rules are noisiest, or what a metric did over the last hour.
+
+The tool list was the easy part. The hard questions were about trust. Whose permissions does the AI client have? What can it change? How do you find out afterwards what it did? This post walks through the six decisions we made, and one caveat we haven't solved.
+
+**Tags:**
+
+* [AI and MCP](https://n9e.io/blog/tags/ai.md "AI assistants, MCP servers and how they touch production systems.")
+* [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
+
+[**Read more**](https://n9e.io/blog/mcp-server-for-alerting.md)
+
 ## [kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
 November 1, 2026 ·
@@ -2585,29 +2800,6 @@ For a full monitoring setup, add the other two sources: cAdvisor for container r
 * [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
 
 [**Read more**](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
-
-## [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
-
-November 1, 2026 ·
-
-<!-- -->
-
-7 min read
-
-Eric Qin
-
-![An AI client asking which alerts are firing, connected with a user\&#39;s token to Nightingale\&#39;s MCP endpoint](https://n9e.io/assets/images/mcp-server-design-c8e30bb02b115a796a5092ccdd548d47.webp)
-
-Since v9, the Nightingale process is also an MCP server. Claude Code, Cursor or any other MCP client can connect to `/mcp` and ask which alerts are firing, which rules are noisiest, or what a metric did over the last hour.
-
-The tool list was the easy part. The hard questions were about trust. Whose permissions does the AI client have? What can it change? How do you find out afterwards what it did? This post walks through the six decisions we made, and one caveat we haven't solved.
-
-**Tags:**
-
-* [AI and MCP](https://n9e.io/blog/tags/ai.md "AI assistants, MCP servers and how they touch production systems.")
-* [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
-
-[**Read more**](https://n9e.io/blog/mcp-server-for-alerting.md)
 
 ## [Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md)
 
@@ -2751,11 +2943,33 @@ The important decision is where a rule runs and who owns its notifications. Here
 
 ---
 
-# One post tagged with "High availability"
+# 2 posts tagged with "High availability"
 
 Keeping monitoring and alerting up when parts of it fail.
 
 [View all tags](https://n9e.io/blog/tags.md)
+
+## [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
+
+December 18, 2026 ·
+
+<!-- -->
+
+6 min read
+
+Eric Qin
+
+Both Prometheus servers had a reading of **75**. Site A sent an alert. Site B stayed quiet. They were running the same rule ID, edited once at the center. Only B had received the edit.
+
+![Nightingale updates the threshold to 90. The isolated site still evaluates 75 against 50, while the connected site evaluates it against 90.](https://n9e.io/assets/images/prometheus-edge-network-partition-0a3f96e7327e7f1d2f675c0bf912e6e4.webp)
+
+**Tags:**
+
+* [Prometheus](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")
+* [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
+* [High availability](https://n9e.io/blog/tags/high-availability.md "Keeping monitoring and alerting up when parts of it fail.")
+
+[**Read more**](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
 ## [Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md)
 
@@ -2850,11 +3064,33 @@ This post maps each Zabbix concept to its Prometheus counterpart, lists the part
 
 ---
 
-# 7 posts tagged with "Prometheus"
+# 8 posts tagged with "Prometheus"
 
 Prometheus metrics, rules and operations.
 
 [View all tags](https://n9e.io/blog/tags.md)
+
+## [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
+
+December 18, 2026 ·
+
+<!-- -->
+
+6 min read
+
+Eric Qin
+
+Both Prometheus servers had a reading of **75**. Site A sent an alert. Site B stayed quiet. They were running the same rule ID, edited once at the center. Only B had received the edit.
+
+![Nightingale updates the threshold to 90. The isolated site still evaluates 75 against 50, while the connected site evaluates it against 90.](https://n9e.io/assets/images/prometheus-edge-network-partition-0a3f96e7327e7f1d2f675c0bf912e6e4.webp)
+
+**Tags:**
+
+* [Prometheus](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")
+* [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
+* [High availability](https://n9e.io/blog/tags/high-availability.md "Keeping monitoring and alerting up when parts of it fail.")
+
+[**Read more**](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
 ## [From a Categraf CPU metric to an on-call alert in Flashduty](https://n9e.io/blog/categraf-nightingale-flashduty.md)
 
@@ -3640,7 +3876,7 @@ Nightingale reads the storage you already have. Installing it changes nothing ab
 
 # How to choose an open-source alerting platform
 
-IT alerting platforms — often searched as **open-source alert management** or **Alertmanager alternatives** — compare across three layers once telemetry exists: **rule evaluation** (querying metrics, logs and SQL with team RBAC), **alert aggregation** (deduplicating and correlating events across tools), and **on-call delivery** (schedules, escalations and voice/SMS wake-ups). Below, the leading open-source choices are grouped by layer and compared across six operational questions.
+IT alerting platforms — often searched as **open-source alert management** or **Alertmanager alternatives** — compare across three layers once telemetry exists: **rule evaluation** (querying metrics, logs and SQL with team RBAC), **alert aggregation** (deduplicating and correlating events across tools), and **on-call delivery** (schedules, escalations and voice/SMS wake-ups). Below, the leading open-source choices are grouped by layer and compared by deployment and operating requirements.
 
 ## Three kinds of tool[​](#three-kinds-of-tool "Direct link to Three kinds of tool")
 
@@ -3676,6 +3912,18 @@ For the evaluation and delivery choices within the Prometheus ecosystem, see [Gr
 Prometheus evaluates PromQL rules and sends firing alerts to Alertmanager; Grafana-managed rules and Loki or Mimir rulers can also forward alerts into a configured external Alertmanager for unified grouping and routing (see [Grafana's external Alertmanager configuration](https://grafana.com/docs/grafana/latest/alerting/set-up/configure-alertmanager/)). Alertmanager itself does not query any data source. Grafana Alerting spans any data source it supports alerting on. Nightingale registers Prometheus, VictoriaMetrics, Elasticsearch, Loki, ClickHouse, MySQL and others, <!-- -->10+<!-- --> types, so metric, log and SQL rules all live in one place. Keep and Alerta do not query data; they only receive alerts.
 
 For a concrete business-database example, [SQL query alerting with MySQL](https://n9e.io/blog/sql-query-alerting-mysql.md) covers counting failed orders, preserving zero values and checking recovery.
+
+## Can a site still alert if it loses the link to the center?[​](#multi-site "Direct link to Can a site still alert if it loses the link to the center?")
+
+For a rule such as “the local API is down”, check where the query runs and whether the receiver is reachable from that site.
+
+| Architecture                                                      | What happens during a partition?                                                                                | When to choose it                                                                |
+| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| A central evaluator queries remote Prometheus servers             | The center can no longer query the isolated site. A failed query alone cannot tell you whether the API is down. | Rules need a global view and the link is reliable.                               |
+| GitOps distributes rules to each local Prometheus                 | Each site keeps evaluating its loaded rules. A local Alertmanager can deliver to reachable receivers.           | The team already reviews and ships YAML through Git.                             |
+| Nightingale manages rules centrally, with `n9e-edge` at each site | A running edge continues with its last synced rules and local data. New edits wait for reconnection.            | Teams want a shared web UI with business-group permissions and local evaluation. |
+
+In our [two-site test](https://n9e.io/blog/prometheus-edge-network-partition.md), both sites read 75. The isolated site fired at its old threshold of 50, while the connected site had already switched to 90. The [edge deployment guide](https://n9e.io/docs/install/edge.md) covers local dependencies, cold starts and gaps in central history.
 
 ## What cuts the noise: grouping, inhibition, mutes, subscriptions[​](#what-cuts-the-noise-grouping-inhibition-mutes-subscriptions "Direct link to What cuts the noise: grouping, inhibition, mutes, subscriptions")
 
@@ -3752,6 +4000,7 @@ On this page
 * [Do rules live in files or in a UI?](#do-rules-live-in-files-or-in-a-ui)
 * [Alertmanager alternatives: UI add-on vs replacing the alerting layer](#alertmanager-alternatives-ui-add-on-vs-replacing-the-alerting-layer)
 * [Is the data in one place or several?](#is-the-data-in-one-place-or-several)
+* [Can a site still alert if it loses the link to the center?](#multi-site)
 * [What cuts the noise: grouping, inhibition, mutes, subscriptions](#what-cuts-the-noise-grouping-inhibition-mutes-subscriptions)
 * [How does the on-call person get woken up?](#how-does-the-on-call-person-get-woken-up)
 * [Who can change a rule, and where is the boundary?](#who-can-change-a-rule-and-where-is-the-boundary)
@@ -3853,6 +4102,7 @@ One rule, two ways to write it
 | Data sources                    | Built in<!-- -->: Metrics, logs and SQL stores, 10+ types                                                               | Not available<!-- -->: Evaluates Prometheus data only                                                                                  |
 | Where rules live                | Built in<!-- -->: In the UI, owned by a business group; a whole rules.yml can be imported                               | Not available<!-- -->: YAML files and a reload; no UI editing                                                                          |
 | Rule language                   | Built in<!-- -->: Same PromQL, threshold inside the expression                                                          | Built in<!-- -->: PromQL                                                                                                               |
+| Local evaluation across sites   | Built in<!-- -->: Each n9e-edge evaluates synced rules against local data                                               | Built in<!-- -->: Each Prometheus evaluates its loaded rules and sends alerts to a local Alertmanager                                  |
 | Notification grouping           | Not available<!-- -->: One event per notification; no label-based batching into one message                             | Built in<!-- -->: group\_by / group\_wait / group\_interval                                                                            |
 | Cross-rule inhibition           | Partial or via add-on<!-- -->: Built in across severity tiers of one rule; across rules it is an event pipeline rewrite | Built in<!-- -->: inhibit\_rules                                                                                                       |
 | Silences / mutes                | Built in<!-- -->: Fixed and recurring windows, mute-notifications-only, scoped to a business group                      | Partial or via add-on<!-- -->: One-off silences; recurring windows via mute\_time\_intervals on routes                                 |
@@ -3871,6 +4121,16 @@ One rule, two ways to write it
 Based on the publicly documented capabilities of each project’s open-source edition as of August 2026. We try to state what the other tools are good at — advice you cannot trust is worth nothing to a community.
 
 Still deciding between Grafana and Alertmanager for rule evaluation and notification routing? Read [Grafana Alerting vs Alertmanager](https://n9e.io/blog/grafana-alerting-vs-alertmanager.md).
+
+## Where should distributed alerts run?
+
+If a site must detect local outages during a network partition, evaluate the rule there. With GitOps, ship YAML to each Prometheus and use a local Alertmanager for grouping, inhibition and routing.
+
+If teams need a shared UI with separate permissions, manage rules in Nightingale and bind each local Prometheus to its own n9e-edge cluster. A running edge keeps the last synced rules during a partition. It still needs a working path to the receiver.
+
+A global error rate needs data from all sites. Keep that rule separate from local availability checks. During a partition drill, compare the actual queries, receiver logs and central history.
+
+[Deploy n9e-edge across Prometheus sites<!-- --> →](https://n9e.io/docs/install/edge.md)[Two-site partition test and logs<!-- --> →](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
 ## How the objects map
 
@@ -20839,21 +21099,121 @@ Update `WAIT_HOSTS` at the same time, or the process waits forever on a service 
 
 ---
 
-# Edge data centers
+# Centralized Prometheus Alert Management with Local Rule Evaluation Across Multiple Data Centers
 
-A local alerting engine for sites whose link to the center is unreliable, and the one flag that silently breaks it.
+Compare central evaluation, GitOps and Nightingale. Configure n9e-edge at two Prometheus sites and verify which rules run and which notifications arrive during a network partition.
 
-Last reviewed 2026-10-10
+Last reviewed 2026-12-18
 
-Where the network to the central site is unreliable, run `n9e-edge` as a local alerting engine so alerts keep firing and keep being delivered through a partition:
+Manage one PromQL alert rule in Nightingale and have two sites evaluate it against their own Prometheus servers. When site A loses its link to the center, **a running n9e-edge keeps evaluating the last rules it synced**. To reach the people on call, it also needs a working route to the notification service.
+
+This guide covers a break in the link to the center. Prometheus, Redis, the edge process and the local receiver at each site stay up.
+
+## Choose where rules run[​](#choose "Direct link to Choose where rules run")
+
+| Capability                          | Central evaluation                       | GitOps + Prometheus at each site                           | Nightingale + n9e-edge                                                        |
+| ----------------------------------- | ---------------------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Manage rules centrally              | Central configuration                    | Git repository with per-site delivery                      | Central web UI                                                                |
+| Local evaluation during a partition | No local evaluator                       | Continues with loaded rules                                | Running edges use the last synced rules                                       |
+| Team self-service                   | Depends on the platform                  | Teams can submit changes. A web editor needs extra tooling | Teams manage their own business groups                                        |
+| Permissions per team                | Depends on the platform                  | Design repository or namespace access                      | [Business group permissions](https://n9e.io/docs/security/business-groups.md) |
+| Local notification delivery         | Depends on the notification architecture | Use a local Alertmanager                                   | Edge sends directly to reachable receivers                                    |
+
+If your SREs already review and distribute [Prometheus rules](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/) through Git, you can keep that workflow. Choose the edge setup below when teams need a shared UI to edit rules with separate permissions. Plan global queries separately. An evaluator at A cannot retrieve metrics from B if the link between them fails.
+
+## 1. Prepare the center and two sites[​](#topology "Direct link to 1. Prepare the center and two sites")
+
+This example uses the [Nightingale v9.4.0 Linux release](https://github.com/ccfos/nightingale/releases/tag/v9.4.0). Run `n9e` at the center. Take `n9e-edge` and `etc/edge/` from the matching archive for each site. Keep your existing scrapers and storage.
+
+| Site | Engine cluster name | Prometheus data source | Local dependencies        |
+| ---- | ------------------- | ---------------------- | ------------------------- |
+| A    | `edge-a`            | `prom-a`               | Redis and a receiver at A |
+| B    | `edge-b`            | `prom-b`               | Redis and a receiver at B |
+
+Check that each edge can reach the center, its own Prometheus query endpoint and its own Redis. **Give the sites different engine cluster names.** Instances in a single cluster share evaluation work, which could assign a rule to a different site.
+
+## 2. Enable the center's service API[​](#center "Direct link to 2. Enable the center's service API")
+
+Edit the existing sections in the center's `etc/config.toml`. Replace the placeholder and restrict access to trusted services. The example uses HTTP on an isolated network. Use TLS or a protected transport when sending credentials across networks.
 
 ```
-n9e-edge --configs etc/edge
+[HTTP.APIForService]
+
+Enable = true
+
+
+
+[HTTP.APIForService.BasicAuth]
+
+user001 = "<dedicated random secret>"
 ```
 
-Point it at the edge config directory
+Apply the configuration. The edges should now be able to authenticate and pull configuration. The service API is off by default. The edges do not need direct access to the center's database.
 
-`--configs` defaults to `etc`, which holds the **central** `config.toml`. The edge process has its own config at `etc/edge/edge.toml` — passing `etc` instead makes it load the wrong file, and the resulting misrouting is silent. Edge also needs its own Redis; it cannot share the one at the center.
+## 3. Start the local evaluators[​](#edge "Direct link to 3. Start the local evaluators")
+
+At A, edit the following fields in `etc/edge/edge.toml`, leaving the other settings intact. Replace `center` and `cache` with addresses reachable from A. Use the same credentials as on the center. At B, change the engine name to `edge-b` and point Redis at B's local instance.
+
+```
+[CenterApi]
+
+Addrs = ["http://center:17000"]
+
+BasicAuthUser = "user001"
+
+BasicAuthPass = "<dedicated random secret>"
+
+Timeout = 9000
+
+
+
+[Alert.Heartbeat]
+
+EngineName = "edge-a"
+
+
+
+[Redis]
+
+Address = "cache:6379"
+
+RedisType = "standalone"
+```
+
+Run this from the extracted release directory. The default `etc` directory holds the center configuration. Pass `etc/edge` explicitly.
+
+```
+./n9e-edge --configs etc/edge
+```
+
+Check that the center sees heartbeats from both `edge-a` and `edge-b`. Startup requires a full configuration sync. If an edge never appears, check service authentication, name resolution and local Redis. See [Troubleshoot a disconnected edge](https://n9e.io/docs/troubleshooting/edge-disconnected.md).
+
+## 4. Associate data sources and route notifications[​](#routing "Direct link to 4. Associate data sources and route notifications")
+
+1. Register two [Prometheus data sources](https://n9e.io/docs/data/prometheus.md). Set **Associated alerting engine cluster** to `edge-a` for `prom-a` and `edge-b` for `prom-b`. If an edge needs a different URL than the center, enter it under **Internal address of the time series database**.
+2. [Create a metric alert rule](https://n9e.io/docs/alerting/first-rule.md) in a test business group. Select these two data sources explicitly. Pick a metric available at both sites and check that each query returns a sample.
+3. Attach a [notification rule](https://n9e.io/docs/notifications/rules.md) that delivers only to a test receiver. A site-local DNS name can resolve to a different receiver at each site. If the webhook, resolver or proxy depends on the center, local evaluation can continue while delivery fails.
+
+Check for the PromQL request from the local evaluator in each query log and identify the sender at each receiver. If Prometheus still evaluates the same rule, keep just one production notification path during the cutover.
+
+## 5. Verify a partition and recovery[​](#verify "Direct link to 5. Verify a partition and recovery")
+
+Use an isolated environment. Start with `lab_pressure > 50` at both sites. Disconnect only A from the center and raise the threshold to 90 at the center. Wait for B's query log to show the change, then set both gauges to 75.
+
+* **A** still queries `lab_pressure > 50`. Its local receiver should get a firing notification.
+* **B** now queries `lab_pressure > 90`. A value of 75 should stay quiet. Raise B to 100 to check that delivery works.
+* **After reconnection**, wait for A to query the new expression. Test 75 and 100 again. A heartbeat alone does not prove the new rule is running.
+
+Three limits during a partition
+
+A cannot receive new configuration. Keep the edge running because a cold start needs the center. Failed writes have no durable replay guarantee. Central history can have gaps or duplicates. Retain local evaluation logs and receiver receipts.
+
+## Next[​](#next "Direct link to Next")
+
+* [Read the two-site experiment and its logs](https://n9e.io/blog/prometheus-edge-network-partition.md)
+* [Download the reproducible lab](https://n9e.io/labs/n9e-edge-v9.4.0.zip)
+* [Check partition behavior](https://n9e.io/docs/operations/edge-partition.md#lab)
+* [Plan high availability and failure domains](https://n9e.io/docs/operations/high-availability.md)
 
 
 ---
@@ -21425,7 +21785,7 @@ See the [download page](https://n9e.io/download.md) for the exact commands per m
 
 ## [Edge data centers](https://n9e.io/docs/install/edge.md)
 
-[A local alerting engine for sites whose link to the center is unreliable, and the one flag that silently breaks it.](https://n9e.io/docs/install/edge.md)
+[Compare central evaluation, GitOps and Nightingale. Configure n9e-edge at two Prometheus sites and verify which rules run and which notifications arrive during a network partition.](https://n9e.io/docs/install/edge.md)
 
 ## [Upgrade](https://n9e.io/docs/install/upgrade.md)
 
@@ -24326,18 +24686,18 @@ Time it, write the number down, and keep the runbook somewhere that is not the e
 
 What n9e-edge does when it loses the center: evaluation continues, notifications go local, and what syncs back later.
 
-Last reviewed 2026-10-10
+Last reviewed 2026-12-18
 
-`n9e-edge` exists so that alerting survives a partition. This page spells out what actually happens during one — including the fact that **alert events produced during a partition are lost for good**, and the one operational rule that follows from it.
+Compare local evaluations and receiver receipts with the history stored at the center. The [two-site experiment](#lab) shows how these records can diverge during a network partition.
 
 ## What the edge does normally[​](#what-the-edge-does-normally "Direct link to What the edge does normally")
 
-The edge process never talks to the database. Every 9 seconds it pulls configuration from the centre — alert rules, muting rules, subscriptions, business groups, targets, notification rules, channels, message templates, data sources, users and teams — and holds it all in memory.
+The edge process never talks to the database. Every 9 seconds it pulls configuration from the center — alert rules, muting rules, subscriptions, business groups, targets, notification rules, channels, message templates, data sources, users and teams — and holds it all in memory.
 
-Those requests hit the centre's `/v1/n9e/*`, so the centre must have it enabled:
+Those requests hit the center's `/v1/n9e/*`, so the center must have it enabled:
 
 ```
-# the centre's etc/config.toml
+# the center's etc/config.toml
 
 [HTTP.APIForService]
 
@@ -24364,7 +24724,7 @@ BasicAuthPass = "<same as above>"
 Timeout = 9000
 ```
 
-Several `Addrs` are tried **one after another, first success wins** — not broadcast in parallel.
+With several `Addrs`, the edge starts at a random address and tries each in turn until one succeeds.
 
 ## What keeps working during a partition[​](#what-keeps-working-during-a-partition "Direct link to What keeps working during a partition")
 
@@ -24372,55 +24732,29 @@ Several `Addrs` are tried **one after another, first success wins** — not broa
 | -------------------------------------- | --------------------------------------------------------------------------------- |
 | Rule evaluation                        | **Continues**, using the last synced rule set against the site's own data sources |
 | Muting, subscriptions, event pipelines | **Continue**, on the last synced config                                           |
-| Sending notifications                  | **Continues, and goes out directly from the edge**, not via the centre            |
+| Sending notifications                  | **Continues, and goes out directly from the edge**, not via the center            |
 | Evaluation records (evallog)           | **Continue**, written to the edge's local disk                                    |
 | Creating or editing rules              | Stops — a rule changed centrally is invisible to the edge until the link returns  |
 
 When a config pull fails the cache **keeps the last good copy and is never cleared**, and the consistent hash ring is not rebuilt either, so rule ownership is frozen for the duration. Both are deliberate.
 
-"Notifications go out directly from the edge" carries a network requirement people miss: **the edge site must be able to reach DingTalk, Feishu, WeCom, your SMTP server and your webhook endpoints directly**. A firewall that only permits edge → centre still leaves you unable to notify during a partition.
+"Notifications go out directly from the edge" carries a network requirement people miss: **the edge site must be able to reach DingTalk, Feishu, WeCom, your SMTP server and your webhook endpoints directly**. A firewall that only permits edge → center still leaves you unable to notify during a partition.
 
-## Events produced during a partition are lost[​](#events-produced-during-a-partition-are-lost "Direct link to Events produced during a partition are lost")
+## Why central history can have gaps or duplicates[​](#why-central-history-can-have-gaps-or-duplicates "Direct link to Why central history can have gaps or duplicates")
 
-This is the important section on this page.
+An edge sends each event to `/v1/n9e/event-persist`. Nightingale v9.4.0 [tries up to three rounds](https://github.com/ccfos/nightingale/blob/v9.4.0/alert/dispatch/consume.go#L187-L222) with a two-second timeout per attempt and waits of 100 and 200 ms. The retries can delay notification. If the edge never gets a stored event ID back, it can still notify with ID 0.
 
-An alert event created at the edge is POSTed to the centre's `/v1/n9e/event-persist` to be stored. During a partition that POST is retried **3 rounds** (100 ms initial interval, doubling, capped at 3 s, with a 2 s per-attempt timeout) and **the event is then dropped**. There is no local queue, no disk spool, and no backfill once the link returns.
+The dispatch queue does not durably spool failed writes for replay. Notification records also depend on the center. A retry can write a duplicate if the center accepted the first request but the response was lost. Compare the rule, labels and trigger time with the receiver's own log.
 
-The consequences:
+## Keep a running edge up during a partition[​](#keep-a-running-edge-up-during-a-partition "Direct link to Keep a running edge up during a partition")
 
-* no row in the alert event tables, so it appears in neither active nor historical events;
-* the event ID is 0, so notification records and template `event_id` values are 0 too;
-* the notification record is lost as well — it is a single POST with no retry at all.
-
-**The notification itself is still sent**: a failed write never blocks delivery. So the real experience during a partition is "someone's phone got the alert, but the system has no record of it".
-
-The in-memory event queue with its ten-million ceiling is **not a partition buffer** — the consumer drains it continuously and a failed write does not block, so it never accumulates.
-
-One edge case: if the centre actually committed but the response was lost, the retry inserts a second historical event row. Occasional duplicate history after a partition is expected.
-
-## The rule: never restart an edge during a partition[​](#the-rule-never-restart-an-edge-during-a-partition "Direct link to The rule: never restart an edge during a partition")
-
-**A running edge survives a partition indefinitely; a booting edge exits.**
-
-At startup the edge does one full config sync, and more than a dozen caches (alert rules, business groups, targets, data sources, …) call `exit(1)` if that first sync fails. With the link down it will not start — immediately and hard, not in a degraded mode.
-
-So:
-
-* do not restart, upgrade or edit the edge's config file while the link is down;
-* check the auto-restart policy of whatever supervises it — one accidental restart turns "still alerting" into "not alerting at all";
-* the edge needs its own Redis, and **a process that cannot reach Redis at startup also exits**.
+A running edge can use its in-memory configuration. A cold start requires a successful initial sync. [If the rule sync fails, the process exits](https://github.com/ccfos/nightingale/blob/v9.4.0/memsto/alert_rule_cache.go#L85-L102). Defer restarts and upgrades. Check that a lost heartbeat at the center will not cause a supervisor to restart the edge. Keep local Redis available.
 
 ## After the link comes back[​](#after-the-link-comes-back "Direct link to After the link comes back")
 
-Once connectivity returns:
+Check for a fresh heartbeat, successful configuration pulls and a new evaluation. The scheduler still needs to apply the updated rule after it arrives. If you changed a threshold, verify the expression in the Prometheus query log and confirm that new events reach central history. Reconcile earlier gaps with the edge's local evaluation records and receiver receipts.
 
-* config caches catch up on their next 9-second cycle;
-* heartbeats resume and the edge reappears under **System → Alerting engines**, in the engine cluster named by `[Alert.Heartbeat] EngineName` (`edge` in the sample config);
-* **the events and notification records lost during the partition do not come back.** There is no backfill.
-
-Nothing needs doing by hand, and nothing can be. The evidence that survives a partition is the edge's local **evaluation records**, which are written to the edge's own disk and do not depend on the centre.
-
-To read those records from the centre's UI, the edge also needs `[HTTP.APIForService] Enable = true` (the sample config ships `false`), with a basic auth user and password matching the centre's — the centre forwards the request using its own credentials.
+To read those records from the center's UI, the edge also needs `[HTTP.APIForService] Enable = true` (the sample config ships `false`), with a basic auth user and password matching the center's — the center forwards the request using its own credentials.
 
 ## Telling whether you are partitioned[​](#telling-whether-you-are-partitioned "Direct link to Telling whether you are partitioned")
 
@@ -24429,9 +24763,27 @@ To read those records from the centre's UI, the edge also needs `[HTTP.APIForSer
 | System → Alerting engines     | The edge instance's **Last heartbeat** freezes, then the row disappears after 30 seconds |
 | The edge's log                | Repeated request failures against `/v1/n9e/...`                                          |
 | The edge's evaluation records | Still being produced normally — which is exactly right                                   |
-| The centre's event list       | No new alerts from that site, while people at the site are getting notified              |
+| The center's event list       | No new alerts from that site, while people at the site are getting notified              |
 
 That last row is the signature symptom: **someone got paged and the system has no record of it**.
+
+## Lab results from two Prometheus sites[​](#lab "Direct link to Lab results from two Prometheus sites")
+
+### Topology[​](#lab-topology "Direct link to Topology")
+
+We ran one Nightingale v9.4.0 center and two isolated networks. Each had its own n9e-edge, Redis, Prometheus and webhook receiver. We removed the center from A's network and left B connected.
+
+### One reading, two thresholds[​](#lab-test "Direct link to One reading, two thresholds")
+
+With A disconnected, we changed the threshold at the center from 50 to 90. At a reading of 75, A still queried `lab_pressure > 50` and notified. B executed `lab_pressure > 90` and stayed quiet. We then raised B to 100 and confirmed delivery. After reconnection, A took about 15 seconds in one run and 14 in the other to issue its first query with the new threshold.
+
+### Local receipts and central history[​](#lab-history "Direct link to Local receipts and central history")
+
+In each complete run A delivered four notifications while disconnected. At the final check, neither offline trigger time had a matching history row. An earlier pilot did show two rows for one trigger and an extra recovery notification. Keep receipts to reconcile discrepancies.
+
+### Reproduce the test[​](#lab-run "Direct link to Reproduce the test")
+
+The [full experiment](https://n9e.io/blog/prometheus-edge-network-partition.md) includes a timeline, the query log and the failed pilot check. [Download the lab bundle](https://n9e.io/labs/n9e-edge-v9.4.0.zip) to run it with Docker Compose and Python 3.9+.
 
 ## Related[​](#related "Direct link to Related")
 
@@ -30129,7 +30481,7 @@ Organised by symptom, not by component: find the line that matches what you are 
 
 ## [Why does the edge lose contact with the center?](https://n9e.io/docs/troubleshooting/edge-disconnected.md)
 
-[During a partition the edge keeps alerting locally but its events never reach the center — that is expected; an edge that never connected is a misconfiguration.](https://n9e.io/docs/troubleshooting/edge-disconnected.md)
+[Use heartbeats, local evaluations, receiver logs and history to distinguish a lost center link from an edge that never started.](https://n9e.io/docs/troubleshooting/edge-disconnected.md)
 
 ## [Why does MCP authentication fail?](https://n9e.io/docs/troubleshooting/mcp-auth.md)
 
@@ -30474,54 +30826,38 @@ If the symptom is "this host was never in the list" rather than "it turned red",
 
 # Why does the edge lose contact with the center?
 
-During a partition the edge keeps alerting locally but its events never reach the center — that is expected; an edge that never connected is a misconfiguration.
+Use heartbeats, local evaluations, receiver logs and history to distinguish a lost center link from an edge that never started.
 
-Last reviewed 2026-10-10
+Last reviewed 2026-12-18
 
-The edge instance's heartbeat under **System → Alerting engines** has frozen, or its row has disappeared altogether; or people at the site received an alert while the centre's event list shows nothing at all.
-
-That last one is this page's signature symptom: **somebody got paged and the system has no record of it.** During a partition that is **expected behaviour**, not a fault — establishing that first saves most of the investigation.
+When the center stops receiving heartbeats, first check that the edge process is still running. Then check evaluation, delivery and event persistence separately. A local notification can reach its receiver without leaving a corresponding event at the center.
 
 ## First: a partition, or never connected at all[​](#first-a-partition-or-never-connected-at-all "Direct link to First: a partition, or never connected at all")
 
-This sets the direction, and the two directions are investigated completely differently:
+| Observation                        | Where to start                                                               |
+| ---------------------------------- | ---------------------------------------------------------------------------- |
+| A heartbeat was previously visible | Check process health, the last configuration sync and the link to the center |
+| No heartbeat since deployment      | Check startup flags, the service API, authentication and local Redis         |
 
-| Ask yourself                                                          | Conclusion                                                    |
-| --------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Has this edge **ever appeared normally** in the alerting engines list | Yes → a genuine partition; read "what keeps working" below    |
-| It has **never once appeared** since it was deployed                  | A configuration problem; read the first two root causes below |
-
-The test is hard-edged: **a running edge survives a partition indefinitely; a booting edge does not.** At startup it performs one full config sync, and a failure in any of more than a dozen caches calls `exit(1)` — immediately and hard, with no degraded mode. So "the process will not start" and "the process is alive but the heartbeat stopped" are two different problems: the first means config or network was already broken at boot, only the second is a partition.
-
-Related: **an edge needs its own Redis** and cannot share the centre's; a process that cannot reach Redis at startup also exits.
+A running edge can keep using its in-memory configuration. A cold start requires a full sync. If the initial rule sync fails, the process exits. Save the logs and avoid restarting during a partition. The edge also needs its own reachable Redis at startup.
 
 ## What keeps working during a partition, and what does not[​](#what-keeps-working-during-a-partition-and-what-does-not "Direct link to What keeps working during a partition, and what does not")
 
-The edge pulls configuration from the centre every 9 seconds and holds it in memory. **When a pull fails the cache keeps the last good copy and is never cleared**, and the consistent hash ring is not rebuilt either, so rule ownership is frozen for the duration. Both are deliberate.
+The edge pulls configuration from the center every 9 seconds and holds it in memory. **When a pull fails the cache keeps the last good copy and is never cleared**, and the consistent hash ring is not rebuilt either, so rule ownership is frozen for the duration. Both are deliberate.
 
 | Capability                       | During a partition                                                              |
 | -------------------------------- | ------------------------------------------------------------------------------- |
 | Rule evaluation                  | **Continues**, on the last synced rules, against the site's own data sources    |
 | Muting, subscriptions, workflows | **Continue**, on the last synced config                                         |
-| Sending notifications            | **Continues, and goes out directly from the edge**, not via the centre          |
+| Sending notifications            | **Continues, and goes out directly from the edge**, not via the center          |
 | Evaluation records (evallog)     | **Continue**, written to the edge's own local disk                              |
 | Creating or editing rules        | Stops. A rule changed centrally is invisible to the edge until the link returns |
 
-"Notifications go out directly from the edge" carries a network prerequisite people miss: **the edge site must be able to reach DingTalk, Feishu, WeCom, your SMTP server and your webhook endpoints directly.** A firewall that only permits edge → centre still leaves you unable to notify.
+"Notifications go out directly from the edge" carries a network prerequisite people miss: **the edge site must be able to reach DingTalk, Feishu, WeCom, your SMTP server and your webhook endpoints directly.** A firewall that only permits edge → center still leaves you unable to notify.
 
-## Events produced during a partition are lost for good[​](#events-produced-during-a-partition-are-lost-for-good "Direct link to Events produced during a partition are lost for good")
+## Missing or duplicate history during a partition[​](#missing-or-duplicate-history-during-a-partition "Direct link to Missing or duplicate history during a partition")
 
-This is the important section.
-
-An event created at the edge is POSTed to the centre's `/v1/n9e/event-persist` to be stored. During a partition that POST is retried **3 rounds** (100 ms initial interval, doubling, 2 s per-attempt timeout — worst case about 6.3 s against a single address), and **the event is then dropped**. There is no local queue, no disk spool, and no backfill once the link returns.
-
-The consequences:
-
-* no row in the alert event tables, so it appears in neither active nor historical events;
-* the event ID is 0, so notification records and template `event_id` values are 0 too;
-* the notification record is lost as well — it is a single POST with no retry at all.
-
-**The notification itself is still sent**: a failed write never blocks delivery. So the lived experience during a partition is exactly "someone got the alert, but the system has no record".
+The edge sends events to `/v1/n9e/event-persist`. After three failed rounds it logs the failure and can still send a notification with event ID 0. There is no durable replay of failed writes. A retry after a lost response can also leave a duplicate in central history.
 
 **How to confirm it is this**: on **the edge's own** `/metrics` (port 19000):
 
@@ -30531,26 +30867,26 @@ curl -s --noproxy '*' http://n9e-edge:19000/metrics \
   | grep 'n9e_alert_rule_eval_error_total' | grep 'persist_event'
 ```
 
-The `stage="persist_event"` dimension **only increments when an event fails to persist**, making it the most direct count of events lost to a partition. The edge log carries the matching line:
+The `stage="persist_event"` dimension **only increments when an event fails to persist**, so it counts unconfirmed writes. It cannot tell you how many rows are missing after reconnection. The edge log carries the matching line:
 
 ```
 ERROR event:<event hash> persist err:<error>
 ```
 
-The in-memory event queue with its ten-million ceiling is **not a partition buffer** — the consumer drains it continuously and a failed write does not block, so it never accumulates.
+The consumer keeps draining the queue during a partition. Persistence retries can delay delivery. The queue does not retain failed writes for replay.
 
 ## Common root causes, and how to confirm each[​](#common-root-causes-and-how-to-confirm-each "Direct link to Common root causes, and how to confirm each")
 
-### `APIForService` is off at the centre — and off is the shipped default[​](#apiforservice-is-off-at-the-centre--and-off-is-the-shipped-default "Direct link to apiforservice-is-off-at-the-centre--and-off-is-the-shipped-default")
+### `APIForService` is off at the center — and off is the shipped default[​](#apiforservice-is-off-at-the-center--and-off-is-the-shipped-default "Direct link to apiforservice-is-off-at-the-center--and-off-is-the-shipped-default")
 
-The edge pulls configuration from the centre's `/v1/n9e/*`, a group of endpoints governed by `[HTTP.APIForService]` — whose **shipped value in `etc/config.toml` is `Enable = false`**. Which makes this by far the most common cause of "a newly deployed edge has never connected".
+The edge pulls configuration from the center's `/v1/n9e/*`, a group of endpoints governed by `[HTTP.APIForService]` — whose **shipped value in `etc/config.toml` is `Enable = false`**. Which makes this by far the most common cause of "a newly deployed edge has never connected".
 
-**How to confirm**: the edge log repeatedly shows failed requests against `/v1/n9e/...`; at the centre the endpoint simply does not exist. A BasicAuth mismatch gives 401 instead.
+**How to confirm**: the edge log repeatedly shows failed requests against `/v1/n9e/...`; at the center the endpoint simply does not exist. A BasicAuth mismatch gives 401 instead.
 
 **How to fix**: configure both sides, with matching credentials:
 
 ```
-# the centre's etc/config.toml
+# the center's etc/config.toml
 
 [HTTP.APIForService]
 
@@ -30577,7 +30913,7 @@ Timeout = 9000
 
 Several `Addrs` are tried **one after another, first success wins** — not broadcast in parallel.
 
-One more instance of the same setting is easy to miss: to read the edge's **evaluation records** from the centre's UI, **the edge's own** `[HTTP.APIForService]` also needs `Enable = true` (its shipped value is likewise `false`), with credentials matching the centre's — the centre forwards that request using its own.
+One more instance of the same setting is easy to miss: to read the edge's **evaluation records** from the center's UI, **the edge's own** `[HTTP.APIForService]` also needs `Enable = true` (its shipped value is likewise `false`), with credentials matching the center's — the center forwards that request using its own.
 
 ### The wrong config directory at startup[​](#the-wrong-config-directory-at-startup "Direct link to The wrong config directory at startup")
 
@@ -30585,17 +30921,17 @@ One more instance of the same setting is easy to miss: to read the edge's **eval
 n9e-edge --configs etc/edge
 ```
 
-**`--configs` defaults to `etc`**, which holds the **centre's** `config.toml`. Point it there and the edge loads the centre's configuration — **with no error**, and completely wrong behaviour.
+**`--configs` defaults to `etc`**, which holds the **center's** `config.toml`. Point it there and the edge loads the center's configuration — **with no error**, and completely wrong behaviour.
 
-**How to confirm**: look at the process command line, then at the port the edge is listening on. It should be 19000 (`[HTTP] Port` in `etc/edge/edge.toml`); listening on 17000 means it loaded the centre's file. The heartbeat cluster name is a second clue: `etc/edge/edge.toml` sets `EngineName = "edge"` while the centre's sets `"default"` — **which engine cluster the instance appears under on the alerting engines page tells you directly which file it read.**
+**How to confirm**: look at the process command line, then at the port the edge is listening on. It should be 19000 (`[HTTP] Port` in `etc/edge/edge.toml`); listening on 17000 means it loaded the center's file. The heartbeat cluster name is a second clue: `etc/edge/edge.toml` sets `EngineName = "edge"` while the center's sets `"default"` — **which engine cluster the instance appears under on the alerting engines page tells you directly which file it read.**
 
 **How to fix**: add `--configs etc/edge` and restart.
 
 ### The network from the edge to the notification channels is closed[​](#the-network-from-the-edge-to-the-notification-channels-is-closed "Direct link to The network from the edge to the notification channels is closed")
 
-**How to confirm**: from **the edge machine itself**, curl the webhook address or telnet the SMTP port. The centre being able to reach them proves nothing — during a partition the edge is the sender.
+**How to confirm**: from **the edge machine itself**, curl the webhook address or telnet the SMTP port. The center being able to reach them proves nothing — during a partition the edge is the sender.
 
-**How to fix**: open the egress policy for the edge site, not for the centre.
+**How to fix**: open the egress policy for the edge site, not for the center.
 
 ### Somebody restarted the edge during the partition[​](#somebody-restarted-the-edge-during-the-partition "Direct link to Somebody restarted the edge during the partition")
 
@@ -30607,22 +30943,20 @@ n9e-edge --configs etc/edge
 
 ## Confirming recovery[​](#confirming-recovery "Direct link to Confirming recovery")
 
-Nothing needs doing by hand once the link returns, and nothing can be. Confirm in this order:
+Check each step after the link returns.
 
 1. **System → Alerting engines**: the edge instance reappears under the cluster named by `EngineName`, with **Last heartbeat** ticking over. (A row with no heartbeat for 30 seconds is removed from the list, so "the row is there and the time is moving" is the hard signal;)
-2. The edge log no longer shows failed `/v1/n9e/...` requests — the config caches catch up on the next 9-second cycle;
+2. Verify that configuration requests succeed and the local query log shows the latest expression.
 3. `n9e_alert_rule_eval_error_total{stage="persist_event"}` **stops climbing**;
-4. The centre's event list shows **newly produced** events from that site;
-5. Pick one of that site's rules and **test fire** it, walking the whole chain: query, evaluation, event, notification.
+4. The center's event list shows **newly produced** events from that site;
+5. Trigger a real firing and recovery in an isolated test rule. Compare the query, webhook receipts and stored events. A simulated test fire does not write an event row.
 
-**Events and notification records lost during the partition do not come back; there is no backfill.** The only evidence that survives from that window is the **evaluation records** on the edge's local disk, which do not depend on the centre.
-
-One more normal behaviour: in the narrow window where the centre actually committed but the response was lost, the retry inserts a second historical event row. **Occasional duplicate history after a partition is expected.**
+If rows are missing or duplicated, compare trigger times, rule names and labels as in the [two-site experiment](https://n9e.io/docs/operations/edge-partition.md#lab).
 
 ## Collect this before you ask[​](#collect-this-before-you-ask "Direct link to Collect this before you ask")
 
 1. The edge's startup command line (especially `--configs`) and the full `etc/edge/edge.toml`;
-2. The `[HTTP.APIForService]` section from the centre's `etc/config.toml`;
+2. The `[HTTP.APIForService]` section from the center's `etc/config.toml`;
 3. The edge log covering the partition, especially the `/v1/n9e/` and `persist err:` lines;
 4. `curl --noproxy '*' http://n9e-edge:19000/metrics | grep n9e_alert_rule_eval_error_total`;
 5. The alerting engines row for this instance (instance, cluster name, last heartbeat).
@@ -30635,7 +30969,7 @@ One more normal behaviour: in the narrow window where the centre actually commit
 * Deploying an edge: [Edge data centers](https://n9e.io/docs/install/edge.md)
 * Choosing a deployment shape: [Production topology](https://n9e.io/docs/operations/topology.md)
 * The event exists but nothing was sent: [Why is there an alert event but no notification?](https://n9e.io/docs/troubleshooting/no-notification.md)
-* No data at the centre either: [Why does a data source connect but return no data?](https://n9e.io/docs/troubleshooting/no-data.md)
+* No data at the center either: [Why does a data source connect but return no data?](https://n9e.io/docs/troubleshooting/no-data.md)
 
 
 ---
