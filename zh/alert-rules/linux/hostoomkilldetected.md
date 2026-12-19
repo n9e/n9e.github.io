@@ -4,7 +4,7 @@ Prometheus 告警 HostOomKillDetected 是什么意思、常见原因有哪些、
 
 最后校对于 2026-12-19
 
-[↓ 下载 linux.yml](https://n9e.io/zh/alert-rules/linux.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=linux)
+[↓ 下载 linux.yml](https://n9e.io/zh/alert-rules/linux.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=zh%2Flinux%2Fhostoomkilldetected)
 
 过去 1 分钟内内核 `/proc/vmstat` 中的 `oom_kill` 计数发生增长（`increase(node_vmstat_oom_kill[1m]) > 0`），说明这台机器上至少有一个宿主机进程或容器因整机物理内存耗尽，或触及 cgroup 内存上限，被 Linux 内核直接发送 `SIGKILL` 强行终止。
 
@@ -51,7 +51,7 @@ journalctl -k --since "30 minutes ago" | grep -iE 'oom|killed process'
 
 * 在主流内核版本中，容器级 cgroup OOM 同样会累加宿主机的 `node_vmstat_oom_kill`。建议在 K8s 场景下配合 Pod `OOMKilled` / `KubePodCrashLooping` 一起定位到具体业务命名空间。
 
-## 用到的指标[​](#用到��的指标 "用到的指标的直接链接")
+## 用到的指标[​](#用到的指标 "用到的指标的直接链接")
 
 * `node_vmstat_oom_kill`（node\_exporter）
 
@@ -81,6 +81,8 @@ journalctl -k --since "30 minutes ago" | grep -iE 'oom|killed process'
 
     runbook_url: "https://n9e.io/alert-rules/linux/hostoomkilldetected"
 ```
+
+整包 YAML 保留了原始告警名（`HostOomKill detected`）。按 `alertname` 路由时，请核对实际加载的文件中的名称。
 
 **用夜莺**：这条规则内置在 [Kubernetes 集成](https://n9e.io/zh/integrations/kubernetes.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
 

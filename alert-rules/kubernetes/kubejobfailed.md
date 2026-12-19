@@ -4,14 +4,14 @@ What the KubeJobFailed Prometheus alert means, common causes, PromQL rule, runbo
 
 Last reviewed 2026-12-19
 
-[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import YAML](https://n9e.io/docs/alerting/import-export.md#import-prometheus-alerting-rules)[Use built-in template](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=en%2Fkubernetes%2Fkubejobfailed)
 
 A Job has been marked `Failed` (`kube_job_failed > 0`): it used up its `backoffLimit` (6 retries by default) or ran past `activeDeadlineSeconds`, and the batch work it was meant to do (a backup, a report, a data sync) did not happen.
 
 * **Severity**: Warning (`warning`)
 * **Fires after**: 15m
 * Part of the [Kubernetes alert rules](https://n9e.io/alert-rules/kubernetes.md)
-* **Download & import**: [`kubernetes.yml`](https://n9e.io/alert-rules/kubernetes.yml) (all Kubernetes rules in Prometheus YAML) · [Import in Nightingale](https://n9e.io/docs/data/integrations/import.md) · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
+* The download includes all Kubernetes rules. For just this rule, copy the YAML below.
 
 ## The rule[​](#the-rule "Direct link to The rule")
 
@@ -97,7 +97,7 @@ Add this to a rules file loaded through `rule_files`, or download every Kubernet
     runbook_url: "https://n9e.io/alert-rules/kubernetes/kubejobfailed"
 ```
 
-**With Nightingale**: this rule ships in the [Kubernetes integration](https://n9e.io/integrations/kubernetes.md) template; [import it into a business group](https://n9e.io/docs/data/integrations/import.md) and Nightingale attaches the runbook to every alert it sends.
+**In Nightingale**, [import this YAML](https://n9e.io/docs/alerting/import-export.md#import-prometheus-alerting-rules) into a test business group and select your Prometheus data source. You can also [use the built-in Kubernetes template](https://n9e.io/docs/data/integrations/import.md) without a file. Choose one method to avoid duplicate rules. Check the labels and notification settings before enabling the rule.
 
 ## Sources and license[​](#sources-and-license "Direct link to Sources and license")
 

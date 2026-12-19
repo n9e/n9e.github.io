@@ -4,7 +4,7 @@ What the KubeNodeNotReady Prometheus alert means, common causes, PromQL rule, ru
 
 Last reviewed 2026-12-19
 
-[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
+[↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=en%2Fkubernetes%2Fkubenodenotready)
 
 A node's `Ready` condition has not been `True` for 15 minutes; it is either `False` (the kubelet reports a problem) or `Unknown` (the kubelet has stopped reporting). New Pods are not scheduled there, and Pods already on it are evicted once the not-ready or unreachable taint outlasts their toleration, which is 300 seconds by default.
 

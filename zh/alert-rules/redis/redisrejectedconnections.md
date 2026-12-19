@@ -4,7 +4,7 @@ Prometheus 告警 RedisRejectedConnections 是什么意思、常见原因有哪�
 
 最后校对于 2026-12-19
 
-[↓ 下载 redis.yml](https://n9e.io/zh/alert-rules/redis.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=redis)
+[↓ 下载 redis.yml](https://n9e.io/zh/alert-rules/redis.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=zh%2Fredis%2Fredisrejectedconnections)
 
 最近 5 分钟内 Redis 出现了拒绝客户端新建连接的情况（`rate(redis_rejected_connections_total[5m]) > 0`），原因是当前连接数触达了 `maxclients` 上限。此时客户端已建立连接却立即收到 `-ERR max number of clients reached` 并被断开，业务侧会直接报错。
 
@@ -33,7 +33,7 @@ Prometheus 告警 RedisRejectedConnections 是什么意思、常见原因有哪�
 3. 应急执行 CONFIG SET maxclients <更大值>，同时确认系统 ulimit -n 足够；
 4. 根因侧收敛应用连接池大小、开启连接复用。
 
-## 核查实际生效的 maxclients 与来源客户端分布[​](#核查实际生效的-maxclients-与来源客户端分布 "核查实际生效的 maxclients 与来源客户端分布的直接链接")
+## 核查实际生效的 maxclients 与来源客户端分布[​](#核查实际生效的-maxclients-与来源客户端分布 "核查实际��生效的 maxclients 与来源客户端分布的直接链接")
 
 先对比 `connected_clients` 与实际生效的 `maxclients`（看是否被系统文件句柄数截断），再按来源 IP 统计是谁占满了连接：
 
@@ -78,6 +78,8 @@ redis-cli CLIENT LIST | awk '{for(i=1;i<=NF;i++) if($i~/^addr=/) {sub(/addr=/,""
 
     runbook_url: "https://n9e.io/alert-rules/redis/redisrejectedconnections"
 ```
+
+整包 YAML 保留了原始告警名（`Redis connection refused - exporter`）。按 `alertname` 路由时，请核对实际加载的文件中的名称。
 
 **用夜莺**：这条规则内置在 [Redis 集成](https://n9e.io/zh/integrations/redis.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
 

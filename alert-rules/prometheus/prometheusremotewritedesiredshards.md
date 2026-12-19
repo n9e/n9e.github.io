@@ -4,7 +4,7 @@ What the PrometheusRemoteWriteDesiredShards Prometheus alert means, common cause
 
 Last reviewed 2026-12-19
 
-[↓ Download prometheus.yml](https://n9e.io/alert-rules/prometheus.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
+[↓ Download prometheus.yml](https://n9e.io/alert-rules/prometheus.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=en%2Fprometheus%2Fprometheusremotewritedesiredshards)
 
 Remote write calculates how many parallel shards it needs to keep up with the incoming samples. This alert fires when that number has been above the configured `max_shards` for 15 minutes. Remote write cannot add the shards it needs, so it will fall behind (PrometheusRemoteWriteBehind) unless something changes.
 

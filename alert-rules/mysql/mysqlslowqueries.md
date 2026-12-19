@@ -4,7 +4,7 @@ What the MysqlSlowQueries Prometheus alert means, common causes, PromQL rule, ru
 
 Last reviewed 2026-12-19
 
-[↓ Download mysql.yml](https://n9e.io/alert-rules/mysql.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=mysql)
+[↓ Download mysql.yml](https://n9e.io/alert-rules/mysql.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=en%2Fmysql%2Fmysqlslowqueries)
 
 MySQL recorded more than 10 slow queries over a 5-minute window (`increase(mysql_global_status_slow_queries[5m]) > 10`) for 2 minutes in a row. A query increments `Slow_queries` whenever its execution time exceeds `long_query_time` (or when `log_queries_not_using_indexes` is enabled). Sustained growth usually precedes thread-pool saturation, lock contention and connection exhaustion.
 
@@ -97,6 +97,8 @@ Add this to a rules file loaded through `rule_files`, or download every MySQL ru
 
     runbook_url: "https://n9e.io/alert-rules/mysql/mysqlslowqueries"
 ```
+
+The full YAML file keeps the original alert names (`MySQL slow queries are piling up`). If you route by `alertname`, check the name in the file you load.
 
 **With Nightingale**: this rule ships in the [MySQL integration](https://n9e.io/integrations/mysql.md) template; [import it into a business group](https://n9e.io/docs/data/integrations/import.md) and Nightingale attaches the runbook to every alert it sends.
 

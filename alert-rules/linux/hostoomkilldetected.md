@@ -4,7 +4,7 @@ What the HostOomKillDetected Prometheus alert means, common causes, PromQL rule,
 
 Last reviewed 2026-12-19
 
-[↓ Download linux.yml](https://n9e.io/alert-rules/linux.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=linux)
+[↓ Download linux.yml](https://n9e.io/alert-rules/linux.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=en%2Flinux%2Fhostoomkilldetected)
 
 The Linux kernel `oom_kill` counter in `/proc/vmstat` incremented over the last minute (`increase(node_vmstat_oom_kill[1m]) > 0`). At least one process or container on this host was forcefully killed with `SIGKILL` because either host physical RAM + swap ran out, or a cgroup memory limit was exceeded.
 
@@ -81,6 +81,8 @@ Add this to a rules file loaded through `rule_files`, or download every Linux ru
 
     runbook_url: "https://n9e.io/alert-rules/linux/hostoomkilldetected"
 ```
+
+The full YAML file keeps the original alert names (`HostOomKill detected`). If you route by `alertname`, check the name in the file you load.
 
 **With Nightingale**: this rule ships in the [Kubernetes integration](https://n9e.io/integrations/kubernetes.md) template; [import it into a business group](https://n9e.io/docs/data/integrations/import.md) and Nightingale attaches the runbook to every alert it sends.
 

@@ -4,7 +4,7 @@ What the NodeClockSkewDetected Prometheus alert means, common causes, PromQL rul
 
 Last reviewed 2026-12-19
 
-[↓ Download linux.yml](https://n9e.io/alert-rules/linux.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=linux)
+[↓ Download linux.yml](https://n9e.io/alert-rules/linux.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=en%2Flinux%2Fnodeclockskewdetected)
 
 The host system clock has drifted more than 50 milliseconds (`0.05s`) away from its NTP reference AND the offset is not converging (`deriv(node_timex_offset_seconds[5m])` has the same sign as the offset) for 2 minutes. Even sub-second clock skew breaks distributed databases (CockroachDB, TiDB, Cassandra last-write-wins), Kerberos/OAuth/AWS SigV4 request signatures, TLS short-lived certificates, and cross-node log/trace ordering.
 
@@ -84,6 +84,8 @@ Add this to a rules file loaded through `rule_files`, or download every Linux ru
 
     runbook_url: "https://n9e.io/alert-rules/linux/nodeclockskewdetected"
 ```
+
+The full YAML file keeps the original alert names (`Host clock skew`). If you route by `alertname`, check the name in the file you load.
 
 **With Nightingale**: this rule ships in the [Kubernetes integration](https://n9e.io/integrations/kubernetes.md) template; [import it into a business group](https://n9e.io/docs/data/integrations/import.md) and Nightingale attaches the runbook to every alert it sends.
 

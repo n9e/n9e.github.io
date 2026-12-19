@@ -4,7 +4,7 @@ Prometheus 告警 PrometheusTargetLimitHit 是什么意思、常见原因有哪�
 
 最后校对于 2026-12-19
 
-[↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
+[↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=zh%2Fprometheus%2Fprometheustargetlimithit)
 
 某个采集任务发现的目标数超过了它的 `target_limit`。这时 Prometheus 不会只抓前 N 个，而是把这个采集池里的所有目标都标成失败，一个都不抓。整个任务一下子全部断掉，对应的 `up` 序列全部变成 0。
 
@@ -44,7 +44,7 @@ increase(prometheus_target_scrape_pool_exceeded_target_limit_total{job="promethe
 
 * `prometheus_target_scrape_pool_exceeded_target_limit_total`（Prometheus 自身指标）
 
-## 相关告警[​](#相关�告警 "相关告警的直接链接")
+## 相关告警[​](#相关告警 "相关告警的直接链接")
 
 * [PrometheusScrapeSampleLimitHit](https://n9e.io/zh/alert-rules/prometheus.md)：Prometheus …/… has failed … scrapes in the last 5m because some targets exceeded the configured sample\_limit.
 * [PrometheusLabelLimitHit](https://n9e.io/zh/alert-rules/prometheus.md)：Prometheus …/… has dropped … targets because some samples exceeded the configured label\_limit, label\_name\_length\_limit or label\_value\_length\_limit.

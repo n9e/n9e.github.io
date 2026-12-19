@@ -4,7 +4,7 @@ Prometheus 告警 PrometheusRemoteWriteDesiredShards 是什么意思、常见原
 
 最后校对于 2026-12-19
 
-[↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
+[↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=zh%2Fprometheus%2Fprometheusremotewritedesiredshards)
 
 Remote Write 会根据进来的样本速度，计算需要多少个并行分片（shard）才能跟上。这条告警在这个计算值连续 15 分钟高于配置的 `max_shards` 时触发：Remote Write 加不了它需要的分片，如果情况不变，就会开始落后（PrometheusRemoteWriteBehind）。
 
@@ -46,7 +46,7 @@ Remote Write 会根据进来的样本速度，计算需要多少个并行分片�
 3. 本地存储失败的检查磁盘空间与权限，TSDB 损坏时可能需要清理 WAL；
 4. 确认队列积压是否在下降，持续积压需要调大 queue\_config 或降低写入量。
 
-## 补充说明[​](#补充说明 "补充说明的�直接链接")
+## 补充说明[​](#补充说明 "补充说明的直接链接")
 
 * 先解决原因，再调上限。远端慢的话，加分片只会给它更大压力；写入量确实涨了，再调大 `max_shards`，或调大 `max_samples_per_send` 让每批发得更多，同时确认 Prometheus 有足够的内存承载更大的队列。
 * 表达式里限定了 `job="prometheus-k8s"`、`namespace="monitoring"`。如果你的采集任务或命名空间叫别的名字，要改掉这些匹配条件，否则规则永远匹配不到数据。

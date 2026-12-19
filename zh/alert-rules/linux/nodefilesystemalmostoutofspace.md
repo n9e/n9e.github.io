@@ -4,7 +4,7 @@ Prometheus 告警 NodeFilesystemAlmostOutOfSpace 是什么意思、常见原因�
 
 最后校对于 2026-12-19
 
-[↓ 下载 linux.yml](https://n9e.io/zh/alert-rules/linux.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=linux)
+[↓ 下载 linux.yml](https://n9e.io/zh/alert-rules/linux.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=zh%2Flinux%2Fnodefilesystemalmostoutofspace)
 
 某个可写挂载点（`node_filesystem_readonly == 0`）的可用空间比例连续 1 小时低于 5%（警告）或 3%（紧急）。一旦根分区、数据库目录或容器运行时分区真正写满到 0，业务写入会直接报 `ENOSPC`，数据库事务日志可能卡死甚至损坏，Kubernetes 节点也会触发 `DiskPressure` 驱逐 Pod。
 
@@ -31,7 +31,7 @@ and
 )
 ```
 
-### Node disk almost full - S1 - space - 3[​](#node-disk-almost-full---s1---space---3 "Node disk almost full - S1 - space - 3的�直接链接")
+### Node disk almost full - S1 - space - 3[​](#node-disk-almost-full---s1---space---3 "Node disk almost full - S1 - space - 3的直接链接")
 
 紧急（`critical`） · 持续：60 分钟
 
@@ -152,6 +152,8 @@ lsof +L1 2>/dev/null | head -n 20
 
     runbook_url: "https://n9e.io/alert-rules/linux/nodefilesystemalmostoutofspace"
 ```
+
+整包 YAML 保留了原始告警名（`Node disk almost full - S2 - space - 5`、`Node disk almost full - S1 - space - 3`）。按 `alertname` 路由时，请核对实际加载的文件中的名称。
 
 **用夜莺**：这条规则内置在 [Kubernetes 集成](https://n9e.io/zh/integrations/kubernetes.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
 

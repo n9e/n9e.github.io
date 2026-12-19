@@ -4,7 +4,7 @@ What the NodeFilesystemAlmostOutOfSpace Prometheus alert means, common causes, P
 
 Last reviewed 2026-12-19
 
-[↓ Download linux.yml](https://n9e.io/alert-rules/linux.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=linux)
+[↓ Download linux.yml](https://n9e.io/alert-rules/linux.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=en%2Flinux%2Fnodefilesystemalmostoutofspace)
 
 A mounted writable filesystem (`node_filesystem_readonly == 0`) has less than 5% (Warning) or 3% (Critical) free space remaining for 1 hour. When a root, database or container runtime partition hits 0 bytes available, writes fail with `ENOSPC`, write-ahead logs stall or corrupt, systemd journals stop recording, and kubelet begins evicting Pods under `DiskPressure`.
 
@@ -152,6 +152,8 @@ Add this to a rules file loaded through `rule_files`, or download every Linux ru
 
     runbook_url: "https://n9e.io/alert-rules/linux/nodefilesystemalmostoutofspace"
 ```
+
+The full YAML file keeps the original alert names (`Node disk almost full - S2 - space - 5`, `Node disk almost full - S1 - space - 3`). If you route by `alertname`, check the name in the file you load.
 
 **With Nightingale**: this rule ships in the [Kubernetes integration](https://n9e.io/integrations/kubernetes.md) template; [import it into a business group](https://n9e.io/docs/data/integrations/import.md) and Nightingale attaches the runbook to every alert it sends.
 

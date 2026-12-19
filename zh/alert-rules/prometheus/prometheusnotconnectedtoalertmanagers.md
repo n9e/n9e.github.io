@@ -4,7 +4,7 @@ Prometheus 告警 PrometheusNotConnectedToAlertmanagers 是什么意思、常见
 
 最后校对于 2026-12-19
 
-[↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
+[↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=zh%2Fprometheus%2Fprometheusnotconnectedtoalertmanagers)
 
 Prometheus 没有发现任何可以发送告警的 Alertmanager。规则照常求值，告警在 Prometheus 的 `/alerts` 页面上照样显示为触发，但没有任何通知发出去。一切都静悄悄的、看不出异常，所以这条告警应该走一条不依赖同一个 Alertmanager 的通道发出。
 
@@ -44,7 +44,7 @@ max_over_time(prometheus_notifications_alertmanagers_discovered{job="prometheus-
 * Prometheus 的 `/status` 页面（Runtime & Build Information）会列出已发现的 Alertmanager。
 * 表达式里限定了 `job="prometheus-k8s"`、`namespace="monitoring"`。如果你的采集任务或命名空间叫别的名字，要改掉这些匹配条件，否则规则永远匹配不到数据。
 
-## 用到的指标[​](#用到的指标 "用到的指标的直接链接")
+## 用到的指标[​](#�用到的指标 "用到的指标的直接链接")
 
 * `prometheus_notifications_alertmanagers_discovered`（Prometheus 自身指标）
 

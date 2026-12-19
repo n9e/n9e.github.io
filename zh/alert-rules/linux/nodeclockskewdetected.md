@@ -4,7 +4,7 @@ Prometheus 告警 NodeClockSkewDetected 是什么意思、常见原因有哪些�
 
 最后校对于 2026-12-19
 
-[↓ 下载 linux.yml](https://n9e.io/zh/alert-rules/linux.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=linux)
+[↓ 下载 linux.yml](https://n9e.io/zh/alert-rules/linux.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=zh%2Flinux%2Fnodeclockskewdetected)
 
 主机系统时钟与 NTP 参考源的偏差超过 50 毫秒（`0.05s`），且最近 5 分钟偏差没有向 0 收敛（`deriv(node_timex_offset_seconds[5m])` 与偏移同号），持续 2 分钟。分布式数据库事务一致性（TiDB、CockroachDB、Cassandra）、AWS SigV4 / OAuth / Kerberos 签名校验、短期证书生效判定以及跨机日志/链路时间对齐都会被时钟漂移直接打坏。
 
@@ -84,6 +84,8 @@ chronyc sources -v
 
     runbook_url: "https://n9e.io/alert-rules/linux/nodeclockskewdetected"
 ```
+
+整包 YAML 保留了原始告警名（`Host clock skew`）。按 `alertname` 路由时，请核对实际加载的文件中的名称。
 
 **用夜莺**：这条规则内置在 [Kubernetes 集成](https://n9e.io/zh/integrations/kubernetes.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
 

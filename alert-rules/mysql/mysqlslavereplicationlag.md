@@ -4,7 +4,7 @@ What the MysqlSlaveReplicationLag Prometheus alert means, common causes, PromQL 
 
 Last reviewed 2026-12-19
 
-[↓ Download mysql.yml](https://n9e.io/alert-rules/mysql.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=mysql)
+[↓ Download mysql.yml](https://n9e.io/alert-rules/mysql.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=en%2Fmysql%2Fmysqlslavereplicationlag)
 
 A MySQL replica (`mysql_slave_status_master_server_id > 0`) is more than 30 seconds behind its primary after subtracting any intentional delayed-replication window (`mysql_slave_status_seconds_behind_master - mysql_slave_status_sql_delay > 30`) for at least 1 minute. Read traffic routed to this replica sees stale data, and failover readiness is degraded until the replica catches up.
 
@@ -87,6 +87,8 @@ Add this to a rules file loaded through `rule_files`, or download every MySQL ru
 
     runbook_url: "https://n9e.io/alert-rules/mysql/mysqlslavereplicationlag"
 ```
+
+The full YAML file keeps the original alert names (`MysqlSlaveReplicationLag - exporter`). If you route by `alertname`, check the name in the file you load.
 
 **With Nightingale**: this rule ships in the [MySQL integration](https://n9e.io/integrations/mysql.md) template; [import it into a business group](https://n9e.io/docs/data/integrations/import.md) and Nightingale attaches the runbook to every alert it sends.
 

@@ -4,7 +4,7 @@ Prometheus 告警 KubePersistentVolumeFillingUp 是什么意思、常见原因�
 
 最后校对于 2026-12-19
 
-[↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
+[↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=zh%2Fkubernetes%2Fkubepersistentvolumefillingup)
 
 一个 PersistentVolume 剩余空间不足 3%，数据来自挂载它的节点上的 kubelet。数据库、队列等有状态服务在卷写满后通常会拒绝写入或直接崩溃，所以这条是紧急级别。
 
@@ -61,7 +61,7 @@ kube_persistentvolumeclaim_labels{label_excluded_from_alerts="true"} == 1
 * 指标来自 kubelet（`kubelet_volume_stats_*`）。存储驱动不上报用量统计的卷不会有这些指标，规则对它们不起作用。
 * 表达式里限定了 `job="kubelet"`。如果你的采集任务或命名空间叫别的名字，要改掉这些匹配条件，否则规则永远匹配不到数据。
 
-## 用到的指标[​](#用到的指标 "用到的指标的直接链��接")
+## 用到的指标[​](#用到的指标 "用到的指标的直接链接")
 
 * `kubelet_volume_stats_available_bytes`（kubelet）
 * `kubelet_volume_stats_capacity_bytes`（kubelet）

@@ -4,7 +4,7 @@ Prometheus 告警 MysqlDown 是什么意思、常见原因有哪些、PromQL 规
 
 最后校对于 2026-12-19
 
-[↓ 下载 mysql.yml](https://n9e.io/zh/alert-rules/mysql.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=mysql)
+[↓ 下载 mysql.yml](https://n9e.io/zh/alert-rules/mysql.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=zh%2Fmysql%2Fmysqldown)
 
 Prometheus 能正常抓取 `mysqld_exporter`，但 exporter 连接目标 MySQL 实例失败（`mysql_up == 0`）。这意味着要么 `mysqld` 数据库进程已停机/崩溃，要么网络与 Socket 不通，要么实例连接池彻底耗尽连监控探活账号都无法建连。
 
@@ -82,6 +82,8 @@ df -h
 
     runbook_url: "https://n9e.io/alert-rules/mysql/mysqldown"
 ```
+
+整包 YAML 保留了原始告警名（`The MySQL instance is down`）。按 `alertname` 路由时，请核对实际加载的文件中的名称。
 
 **用夜莺**：这条规则内置在 [MySQL 集成](https://n9e.io/zh/integrations/mysql.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
 

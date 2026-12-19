@@ -4,7 +4,7 @@ Prometheus 告警 HostOutOfMemory 是什么意思、常见原因有哪些、Prom
 
 最后校对于 2026-12-19
 
-[↓ 下载 linux.yml](https://n9e.io/zh/alert-rules/linux.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=linux)
+[↓ 下载 linux.yml](https://n9e.io/zh/alert-rules/linux.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=zh%2Flinux%2Fhostoutofmemory)
 
 主机可用内存（`/proc/meminfo` 中的 `MemAvailable`，由 node\_exporter 暴露）连续 2 分钟低于物理总内存的 10%。与 `MemFree` 不同，`MemAvailable` 已经把内核无需换页即可回收的 Page Cache 和可回收 Slab 算了进去。跌破 10% 代表可用内存真正见底：内核会进入直接内存回收（direct reclaim）导致业务延迟陡增，下一步往往触发内核 OOM Killer 强杀进程。
 
@@ -88,6 +88,8 @@ ps -eo pid,ppid,user,%mem,rss,comm --sort=-rss | head -n 15
 
     runbook_url: "https://n9e.io/alert-rules/linux/hostoutofmemory"
 ```
+
+整包 YAML 保留了原始告警名（`Host out of memory`）。按 `alertname` 路由时，请核对实际加载的文件中的名称。
 
 **用夜莺**：这条规则内置在 [Kubernetes 集成](https://n9e.io/zh/integrations/kubernetes.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
 

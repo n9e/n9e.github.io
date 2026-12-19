@@ -4,14 +4,14 @@ Prometheus 告警 KubePodCrashLooping 是什么意思、常见原因有哪些、
 
 最后校对于 2026-12-19
 
-[↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
+[↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入 YAML](https://n9e.io/zh/docs/alerting/import-export.md#导入-prometheus-原生告警规则)[使用内置模板](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=zh%2Fkubernetes%2Fkubepodcrashlooping)
 
 容器反复退出，kubelet 以逐渐拉长的退避间隔（从 10 秒到最长 5 分钟）重启它，等待原因显示为 `CrashLoopBackOff`。规则的条件是：最近 5 分钟内 kube-state-metrics 报告过这个原因，并且持续 15 分钟。循环期间这个容器不提供服务；如果所有副本都在循环，这个负载就等于挂了。
 
 * **级别**：警告（`warning`）
 * **持续**：15 分钟
 * 属于 [Kubernetes 告警规则](https://n9e.io/zh/alert-rules/kubernetes.md)
-* **下载与导入**：[`kubernetes.yml`](https://n9e.io/zh/alert-rules/kubernetes.yml)（全部 Kubernetes Prometheus 规则）· [导入夜莺](https://n9e.io/zh/docs/data/integrations/import.md) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
+* 下载包包含全部 Kubernetes 规则。只需要这一条时，复制下方的 YAML 即可。
 
 ## 规则[​](#规则 "规则的直接链接")
 
@@ -36,7 +36,7 @@ max_over_time(kube_pod_container_status_waiting_reason{reason="CrashLoopBackOff"
 3. 配置或依赖问题（连不上数据库、ConfigMap/Secret 缺失）先修依赖再拉起；
 4. OOM 的对照 resources.limits.memory 与实际用量调整，或修复应用内存泄漏。
 
-## 定位出错的容器[​](#定位出错的容器 "定位出错的容器的直接链接")
+## 定位出错的容器[​](#定位出��错的容器 "定位出错的容器的直接链接")
 
 按告警标签填写命名空间、Pod 和容器名。以下命令只读取目标 Pod：
 
@@ -103,7 +103,7 @@ kubectl get pod "$pod" -n "$ns" -w
     runbook_url: "https://n9e.io/alert-rules/kubernetes/kubepodcrashlooping"
 ```
 
-**用夜莺**：这条规则内置在 [Kubernetes 集成](https://n9e.io/zh/integrations/kubernetes.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
+在夜莺中，选好测试业务组后，可以[导入这份 YAML](https://n9e.io/zh/docs/alerting/import-export.md#%E5%AF%BC%E5%85%A5-prometheus-%E5%8E%9F%E7%94%9F%E5%91%8A%E8%AD%A6%E8%A7%84%E5%88%99) 并指定 Prometheus 数据源，也可以直接[使用内置 Kubernetes 模板](https://n9e.io/zh/docs/data/integrations/import.md)。两种方式选一种即可，避免重复建规则。启用前请核对标签和通知配置。
 
 ## 来源与许可[​](#来源与许可 "来源与许可的直接链接")
 

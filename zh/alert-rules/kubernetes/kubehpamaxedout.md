@@ -4,14 +4,14 @@ Prometheus 告警 KubeHpaMaxedOut 是什么意思、常见原因有哪些、Prom
 
 最后校对于 2026-12-19
 
-[↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
+[↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入 YAML](https://n9e.io/zh/docs/alerting/import-export.md#导入-prometheus-原生告警规则)[使用内置模板](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=zh%2Fkubernetes%2Fkubehpamaxedout)
 
 一个 HorizontalPodAutoscaler 已经在 `maxReplicas` 上运行了 15 分钟。它不能再加副本，如果负载继续上涨，压力会摊到每个副本身上，延迟和错误率随之上升。
 
 * **级别**：警告（`warning`）
 * **持续**：15 分钟
 * 属于 [Kubernetes 告警规则](https://n9e.io/zh/alert-rules/kubernetes.md)
-* **下载与导入**：[`kubernetes.yml`](https://n9e.io/zh/alert-rules/kubernetes.yml)（全部 Kubernetes Prometheus 规则）· [导入夜莺](https://n9e.io/zh/docs/data/integrations/import.md) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
+* 下载包包含全部 Kubernetes 规则。只需要这一条时，复制下方的 YAML 即可。
 
 ## 规则[​](#规则 "规则的直接链接")
 
@@ -120,7 +120,7 @@ kubectl get hpa "$hpa" -n "$ns" -w
     runbook_url: "https://n9e.io/alert-rules/kubernetes/kubehpamaxedout"
 ```
 
-**用夜莺**：这条规则内置在 [Kubernetes 集成](https://n9e.io/zh/integrations/kubernetes.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
+在夜莺中，选好测试业务组后，可以[导入这份 YAML](https://n9e.io/zh/docs/alerting/import-export.md#%E5%AF%BC%E5%85%A5-prometheus-%E5%8E%9F%E7%94%9F%E5%91%8A%E8%AD%A6%E8%A7%84%E5%88%99) 并指定 Prometheus 数据源，也可以直接[使用内置 Kubernetes 模板](https://n9e.io/zh/docs/data/integrations/import.md)。两种方式选一种即可，避免重复建规则。启用前请核对标签和通知配置。
 
 ## 来源与许可[​](#来源与许可 "来源与许可的直接链接")
 

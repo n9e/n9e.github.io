@@ -4,7 +4,7 @@ Prometheus 告警 PrometheusRuleFailures 是什么意思、常见原因有哪些
 
 最后校对于 2026-12-19
 
-[↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
+[↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=zh%2Fprometheus%2Fprometheusrulefailures)
 
 Prometheus 在过去 5 分钟里有告警规则或 recording rule 求值失败。求值失败的规则不产生结果：本该触发的告警不会响，recording rule 会出现数据断档，依赖它的其它规则和仪表盘也跟着读到空值。
 
@@ -44,7 +44,7 @@ increase(prometheus_rule_evaluation_failures_total{job="prometheus-k8s",namespac
 
 * `prometheus_rule_evaluation_failures_total`（Prometheus 自身指标）
 
-## 相关告警[​](#相关告警 "相关告警�的直接链接")
+## 相关告警[​](#相关�告警 "相关告警的直接链接")
 
 * [PrometheusMissingRuleEvaluations](https://n9e.io/zh/alert-rules/prometheus.md)：Prometheus …/… has missed … rule group evaluations in the last 5m.
 * [PrometheusBadConfig](https://n9e.io/zh/alert-rules/prometheus/prometheusbadconfig.md)：Prometheus …/… has failed to reload its configuration.

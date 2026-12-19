@@ -4,7 +4,7 @@ What the RedisRejectedConnections Prometheus alert means, common causes, PromQL 
 
 Last reviewed 2026-12-19
 
-[↓ Download redis.yml](https://n9e.io/alert-rules/redis.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=redis)
+[↓ Download redis.yml](https://n9e.io/alert-rules/redis.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=en%2Fredis%2Fredisrejectedconnections)
 
 Redis rejected one or more incoming client connections over the last 5 minutes (`rate(redis_rejected_connections_total[5m]) > 0`) because `connected_clients` hit the configured `maxclients` ceiling. Unlike a network timeout, Redis accepted the TCP handshake and immediately closed the connection with `-ERR max number of clients reached`, causing immediate application errors.
 
@@ -78,6 +78,8 @@ Add this to a rules file loaded through `rule_files`, or download every Redis ru
 
     runbook_url: "https://n9e.io/alert-rules/redis/redisrejectedconnections"
 ```
+
+The full YAML file keeps the original alert names (`Redis connection refused - exporter`). If you route by `alertname`, check the name in the file you load.
 
 **With Nightingale**: this rule ships in the [Redis integration](https://n9e.io/integrations/redis.md) template; [import it into a business group](https://n9e.io/docs/data/integrations/import.md) and Nightingale attaches the runbook to every alert it sends.
 

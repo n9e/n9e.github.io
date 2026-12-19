@@ -4,7 +4,7 @@ What the MysqlDown Prometheus alert means, common causes, PromQL rule, runbook s
 
 Last reviewed 2026-12-19
 
-[↓ Download mysql.yml](https://n9e.io/alert-rules/mysql.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=mysql)
+[↓ Download mysql.yml](https://n9e.io/alert-rules/mysql.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=en%2Fmysql%2Fmysqldown)
 
 `mysqld_exporter` is reachable by Prometheus, but its own ping/query to the target MySQL instance failed (`mysql_up == 0`). That means either the `mysqld` server process has crashed or stopped, the MySQL port/socket is unreachable from the exporter, or the database cannot accept new connections (for example `Too many connections` or expired exporter credentials).
 
@@ -82,6 +82,8 @@ Add this to a rules file loaded through `rule_files`, or download every MySQL ru
 
     runbook_url: "https://n9e.io/alert-rules/mysql/mysqldown"
 ```
+
+The full YAML file keeps the original alert names (`The MySQL instance is down`). If you route by `alertname`, check the name in the file you load.
 
 **With Nightingale**: this rule ships in the [MySQL integration](https://n9e.io/integrations/mysql.md) template; [import it into a business group](https://n9e.io/docs/data/integrations/import.md) and Nightingale attaches the runbook to every alert it sends.
 

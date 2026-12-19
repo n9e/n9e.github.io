@@ -4,7 +4,7 @@ Prometheus 告警 MysqlSlowQueries 是什么意思、常见原因有哪些、Pro
 
 最后校对于 2026-12-19
 
-[↓ 下载 mysql.yml](https://n9e.io/zh/alert-rules/mysql.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=mysql)
+[↓ 下载 mysql.yml](https://n9e.io/zh/alert-rules/mysql.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=zh%2Fmysql%2Fmysqlslowqueries)
 
 MySQL 实例最近 5 分钟新增慢查询超过 10 条（`increase(mysql_global_status_slow_queries[5m]) > 10`），且持续 2 分钟。每当 SQL 执行耗时超过 `long_query_time`（或开启了记录未走索引查询）时该计数器就会累加；慢查询持续堆积往往是活跃线程暴涨、行锁阻塞乃至连接池打满的前兆。
 
@@ -35,7 +35,7 @@ increase(mysql_global_status_slow_queries[5m]) > 10
 3. 对定位到的 SQL 执行 EXPLAIN 看执行计划，补索引或改写；
 4. 若是 long\_query\_time 设置过低导致的噪音，调整该参数而不是忽略告警。
 
-## 查看现场活跃会话与 Top 慢 SQL 指纹[​](#查看现场活跃会话与-top-慢-sql-指纹 "查看现场活跃会话与 Top 慢 SQL 指纹的直接链接")
+## 查看现场活跃会话与 Top 慢 SQL 指纹[​](#查看现场活跃会话��与-top-慢-sql-指纹 "查看现场活跃会话与 Top 慢 SQL 指纹的直接链接")
 
 先看当前是否有长耗时 SQL 或锁等待阻塞现场，再按 SQL 指纹汇总总耗时与扫描行数最高的语句：
 
@@ -97,6 +97,8 @@ LIMIT 10;
 
     runbook_url: "https://n9e.io/alert-rules/mysql/mysqlslowqueries"
 ```
+
+整包 YAML 保留了原始告警名（`MySQL slow queries are piling up`）。按 `alertname` 路由时，请核对实际加载的文件中的名称。
 
 **用夜莺**：这条规则内置在 [MySQL 集成](https://n9e.io/zh/integrations/mysql.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
 
