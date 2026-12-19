@@ -1,4 +1,4 @@
-# 内置指标与健康检查
+# 夜莺监控自身健康检查接口与内置指标
 
 每个进程暴露的 /metrics 与健康检查端点，以及值得画出来的那几个。
 
@@ -102,7 +102,7 @@ Prometheus 的 `CounterVec` 只有在某个标签组合第一次被记录时才�
 * `/metrics` 只让内网的采集器访问，网关上按路径放行；
 * `/dumper/sync` 本身就只接受本机请求，不用额外处理。
 
-## 相关[​](#相关 "相关的直接链接")
+## 相关[​](#相��关 "相关的直接链接")
 
 * [监控夜莺自身](https://n9e.io/zh/docs/operations/self-monitoring.md)
 * [日志与诊断包](https://n9e.io/zh/docs/operations/diagnostics.md)

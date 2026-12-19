@@ -1,8 +1,8 @@
 # 12 Redis Prometheus Alert Rules with Runbooks (YAML)
 
-12 ready-to-use Redis alert rules in PromQL, each with severity, duration and runbook steps. Metrics from redis\_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
+12 Redis Prometheus alert rules in PromQL (redis\_exporter, Categraf) with severity, duration, runbook steps and free YAML.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 [↓ Download redis.yml](https://n9e.io/alert-rules/redis.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=redis)
 
@@ -18,20 +18,20 @@ Redis alert rules for high memory usage, a rising eviction rate, rejected connec
 
 ## Rule list[​](#rule-list "Direct link to Rule list")
 
-| Rule                                                      | Severity | For |
-| --------------------------------------------------------- | -------- | --- |
-| High Redis client connection count - exporter             | Warning  | 1m  |
-| High Redis eviction rate - exporter                       | Warning  | 1m  |
-| High Redis latency - exporter                             | Warning  | 1m  |
-| High Redis memory usage rate - exporter                   | Warning  | 1m  |
-| Low Redis hit rate - exporter                             | Warning  | 1m  |
-| Redis connection refused - exporter                       | Warning  | —   |
-| Redis has just been restarted, please be aware - exporter | Info     | —   |
-| High Redis eviction rate                                  | Warning  | 1m  |
-| High Redis memory usage rate                              | Warning  | 1m  |
-| High Redis Ping latency (above 100 milliseconds)          | Warning  | 1m  |
-| Low Redis hit rate                                        | Warning  | 1m  |
-| Redis connection refused                                  | Warning  | —   |
+| Rule                                                                                                | Severity | For |
+| --------------------------------------------------------------------------------------------------- | -------- | --- |
+| High Redis client connection count - exporter                                                       | Warning  | 1m  |
+| High Redis eviction rate - exporter                                                                 | Warning  | 1m  |
+| High Redis latency - exporter                                                                       | Warning  | 1m  |
+| [High Redis memory usage rate - exporter](https://n9e.io/alert-rules/redis/redisoutofmemory.md)     | Warning  | 1m  |
+| Low Redis hit rate - exporter                                                                       | Warning  | 1m  |
+| [Redis connection refused - exporter](https://n9e.io/alert-rules/redis/redisrejectedconnections.md) | Warning  | —   |
+| Redis has just been restarted, please be aware - exporter                                           | Info     | —   |
+| High Redis eviction rate                                                                            | Warning  | 1m  |
+| High Redis memory usage rate                                                                        | Warning  | 1m  |
+| High Redis Ping latency (above 100 milliseconds)                                                    | Warning  | 1m  |
+| Low Redis hit rate                                                                                  | Warning  | 1m  |
+| Redis connection refused                                                                            | Warning  | —   |
 
 ## Prometheus exporter (7)[​](#prometheus-exporter-7 "Direct link to Prometheus exporter (7)")
 
@@ -84,18 +84,7 @@ Runbook:
 
 ### High Redis memory usage rate - exporter[​](#high-redis-memory-usage-rate---exporter "Direct link to High Redis memory usage rate - exporter")
 
-Warning · 1m · Trigger:
-
-```
-redis_memory_max_bytes > 0 and (redis_memory_used_bytes / redis_memory_max_bytes) > 0.85
-```
-
-Runbook:
-
-1. Check used\_memory\_rss and the fragmentation ratio mem\_fragmentation\_ratio in INFO memory — enable activedefrag if fragmentation is high;
-2. Use redis-cli --bigkeys / --memkeys to find big keys and split them or add TTLs;
-3. Check whether keys without an expiry are piling up;
-4. Confirm maxmemory-policy, then scale up memory or shard as needed.
+Warning · 1m · PromQL, common causes and runbook: [RedisOutOfMemory](https://n9e.io/alert-rules/redis/redisoutofmemory.md)
 
 ### Low Redis hit rate - exporter[​](#low-redis-hit-rate---exporter "Direct link to Low Redis hit rate - exporter")
 
@@ -120,18 +109,7 @@ Runbook:
 
 ### Redis connection refused - exporter[​](#redis-connection-refused---exporter "Direct link to Redis connection refused - exporter")
 
-Warning · — · Trigger:
-
-```
-(rate(redis_rejected_connections_total[5m])) > 0
-```
-
-Runbook:
-
-1. Compare connected\_clients from INFO clients against CONFIG GET maxclients;
-2. Use CLIENT LIST grouped by source address to find the application leaking connections;
-3. As an emergency measure run CONFIG SET maxclients \<larger value>, confirming the system ulimit -n is high enough;
-4. For the root cause, cap the application connection pool and enable connection reuse.
+Warning · — · PromQL, common causes and runbook: [RedisRejectedConnections](https://n9e.io/alert-rules/redis/redisrejectedconnections.md)
 
 ### Redis has just been restarted, please be aware - exporter[​](#redis-has-just-been-restarted-please-be-aware---exporter "Direct link to Redis has just been restarted, please be aware - exporter")
 

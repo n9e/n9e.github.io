@@ -2,7 +2,7 @@
 
 Prometheus 告警 PrometheusOperatorRejectedResources 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
 
@@ -40,14 +40,14 @@ min_over_time(prometheus_operator_managed_resources{state="rejected",job="promet
 * 告警上的 `controller` 和 `resource` 标签说明了被拒的是哪类对象，Operator 日志里有具体对象名和原因。
 * 表达式里限定了 `job="prometheus-operator"`、`namespace="monitoring"`。如果你的采集任务或命名空间叫别的名字，要改掉这些匹配条件，否则规则永远匹配不到数据。
 
-## 用到的指标[​](#用到的指标 "用到的指标的直接链接")
+## 用到的指标[​](#用到的指标 "用到的指标的直接�链接")
 
 * `prometheus_operator_managed_resources`（Prometheus Operator）
 
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
-* [PrometheusOperatorReconcileErrors](https://n9e.io/zh/alert-rules/prometheus.md#prometheusoperatorreconcileerrors)：… of reconciling operations failed for … controller in … namespace.
-* [PrometheusOperatorSyncFailed](https://n9e.io/zh/alert-rules/prometheus.md#prometheusoperatorsyncfailed)：Controller … in … namespace fails to reconcile … objects.
+* [PrometheusOperatorReconcileErrors](https://n9e.io/zh/alert-rules/prometheus.md)：… of reconciling operations failed for … controller in … namespace.
+* [PrometheusOperatorSyncFailed](https://n9e.io/zh/alert-rules/prometheus.md)：Controller … in … namespace fails to reconcile … objects.
 * [PrometheusBadConfig](https://n9e.io/zh/alert-rules/prometheus/prometheusbadconfig.md)：Prometheus …/… has failed to reload its configuration.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")

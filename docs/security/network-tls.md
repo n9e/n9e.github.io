@@ -1,4 +1,4 @@
-# Network and TLS hardening
+# Nightingale Network Security & HTTPS/TLS Setup
 
 Terminate TLS, restrict the write endpoints, and which ports must not face the internet.
 

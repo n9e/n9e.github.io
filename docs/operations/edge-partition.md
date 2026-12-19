@@ -1,4 +1,4 @@
-# Edge network partition behavior
+# n9e-edge Network Partition & Local Alerting
 
 What n9e-edge does when it loses the center: evaluation continues, notifications go local, and what syncs back later.
 

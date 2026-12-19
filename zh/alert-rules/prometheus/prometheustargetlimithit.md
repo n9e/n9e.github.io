@@ -2,7 +2,7 @@
 
 Prometheus 告警 PrometheusTargetLimitHit 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
 
@@ -13,7 +13,7 @@ Prometheus 告警 PrometheusTargetLimitHit 是什么意思、常见原因有哪�
 * 属于 [Prometheus 告警规则](https://n9e.io/zh/alert-rules/prometheus.md)
 * **下载与导入**：[`prometheus.yml`](https://n9e.io/zh/alert-rules/prometheus.yml)（全部 Prometheus Prometheus 规则）· [导入夜莺](https://n9e.io/zh/docs/data/integrations/import.md) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
 
-## 规则[​](#规则 "规则��的直接链接")
+## 规则[​](#规则 "规则的直接链接")
 
 ```
 increase(prometheus_target_scrape_pool_exceeded_target_limit_total{job="prometheus-k8s",namespace="monitoring"}[5m]) > 0
@@ -44,11 +44,11 @@ increase(prometheus_target_scrape_pool_exceeded_target_limit_total{job="promethe
 
 * `prometheus_target_scrape_pool_exceeded_target_limit_total`（Prometheus 自身指标）
 
-## 相关告警[​](#相关告警 "相关告警的直接链接")
+## 相关告警[​](#相关�告警 "相关告警的直接链接")
 
-* [PrometheusScrapeSampleLimitHit](https://n9e.io/zh/alert-rules/prometheus.md#prometheusscrapesamplelimithit)：Prometheus …/… has failed … scrapes in the last 5m because some targets exceeded the configured sample\_limit.
-* [PrometheusLabelLimitHit](https://n9e.io/zh/alert-rules/prometheus.md#prometheuslabellimithit)：Prometheus …/… has dropped … targets because some samples exceeded the configured label\_limit, label\_name\_length\_limit or label\_value\_length\_limit.
-* [PrometheusTargetSyncFailure](https://n9e.io/zh/alert-rules/prometheus.md#prometheustargetsyncfailure)：… targets in Prometheus …/… have failed to sync because invalid configuration was supplied.
+* [PrometheusScrapeSampleLimitHit](https://n9e.io/zh/alert-rules/prometheus.md)：Prometheus …/… has failed … scrapes in the last 5m because some targets exceeded the configured sample\_limit.
+* [PrometheusLabelLimitHit](https://n9e.io/zh/alert-rules/prometheus.md)：Prometheus …/… has dropped … targets because some samples exceeded the configured label\_limit, label\_name\_length\_limit or label\_value\_length\_limit.
+* [PrometheusTargetSyncFailure](https://n9e.io/zh/alert-rules/prometheus.md)：… targets in Prometheus …/… have failed to sync because invalid configuration was supplied.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
 

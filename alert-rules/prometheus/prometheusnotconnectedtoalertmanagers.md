@@ -1,8 +1,8 @@
 # PrometheusNotConnectedToAlertmanagers alert: what it means and how to fix it
 
-What the PrometheusNotConnectedToAlertmanagers Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.
+What the PrometheusNotConnectedToAlertmanagers Prometheus alert means, common causes, PromQL rule, runbook steps to fix it and ready-to-use YAML.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 [↓ Download prometheus.yml](https://n9e.io/alert-rules/prometheus.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
 

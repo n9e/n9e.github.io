@@ -1,8 +1,8 @@
 # Custom Script Metrics (Exec): Categraf Collector Config
 
-For anything no plugin covers: write a script that prints Prometheus, InfluxDB line protocol or Open-Falcon format to stdout, and Categraf collects and ships it.
+Run custom scripts that print Prometheus, InfluxDB line protocol or Open-Falcon metrics to stdout, and let Categraf schedule and ship them.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 The exec input is Categraf's catch-all. You write a script, the script prints metrics to standard output, and Categraf runs it on a schedule and parses the result. Any language works; the output must be one of three formats, chosen with `data_format`: Prometheus text exposition, InfluxDB line protocol (`measurement,label=v field=1`) or Open-Falcon JSON.
 

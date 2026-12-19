@@ -2,7 +2,7 @@
 
 11 条开箱可用的 Elasticsearch 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 elasticsearch\_exporter, Categraf。可下载为 Prometheus 规则文件，或导入夜莺。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 elasticsearch.yml](https://n9e.io/zh/alert-rules/elasticsearch.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=elasticsearch)
 
@@ -201,7 +201,7 @@ elasticsearch_cluster_health_unassigned_shards > 0
 3. 副本数超过可用节点数则调小 index.number\_of\_replicas；
 4. 磁盘触发 watermark 则先清理磁盘，再执行 POST \_cluster/reroute?retry\_failed=true。
 
-## 怎么使用这些规则[​](#怎么使用这些规则 "怎么使用这些规则的直接链接")
+## 怎么使用这些规则[​](#怎么使用��这些规则 "怎么使用这些规则的直接链接")
 
 * **用 Prometheus 或 vmalert**：下载 [`elasticsearch.yml`](https://n9e.io/zh/alert-rules/elasticsearch.yml)，加到 `rule_files`（vmalert 用 `-rule` 参数），对照自己的 exporter 版本核对指标名，再调整阈值。级别写在 `severity` 标签里（critical / warning / info），`runbook_url` 指回本页；有单独页面的规则指向它自己的页面。
 * **用夜莺**：同样的规则内置在 [Elasticsearch](https://n9e.io/zh/integrations/elasticsearch.md) 集成模板里。在集成中心把规则[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)，再逐条启用。夜莺会把处置步骤带进每条告警，规则可以对 Prometheus、VictoriaMetrics 等多种数据源求值。

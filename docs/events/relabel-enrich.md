@@ -1,4 +1,4 @@
-# Rewrite labels and enrich context
+# Relabel & Enrich Alert Events in Pipelines
 
 Rename or add labels, or call your own service and write what it returns back onto the event.
 

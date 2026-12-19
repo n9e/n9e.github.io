@@ -1,4 +1,4 @@
-# Retries and delivery status
+# Alert Notification Retries & Delivery Status
 
 Failed sends are retried only for connection failures, with parameters per send type; the outcome of every message is in the notification log, kept for seven days.
 

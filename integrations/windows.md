@@ -1,8 +1,8 @@
 # Windows Monitoring: Built-in Dashboards & Alert Rules
 
-Categraf reports the same metric names on Windows as on Linux, so host dashboards and rules carry over; extra dashboards cover AD, DNS and ADFS via windows\_exporter.
+Categraf shares host metric names across Windows and Linux so dashboards and rules carry over, plus AD, DNS and ADFS views via windows\_exporter.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 Categraf runs on Windows too, and the basic CPU, memory, disk and network metrics keep the same names as on Linux. Host-level alert rules and dashboards therefore do not need a separate Windows edition.
 

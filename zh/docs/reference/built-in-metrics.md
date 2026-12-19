@@ -1,4 +1,4 @@
-# 内置指标
+# 夜莺监控自身暴露的 Prometheus 内置指标参考
 
 每个夜莺进程在 /metrics 上暴露的自身指标。
 
@@ -76,7 +76,7 @@ curl http://n9e:17000/metrics
 | `n9e_cron_duration`    | gauge | Cron method use duration, unit: ms. |
 | `n9e_cron_sync_number` | gauge | Cron sync number.                   |
 
-### `n9e_db_*`[​](#n9e_db_ "n9e_db_的直接链接")
+### `n9e_db_*`[​](#n9e_db_ "n9e_db_的�直接链接")
 
 | 指标                                      | 类型      | 含义                                                             |
 | ----------------------------------------- | --------- | ---------------------------------------------------------------- |

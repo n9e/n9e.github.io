@@ -1,4 +1,4 @@
-# Recording rules
+# Prometheus Recording Rules in Nightingale
 
 Precompute expensive expressions on a schedule and alert on the result instead.
 

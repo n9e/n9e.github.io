@@ -1,4 +1,4 @@
-# 数据写入协议
+# 夜莺监控指标写入协议参考（Remote Write / OpenTSDB）
 
 Prometheus Remote Write、OpenTSDB、Datadog、Falcon：端点、报文、标签处理。
 

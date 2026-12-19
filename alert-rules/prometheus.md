@@ -1,8 +1,8 @@
 # 30 Prometheus Self-Monitoring Alert Rules with Runbooks
 
-30 ready-to-use Prometheus self-monitoring alert rules in PromQL, each with severity, duration and runbook steps. Metrics from Prometheus's own /metrics, Prometheus Operator. Download as a Prometheus rules file or import into Nightingale.
+30 Prometheus self-monitoring alert rules in PromQL (Prometheus's own /metrics, Prometheus Operator) with severity, runbooks and downloadable YAML.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 [↓ Download prometheus.yml](https://n9e.io/alert-rules/prometheus.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
 

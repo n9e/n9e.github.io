@@ -1,8 +1,8 @@
 # Extract Metrics from Logs with mtail: Categraf Config
 
-Categraf embeds mtail: extract counters, gauges and histograms from log files with regular expressions and expressions, without shipping the logs to a log system first.
+Extract Prometheus counters, gauges and histograms directly from local log files via Categraf’s embedded mtail engine without shipping raw logs.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 The mtail input turns logs into metrics. Input is a log file, output is a set of counters, gauges and histograms defined in mtail syntax; underneath it is Go regular expressions plus expression evaluation. It suits cases such as status-code distribution from Nginx access logs or error counts from application logs, with no need to ship the logs into Elasticsearch or Loki first.
 

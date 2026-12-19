@@ -2,7 +2,7 @@
 
 Prometheus 告警 PrometheusNotConnectedToAlertmanagers 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
 
@@ -32,7 +32,7 @@ max_over_time(prometheus_notifications_alertmanagers_discovered{job="prometheus-
 * Prometheus 没有 RBAC 权限列出 Alertmanager 服务的 endpoints。
 * Alertmanager 的 Pod 全挂了，服务下没有任何 endpoint。
 
-## 处置步骤[​](#处置步骤 "处置步骤的直��接链接")
+## 处置步骤[​](#处置步骤 "处置步骤的直接链接")
 
 1. 检查 Alertmanager 实例是否健康、网络是否连通；
 2. 在 Prometheus 的 /status 页确认 Alertmanager 发现是否正常；
@@ -50,9 +50,9 @@ max_over_time(prometheus_notifications_alertmanagers_discovered{job="prometheus-
 
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
-* [PrometheusErrorSendingAlertsToAnyAlertmanager](https://n9e.io/zh/alert-rules/prometheus.md#prometheuserrorsendingalertstoanyalertmanager)：…% minimum errors while sending alerts from Prometheus …/… to any Alertmanager.
-* [PrometheusErrorSendingAlertsToSomeAlertmanagers](https://n9e.io/zh/alert-rules/prometheus.md#prometheuserrorsendingalertstosomealertmanagers)：…% errors while sending alerts from Prometheus …/… to Alertmanager ….
-* [PrometheusNotificationQueueRunningFull](https://n9e.io/zh/alert-rules/prometheus.md#prometheusnotificationqueuerunningfull)：Alert notification queue of Prometheus …/… is running full.
+* [PrometheusErrorSendingAlertsToAnyAlertmanager](https://n9e.io/zh/alert-rules/prometheus.md)：…% minimum errors while sending alerts from Prometheus …/… to any Alertmanager.
+* [PrometheusErrorSendingAlertsToSomeAlertmanagers](https://n9e.io/zh/alert-rules/prometheus.md)：…% errors while sending alerts from Prometheus …/… to Alertmanager ….
+* [PrometheusNotificationQueueRunningFull](https://n9e.io/zh/alert-rules/prometheus.md)：Alert notification queue of Prometheus …/… is running full.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
 

@@ -2,7 +2,7 @@
 
 Prometheus 告警 KubePodNotReady 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -48,7 +48,7 @@ sum by (namespace, pod, cluster) (
 3. Running 但未 Ready 的看就绪探针配置与 kubectl logs \<pod> 里的启动报错；
 4. 确认副本数是否已不足以承载流量，不足的先扩容其他健康副本。
 
-## 补充说明[​](#补�充说明 "补充说明的直接链接")
+## 补充说明[​](#补充说明 "补充说明的直接链接")
 
 * 名字叫 NotReady，但规则看的是 Pod 阶段，不是 `Ready` 状态。`Running` 但就绪探针失败的 Pod 不会触发它，这种情况通常由 KubeDeploymentReplicasMismatch 或 KubeStatefulSetReplicasMismatch 发现。
 * 属于 Job 的 Pod 被排除在外，批处理任务结束或失败不会通过这条规则告警，那种情况看 KubeJobFailed。

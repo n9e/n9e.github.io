@@ -1,4 +1,4 @@
-# Notification architecture
+# Nightingale Alert Notification Architecture
 
 Three objects carry a notification: the rule picks recipients, the media type says how to send, the template says what to send; a missing link makes it vanish.
 

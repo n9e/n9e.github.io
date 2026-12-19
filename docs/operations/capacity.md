@@ -1,4 +1,4 @@
-# Capacity planning
+# Nightingale Capacity Planning & Scaling Metrics
 
 Load is driven by rule count, series count, event volume and database traffic; measure four numbers to know where to scale — there is deliberately no sizing table.
 

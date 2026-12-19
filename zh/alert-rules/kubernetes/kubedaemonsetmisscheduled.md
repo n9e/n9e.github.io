@@ -2,7 +2,7 @@
 
 Prometheus 告警 KubeDaemonSetMisScheduled 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -45,8 +45,8 @@ kube_daemonset_status_number_misscheduled{job="kube-state-metrics"} > 0
 
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
-* [KubeDaemonSetNotScheduled](https://n9e.io/zh/alert-rules/kubernetes.md#kubedaemonsetnotscheduled)：… Pods of DaemonSet …/… are not scheduled.
-* [KubeDaemonSetRolloutStuck](https://n9e.io/zh/alert-rules/kubernetes.md#kubedaemonsetrolloutstuck)：DaemonSet …/… has not finished or progressed for at least 15 minutes.
+* [KubeDaemonSetNotScheduled](https://n9e.io/zh/alert-rules/kubernetes.md)：… Pods of DaemonSet …/… are not scheduled.
+* [KubeDaemonSetRolloutStuck](https://n9e.io/zh/alert-rules/kubernetes.md)：DaemonSet …/… has not finished or progressed for at least 15 minutes.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
 

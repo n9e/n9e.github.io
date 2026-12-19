@@ -1,4 +1,4 @@
-# 日志检索与索引模式
+# 夜莺监控日志检索器（ES / Loki / VictoriaLogs）
 
 检索 ElasticSearch、Loki、VictoriaLogs，定义索引模式，从一条日志跳到一条规则。
 

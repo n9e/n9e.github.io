@@ -1,4 +1,4 @@
-# Configuration reference
+# Nightingale Configuration Reference (config.toml)
 
 Every key in config.toml and etc/edge/edge.toml, with defaults and which process reads it.
 

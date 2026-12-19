@@ -1,4 +1,4 @@
-# Conditional routing
+# Conditional Alert Routing by Labels & Severity
 
 Send an event to different channels or teams depending on its labels and severity.
 

@@ -1,4 +1,4 @@
-# Offline deployment
+# Nightingale Air-Gapped & Offline Deployment
 
 Install on hosts without internet access: packages, images and integration templates to fetch in advance.
 

@@ -1,4 +1,4 @@
-# CLI reference
+# Nightingale CLI Flags & Process Reference
 
 The command line is thin: every process takes three flags, configuration lives in the toml files under etc/, and there are no subcommands for managing rules.
 

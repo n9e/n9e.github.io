@@ -1,8 +1,8 @@
 # Redis Monitoring: Categraf Config, Dashboards & Alert Rules
 
-Runs INFO against Redis to collect memory, hit ratio, connections, slowlog and replication state; includes a Sentinel input and templates for redis\_exporter.
+Collect Redis memory, hit ratio, clients, slowlog and replication via INFO (plus Sentinel), with dashboards and rules for Categraf and redis\_exporter.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 The Redis input connects to the instance, runs `INFO` and parses the result into memory usage and fragmentation, keyspace hit ratio, connected and blocked clients, persistence state and replication status. Add one `[[instances]]` block per instance and give each an `instance` label; the dashboards filter on it.
 

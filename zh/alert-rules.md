@@ -2,7 +2,7 @@
 
 8 个服务的 238 条 Prometheus 告警规则，涵盖 Kubernetes、Linux、MySQL、Redis 等。每条都有 PromQL 触发条件、级别、持续时间和处置步骤，可免费下载为 Prometheus 规则文件。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 告警规则只做了一半的事：凌晨三点响起来的时候，值班的人还得知道先查什么。这个规则库收录了夜莺集成模板里的 238 条 PromQL 告警规则，每一条都附有写给值班人的处置步骤。规则使用标准 exporter 的指标名（node\_exporter、kube-state-metrics、mysqld\_exporter 等），所以既能用在夜莺里，也能直接给 Prometheus 使用。
 
@@ -31,10 +31,13 @@ promtool check rules linux.yml
 
 ## 按告警名查处置手册[​](#按告警名查处置手册 "按告警名查处置手册的直接链接")
 
-下面这些是 kubernetes-mixin 和 kube-prometheus 使用的标准告警名，每个都有单独一页，写明含义、常见原因、规则和处置步骤。
+下面这些是 kubernetes-mixin、kube-prometheus 与 awesome-prometheus-alerts 常用的标准告警名，每个都有独立页面写明含义、常见原因、PromQL 规则和处置步骤。
 
 * **Kubernetes**: [KubeClientCertificateExpiration](https://n9e.io/zh/alert-rules/kubernetes/kubeclientcertificateexpiration.md), [KubeAPIErrorBudgetBurn](https://n9e.io/zh/alert-rules/kubernetes/kubeapierrorbudgetburn.md), [KubeAggregatedAPIDown](https://n9e.io/zh/alert-rules/kubernetes/kubeaggregatedapidown.md), [KubeContainerWaiting](https://n9e.io/zh/alert-rules/kubernetes/kubecontainerwaiting.md), [KubeCPUOvercommit](https://n9e.io/zh/alert-rules/kubernetes/kubecpuovercommit.md), [KubeDaemonSetMisScheduled](https://n9e.io/zh/alert-rules/kubernetes/kubedaemonsetmisscheduled.md), [KubeDeploymentReplicasMismatch](https://n9e.io/zh/alert-rules/kubernetes/kubedeploymentreplicasmismatch.md), [KubeDeploymentRolloutStuck](https://n9e.io/zh/alert-rules/kubernetes/kubedeploymentrolloutstuck.md), [KubeHpaMaxedOut](https://n9e.io/zh/alert-rules/kubernetes/kubehpamaxedout.md), [KubeJobFailed](https://n9e.io/zh/alert-rules/kubernetes/kubejobfailed.md), [KubeletDown](https://n9e.io/zh/alert-rules/kubernetes/kubeletdown.md), [KubeletTooManyPods](https://n9e.io/zh/alert-rules/kubernetes/kubelettoomanypods.md), [KubeMemoryOvercommit](https://n9e.io/zh/alert-rules/kubernetes/kubememoryovercommit.md), [KubeNodeNotReady](https://n9e.io/zh/alert-rules/kubernetes/kubenodenotready.md), [KubePersistentVolumeFillingUp](https://n9e.io/zh/alert-rules/kubernetes/kubepersistentvolumefillingup.md), [KubePodCrashLooping](https://n9e.io/zh/alert-rules/kubernetes/kubepodcrashlooping.md), [KubePodNotReady](https://n9e.io/zh/alert-rules/kubernetes/kubepodnotready.md), [KubeQuotaAlmostFull](https://n9e.io/zh/alert-rules/kubernetes/kubequotaalmostfull.md), [KubeStatefulSetReplicasMismatch](https://n9e.io/zh/alert-rules/kubernetes/kubestatefulsetreplicasmismatch.md)
 * **Prometheus**: [PrometheusOperatorRejectedResources](https://n9e.io/zh/alert-rules/prometheus/prometheusoperatorrejectedresources.md), [PrometheusBadConfig](https://n9e.io/zh/alert-rules/prometheus/prometheusbadconfig.md), [PrometheusNotConnectedToAlertmanagers](https://n9e.io/zh/alert-rules/prometheus/prometheusnotconnectedtoalertmanagers.md), [PrometheusRemoteWriteBehind](https://n9e.io/zh/alert-rules/prometheus/prometheusremotewritebehind.md), [PrometheusRemoteWriteDesiredShards](https://n9e.io/zh/alert-rules/prometheus/prometheusremotewritedesiredshards.md), [PrometheusRuleFailures](https://n9e.io/zh/alert-rules/prometheus/prometheusrulefailures.md), [PrometheusTargetLimitHit](https://n9e.io/zh/alert-rules/prometheus/prometheustargetlimithit.md)
+* **Linux**: [HostOutOfMemory](https://n9e.io/zh/alert-rules/linux/hostoutofmemory.md), [HostHighCpuLoad](https://n9e.io/zh/alert-rules/linux/hosthighcpuload.md), [HostOomKillDetected](https://n9e.io/zh/alert-rules/linux/hostoomkilldetected.md), [NodeClockSkewDetected](https://n9e.io/zh/alert-rules/linux/nodeclockskewdetected.md), [NodeFilesystemAlmostOutOfSpace](https://n9e.io/zh/alert-rules/linux/nodefilesystemalmostoutofspace.md)
+* **MySQL**: [MysqlSlowQueries](https://n9e.io/zh/alert-rules/mysql/mysqlslowqueries.md), [MysqlSlaveReplicationLag](https://n9e.io/zh/alert-rules/mysql/mysqlslavereplicationlag.md), [MysqlDown](https://n9e.io/zh/alert-rules/mysql/mysqldown.md)
+* **Redis**: [RedisOutOfMemory](https://n9e.io/zh/alert-rules/redis/redisoutofmemory.md), [RedisRejectedConnections](https://n9e.io/zh/alert-rules/redis/redisrejectedconnections.md)
 
 ## 规则格式[​](#规则格式 "规则格式的直接链接")
 

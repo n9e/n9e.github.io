@@ -2,7 +2,7 @@
 
 12 条开箱可用的 Redis 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 redis\_exporter, Categraf。可下载为 Prometheus 规则文件，或导入夜莺。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 redis.yml](https://n9e.io/zh/alert-rules/redis.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=redis)
 
@@ -18,20 +18,20 @@ Redis 告警规则：内存使用率过高、key 驱逐速率升高、连接被�
 
 ## 规则一览[​](#规则一览 "规则一览的直接链接")
 
-| 规则                                                      | 级别 | 持续   |
-| --------------------------------------------------------- | ---- | ------ |
-| High Redis client connection count - exporter             | 警告 | 1 分钟 |
-| High Redis eviction rate - exporter                       | 警告 | 1 分钟 |
-| High Redis latency - exporter                             | 警告 | 1 分钟 |
-| High Redis memory usage rate - exporter                   | 警告 | 1 分钟 |
-| Low Redis hit rate - exporter                             | 警告 | 1 分钟 |
-| Redis connection refused - exporter                       | 警告 | —      |
-| Redis has just been restarted, please be aware - exporter | 提醒 | —      |
-| High Redis eviction rate                                  | 警告 | 1 分钟 |
-| High Redis memory usage rate                              | 警告 | 1 分钟 |
-| High Redis Ping latency (above 100 milliseconds)          | 警告 | 1 分钟 |
-| Low Redis hit rate                                        | 警告 | 1 分钟 |
-| Redis connection refused                                  | 警告 | —      |
+| 规则                                                                                                   | 级别 | 持续   |
+| ------------------------------------------------------------------------------------------------------ | ---- | ------ |
+| High Redis client connection count - exporter                                                          | 警告 | 1 分钟 |
+| High Redis eviction rate - exporter                                                                    | 警告 | 1 分钟 |
+| High Redis latency - exporter                                                                          | 警告 | 1 分钟 |
+| [High Redis memory usage rate - exporter](https://n9e.io/zh/alert-rules/redis/redisoutofmemory.md)     | 警告 | 1 分钟 |
+| Low Redis hit rate - exporter                                                                          | 警告 | 1 分钟 |
+| [Redis connection refused - exporter](https://n9e.io/zh/alert-rules/redis/redisrejectedconnections.md) | 警告 | —      |
+| Redis has just been restarted, please be aware - exporter                                              | 提醒 | —      |
+| High Redis eviction rate                                                                               | 警告 | 1 分钟 |
+| High Redis memory usage rate                                                                           | 警告 | 1 分钟 |
+| High Redis Ping latency (above 100 milliseconds)                                                       | 警告 | 1 分钟 |
+| Low Redis hit rate                                                                                     | 警告 | 1 分钟 |
+| Redis connection refused                                                                               | 警告 | —      |
 
 ## Prometheus exporter（7）[​](#prometheus-exporter7 "Prometheus exporter（7）的直接链接")
 
@@ -84,18 +84,7 @@ sum without (cmd) (rate(redis_commands_duration_seconds_total[5m])) / rate(redis
 
 ### High Redis memory usage rate - exporter[​](#high-redis-memory-usage-rate---exporter "High Redis memory usage rate - exporter的直接链接")
 
-警告 · 1 分钟 · 触发条件:
-
-```
-redis_memory_max_bytes > 0 and (redis_memory_used_bytes / redis_memory_max_bytes) > 0.85
-```
-
-处置步骤:
-
-1. INFO memory 确认 used\_memory\_rss 与碎片率 mem\_fragmentation\_ratio，碎片高可开启 activedefrag；
-2. 用 redis-cli --bigkeys / --memkeys 定位大 key 并拆分或补 TTL；
-3. 检查是否有未设过期时间的 key 在持续堆积；
-4. 确认 maxmemory-policy 后按需扩容内存或分片。
+警告 · 1 分钟 · PromQL、常见原因与处置步骤：[RedisOutOfMemory](https://n9e.io/zh/alert-rules/redis/redisoutofmemory.md)
 
 ### Low Redis hit rate - exporter[​](#low-redis-hit-rate---exporter "Low Redis hit rate - exporter的直接链接")
 
@@ -120,18 +109,7 @@ rate(redis_keyspace_hits_total[5m])
 
 ### Redis connection refused - exporter[​](#redis-connection-refused---exporter "Redis connection refused - exporter的直接链接")
 
-警告 · — · 触发条件:
-
-```
-(rate(redis_rejected_connections_total[5m])) > 0
-```
-
-处置步骤:
-
-1. INFO clients 对比 connected\_clients 与 CONFIG GET maxclients；
-2. 用 CLIENT LIST 按来源地址统计，定位连接泄漏的应用；
-3. 应急执行 CONFIG SET maxclients <更大值>，同时确认系统 ulimit -n 足够；
-4. 根因侧收敛应用连接池大小、开启连接复用。
+警告 · — · PromQL、常见原因与处置步骤：[RedisRejectedConnections](https://n9e.io/zh/alert-rules/redis/redisrejectedconnections.md)
 
 ### Redis has just been restarted, please be aware - exporter[​](#redis-has-just-been-restarted-please-be-aware---exporter "Redis has just been restarted, please be aware - exporter的直接链接")
 
@@ -242,7 +220,7 @@ rate(redis_keyspace_hits[5m])
 
 处置步骤和其余规则来自夜莺的集成模板（[Redis](https://github.com/ccfos/nightingale/tree/main/integrations/Redis)，Apache-2.0），欢迎在那里提 PR 修正。
 
-## 相关链接[​](#相关链接 "相关链接的直接链接")
+## 相关链接[​](#相关链��接 "相关链接的直接链接")
 
 * [用夜莺监控 Redis](https://n9e.io/zh/integrations/redis.md)：采集配置、仪表盘与指标说明
 * [在夜莺里写指标告警规则](https://n9e.io/zh/docs/alerting/metric-rules.md)

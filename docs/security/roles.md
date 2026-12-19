@@ -1,4 +1,4 @@
-# Roles and permission matrix
+# Nightingale Built-in Roles & Permission Matrix
 
 Built-in roles, custom roles, and which menu and API operations each grants.
 

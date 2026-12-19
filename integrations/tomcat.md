@@ -1,8 +1,8 @@
 # Tomcat Monitoring: Categraf Config, Dashboards & Alert Rules
 
-Reads the /manager/status/all endpoint of the Manager app for JVM memory, per-connector threads and requests, traffic and errors; needs the manager-gui role.
+Poll Tomcat /manager/status/all (manager-gui role) for JVM heap, per-connector thread pools, request throughput, traffic and 5xx error counts.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 The Tomcat input calls the Manager app's `/manager/status/all` endpoint and parses JVM heap and memory pool usage, thread pool size and busy count per connector (HTTP, AJP), request counts, processing time, errors and bytes sent and received.
 

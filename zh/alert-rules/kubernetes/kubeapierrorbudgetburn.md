@@ -2,7 +2,7 @@
 
 Prometheus 告警 KubeAPIErrorBudgetBurn 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -96,8 +96,8 @@ sum(apiserver_request:burnrate6h) > (1.00 * 0.01000)
 
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
-* [KubeAPIDown](https://n9e.io/zh/alert-rules/kubernetes.md#kubeapidown)：KubeAPI has disappeared from Prometheus target discovery.
-* [KubeClientErrors](https://n9e.io/zh/alert-rules/kubernetes.md#kubeclienterrors)：Kubernetes API server client '…/…' is experiencing … errors.'
+* [KubeAPIDown](https://n9e.io/zh/alert-rules/kubernetes.md)：KubeAPI has disappeared from Prometheus target discovery.
+* [KubeClientErrors](https://n9e.io/zh/alert-rules/kubernetes.md)：Kubernetes API server client '…/…' is experiencing … errors.'
 * [KubeAggregatedAPIDown](https://n9e.io/zh/alert-rules/kubernetes/kubeaggregatedapidown.md)：Kubernetes aggregated API …/… has been only …% available over the last 10m.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")

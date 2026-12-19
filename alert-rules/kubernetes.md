@@ -1,8 +1,8 @@
 # 77 Kubernetes Prometheus Alert Rules with Runbooks (YAML)
 
-77 ready-to-use Kubernetes alert rules in PromQL, each with severity, duration and runbook steps. Metrics from kube-state-metrics, cAdvisor (kubelet), apiserver. Download as a Prometheus rules file or import into Nightingale.
+77 Kubernetes Prometheus alert rules in PromQL (kube-state-metrics, cAdvisor (kubelet), apiserver) with severity, duration, runbook steps and free YAML.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 [↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 

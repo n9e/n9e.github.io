@@ -1,4 +1,4 @@
-# Upgrade and database migration
+# Nightingale Version Upgrade & Database Migration
 
 How schema migrations run on startup, and how to upgrade a multi-instance deployment in order.
 

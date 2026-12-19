@@ -1,4 +1,4 @@
-# Test a notification end to end
+# Test an Alert Notification Channel End to End
 
 Send a test message through a real channel, from rule to phone, before you rely on it at 3 a.m.
 

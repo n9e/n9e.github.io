@@ -1,4 +1,4 @@
-# Common investigation workflows
+# Nightingale AI Alert Investigation Workflows
 
 Paste-ready investigation prompts paired with the built-in skill that answers each: triage active events, find the noisiest rule, explain a metric spike.
 

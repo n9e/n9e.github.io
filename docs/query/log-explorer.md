@@ -1,4 +1,4 @@
-# Log explorer and index patterns
+# Nightingale Log Explorer & Index Patterns
 
 Search ElasticSearch, Loki and VictoriaLogs sources, define index patterns, and pivot from a log line to a rule.
 

@@ -1,4 +1,4 @@
-# Configuration layout
+# Nightingale etc/ Configuration Directory Layout
 
 Configuration is a directory: config.toml is read by n9e, alert and pushgw, etc/edge by n9e-edge; environment variables fill in blanks but never override set keys.
 

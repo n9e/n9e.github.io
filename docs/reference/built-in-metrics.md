@@ -1,4 +1,4 @@
-# Built-in metrics
+# Nightingale Built-in Self-Monitoring Metrics
 
 What each Nightingale process exposes about itself on /metrics.
 

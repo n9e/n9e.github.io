@@ -1,4 +1,4 @@
-# Backup and restore
+# Nightingale Database Backup & Restore Guide
 
 Only the metadata database and the etc/ directory are irreplaceable: back both up on a schedule and rehearse the restore; embedded TSDB metrics can be re-collected.
 

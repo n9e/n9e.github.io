@@ -1,4 +1,4 @@
-# Notification variables
+# Alert Notification Template Variables Reference
 
 The event fields and helper functions available inside a message template.
 

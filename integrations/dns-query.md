@@ -1,8 +1,8 @@
 # DNS Query Monitoring: Categraf Config & Alert Rules
 
-Resolves a list of domains against the local or a named DNS server and reports query time, return code and record count, so slow or failing resolution shows up immediately.
+Probe domain resolution against local or specified DNS servers and report query latency, rcode and record count to catch slow or failing DNS fast.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 The dns\_query input resolves the names in `domains` against the configured DNS servers (the host's own resolver or external public ones), supporting A, AAAA, CNAME, MX, TXT and other record types. It reports query time, rcode, the number of records returned and the result values.
 

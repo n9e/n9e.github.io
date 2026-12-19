@@ -1,8 +1,8 @@
 # 238 Prometheus Alert Rules with Runbooks (Free YAML)
 
-238 Prometheus alert rules for 8 services, including Kubernetes, Linux, MySQL and Redis. Every rule has a PromQL condition, a severity, a duration and runbook steps. Free to download as Prometheus rules files.
+238 Prometheus alert rules across 8 services (Kubernetes, Linux, MySQL, Redis & more) with PromQL, severity, for duration, runbooks and free YAML files.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 An alert rule is only half the job: when it fires at 3 a.m., someone needs to know what to check first. This library collects 238 PromQL alert rules from Nightingale's integration templates, and every one of them comes with runbook steps written for the person on call. The rules use standard exporter metric names (node\_exporter, kube-state-metrics, mysqld\_exporter and so on), so they work with plain Prometheus as well as with Nightingale.
 
@@ -31,10 +31,13 @@ Using Nightingale? Skip manual YAML management and [import the integration templ
 
 ## Runbooks by alert name[​](#runbooks-by-alert-name "Direct link to Runbooks by alert name")
 
-These standard alert names, used by kubernetes-mixin and kube-prometheus, each have their own page with the meaning, common causes, the rule and the runbook.
+These standard alert names — used across kubernetes-mixin, kube-prometheus and awesome-prometheus-alerts — each have their own page with the meaning, common causes, PromQL expression and runbook.
 
 * **Kubernetes**: [KubeClientCertificateExpiration](https://n9e.io/alert-rules/kubernetes/kubeclientcertificateexpiration.md), [KubeAPIErrorBudgetBurn](https://n9e.io/alert-rules/kubernetes/kubeapierrorbudgetburn.md), [KubeAggregatedAPIDown](https://n9e.io/alert-rules/kubernetes/kubeaggregatedapidown.md), [KubeContainerWaiting](https://n9e.io/alert-rules/kubernetes/kubecontainerwaiting.md), [KubeCPUOvercommit](https://n9e.io/alert-rules/kubernetes/kubecpuovercommit.md), [KubeDaemonSetMisScheduled](https://n9e.io/alert-rules/kubernetes/kubedaemonsetmisscheduled.md), [KubeDeploymentReplicasMismatch](https://n9e.io/alert-rules/kubernetes/kubedeploymentreplicasmismatch.md), [KubeDeploymentRolloutStuck](https://n9e.io/alert-rules/kubernetes/kubedeploymentrolloutstuck.md), [KubeHpaMaxedOut](https://n9e.io/alert-rules/kubernetes/kubehpamaxedout.md), [KubeJobFailed](https://n9e.io/alert-rules/kubernetes/kubejobfailed.md), [KubeletDown](https://n9e.io/alert-rules/kubernetes/kubeletdown.md), [KubeletTooManyPods](https://n9e.io/alert-rules/kubernetes/kubelettoomanypods.md), [KubeMemoryOvercommit](https://n9e.io/alert-rules/kubernetes/kubememoryovercommit.md), [KubeNodeNotReady](https://n9e.io/alert-rules/kubernetes/kubenodenotready.md), [KubePersistentVolumeFillingUp](https://n9e.io/alert-rules/kubernetes/kubepersistentvolumefillingup.md), [KubePodCrashLooping](https://n9e.io/alert-rules/kubernetes/kubepodcrashlooping.md), [KubePodNotReady](https://n9e.io/alert-rules/kubernetes/kubepodnotready.md), [KubeQuotaAlmostFull](https://n9e.io/alert-rules/kubernetes/kubequotaalmostfull.md), [KubeStatefulSetReplicasMismatch](https://n9e.io/alert-rules/kubernetes/kubestatefulsetreplicasmismatch.md)
 * **Prometheus**: [PrometheusOperatorRejectedResources](https://n9e.io/alert-rules/prometheus/prometheusoperatorrejectedresources.md), [PrometheusBadConfig](https://n9e.io/alert-rules/prometheus/prometheusbadconfig.md), [PrometheusNotConnectedToAlertmanagers](https://n9e.io/alert-rules/prometheus/prometheusnotconnectedtoalertmanagers.md), [PrometheusRemoteWriteBehind](https://n9e.io/alert-rules/prometheus/prometheusremotewritebehind.md), [PrometheusRemoteWriteDesiredShards](https://n9e.io/alert-rules/prometheus/prometheusremotewritedesiredshards.md), [PrometheusRuleFailures](https://n9e.io/alert-rules/prometheus/prometheusrulefailures.md), [PrometheusTargetLimitHit](https://n9e.io/alert-rules/prometheus/prometheustargetlimithit.md)
+* **Linux**: [HostOutOfMemory](https://n9e.io/alert-rules/linux/hostoutofmemory.md), [HostHighCpuLoad](https://n9e.io/alert-rules/linux/hosthighcpuload.md), [HostOomKillDetected](https://n9e.io/alert-rules/linux/hostoomkilldetected.md), [NodeClockSkewDetected](https://n9e.io/alert-rules/linux/nodeclockskewdetected.md), [NodeFilesystemAlmostOutOfSpace](https://n9e.io/alert-rules/linux/nodefilesystemalmostoutofspace.md)
+* **MySQL**: [MysqlSlowQueries](https://n9e.io/alert-rules/mysql/mysqlslowqueries.md), [MysqlSlaveReplicationLag](https://n9e.io/alert-rules/mysql/mysqlslavereplicationlag.md), [MysqlDown](https://n9e.io/alert-rules/mysql/mysqldown.md)
+* **Redis**: [RedisOutOfMemory](https://n9e.io/alert-rules/redis/redisoutofmemory.md), [RedisRejectedConnections](https://n9e.io/alert-rules/redis/redisrejectedconnections.md)
 
 ## Rule format[​](#rule-format "Direct link to Rule format")
 

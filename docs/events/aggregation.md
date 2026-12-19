@@ -1,4 +1,4 @@
-# Event aggregation and deduplication
+# Alert Event Aggregation & Deduplication in n9e
 
 One rule plus one label set is one event, so repeated evaluations never create a second; the aggregation view folds hundreds of active events into a few cards.
 

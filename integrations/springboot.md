@@ -1,8 +1,8 @@
 # Spring Boot Monitoring: Built-in Dashboards & Alert Rules
 
-Add Actuator and micrometer-registry-prometheus and the application exposes /actuator/prometheus itself; the template ships JVM dashboards split by application name.
+Expose /actuator/prometheus via Spring Boot Actuator and Micrometer, then import prebuilt JVM, thread, GC and HTTP dashboards grouped by app name.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 Spring Boot applications need no external agent. Add the `spring-boot-starter-actuator` and `micrometer-registry-prometheus` dependencies, expose the prometheus endpoint, and the application serves JVM, HTTP request, datasource pool, executor and custom metrics on `/actuator/prometheus`. Actuator is built on Micrometer underneath.
 

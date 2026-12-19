@@ -1,4 +1,4 @@
-# Noise reduction patterns
+# Alert Noise Reduction Patterns in Nightingale
 
 Recipes that hold up in production: flapping, storms during deploys, duplicate sources, and what should never page a human.
 

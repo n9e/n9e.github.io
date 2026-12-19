@@ -2,7 +2,7 @@
 
 11 条开箱可用的 MySQL 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 mysqld\_exporter, Categraf。可下载为 Prometheus 规则文件，或导入夜莺。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 mysql.yml](https://n9e.io/zh/alert-rules/mysql.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=mysql)
 
@@ -18,19 +18,19 @@ MySQL 告警规则，覆盖实际最常把人叫起来的几类问题：实例�
 
 ## 规则一览[​](#规则一览 "规则一览的直接链接")
 
-| 规则                                                                        | 级别 | 持续   |
-| --------------------------------------------------------------------------- | ---- | ------ |
-| More than 60% of the connections in MySQL are in a running state            | 警告 | 2 分钟 |
-| More than 80% of MySQL files open                                           | 警告 | 2 分钟 |
-| MySQL connection count has exceeded 80%                                     | 警告 | 2 分钟 |
-| Mysql has just restarted. Please be advised - exporter                      | 提醒 | —      |
-| MySQL slow queries are piling up                                            | 警告 | 2 分钟 |
-| MysqlInnodbLogWaits - exporter                                              | 警告 | —      |
-| MysqlSlaveIoThreadNotRunning - exporter                                     | 紧急 | —      |
-| MysqlSlaveReplicationLag - exporter                                         | 紧急 | 1 分钟 |
-| MysqlSlaveSqlThreadNotRunning - exporter                                    | 紧急 | —      |
-| The MySQL instance is down                                                  | 紧急 | —      |
-| Mysql has opened a large number of file handles. Please be aware - categraf | 警告 | 2 分钟 |
+| 规则                                                                                                   | 级别 | 持续   |
+| ------------------------------------------------------------------------------------------------------ | ---- | ------ |
+| More than 60% of the connections in MySQL are in a running state                                       | 警告 | 2 分钟 |
+| More than 80% of MySQL files open                                                                      | 警告 | 2 分钟 |
+| MySQL connection count has exceeded 80%                                                                | 警告 | 2 分钟 |
+| Mysql has just restarted. Please be advised - exporter                                                 | 提醒 | —      |
+| [MySQL slow queries are piling up](https://n9e.io/zh/alert-rules/mysql/mysqlslowqueries.md)            | 警告 | 2 分钟 |
+| MysqlInnodbLogWaits - exporter                                                                         | 警告 | —      |
+| MysqlSlaveIoThreadNotRunning - exporter                                                                | 紧急 | —      |
+| [MysqlSlaveReplicationLag - exporter](https://n9e.io/zh/alert-rules/mysql/mysqlslavereplicationlag.md) | 紧急 | 1 分钟 |
+| MysqlSlaveSqlThreadNotRunning - exporter                                                               | 紧急 | —      |
+| [The MySQL instance is down](https://n9e.io/zh/alert-rules/mysql/mysqldown.md)                         | 紧急 | —      |
+| Mysql has opened a large number of file handles. Please be aware - categraf                            | 警告 | 2 分钟 |
 
 ## Prometheus exporter（10）[​](#prometheus-exporter10 "Prometheus exporter（10）的直接链接")
 
@@ -102,22 +102,11 @@ mysql_global_status_uptime < 60
 3. 若非计划内重启，检查 systemd 或容器编排是否在反复拉起；
 4. 重启后确认主从复制已自动恢复、应用连接池已重连。
 
-### MySQL slow queries are piling up[​](#mysql-slow-queries-are-piling-up "MySQL slow queries are piling up的直接链接")
+### MySQL slow queries are piling up[​](#mysql-slow-queries-are-piling-up "MySQL slow queries are piling up的直接链��接")
 
 MySQL slow queries are piling up over the last 5 minutes
 
-警告 · 2 分钟 · 触发条件:
-
-```
-increase(mysql_global_status_slow_queries[5m]) > 10
-```
-
-处置步骤:
-
-1. SHOW FULL PROCESSLIST 找当前长时间运行的 SQL，必要时 KILL \<id> 先止血；
-2. 用 mysqldumpslow -s t -t 10 \<slow\_log> 或 pt-query-digest 定位 TOP 慢 SQL；
-3. 对定位到的 SQL 执行 EXPLAIN 看执行计划，补索引或改写；
-4. 若是 long\_query\_time 设置过低导致的噪音，调整该参数而不是忽略告警。
+警告 · 2 分钟 · PromQL、常见原因与处置步骤：[MysqlSlowQueries](https://n9e.io/zh/alert-rules/mysql/mysqlslowqueries.md)
 
 ### MysqlInnodbLogWaits - exporter[​](#mysqlinnodblogwaits---exporter "MysqlInnodbLogWaits - exporter的直接链接")
 
@@ -155,18 +144,7 @@ mysql_slave_status_master_server_id > 0 and ON (instance) mysql_slave_status_sla
 
 ### MysqlSlaveReplicationLag - exporter[​](#mysqlslavereplicationlag---exporter "MysqlSlaveReplicationLag - exporter的直接链接")
 
-紧急 · 1 分钟 · 触发条件:
-
-```
-mysql_slave_status_master_server_id > 0 and ON (instance) (mysql_slave_status_seconds_behind_master - mysql_slave_status_sql_delay) > 30
-```
-
-处置步骤:
-
-1. SHOW SLAVE STATUS\G 看 Seconds\_Behind\_Master 与 SQL 线程当前正在执行的事件；
-2. 到主库用 SHOW PROCESSLIST 找是否有大事务或批量 DML 正在灌数据；
-3. 从库若是单线程回放，开启并行复制（slave\_parallel\_workers / slave\_parallel\_type=LOGICAL\_CLOCK）；
-4. 延迟持续扩大时先把读流量切回主库或其他从库。
+紧急 · 1 分钟 · PromQL、常见原因与处置步骤：[MysqlSlaveReplicationLag](https://n9e.io/zh/alert-rules/mysql/mysqlslavereplicationlag.md)
 
 ### MysqlSlaveSqlThreadNotRunning - exporter[​](#mysqlslavesqlthreadnotrunning---exporter "MysqlSlaveSqlThreadNotRunning - exporter的直接链接")
 
@@ -187,18 +165,7 @@ mysql_slave_status_master_server_id > 0 and ON (instance) mysql_slave_status_sla
 
 ### The MySQL instance is down[​](#the-mysql-instance-is-down "The MySQL instance is down的直接链接")
 
-紧急 · — · 触发条件:
-
-```
-mysql_up == 0
-```
-
-处置步骤:
-
-1. 登录主机用 systemctl status mysqld 或 docker ps 确认进程是否存活；
-2. 进程存活则用 mysql -h\<host> -P\<port> -u\<user> -p 手工连一次，区分是实例夯住还是网络/账号问题；
-3. 进程不在则先看 error log 尾部定位崩溃原因（OOM、磁盘满、数据文件损坏）再拉起，不要盲目重启；
-4. 有主从的立即评估是否需要切主，并确认应用已摘除该节点。
+紧急 · — · PromQL、常见原因与处置步骤：[MysqlDown](https://n9e.io/zh/alert-rules/mysql/mysqldown.md)
 
 ## Categraf（1）[​](#categraf1 "Categraf（1）的直接链接")
 

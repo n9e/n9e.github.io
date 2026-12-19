@@ -1,4 +1,4 @@
-# AI summary processor
+# AI Alert Summary Processor in Event Pipelines
 
 Have an LLM write a short summary onto each event before it is notified: model setup, the prompt template, where the result lands, and what happens when the call fails.
 

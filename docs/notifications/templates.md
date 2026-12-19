@@ -1,4 +1,4 @@
-# Templates and variables
+# Alert Notification Templates & Variables in n9e
 
 Templates are Go text/template with every variable under $event; a misspelled variable raises no error and just leaves a hole in the message — preview catches it.
 

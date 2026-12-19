@@ -1,4 +1,4 @@
-# Metrics explorer
+# Nightingale PromQL Metrics Explorer Guide
 
 Ad-hoc PromQL against any registered source, with the same query editor rules use.
 

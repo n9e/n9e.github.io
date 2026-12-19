@@ -1,8 +1,8 @@
 # 8 MongoDB Prometheus Alert Rules with Runbooks (YAML)
 
-8 ready-to-use MongoDB alert rules in PromQL, each with severity, duration and runbook steps. Metrics from mongodb\_exporter. Download as a Prometheus rules file or import into Nightingale.
+8 MongoDB Prometheus alert rules in PromQL (mongodb\_exporter) with severity, duration, runbook steps and free YAML.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 [↓ Download mongodb.yml](https://n9e.io/alert-rules/mongodb.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=mongodb)
 

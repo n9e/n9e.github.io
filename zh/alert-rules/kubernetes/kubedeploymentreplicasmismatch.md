@@ -2,7 +2,7 @@
 
 Prometheus 告警 KubeDeploymentReplicasMismatch 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -45,7 +45,7 @@ Prometheus 告警 KubeDeploymentReplicasMismatch 是什么意思、常见原因�
 * 命名空间配额用满，ReplicaSet 创建不了缺的 Pod（看 ReplicaSet 上的 `exceeded quota` 事件）。
 * 节点故障带走了副本，替补的 Pod 又因为上面某个原因卡住。
 
-## 处置步骤[​](#处置步骤 "处置步骤的直接链接")
+## 处置步骤[​](#处��置步骤 "处置步骤的直接链接")
 
 1. kubectl describe deploy \<name> -n \<ns> 看 Conditions 与 Events；
 2. kubectl get pod -n \<ns> -l \<selector> 看未就绪 Pod 的状态与原因；

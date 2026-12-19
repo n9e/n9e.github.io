@@ -4,7 +4,7 @@ BLOG
 
 Notes on alerting, Prometheus and Kubernetes monitoring from the Nightingale maintainers: data from our rule library, migration guides and design write-ups.
 
-[Alerting](https://n9e.io/blog/tags/alerting.md)[Prometheus](https://n9e.io/blog/tags/prometheus.md)[High availability](https://n9e.io/blog/tags/high-availability.md)[Grafana](https://n9e.io/blog/tags/grafana.md)[SQL](https://n9e.io/blog/tags/sql.md)[Data](https://n9e.io/blog/tags/data.md)[Kubernetes](https://n9e.io/blog/tags/kubernetes.md)[AI and MCP](https://n9e.io/blog/tags/ai.md)[Migration](https://n9e.io/blog/tags/migration.md)
+[Alerting](https://n9e.io/blog/tags/alerting.md)[Prometheus](https://n9e.io/blog/tags/prometheus.md)[High availability](https://n9e.io/blog/tags/high-availability.md)[Grafana](https://n9e.io/blog/tags/grafana.md)[SQL](https://n9e.io/blog/tags/sql.md)[Kubernetes](https://n9e.io/blog/tags/kubernetes.md)[AI and MCP](https://n9e.io/blog/tags/ai.md)[Data](https://n9e.io/blog/tags/data.md)[Migration](https://n9e.io/blog/tags/migration.md)
 
 [![](https://n9e.io/img/blog/prometheus-edge-network-partition.webp)](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
@@ -68,22 +68,6 @@ min read
 * [SQL](https://n9e.io/blog/tags/sql.md)
 * [Alerting](https://n9e.io/blog/tags/alerting.md)
 
-[![](https://n9e.io/img/blog/alert-for-duration.webp)](https://n9e.io/blog/prometheus-alert-for-duration.md)
-
-## [How long should a Prometheus alert wait? Data from 692 rules](https://n9e.io/blog/prometheus-alert-for-duration.md)
-
-We counted the for duration and severity of 692 alert rule templates. 44% use the 60s default. Here is when for: 0, 60s, 15m and 1h are the right choice.
-
-Nov 1, 2026·9
-
-<!-- -->
-
-min read
-
-* [Alerting](https://n9e.io/blog/tags/alerting.md)
-* [Prometheus](https://n9e.io/blog/tags/prometheus.md)
-* [Data](https://n9e.io/blog/tags/data.md)
-
 [![](https://n9e.io/img/blog/kubernetes-metrics-sources.webp)](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
 ## [kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
@@ -114,6 +98,22 @@ min read
 
 * [AI and MCP](https://n9e.io/blog/tags/ai.md)
 * [Alerting](https://n9e.io/blog/tags/alerting.md)
+
+[![](https://n9e.io/img/blog/alert-for-duration.webp)](https://n9e.io/blog/prometheus-alert-for-duration.md)
+
+## [How long should a Prometheus alert wait? Data from 692 rules](https://n9e.io/blog/prometheus-alert-for-duration.md)
+
+We counted the for duration and severity of 692 alert rule templates. 44% use the 60s default. Here is when for: 0, 60s, 15m and 1h are the right choice.
+
+Nov 1, 2026·9
+
+<!-- -->
+
+min read
+
+* [Alerting](https://n9e.io/blog/tags/alerting.md)
+* [Prometheus](https://n9e.io/blog/tags/prometheus.md)
+* [Data](https://n9e.io/blog/tags/data.md)
 
 [![](https://n9e.io/img/blog/prometheus-high-availability.webp)](https://n9e.io/blog/prometheus-high-availability.md)
 

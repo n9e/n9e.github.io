@@ -2,7 +2,7 @@
 
 Prometheus 告警 KubeClientCertificateExpiration 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -15,7 +15,7 @@ Prometheus 告警 KubeClientCertificateExpiration 是什么意思、常见原因
 
 模板把这个告警按阈值、时间窗口和级别拆成了 2 条规则，请一起加载。
 
-### KubeClientCertificateExpiration-S2[​](#kubeclientcertificateexpiration-s2 "KubeClientCertificateExpiration-S2的直接链接")
+### KubeClientCertificateExpiration-S2[​](#kubeclientcertificateexpiration-s2 "KubeClientCertificateExpiration-S2的直接�链接")
 
 警告（`warning`） · 持续：—
 
@@ -59,8 +59,8 @@ apiserver_client_certificate_expiration_seconds_count{job="apiserver"} > 0 and o
 
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
-* [KubeletClientCertificateExpiration](https://n9e.io/zh/alert-rules/kubernetes.md#kubeletclientcertificateexpiration)：Client certificate for Kubelet on node … expires in ….
-* [KubeletServerCertificateExpiration](https://n9e.io/zh/alert-rules/kubernetes.md#kubeletservercertificateexpiration)：Server certificate for Kubelet on node … expires in ….
+* [KubeletClientCertificateExpiration](https://n9e.io/zh/alert-rules/kubernetes.md)：Client certificate for Kubelet on node … expires in ….
+* [KubeletServerCertificateExpiration](https://n9e.io/zh/alert-rules/kubernetes.md)：Server certificate for Kubelet on node … expires in ….
 * [KubeNodeNotReady](https://n9e.io/zh/alert-rules/kubernetes/kubenodenotready.md)：… has been unready for more than 15 minutes.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")

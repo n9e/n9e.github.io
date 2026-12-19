@@ -1,8 +1,8 @@
 # PHP-FPM Monitoring: Categraf Config & Alert Rules
 
-With pm.status\_path enabled, the input reads the PHP-FPM pool status over HTTP or a Unix socket: active and idle processes, request queue, slow requests and max-children hits.
+Read PHP-FPM pool status via pm.status\_path over HTTP or Unix socket: active/idle workers, listen queue, slow requests and max\_children saturation.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 The PHP-FPM input is adapted from Telegraf's phpfpm plugin and reads the pool status page: accepted connections, listen queue length and maximum, idle and active processes, total processes, how often `max_children` was reached and the slow request count. These are the direct indicators of a saturated PHP application.
 

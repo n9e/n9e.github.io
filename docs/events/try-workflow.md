@@ -1,4 +1,4 @@
-# Try a workflow with a mock event
+# Test an Event Pipeline with a Mock Alert Event
 
 Run a pipeline against a hand-written event and see each processor's output before anything is live.
 

@@ -1,8 +1,8 @@
 # PostgreSQL Monitoring: Categraf Config, Dashboards & Alert Rules
 
-Collects connections, transactions, cache hit ratio, locks and replication state with a read-only pg\_monitor account; custom queries against business tables are supported.
+Collect PostgreSQL connections, transactions, cache hit ratio, locks and replication lag via a read-only pg\_monitor role, plus custom SQL metrics.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 The PostgreSQL input connects as a client and reads the `pg_stat_*` monitoring views: connections per database, commits and rollbacks, cache hit ratio, deadlocks, temp files and replication lag. Custom queries can turn numbers from your own tables into metrics as well.
 

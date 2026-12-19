@@ -1,4 +1,4 @@
-# MCP tool reference
+# Nightingale Built-in MCP Server Tool Reference
 
 All 74 tools across 13 toolsets with parameters, and which are read versus write.
 

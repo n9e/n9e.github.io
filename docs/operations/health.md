@@ -1,4 +1,4 @@
-# Built-in metrics and health checks
+# Nightingale Built-in Metrics & Health Checks
 
 The /metrics and health endpoints each process exposes, and the handful worth graphing.
 

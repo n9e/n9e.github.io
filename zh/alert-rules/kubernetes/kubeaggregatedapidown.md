@@ -2,7 +2,7 @@
 
 Prometheus 告警 KubeAggregatedAPIDown 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -46,9 +46,9 @@ Prometheus 告警 KubeAggregatedAPIDown 是什么意思、常见原因有哪些�
 
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
-* [KubeAggregatedAPIErrors](https://n9e.io/zh/alert-rules/kubernetes.md#kubeaggregatedapierrors)：Kubernetes aggregated API …/… has reported errors. It has appeared unavailable … times averaged over the past 10m.
+* [KubeAggregatedAPIErrors](https://n9e.io/zh/alert-rules/kubernetes.md)：Kubernetes aggregated API …/… has reported errors. It has appeared unavailable … times averaged over the past 10m.
 * [KubeAPIErrorBudgetBurn](https://n9e.io/zh/alert-rules/kubernetes/kubeapierrorbudgetburn.md)：The API server is burning too much error budget.
-* [KubeHpaReplicasMismatch](https://n9e.io/zh/alert-rules/kubernetes.md#kubehpareplicasmismatch)：HPA …/… has not matched the desired number of replicas for longer than 15 minutes.
+* [KubeHpaReplicasMismatch](https://n9e.io/zh/alert-rules/kubernetes.md)：HPA …/… has not matched the desired number of replicas for longer than 15 minutes.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
 

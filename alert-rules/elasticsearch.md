@@ -1,8 +1,8 @@
 # 11 Elasticsearch Prometheus Alert Rules with Runbooks (YAML)
 
-11 ready-to-use Elasticsearch alert rules in PromQL, each with severity, duration and runbook steps. Metrics from elasticsearch\_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale.
+11 Elasticsearch Prometheus alert rules in PromQL (elasticsearch\_exporter, Categraf) with severity, duration, runbook steps and free YAML.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 [↓ Download elasticsearch.yml](https://n9e.io/alert-rules/elasticsearch.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=elasticsearch)
 

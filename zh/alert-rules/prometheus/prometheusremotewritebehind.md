@@ -2,7 +2,7 @@
 
 Prometheus 告警 PrometheusRemoteWriteBehind 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
 
@@ -35,7 +35,7 @@ Remote Write 落后超过 2 分钟：Prometheus 已接收的最新样本，比�
 
 告警信息：`Prometheus {{$labels.namespace}}/{{$labels.pod}} remote write is {{ printf "%.1f" $value }}s behind for {{ $labels.remote_name}}:{{ $labels.url }}.`
 
-## 常见原因[​](#常见原因 "常见原��因的直接链接")
+## 常见原因[​](#常见原因 "常见原因的直接链接")
 
 * 远端写入慢或拒绝写入：过载、用 HTTP 429 限流，或者返回错误。
 * Prometheus 到远端的网络延迟或带宽撑不住写入量。
@@ -62,9 +62,9 @@ Remote Write 落后超过 2 分钟：Prometheus 已接收的最新样本，比�
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
 * [PrometheusRemoteWriteDesiredShards](https://n9e.io/zh/alert-rules/prometheus/prometheusremotewritedesiredshards.md)：Prometheus …/… remote write desired shards calculation wants to run … shards for queue …:…, which is more than the max of {{ printf `prometheus_remote_storage_shards_max\{instance="%s",job="prometheus-k8s",namespace="monitoring"\}` $labels.instance | query | first | value }}.
-* [PrometheusRemoteStorageFailures](https://n9e.io/zh/alert-rules/prometheus.md#prometheusremotestoragefailures)：Prometheus …/… failed to send …% of the samples to …:…
+* [PrometheusRemoteStorageFailures](https://n9e.io/zh/alert-rules/prometheus.md)：Prometheus …/… failed to send …% of the samples to …:…
 
-## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
+## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直��接链接")
 
 加到通过 `rule_files` 加载的规则文件里即可；也可以一次下载全部 Prometheus 规则：[`prometheus.yml`](https://n9e.io/zh/alert-rules/prometheus.yml)。
 

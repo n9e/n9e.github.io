@@ -1,4 +1,4 @@
-# Active and historical events
+# Active vs Historical Alert Events in Nightingale
 
 Active events hold alerts that have not recovered; on recovery they move to history. Both lists are searchable by label, severity and business group, in bulk.
 

@@ -1,4 +1,4 @@
-# Ports and network flows
+# Nightingale Ports & Network Flows Reference
 
 Every listening port and every outbound connection, so a firewall rule set can be written from one table.
 

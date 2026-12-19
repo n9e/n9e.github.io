@@ -1,4 +1,4 @@
-# Environment variables
+# Nightingale Environment Variables Reference
 
 The environment variables Nightingale reads, and why config keys cannot be overridden that way.
 

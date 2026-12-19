@@ -1,8 +1,8 @@
 # SMART Monitoring: Categraf Config, Dashboards & Alert Rules
 
-Runs smartctl to read S.M.A.R.T. health attributes from HDDs, SSDs and NVMe drives, so you see reallocated sectors, temperature and wear before a disk actually dies.
+Run smartctl to collect S.M.A.R.T. attributes from HDD, SSD and NVMe drives, catching reallocated sectors, high temperature and wear before failure.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 S.M.A.R.T. is the self-monitoring built into hard drives and SSDs. The Categraf smart input runs `smartctl` (and the `nvme` tool for NVMe devices) and emits `smart_device` for overall health plus `smart_attribute` for individual attributes: reallocated sectors, pending sectors, temperature, power-on hours, SSD wear and more.
 

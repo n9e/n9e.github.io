@@ -156,6 +156,6 @@ More detail is in the docs: [Enable the MCP endpoint](https://n9e.io/docs/ai/mcp
 
 [kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
-[Older post](https://n9e.io/blog/prometheus-high-availability.md)
+[Older post](https://n9e.io/blog/prometheus-alert-for-duration.md)
 
-[Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md)
+[How long should a Prometheus alert wait? Data from 692 rules](https://n9e.io/blog/prometheus-alert-for-duration.md)

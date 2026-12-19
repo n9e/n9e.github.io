@@ -1,4 +1,4 @@
-# Variables and filters
+# Dashboard Template Variables & Filters in n9e
 
 Dashboard variables add dropdowns at the top of a board, populated from label values and chained to each other; pick a host or a cluster and every chart switches.
 

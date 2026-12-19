@@ -1,4 +1,4 @@
-# PagerDuty / FlashDuty / Jira
+# PagerDuty, Flashduty & Jira Alert Integration
 
 Hand events to an on-call platform or open a ticket, with the field mapping each one expects.
 

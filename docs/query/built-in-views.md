@@ -1,4 +1,4 @@
-# Built-in metric views
+# Nightingale Built-in Host Metric Views
 
 Pre-built views for hosts, containers and common middleware, and how to add your own.
 

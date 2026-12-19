@@ -1,4 +1,4 @@
-# Data write protocols
+# Nightingale Metric Ingestion & Write Protocols
 
 Prometheus Remote Write, OpenTSDB, Datadog and Falcon: endpoints, payloads and label handling.
 

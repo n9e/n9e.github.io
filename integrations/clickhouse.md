@@ -1,8 +1,8 @@
 # ClickHouse Monitoring: Categraf Config, Dashboards & Alert Rules
 
-Reads system.metrics, system.events and system.asynchronous\_metrics over HTTP; queries, merges, replication queues and memory all come with metric descriptions.
+Query ClickHouse system.metrics, system.events and asynchronous\_metrics over HTTP to monitor queries, background merges, replication queues and RAM.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 The ClickHouse input queries the system tables over HTTP (port 8123 by default): `system.metrics`, `system.events`, `system.asynchronous_metrics`, `system.parts` and others. That yields concurrent queries, merges and mutations, replication queue and lag, memory and caches, part counts and ZooKeeper sessions. Verified against a real ClickHouse 24.8 workload.
 

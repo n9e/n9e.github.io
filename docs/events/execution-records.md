@@ -1,4 +1,4 @@
-# Inspect workflow execution records
+# Inspect Event Pipeline Execution Records in n9e
 
 Execution records trace each event through every processor: what each one changed, whether the event was dropped, and where it was sent.
 

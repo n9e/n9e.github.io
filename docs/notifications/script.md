@@ -1,4 +1,4 @@
-# Script media type
+# Custom Notification Scripts in Nightingale
 
 Hand events to your own program: how the script is stored and run, what arrives on stdin, and how success and failure are recorded.
 

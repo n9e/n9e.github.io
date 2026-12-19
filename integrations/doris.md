@@ -1,8 +1,8 @@
 # Doris Monitoring: Categraf Config, Dashboards & Alert Rules
 
-FE and BE both expose Prometheus-format /metrics; scrape them with the Categraf prometheus input. Templates cover queries, loads, compaction and node state.
+Scrape Apache Doris FE and BE Prometheus /metrics endpoints via Categraf, with dashboards for query latency, data loads, compaction and nodes.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 Doris FE (port 8030 by default) and BE (8040) processes both expose Prometheus metrics on `/metrics`, so no dedicated plugin is needed. Label each node type with `group` and `job`; the dashboards use those labels to separate FE from BE and one cluster from another.
 

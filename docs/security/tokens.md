@@ -1,4 +1,4 @@
-# Tokens and credential rotation
+# Nightingale API Tokens & Credential Rotation
 
 Personal tokens, service accounts for MCP and the API, and rotating them without downtime.
 

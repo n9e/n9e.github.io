@@ -1,4 +1,4 @@
-# Anonymous time-limited sharing
+# Time-Limited Anonymous Dashboard Sharing in n9e
 
 Share one dashboard through a link that expires, without creating an account for the viewer.
 

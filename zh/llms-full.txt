@@ -5,9 +5,9 @@
 
 ## zh
 
-夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,592+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
+夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,590+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
 
-- [开源监控告警专家](https://n9e.io/zh/index.md): 夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,592+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
+- [开源监控告警专家](https://n9e.io/zh/index.md): 夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,590+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
 
 ### categraf
 
@@ -429,6 +429,11 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 76 条开箱可用的 Linux 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 node_exporter, Categraf, Telegraf。可下载为 Prometheus 规则文件，或导入夜莺。
 
 - [Linux 告警规则：76 条 PromQL 规则与处置步骤](https://n9e.io/zh/alert-rules/linux.md): 76 条开箱可用的 Linux 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 node_exporter, Categraf, Telegraf。可下载为 Prometheus 规则文件，或导入夜莺。
+- [HostHighCpuLoad 告警：含义、常见原因与处置](https://n9e.io/zh/alert-rules/linux/hosthighcpuload.md): Prometheus 告警 HostHighCpuLoad 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
+- [HostOomKillDetected 告警：含义、常见原因与处置](https://n9e.io/zh/alert-rules/linux/hostoomkilldetected.md): Prometheus 告警 HostOomKillDetected 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
+- [HostOutOfMemory 告警：含义、常见原因与处置](https://n9e.io/zh/alert-rules/linux/hostoutofmemory.md): Prometheus 告警 HostOutOfMemory 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
+- [NodeClockSkewDetected 告警：含义、常见原因与处置](https://n9e.io/zh/alert-rules/linux/nodeclockskewdetected.md): Prometheus 告警 NodeClockSkewDetected 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
+- [NodeFilesystemAlmostOutOfSpace 告警：含义、常见原因与处置](https://n9e.io/zh/alert-rules/linux/nodefilesystemalmostoutofspace.md): Prometheus 告警 NodeFilesystemAlmostOutOfSpace 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
 #### mongodb
 
@@ -441,6 +446,9 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 11 条开箱可用的 MySQL 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 mysqld_exporter, Categraf。可下载为 Prometheus 规则文件，或导入夜莺。
 
 - [MySQL 告警规则：11 条 PromQL 规则与处置步骤](https://n9e.io/zh/alert-rules/mysql.md): 11 条开箱可用的 MySQL 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 mysqld_exporter, Categraf。可下载为 Prometheus 规则文件，或导入夜莺。
+- [MysqlDown 告警：含义、常见原因与处置](https://n9e.io/zh/alert-rules/mysql/mysqldown.md): Prometheus 告警 MysqlDown 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
+- [MysqlSlaveReplicationLag 告警：含义、常见原因与处置](https://n9e.io/zh/alert-rules/mysql/mysqlslavereplicationlag.md): Prometheus 告警 MysqlSlaveReplicationLag 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
+- [MysqlSlowQueries 告警：含义、常见原因与处置](https://n9e.io/zh/alert-rules/mysql/mysqlslowqueries.md): Prometheus 告警 MysqlSlowQueries 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
 #### prometheus
 
@@ -460,6 +468,8 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 12 条开箱可用的 Redis 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 redis_exporter, Categraf。可下载为 Prometheus 规则文件，或导入夜莺。
 
 - [Redis 告警规则：12 条 PromQL 规则与处置步骤](https://n9e.io/zh/alert-rules/redis.md): 12 条开箱可用的 Redis 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 redis_exporter, Categraf。可下载为 Prometheus 规则文件，或导入夜莺。
+- [RedisOutOfMemory 告警：含义、常见原因与处置](https://n9e.io/zh/alert-rules/redis/redisoutofmemory.md): Prometheus 告警 RedisOutOfMemory 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
+- [RedisRejectedConnections 告警：含义、常见原因与处置](https://n9e.io/zh/alert-rules/redis/redisrejectedconnections.md): Prometheus 告警 RedisRejectedConnections 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
 #### windows
 
@@ -494,7 +504,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 - [个人 Token 认证](https://n9e.io/zh/docs/ai/token-auth.md): 创建 Token、放进 X-User-Token 头，并理解客户端继承的正是该用户的权限。
 - [读写工具集](https://n9e.io/zh/docs/ai/toolsets.md): MCP 端点提供 13 个工具集共 74 个工具；六个工具集完全只读，没有删除工具，写工具需要单独开启。
 - [AI / Skill / MCP 排障](https://n9e.io/zh/docs/ai/troubleshooting.md): 按现象排查 AI 功能：助手不回答或半路中断、Skill 没被用上或装不上、MCP 客户端连不上——每条都能从产品日志核对。
-- [常见排查工作流](https://n9e.io/zh/docs/ai/workflows.md): 可直接粘贴的排查提示词，配上回答它们的内置 Skill：分诊活跃事件、找最吵的规则、解释一次指标尖峰。
+- [夜莺 AI 常见告警排障与根因排查工作流](https://n9e.io/zh/docs/ai/workflows.md): 可直接粘贴的排查提示词，配上回答它们的内置 Skill：分诊活跃事件、找最吵的规则、解释一次指标尖峰。
 - [安全地启用写工具](https://n9e.io/zh/docs/ai/write-tools.md): MCP 写工具默认不注册；在 [HTTP.A2A] 配置里显式打开，可限定到某个 Token，每次改动都留在日志里可追溯。
 
 #### alerting
@@ -552,19 +562,19 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 
 #### events
 
-- [活跃事件与历史事件](https://n9e.io/zh/docs/events/active-historical.md): 活跃事件列表放着尚未恢复的告警，恢复后转入历史事件；两张表都能按标签、级别、业务组检索并批量处置。
-- [事件聚合与去重](https://n9e.io/zh/docs/events/aggregation.md): 同一规则 + 同一标签集只对应一个事件，重复判定不会再建一条；聚合视图按表达式把上百条活跃事件折成几张卡片。
-- [AI 摘要处理器](https://n9e.io/zh/docs/events/ai-summary.md): 通知之前让大模型给每个事件写一段摘要：模型怎么接、提示词模板怎么写、结果落在哪、调用失败会怎样。
-- [查看 Pipeline 执行记录](https://n9e.io/zh/docs/events/execution-records.md): Pipeline 执行记录逐事件记下每个处理器改了什么、事件是否被丢弃、最终送到了哪里。
+- [夜莺活跃告警与历史告警事件查询](https://n9e.io/zh/docs/events/active-historical.md): 活跃事件列表放着尚未恢复的告警，恢复后转入历史事件；两张表都能按标签、级别、业务组检索并批量处置。
+- [夜莺告警事件聚合视图与通知去重配置](https://n9e.io/zh/docs/events/aggregation.md): 同一规则 + 同一标签集只对应一个事件，重复判定不会再建一条；聚合视图按表达式把上百条活跃事件折成几张卡片。
+- [夜莺事件 Pipeline AI 告警摘要处理器](https://n9e.io/zh/docs/events/ai-summary.md): 通知之前让大模型给每个事件写一段摘要：模型怎么接、提示词模板怎么写、结果落在哪、调用失败会怎样。
+- [查看夜莺事件 Pipeline 执行记录与排障](https://n9e.io/zh/docs/events/execution-records.md): Pipeline 执行记录逐事件记下每个处理器改了什么、事件是否被丢弃、最终送到了哪里。
 - [夜莺监控告警屏蔽规则：维护期与按标签静默配置](https://n9e.io/zh/docs/events/mute-rules.md): 按标签匹配、时间窗或维护计划屏蔽，并看到一条屏蔽规则现在吞掉了什么。
-- [降噪模式](https://n9e.io/zh/docs/events/noise-patterns.md): 经得起生产考验的套路：抖动、发布期间的风暴、重复数据源，以及什么根本不该叫醒人。
+- [夜莺监控常见告警降噪模式与实战配置](https://n9e.io/zh/docs/events/noise-patterns.md): 经得起生产考验的套路：抖动、发布期间的风暴、重复数据源，以及什么根本不该叫醒人。
 - [夜莺监控告警降噪与事件路由（屏蔽、订阅与 Pipeline）](https://n9e.io/zh/docs/events/overview.md): 事件从触发它的规则到接收它的人之间会经历什么——屏蔽规则、订阅、事件 Pipeline，以及自愈。
 - [夜莺监控事件 Pipeline：告警标签改写、丰富与过滤](https://n9e.io/zh/docs/events/pipelines.md): 在通知之前按顺序对事件做变换、补充、丢弃或路由的处理器链。
-- [改写标签与补充上下文](https://n9e.io/zh/docs/events/relabel-enrich.md): 重命名或新增标签，或者调用你自己的接口，把返回的内容写回事件。
-- [条件路由](https://n9e.io/zh/docs/events/routing.md): 根据标签和级别把事件送到不同的媒介或团队。
+- [在夜莺事件 Pipeline 中改写标签与补充上下文](https://n9e.io/zh/docs/events/relabel-enrich.md): 重命名或新增标签，或者调用你自己的接口，把返回的内容写回事件。
+- [夜莺按标签与告警级别做条件通知路由](https://n9e.io/zh/docs/events/routing.md): 根据标签和级别把事件送到不同的媒介或团队。
 - [用 ibex / Webhook 触发自愈](https://n9e.io/zh/docs/events/self-healing.md): 特定事件触发时，通过 ibex 在受影响主机上跑脚本，或调用一个 Webhook。
 - [夜莺监控告警订阅规则：跨团队抄送与超时升级](https://n9e.io/zh/docs/events/subscriptions.md): 让一个团队接收不属于自己的规则产生的事件，用自己的媒介和级别筛选。
-- [用模拟事件试跑](https://n9e.io/zh/docs/events/try-workflow.md): 对一条手写的事件跑一遍 Pipeline，在上线前看每个处理器的输出。
+- [用模拟告警事件试跑与调试夜莺 Pipeline](https://n9e.io/zh/docs/events/try-workflow.md): 对一条手写的事件跑一遍 Pipeline，在上线前看每个处理器的输出。
 
 #### faq
 
@@ -594,7 +604,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 #### install
 
 - [夜莺监控 Linux 二进制包安装部署（systemd）](https://n9e.io/zh/docs/install/binary.md): 下载 GitHub Release 的 Linux amd64 / arm64 包，校验解压，接上已有的 MySQL 和 Redis，用 systemd 托管 n9e。
-- [配置文件布局](https://n9e.io/zh/docs/install/configuration.md): 配置是一个目录：config.toml 供 n9e、alert、pushgw 读取，etc/edge 供 n9e-edge 读取；环境变量只填空缺，不覆盖已有配置。
+- [夜莺监控 etc/ 配置文件目录结构说明](https://n9e.io/zh/docs/install/configuration.md): 配置是一个目录：config.toml 供 n9e、alert、pushgw 读取，etc/edge 供 n9e-edge 读取；环境变量只填空缺，不覆盖已有配置。
 - [MySQL / PostgreSQL / SQLite 与 Redis](https://n9e.io/zh/docs/install/databases.md): 元数据库可选 MySQL、PostgreSQL 或 SQLite（仅测试），表结构由进程首次启动时自动建好；Redis 存放心跳等运行时状态。
 - [夜莺监控 Docker Compose 一键安装部署](https://n9e.io/zh/docs/install/docker-compose.md): 一条命令把夜莺连同数据库、时序库一起拉起；编排里有什么、怎么改。
 - [多机房 Prometheus 告警如何统一管理？断网期间如何保证本地告警？](https://n9e.io/zh/docs/install/edge.md): 对比中心判定、GitOps 分发和夜莺 n9e-edge。以两个机房为例，配置本地 Prometheus、独立 Redis 和通知通路，验证与中心失联时哪一版规则生效。
@@ -602,7 +612,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 - [外置时序库与双写迁移](https://n9e.io/zh/docs/install/external-tsdb.md): 借助 Pushgw 双写，从内置时序库无缝切换到 Prometheus 或 VictoriaMetrics。
 - [夜莺监控 Kubernetes Helm Chart 安装部署](https://n9e.io/zh/docs/install/helm.md): 社区维护的 Helm chart 在 Kubernetes 里拉起夜莺连同 MySQL、Redis、Prometheus 和 Categraf；values 可改为指向集群外数据库。
 - [夜莺监控高可用集群部署指南](https://n9e.io/zh/docs/install/high-availability.md): 在负载均衡后面跑多个 Center 和 Alert 实例，以及哪些部分仍然必须单实例。
-- [离线部署](https://n9e.io/zh/docs/install/offline.md): 在没有外网的机器上安装：需要提前准备的包、镜像和集成模板。
+- [夜莺监控内网离线部署指南](https://n9e.io/zh/docs/install/offline.md): 在没有外网的机器上安装：需要提前准备的包、镜像和集成模板。
 - [夜莺监控安装与部署方式选择（Docker / 二进制 / Helm）](https://n9e.io/zh/docs/install/overview.md): 夜莺的几种跑法——Compose、Docker 镜像、二进制、Helm、n9e-edge——各自适合什么场景。
 - [回滚](https://n9e.io/zh/docs/install/rollback.md): 升级失败后回到上一版本，包括已经执行过的表结构变更该怎么处理。
 - [卸载与数据保留](https://n9e.io/zh/docs/install/uninstall.md): 干净地卸载夜莺，以及卸载前该保留或导出什么。
@@ -621,38 +631,38 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 
 #### notifications
 
-- [通知架构](https://n9e.io/zh/docs/notifications/architecture.md): 一条通知经过三个对象：通知规则决定发给谁，媒介决定怎么发，模板决定发什么；三者靠媒介类型对上，缺一环通知就静默消失。
+- [夜莺监控告警通知分发架构（规则/媒介/模板）](https://n9e.io/zh/docs/notifications/architecture.md): 一条通知经过三个对象：通知规则决定发给谁，媒介决定怎么发，模板决定发什么；三者靠媒介类型对上，缺一环通知就静默消失。
 - [夜莺监控 Webhook 回调通知（Callback 请求头与模板配置）](https://n9e.io/zh/docs/notifications/callback.md): 把事件 POST 到任意 HTTP 接口：URL、请求头、请求体模板，模板里能用哪些变量，以及什么情况才算发送成功。
 - [夜莺监控接入 Slack、Telegram、Discord 与 Mattermost 告警](https://n9e.io/zh/docs/notifications/chat.md): 基于 Webhook 的聊天媒介，以及怎么写一条各家 Markdown 都不吃掉的消息。
-- [重试与投递状态](https://n9e.io/zh/docs/notifications/delivery.md): 通知发送失败只对「连不上」自动重试，参数按发送类型各不相同；每条消息的投递结果在通知记录里可查，记录保留 7 天。
+- [夜莺告警通知重试机制与投递状态排查](https://n9e.io/zh/docs/notifications/delivery.md): 通知发送失败只对「连不上」自动重试，参数按发送类型各不相同；每条消息的投递结果在通知记录里可查，记录保留 7 天。
 - [夜莺监控接入钉钉、飞书与企业微信告警机器人配置](https://n9e.io/zh/docs/notifications/dingtalk-feishu-wecom.md): 三大国内办公应用的机器人 Webhook 与卡片消息。
 - [夜莺监控邮件（SMTP）、语音电话与短信告警通知配置](https://n9e.io/zh/docs/notifications/email-phone-sms.md): SMTP 设置，以及通过阿里云、腾讯云发电话和短信。
 - [将夜莺告警接入 Flashduty](https://n9e.io/zh/docs/notifications/flashduty.md): 用夜莺内置的 Flashduty 通知媒介发送测试告警，验证认领和恢复。
-- [PagerDuty / FlashDuty / Jira](https://n9e.io/zh/docs/notifications/oncall-ticketing.md): 把事件交给值班平台或开工单，附各家要求的字段映射。
+- [夜莺告警接入 PagerDuty、Flashduty 与 Jira](https://n9e.io/zh/docs/notifications/oncall-ticketing.md): 把事件交给值班平台或开工单，附各家要求的字段映射。
 - [夜莺监控告警通知总览：通知媒介、消息模板与路由规则](https://n9e.io/zh/docs/notifications/overview.md): 事件怎么送到人手里——通知媒介、消息模板、通知规则，以及哪些是开箱就有的。
 - [夜莺监控通知规则配置：标签匹配、媒介选择与接收人路由](https://n9e.io/zh/docs/notifications/rules.md): 按标签和级别匹配事件，再决定走哪个媒介、用哪份模板、发给谁。
-- [脚本媒介](https://n9e.io/zh/docs/notifications/script.md): 把事件交给你自己的程序：脚本怎么保存和执行、stdin 里收到什么、成功和失败怎么记录。
-- [模板与变量](https://n9e.io/zh/docs/notifications/templates.md): 消息模板用 Go text/template，变量都挂在 $event 上；写错的变量不报错、只在消息里留空白，预览能提前发现。
-- [端到端测试一条通知](https://n9e.io/zh/docs/notifications/test.md): 在凌晨三点依赖它之前，先通过真实媒介从规则到手机完整发一条测试消息。
+- [夜莺自定义告警通知脚本配置（脚本媒介）](https://n9e.io/zh/docs/notifications/script.md): 把事件交给你自己的程序：脚本怎么保存和执行、stdin 里收到什么、成功和失败怎么记录。
+- [夜莺告警通知模板编写与 Go 模板变量](https://n9e.io/zh/docs/notifications/templates.md): 消息模板用 Go text/template，变量都挂在 $event 上；写错的变量不报错、只在消息里留空白，预览能提前发现。
+- [端到端测试夜莺告警通知渠道](https://n9e.io/zh/docs/notifications/test.md): 在凌晨三点依赖它之前，先通过真实媒介从规则到手机完整发一条测试消息。
 
 #### operations
 
 让夜莺自己保持健康：拓扑、容量、备份、升级，以及及时知道坏的是它自己。
 
 - [运维](https://n9e.io/zh/docs/operations.md): 让夜莺自己保持健康：拓扑、容量、备份、升级，以及及时知道坏的是它自己。
-- [备份与恢复](https://n9e.io/zh/docs/operations/backup-restore.md): 夜莺真正不可再生的只有元数据库和 etc/ 目录，两者必须定期备份并演练恢复；内置时序库可选，指标丢了可以重新采集。
-- [容量规划](https://n9e.io/zh/docs/operations/capacity.md): 夜莺的资源消耗由规则数、序列数、事件量和数据库负载决定；量出四个数就知道该往哪个方向扩，这里不提供规格表。
+- [夜莺监控数据库与配置备份恢复指南](https://n9e.io/zh/docs/operations/backup-restore.md): 夜莺真正不可再生的只有元数据库和 etc/ 目录，两者必须定期备份并演练恢复；内置时序库可选，指标丢了可以重新采集。
+- [夜莺监控容量规划与水平扩容评估指标](https://n9e.io/zh/docs/operations/capacity.md): 夜莺的资源消耗由规则数、序列数、事件量和数据库负载决定；量出四个数就知道该往哪个方向扩，这里不提供规格表。
 - [日志与诊断包](https://n9e.io/zh/docs/operations/diagnostics.md): 排查夜莺自身问题有四个信息源：进程日志、判定记录、/metrics 和 pprof；提 Issue 时把这四样一起打包。
 - [灾备](https://n9e.io/zh/docs/operations/disaster-recovery.md): 在全新环境里从备份重建，以及各个组件该按什么顺序拉起来。
-- [边缘断网行为](https://n9e.io/zh/docs/operations/edge-partition.md): n9e-edge 失联时会怎样：判定继续、通知走本地、之后什么会同步回来。
+- [夜莺边缘机房（n9e-edge）断网自治与同步行为](https://n9e.io/zh/docs/operations/edge-partition.md): n9e-edge 失联时会怎样：判定继续、通知走本地、之后什么会同步回来。
 - [内置时序库的单 Center 限制](https://n9e.io/zh/docs/operations/embedded-tsdb-limits.md): 内置时序库只活在一个 Center 进程里：这排除了什么，什么时候该迁走。
-- [内置指标与健康检查](https://n9e.io/zh/docs/operations/health.md): 每个进程暴露的 /metrics 与健康检查端点，以及值得画出来的那几个。
+- [夜莺监控自身健康检查接口与内置指标](https://n9e.io/zh/docs/operations/health.md): 每个进程暴露的 /metrics 与健康检查端点，以及值得画出来的那几个。
 - [高可用与故障域](https://n9e.io/zh/docs/operations/high-availability.md): 多实例部署能扛住哪些故障、扛不住哪些，以及怎么演练。
 - [夜莺 Pushgw 网关：写入队列、背压与多后端双写配置](https://n9e.io/zh/docs/operations/pushgw.md): 写入路径：队列大小、背压、多写入器、同时转发到两个后端。
 - [回滚与恢复](https://n9e.io/zh/docs/operations/rollback.md): 撤销一次升级或一次配置改动，以及元数据库损坏之后怎么恢复。
 - [监控夜莺自身](https://n9e.io/zh/docs/operations/self-monitoring.md): 当告警系统本身挂了的时候，能叫醒你的那几条规则。
-- [生产拓扑](https://n9e.io/zh/docs/operations/topology.md): 单团队、单公司、多机房带边缘告警的参考布局。
-- [升级与数据库迁移](https://n9e.io/zh/docs/operations/upgrade.md): schema 迁移在启动时怎么跑，以及多实例部署该按什么顺序升级。
+- [夜莺监控生产部署拓扑（单机/集群/边缘机房）](https://n9e.io/zh/docs/operations/topology.md): 单团队、单公司、多机房带边缘告警的参考布局。
+- [夜莺监控版本升级与数据库迁移操作指南](https://n9e.io/zh/docs/operations/upgrade.md): schema 迁移在启动时怎么跑，以及多实例部署该按什么顺序升级。
 
 #### practice
 
@@ -677,33 +687,33 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 先看数据再做告警：即时查询与日志检索、内置视图，以及可分享、可嵌入的仪表盘。
 
 - [查询与仪表盘](https://n9e.io/zh/docs/query.md): 先看数据再做告警：即时查询与日志检索、内置视图，以及可分享、可嵌入的仪表盘。
-- [内置指标视图](https://n9e.io/zh/docs/query/built-in-views.md): 面向主机、容器和常见中间件的预置视图，以及怎么加自己的。
+- [夜莺监控内置主机与中间件快捷指标视图](https://n9e.io/zh/docs/query/built-in-views.md): 面向主机、容器和常见中间件的预置视图，以及怎么加自己的。
 - [夜莺监控仪表盘配置：模板导入、面板类型与导出复用](https://n9e.io/zh/docs/query/dashboards.md): 仪表盘归属业务组，可从集成模板导入或从空白建起，有十二种面板类型，能整块导出交给别人。
 - [嵌入与被集成](https://n9e.io/zh/docs/query/embedding.md): 把夜莺嵌进既有门户、按需隐藏菜单、把身份透传过去。
 - [与 Grafana 配合](https://n9e.io/zh/docs/query/grafana.md): 可视化继续用 Grafana：指向同一批存储，把告警交给夜莺。
-- [日志检索与索引模式](https://n9e.io/zh/docs/query/log-explorer.md): 检索 ElasticSearch、Loki、VictoriaLogs，定义索引模式，从一条日志跳到一条规则。
-- [即时查询](https://n9e.io/zh/docs/query/metric-explorer.md): 对任意已注册数据源即席写 PromQL，用的是和规则相同的查询编辑器。
+- [夜莺监控日志检索器（ES / Loki / VictoriaLogs）](https://n9e.io/zh/docs/query/log-explorer.md): 检索 ElasticSearch、Loki、VictoriaLogs，定义索引模式，从一条日志跳到一条规则。
+- [夜莺监控指标即时查询（PromQL Metrics Explorer）](https://n9e.io/zh/docs/query/metric-explorer.md): 对任意已注册数据源即席写 PromQL，用的是和规则相同的查询编辑器。
 - [对象快捷视图](https://n9e.io/zh/docs/query/object-view.md): 从对象列表里的一台主机一键跳到它的核心指标。
-- [记录规则](https://n9e.io/zh/docs/query/recording-rules.md): 按计划预先计算开销大的表达式，改为对结果告警。
-- [匿名限时分享](https://n9e.io/zh/docs/query/sharing.md): 通过一条会过期的链接分享某一个仪表盘，不用给对方开账号。
-- [变量与筛选](https://n9e.io/zh/docs/query/variables.md): 仪表盘变量在盘顶生成下拉框，选项由标签值驱动、可互相联动；选一台机器或一个集群，整屏图表跟着切换。
+- [在夜莺监控中配置记录规则（Recording Rules）](https://n9e.io/zh/docs/query/recording-rules.md): 按计划预先计算开销大的表达式，改为对结果告警。
+- [夜莺仪表盘匿名限时分享链接配置](https://n9e.io/zh/docs/query/sharing.md): 通过一条会过期的链接分享某一个仪表盘，不用给对方开账号。
+- [夜莺监控仪表盘模板变量与级联筛选配置](https://n9e.io/zh/docs/query/variables.md): 仪表盘变量在盘顶生成下拉框，选项由标签值驱动、可互相联动；选一台机器或一个集群，整屏图表跟着切换。
 
 #### reference
 
-- [内置指标](https://n9e.io/zh/docs/reference/built-in-metrics.md): 每个夜莺进程在 /metrics 上暴露的自身指标。
-- [命令行](https://n9e.io/zh/docs/reference/cli.md): 夜莺的命令行很薄：n9e、n9e-edge 等进程只有三个参数，配置全在 etc/ 的 toml 文件里，没有管理规则的子命令。
+- [夜莺监控自身暴露的 Prometheus 内置指标参考](https://n9e.io/zh/docs/reference/built-in-metrics.md): 每个夜莺进程在 /metrics 上暴露的自身指标。
+- [夜莺监控命令行参数与服务进程参考](https://n9e.io/zh/docs/reference/cli.md): 夜莺的命令行很薄：n9e、n9e-edge 等进程只有三个参数，配置全在 etc/ 的 toml 文件里，没有管理规则的子命令。
 - [兼容性矩阵](https://n9e.io/zh/docs/reference/compatibility.md): 各依赖组件的版本情况，以及为什么这里没有一张官方的「支持版本」表。
-- [配置项](https://n9e.io/zh/docs/reference/configuration.md): config.toml 与 etc/edge/edge.toml 的每一个键：默认值、由哪个进程读取。
-- [环境变量](https://n9e.io/zh/docs/reference/environment-variables.md): 夜莺读的环境变量，以及为什么配置项本身不能用环境变量覆盖。
+- [夜莺监控配置文件参考手册（config.toml）](https://n9e.io/zh/docs/reference/configuration.md): config.toml 与 etc/edge/edge.toml 的每一个键：默认值、由哪个进程读取。
+- [夜莺监控环境变量配置参考手册](https://n9e.io/zh/docs/reference/environment-variables.md): 夜莺读的环境变量，以及为什么配置项本身不能用环境变量覆盖。
 - [夜莺监控（n9e）HTTP API 接口参考与认证指南](https://n9e.io/zh/docs/reference/http-api.md): 页面本身跑在上面的那套 API：认证、按对象分的端点、以及为什么没有 OpenAPI 文档。
 - [集成模板清单与结构](https://n9e.io/zh/docs/reference/integration-schema.md): 集成模板的文件结构，照着就能自己写一个并贡献回来。
 - [限制与默认值](https://n9e.io/zh/docs/reference/limits.md): 硬限制、软限制与默认大小：队列长度、超时、保留期。
-- [MCP 工具](https://n9e.io/zh/docs/reference/mcp-tools.md): 13 个工具集共 74 个工具的参数，以及读写之分。
-- [通知模板变量](https://n9e.io/zh/docs/reference/notification-variables.md): 消息模板里可用的事件字段与辅助函数。
+- [夜莺内置 MCP Server 工具集参考手册](https://n9e.io/zh/docs/reference/mcp-tools.md): 13 个工具集共 74 个工具的参数，以及读写之分。
+- [夜莺告警通知模板可用变量参考手册](https://n9e.io/zh/docs/reference/notification-variables.md): 消息模板里可用的事件字段与辅助函数。
 - [参考手册](https://n9e.io/zh/docs/reference/overview.md): 查阅型内容——配置项、HTTP API、MCP 工具、通知模板变量、写入协议与内置指标。尽量从源码生成。
 - [权限矩阵](https://n9e.io/zh/docs/reference/permissions.md): 每个权限点、哪些内置角色持有它、它守着哪个菜单或 API。
-- [端口与网络流向](https://n9e.io/zh/docs/reference/ports.md): 所有监听端口与所有出向连接，一张表就能写出防火墙规则。
-- [数据写入协议](https://n9e.io/zh/docs/reference/write-protocols.md): Prometheus Remote Write、OpenTSDB、Datadog、Falcon：端点、报文、标签处理。
+- [夜莺监控默认端口与网络通信流向参考](https://n9e.io/zh/docs/reference/ports.md): 所有监听端口与所有出向连接，一张表就能写出防火墙规则。
+- [夜莺监控指标写入协议参考（Remote Write / OpenTSDB）](https://n9e.io/zh/docs/reference/write-protocols.md): Prometheus Remote Write、OpenTSDB、Datadog、Falcon：端点、报文、标签处理。
 
 #### security
 
@@ -713,11 +723,11 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 - [业务组授权](https://n9e.io/zh/docs/security/business-groups.md): 以读或写权限把团队加进业务组，看它对规则和对象的影响。
 - [安全检查清单](https://n9e.io/zh/docs/security/checklist.md): 把夜莺开放给更多人之前要过一遍的清单。
 - [联系方式](https://n9e.io/zh/docs/security/contacts.md): 定义用户可以填写的联系方式字段，以及媒介如何从中选一个，决定每个人的通知发到哪里。
-- [网络与 TLS 加固](https://n9e.io/zh/docs/security/network-tls.md): 终结 TLS、限制写入端点、哪些端口绝不能暴露到公网。
-- [角色与权限矩阵](https://n9e.io/zh/docs/security/roles.md): 内置角色、自定义角色，以及各自授予哪些菜单和 API 操作。
+- [夜莺监控网络安全与 HTTPS / TLS 加固指南](https://n9e.io/zh/docs/security/network-tls.md): 终结 TLS、限制写入端点、哪些端口绝不能暴露到公网。
+- [夜莺监控角色体系与菜单接口权限矩阵](https://n9e.io/zh/docs/security/roles.md): 内置角色、自定义角色，以及各自授予哪些菜单和 API 操作。
 - [密钥管理](https://n9e.io/zh/docs/security/secrets.md): 把数据库密码、媒介 Token、大模型密钥挪出配置文件。
 - [夜莺监控单点登录（SSO）配置：OIDC、OAuth2、LDAP 与飞书钉钉](https://n9e.io/zh/docs/security/sso.md): OIDC、OAuth2、LDAP、CAS、钉钉与飞书登录，以及把外部组映射到角色。
-- [Token 与凭据轮换](https://n9e.io/zh/docs/security/tokens.md): 个人 Token、给 MCP 和 API 用的服务账号，以及不停机地轮换它们。
+- [夜莺监控个人 API Token 与凭据轮换](https://n9e.io/zh/docs/security/tokens.md): 个人 Token、给 MCP 和 API 用的服务账号，以及不停机地轮换它们。
 - [用户与团队](https://n9e.io/zh/docs/security/users-teams.md): 创建用户、组成团队、把团队作为通知接收方。
 - [站点与用户变量](https://n9e.io/zh/docs/security/variables.md): 全站设置，以及模板和集成可以引用的加密变量。
 
@@ -992,7 +1002,7 @@ Prometheus、Zabbix、Grafana 各有各的主场。夜莺只争一件事：告�
 
 基于各项目 2026 年 8 月开源版本的公开能力，只作选型参考。我们尽量把对方的长处写清楚——选型建议不老实，社区口碑也就没了。
 
-* **13,592**GitHub Stars
+* **13,590**GitHub Stars
 * **10+**&#x6570;据源类型
 * **20**通知媒介
 * **74**MCP 工具
@@ -2180,7 +2190,7 @@ BUILT-IN TEMPLATES
 
 ↓
 
-[在 GitHub 查看全部模板<!-- --> →](https://github.com/ccfos/nightingale/tree/main/integrations)2026-12-18
+[在 GitHub 查看全部模板<!-- --> →](https://github.com/ccfos/nightingale/tree/main/integrations)2026-12-19
 
 ### 全部独立接入指南（按分类）
 
@@ -2321,7 +2331,7 @@ node\_exporter、mysqld\_exporter 这些 Prometheus 生态的 exporter 由 Categ
 
 8 个服务的 238 条 Prometheus 告警规则，涵盖 Kubernetes、Linux、MySQL、Redis 等。每条都有 PromQL 触发条件、级别、持续时间和处置步骤，可免费下载为 Prometheus 规则文件。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 告警规则只做了一半的事：凌晨三点响起来的时候，值班的人还得知道先查什么。这个规则库收录了夜莺集成模板里的 238 条 PromQL 告警规则，每一条都附有写给值班人的处置步骤。规则使用标准 exporter 的指标名（node\_exporter、kube-state-metrics、mysqld\_exporter 等），所以既能用在夜莺里，也能直接给 Prometheus 使用。
 
@@ -2350,10 +2360,13 @@ promtool check rules linux.yml
 
 ## 按告警名查处置手册[​](#按告警名查处置手册 "按告警名查处置手册的直接链接")
 
-下面这些是 kubernetes-mixin 和 kube-prometheus 使用的标准告警名，每个都有单独一页，写明含义、常见原因、规则和处置步骤。
+下面这些是 kubernetes-mixin、kube-prometheus 与 awesome-prometheus-alerts 常用的标准告警名，每个都有独立页面写明含义、常见原因、PromQL 规则和处置步骤。
 
 * **Kubernetes**: [KubeClientCertificateExpiration](https://n9e.io/zh/alert-rules/kubernetes/kubeclientcertificateexpiration.md), [KubeAPIErrorBudgetBurn](https://n9e.io/zh/alert-rules/kubernetes/kubeapierrorbudgetburn.md), [KubeAggregatedAPIDown](https://n9e.io/zh/alert-rules/kubernetes/kubeaggregatedapidown.md), [KubeContainerWaiting](https://n9e.io/zh/alert-rules/kubernetes/kubecontainerwaiting.md), [KubeCPUOvercommit](https://n9e.io/zh/alert-rules/kubernetes/kubecpuovercommit.md), [KubeDaemonSetMisScheduled](https://n9e.io/zh/alert-rules/kubernetes/kubedaemonsetmisscheduled.md), [KubeDeploymentReplicasMismatch](https://n9e.io/zh/alert-rules/kubernetes/kubedeploymentreplicasmismatch.md), [KubeDeploymentRolloutStuck](https://n9e.io/zh/alert-rules/kubernetes/kubedeploymentrolloutstuck.md), [KubeHpaMaxedOut](https://n9e.io/zh/alert-rules/kubernetes/kubehpamaxedout.md), [KubeJobFailed](https://n9e.io/zh/alert-rules/kubernetes/kubejobfailed.md), [KubeletDown](https://n9e.io/zh/alert-rules/kubernetes/kubeletdown.md), [KubeletTooManyPods](https://n9e.io/zh/alert-rules/kubernetes/kubelettoomanypods.md), [KubeMemoryOvercommit](https://n9e.io/zh/alert-rules/kubernetes/kubememoryovercommit.md), [KubeNodeNotReady](https://n9e.io/zh/alert-rules/kubernetes/kubenodenotready.md), [KubePersistentVolumeFillingUp](https://n9e.io/zh/alert-rules/kubernetes/kubepersistentvolumefillingup.md), [KubePodCrashLooping](https://n9e.io/zh/alert-rules/kubernetes/kubepodcrashlooping.md), [KubePodNotReady](https://n9e.io/zh/alert-rules/kubernetes/kubepodnotready.md), [KubeQuotaAlmostFull](https://n9e.io/zh/alert-rules/kubernetes/kubequotaalmostfull.md), [KubeStatefulSetReplicasMismatch](https://n9e.io/zh/alert-rules/kubernetes/kubestatefulsetreplicasmismatch.md)
 * **Prometheus**: [PrometheusOperatorRejectedResources](https://n9e.io/zh/alert-rules/prometheus/prometheusoperatorrejectedresources.md), [PrometheusBadConfig](https://n9e.io/zh/alert-rules/prometheus/prometheusbadconfig.md), [PrometheusNotConnectedToAlertmanagers](https://n9e.io/zh/alert-rules/prometheus/prometheusnotconnectedtoalertmanagers.md), [PrometheusRemoteWriteBehind](https://n9e.io/zh/alert-rules/prometheus/prometheusremotewritebehind.md), [PrometheusRemoteWriteDesiredShards](https://n9e.io/zh/alert-rules/prometheus/prometheusremotewritedesiredshards.md), [PrometheusRuleFailures](https://n9e.io/zh/alert-rules/prometheus/prometheusrulefailures.md), [PrometheusTargetLimitHit](https://n9e.io/zh/alert-rules/prometheus/prometheustargetlimithit.md)
+* **Linux**: [HostOutOfMemory](https://n9e.io/zh/alert-rules/linux/hostoutofmemory.md), [HostHighCpuLoad](https://n9e.io/zh/alert-rules/linux/hosthighcpuload.md), [HostOomKillDetected](https://n9e.io/zh/alert-rules/linux/hostoomkilldetected.md), [NodeClockSkewDetected](https://n9e.io/zh/alert-rules/linux/nodeclockskewdetected.md), [NodeFilesystemAlmostOutOfSpace](https://n9e.io/zh/alert-rules/linux/nodefilesystemalmostoutofspace.md)
+* **MySQL**: [MysqlSlowQueries](https://n9e.io/zh/alert-rules/mysql/mysqlslowqueries.md), [MysqlSlaveReplicationLag](https://n9e.io/zh/alert-rules/mysql/mysqlslavereplicationlag.md), [MysqlDown](https://n9e.io/zh/alert-rules/mysql/mysqldown.md)
+* **Redis**: [RedisOutOfMemory](https://n9e.io/zh/alert-rules/redis/redisoutofmemory.md), [RedisRejectedConnections](https://n9e.io/zh/alert-rules/redis/redisrejectedconnections.md)
 
 ## 规则格式[​](#规则格式 "规则格式的直接链接")
 
@@ -2382,7 +2395,7 @@ promtool check rules linux.yml
 
 11 条开箱可用的 Elasticsearch 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 elasticsearch\_exporter, Categraf。可下载为 Prometheus 规则文件，或导入夜莺。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 elasticsearch.yml](https://n9e.io/zh/alert-rules/elasticsearch.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=elasticsearch)
 
@@ -2581,7 +2594,7 @@ elasticsearch_cluster_health_unassigned_shards > 0
 3. 副本数超过可用节点数则调小 index.number\_of\_replicas；
 4. 磁盘触发 watermark 则先清理磁盘，再执行 POST \_cluster/reroute?retry\_failed=true。
 
-## 怎么使用这些规则[​](#怎么使用这些规则 "怎么使用这些规则的直接链接")
+## 怎么使用这些规则[​](#怎么使用��这些规则 "怎么使用这些规则的直接链接")
 
 * **用 Prometheus 或 vmalert**：下载 [`elasticsearch.yml`](https://n9e.io/zh/alert-rules/elasticsearch.yml)，加到 `rule_files`（vmalert 用 `-rule` 参数），对照自己的 exporter 版本核对指标名，再调整阈值。级别写在 `severity` 标签里（critical / warning / info），`runbook_url` 指回本页；有单独页面的规则指向它自己的页面。
 * **用夜莺**：同样的规则内置在 [Elasticsearch](https://n9e.io/zh/integrations/elasticsearch.md) 集成模板里。在集成中心把规则[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)，再逐条启用。夜莺会把处置步骤带进每条告警，规则可以对 Prometheus、VictoriaMetrics 等多种数据源求值。
@@ -2603,7 +2616,7 @@ elasticsearch_cluster_health_unassigned_shards > 0
 
 77 条开箱可用的 Kubernetes 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 kube-state-metrics, cAdvisor (kubelet), apiserver。可下载为 Prometheus 规则文件，或导入夜莺。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -3281,7 +3294,7 @@ DaemonSet {{ $labels.namespace }}/{{ $labels.daemonset }} has not finished or pr
 3. 短期无法修复的用 kubectl rollout undo ds/\<name> 回滚；
 4. 检查 updateStrategy 的 maxUnavailable 配置是否过于保守。
 
-### KubeDeploymentGenerationMismatch[​](#kubedeploymentgenerationmismatch "KubeDeploymentGenerationMismatch的直接链接")
+### KubeDeploymentGenerationMismatch[​](#kubedeploymentgenerationmismatch "KubeDeploymentGenerationMismatch的直接��链接")
 
 Deployment generation for {{ $labels.namespace }}/{{ $labels.deployment }} does not match, this indicates that the Deployment has failed but has not been rolled back.
 
@@ -3941,7 +3954,7 @@ absent(up{job="kubelet"} == 1)
 
 Prometheus 告警 KubeAggregatedAPIDown 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -3985,9 +3998,9 @@ Prometheus 告警 KubeAggregatedAPIDown 是什么意思、常见原因有哪些�
 
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
-* [KubeAggregatedAPIErrors](https://n9e.io/zh/alert-rules/kubernetes.md#kubeaggregatedapierrors)：Kubernetes aggregated API …/… has reported errors. It has appeared unavailable … times averaged over the past 10m.
+* [KubeAggregatedAPIErrors](https://n9e.io/zh/alert-rules/kubernetes.md)：Kubernetes aggregated API …/… has reported errors. It has appeared unavailable … times averaged over the past 10m.
 * [KubeAPIErrorBudgetBurn](https://n9e.io/zh/alert-rules/kubernetes/kubeapierrorbudgetburn.md)：The API server is burning too much error budget.
-* [KubeHpaReplicasMismatch](https://n9e.io/zh/alert-rules/kubernetes.md#kubehpareplicasmismatch)：HPA …/… has not matched the desired number of replicas for longer than 15 minutes.
+* [KubeHpaReplicasMismatch](https://n9e.io/zh/alert-rules/kubernetes.md)：HPA …/… has not matched the desired number of replicas for longer than 15 minutes.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
 
@@ -4026,7 +4039,7 @@ Prometheus 告警 KubeAggregatedAPIDown 是什么意思、常见原因有哪些�
 
 Prometheus 告警 KubeAPIErrorBudgetBurn 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -4120,8 +4133,8 @@ sum(apiserver_request:burnrate6h) > (1.00 * 0.01000)
 
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
-* [KubeAPIDown](https://n9e.io/zh/alert-rules/kubernetes.md#kubeapidown)：KubeAPI has disappeared from Prometheus target discovery.
-* [KubeClientErrors](https://n9e.io/zh/alert-rules/kubernetes.md#kubeclienterrors)：Kubernetes API server client '…/…' is experiencing … errors.'
+* [KubeAPIDown](https://n9e.io/zh/alert-rules/kubernetes.md)：KubeAPI has disappeared from Prometheus target discovery.
+* [KubeClientErrors](https://n9e.io/zh/alert-rules/kubernetes.md)：Kubernetes API server client '…/…' is experiencing … errors.'
 * [KubeAggregatedAPIDown](https://n9e.io/zh/alert-rules/kubernetes/kubeaggregatedapidown.md)：Kubernetes aggregated API …/… has been only …% available over the last 10m.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
@@ -4231,7 +4244,7 @@ sum(apiserver_request:burnrate6h) > (1.00 * 0.01000)
 
 Prometheus 告警 KubeClientCertificateExpiration 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -4244,7 +4257,7 @@ Prometheus 告警 KubeClientCertificateExpiration 是什么意思、常见原因
 
 模板把这个告警按阈值、时间窗口和级别拆成了 2 条规则，请一起加载。
 
-### KubeClientCertificateExpiration-S2[​](#kubeclientcertificateexpiration-s2 "KubeClientCertificateExpiration-S2的直接链接")
+### KubeClientCertificateExpiration-S2[​](#kubeclientcertificateexpiration-s2 "KubeClientCertificateExpiration-S2的直接�链接")
 
 警告（`warning`） · 持续：—
 
@@ -4288,8 +4301,8 @@ apiserver_client_certificate_expiration_seconds_count{job="apiserver"} > 0 and o
 
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
-* [KubeletClientCertificateExpiration](https://n9e.io/zh/alert-rules/kubernetes.md#kubeletclientcertificateexpiration)：Client certificate for Kubelet on node … expires in ….
-* [KubeletServerCertificateExpiration](https://n9e.io/zh/alert-rules/kubernetes.md#kubeletservercertificateexpiration)：Server certificate for Kubelet on node … expires in ….
+* [KubeletClientCertificateExpiration](https://n9e.io/zh/alert-rules/kubernetes.md)：Client certificate for Kubelet on node … expires in ….
+* [KubeletServerCertificateExpiration](https://n9e.io/zh/alert-rules/kubernetes.md)：Server certificate for Kubelet on node … expires in ….
 * [KubeNodeNotReady](https://n9e.io/zh/alert-rules/kubernetes/kubenodenotready.md)：… has been unready for more than 15 minutes.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
@@ -4343,7 +4356,7 @@ apiserver_client_certificate_expiration_seconds_count{job="apiserver"} > 0 and o
 
 Prometheus 告警 KubeContainerWaiting 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -4428,7 +4441,7 @@ sum by (namespace, pod, container, cluster) (kube_pod_container_status_waiting_r
 
 Prometheus 告警 KubeCPUOvercommit 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -4478,7 +4491,7 @@ and
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
 * [KubeMemoryOvercommit](https://n9e.io/zh/alert-rules/kubernetes/kubememoryovercommit.md)：Cluster … has overcommitted memory resource requests for Pods by … bytes and cannot tolerate node failure.
-* [KubeCPUQuotaOvercommit](https://n9e.io/zh/alert-rules/kubernetes.md#kubecpuquotaovercommit)：Cluster … has overcommitted CPU resource requests for Namespaces.
+* [KubeCPUQuotaOvercommit](https://n9e.io/zh/alert-rules/kubernetes.md)：Cluster … has overcommitted CPU resource requests for Namespaces.
 * [KubeHpaMaxedOut](https://n9e.io/zh/alert-rules/kubernetes/kubehpamaxedout.md)：HPA …/… has been running at max replicas for longer than 15 minutes.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
@@ -4522,7 +4535,7 @@ and
 
 Prometheus 告警 KubeDaemonSetMisScheduled 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -4565,8 +4578,8 @@ kube_daemonset_status_number_misscheduled{job="kube-state-metrics"} > 0
 
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
-* [KubeDaemonSetNotScheduled](https://n9e.io/zh/alert-rules/kubernetes.md#kubedaemonsetnotscheduled)：… Pods of DaemonSet …/… are not scheduled.
-* [KubeDaemonSetRolloutStuck](https://n9e.io/zh/alert-rules/kubernetes.md#kubedaemonsetrolloutstuck)：DaemonSet …/… has not finished or progressed for at least 15 minutes.
+* [KubeDaemonSetNotScheduled](https://n9e.io/zh/alert-rules/kubernetes.md)：… Pods of DaemonSet …/… are not scheduled.
+* [KubeDaemonSetRolloutStuck](https://n9e.io/zh/alert-rules/kubernetes.md)：DaemonSet …/… has not finished or progressed for at least 15 minutes.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
 
@@ -4605,7 +4618,7 @@ kube_daemonset_status_number_misscheduled{job="kube-state-metrics"} > 0
 
 Prometheus 告警 KubeDeploymentReplicasMismatch 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -4648,7 +4661,7 @@ Prometheus 告警 KubeDeploymentReplicasMismatch 是什么意思、常见原因�
 * 命名空间配额用满，ReplicaSet 创建不了缺的 Pod（看 ReplicaSet 上的 `exceeded quota` 事件）。
 * 节点故障带走了副本，替补的 Pod 又因为上面某个原因卡住。
 
-## 处置步骤[​](#处置步骤 "处置步骤的直接链接")
+## 处置步骤[​](#处��置步骤 "处置步骤的直接链接")
 
 1. kubectl describe deploy \<name> -n \<ns> 看 Conditions 与 Events；
 2. kubectl get pod -n \<ns> -l \<selector> 看未就绪 Pod 的状态与原因；
@@ -4726,7 +4739,7 @@ Prometheus 告警 KubeDeploymentReplicasMismatch 是什么意思、常见原因�
 
 Prometheus 告警 KubeDeploymentRolloutStuck 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -4815,7 +4828,7 @@ kube_deployment_status_condition{condition="Progressing", status="false",job="ku
 
 Prometheus 告警 KubeHpaMaxedOut 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -4900,7 +4913,7 @@ kubectl get hpa "$hpa" -n "$ns" -w
 
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
-* [KubeHpaReplicasMismatch](https://n9e.io/zh/alert-rules/kubernetes.md#kubehpareplicasmismatch)：HPA …/… has not matched the desired number of replicas for longer than 15 minutes.
+* [KubeHpaReplicasMismatch](https://n9e.io/zh/alert-rules/kubernetes.md)：HPA …/… has not matched the desired number of replicas for longer than 15 minutes.
 * [KubeCPUOvercommit](https://n9e.io/zh/alert-rules/kubernetes/kubecpuovercommit.md)：Cluster … has overcommitted CPU resource requests for Pods by … CPU shares and cannot tolerate node failure.
 * [KubeMemoryOvercommit](https://n9e.io/zh/alert-rules/kubernetes/kubememoryovercommit.md)：Cluster … has overcommitted memory resource requests for Pods by … bytes and cannot tolerate node failure.
 * [KubeDeploymentReplicasMismatch](https://n9e.io/zh/alert-rules/kubernetes/kubedeploymentreplicasmismatch.md)：Deployment …/… has not matched the expected number of replicas for longer than 15 minutes.
@@ -4946,7 +4959,7 @@ kubectl get hpa "$hpa" -n "$ns" -w
 
 Prometheus 告警 KubeJobFailed 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -5014,7 +5027,7 @@ CronJob 后续生成的 Job 成功，不会移除旧的失败 Job。先核对各
 
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
-* [KubeJobNotCompleted](https://n9e.io/zh/alert-rules/kubernetes.md#kubejobnotcompleted)：Job …/… is taking more than … to complete.
+* [KubeJobNotCompleted](https://n9e.io/zh/alert-rules/kubernetes.md)：Job …/… is taking more than … to complete.
 * [KubePodCrashLooping](https://n9e.io/zh/alert-rules/kubernetes/kubepodcrashlooping.md)：Pod …/… (…) is in waiting state (reason: "CrashLoopBackOff").
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
@@ -5054,7 +5067,7 @@ CronJob 后续生成的 Job 成功，不会移除旧的失败 Job。先核对各
 
 Prometheus 告警 KubeletDown 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -5137,7 +5150,7 @@ absent(up{job="kubelet", metrics_path="/metrics"} == 1)
 
 Prometheus 告警 KubeletTooManyPods 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -5247,7 +5260,7 @@ max by(cluster, node) (
 
 Prometheus 告警 KubeMemoryOvercommit 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -5297,7 +5310,7 @@ and
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
 * [KubeCPUOvercommit](https://n9e.io/zh/alert-rules/kubernetes/kubecpuovercommit.md)：Cluster … has overcommitted CPU resource requests for Pods by … CPU shares and cannot tolerate node failure.
-* [KubeMemoryQuotaOvercommit](https://n9e.io/zh/alert-rules/kubernetes.md#kubememoryquotaovercommit)：Cluster … has overcommitted memory resource requests for Namespaces.
+* [KubeMemoryQuotaOvercommit](https://n9e.io/zh/alert-rules/kubernetes.md)：Cluster … has overcommitted memory resource requests for Namespaces.
 * [KubeHpaMaxedOut](https://n9e.io/zh/alert-rules/kubernetes/kubehpamaxedout.md)：HPA …/… has been running at max replicas for longer than 15 minutes.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
@@ -5341,7 +5354,7 @@ and
 
 Prometheus 告警 KubeNodeNotReady 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -5427,7 +5440,7 @@ kube_node_status_condition{job="kube-state-metrics",condition="Ready",status="tr
 
 Prometheus 告警 KubePersistentVolumeFillingUp 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -5486,7 +5499,7 @@ kube_persistentvolumeclaim_labels{label_excluded_from_alerts="true"} == 1
 * 指标来自 kubelet（`kubelet_volume_stats_*`）。存储驱动不上报用量统计的卷不会有这些指标，规则对它们不起作用。
 * 表达式里限定了 `job="kubelet"`。如果你的采集任务或命名空间叫别的名字，要改掉这些匹配条件，否则规则永远匹配不到数据。
 
-## 用到的指标[​](#用到的指标 "用到的指标的直接链接")
+## 用到的指标[​](#用到的指标 "用到的指标的直接链��接")
 
 * `kubelet_volume_stats_available_bytes`（kubelet）
 * `kubelet_volume_stats_capacity_bytes`（kubelet）
@@ -5496,8 +5509,8 @@ kube_persistentvolumeclaim_labels{label_excluded_from_alerts="true"} == 1
 
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
-* [KubePersistentVolumeInodesFillingUp](https://n9e.io/zh/alert-rules/kubernetes.md#kubepersistentvolumeinodesfillingup)：The PersistentVolume claimed by … in Namespace … only has … free inodes.
-* [KubePersistentVolumeErrors](https://n9e.io/zh/alert-rules/kubernetes.md#kubepersistentvolumeerrors)：The persistent volume … has status ….
+* [KubePersistentVolumeInodesFillingUp](https://n9e.io/zh/alert-rules/kubernetes.md)：The PersistentVolume claimed by … in Namespace … only has … free inodes.
+* [KubePersistentVolumeErrors](https://n9e.io/zh/alert-rules/kubernetes.md)：The persistent volume … has status ….
 * [KubeStatefulSetReplicasMismatch](https://n9e.io/zh/alert-rules/kubernetes/kubestatefulsetreplicasmismatch.md)：StatefulSet …/… has not matched the expected number of replicas for longer than 15 minutes.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
@@ -5557,7 +5570,7 @@ kube_persistentvolumeclaim_labels{label_excluded_from_alerts="true"} == 1
 
 Prometheus 告警 KubePodCrashLooping 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -5671,7 +5684,7 @@ kubectl get pod "$pod" -n "$ns" -w
 
 Prometheus 告警 KubePodNotReady 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -5717,7 +5730,7 @@ sum by (namespace, pod, cluster) (
 3. Running 但未 Ready 的看就绪探针配置与 kubectl logs \<pod> 里的启动报错；
 4. 确认副本数是否已不足以承载流量，不足的先扩容其他健康副本。
 
-## 补充说明[​](#补�充说明 "补充说明的直接链接")
+## 补充说明[​](#补充说明 "补充说明的直接链接")
 
 * 名字叫 NotReady，但规则看的是 Pod 阶段，不是 `Ready` 状态。`Running` 但就绪探针失败的 Pod 不会触发它，这种情况通常由 KubeDeploymentReplicasMismatch 或 KubeStatefulSetReplicasMismatch 发现。
 * 属于 Job 的 Pod 被排除在外，批处理任务结束或失败不会通过这条规则告警，那种情况看 KubeJobFailed。
@@ -5784,7 +5797,7 @@ sum by (namespace, pod, cluster) (
 
 Prometheus 告警 KubeQuotaAlmostFull 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -5809,7 +5822,7 @@ kube_resourcequota{job="kube-state-metrics", type="used"}
 
 告警信息：`Namespace {{ $labels.namespace }} is using {{ $value | humanizePercentage }} of its {{ $labels.resource }} quota.`
 
-## 常见原因[​](#常见原�因 "常见原因的直接链接")
+## 常见原因[​](#常见原因 "常见原因的直接链接")
 
 * 团队的负载增长了，配额一直没调整。
 * HPA 扩容后接近了配额允许的上限。
@@ -5834,8 +5847,8 @@ kube_resourcequota{job="kube-state-metrics", type="used"}
 
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
-* [KubeQuotaFullyUsed](https://n9e.io/zh/alert-rules/kubernetes.md#kubequotafullyused)：Namespace … is using … of its … quota.
-* [KubeQuotaExceeded](https://n9e.io/zh/alert-rules/kubernetes.md#kubequotaexceeded)：Namespace … is using … of its … quota.
+* [KubeQuotaFullyUsed](https://n9e.io/zh/alert-rules/kubernetes.md)：Namespace … is using … of its … quota.
+* [KubeQuotaExceeded](https://n9e.io/zh/alert-rules/kubernetes.md)：Namespace … is using … of its … quota.
 * [KubePodNotReady](https://n9e.io/zh/alert-rules/kubernetes/kubepodnotready.md)：Pod …/… has been in a non-ready state for longer than 15 minutes.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
@@ -5881,7 +5894,7 @@ kube_resourcequota{job="kube-state-metrics", type="used"}
 
 Prometheus 告警 KubeStatefulSetReplicasMismatch 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=kubernetes)
 
@@ -5945,7 +5958,7 @@ Prometheus 告警 KubeStatefulSetReplicasMismatch 是什么意思、常见原因
 
 * [KubePodNotReady](https://n9e.io/zh/alert-rules/kubernetes/kubepodnotready.md)：Pod …/… has been in a non-ready state for longer than 15 minutes.
 * [KubePersistentVolumeFillingUp](https://n9e.io/zh/alert-rules/kubernetes/kubepersistentvolumefillingup.md)：The PersistentVolume claimed by … in Namespace … is only … free.
-* [KubePersistentVolumeErrors](https://n9e.io/zh/alert-rules/kubernetes.md#kubepersistentvolumeerrors)：The persistent volume … has status ….
+* [KubePersistentVolumeErrors](https://n9e.io/zh/alert-rules/kubernetes.md)：The persistent volume … has status ….
 * [KubeDeploymentReplicasMismatch](https://n9e.io/zh/alert-rules/kubernetes/kubedeploymentreplicasmismatch.md)：Deployment …/… has not matched the expected number of replicas for longer than 15 minutes.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
@@ -6001,7 +6014,7 @@ Prometheus 告警 KubeStatefulSetReplicasMismatch 是什么意思、常见原因
 
 76 条开箱可用的 Linux 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 node\_exporter, Categraf, Telegraf。可下载为 Prometheus 规则文件，或导入夜莺。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 linux.yml](https://n9e.io/zh/alert-rules/linux.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=linux)
 
@@ -6019,7 +6032,7 @@ Linux 服务器与 Kubernetes 节点的主机级告警规则：内存耗尽与�
 
 | 规则                                                                                                           | 级别 | 持续     |
 | -------------------------------------------------------------------------------------------------------------- | ---- | -------- |
-| 主机内存不足                                                                                                   | 警告 | 2 分钟   |
+| [主机内存不足](https://n9e.io/zh/alert-rules/linux/hostoutofmemory.md)                                         | 警告 | 2 分钟   |
 | 主机内存有压力                                                                                                 | 警告 | 2 分钟   |
 | 主机入口网络吞吐量异常                                                                                         | 警告 | 5 分钟   |
 | 主机出口网络吞吐量异常                                                                                         | 警告 | 5 分钟   |
@@ -6031,23 +6044,23 @@ Linux 服务器与 Kubernetes 节点的主机级告警规则：内存耗尽与�
 | 文件系统inode将在24小时内填满                                                                                  | 警告 | 2 分钟   |
 | 主机磁盘读取延迟异常                                                                                           | 警告 | 2 分钟   |
 | 主机磁盘写入延迟异常                                                                                           | 警告 | 2 分钟   |
-| 节点cpu负载高                                                                                                  | 警告 | —        |
+| [节点cpu负载高](https://n9e.io/zh/alert-rules/linux/hosthighcpuload.md)                                        | 警告 | —        |
 | 有其他云主机窃取cpu                                                                                            | 警告 | —        |
 | 主机上下文切换异常                                                                                             | 警告 | —        |
 | 主机交换内存快满了                                                                                             | 警告 | 2 分钟   |
 | 主机系统服务崩溃                                                                                               | 警告 | —        |
 | 主机内核版本偏差                                                                                               | 警告 | 360 分钟 |
-| 检测到 HostOomKill                                                                                             | 警告 | —        |
+| [检测到 HostOomKill](https://n9e.io/zh/alert-rules/linux/hostoomkilldetected.md)                               | 警告 | —        |
 | 主机网络接收错误                                                                                               | 警告 | 2 分钟   |
 | 主机网络出口错误                                                                                               | 警告 | 2 分钟   |
 | 主机网络接口饱和                                                                                               | 警告 | 1 分钟   |
 | conntrack数量接近极限                                                                                          | 警告 | 5 分钟   |
-| 主机时钟偏差                                                                                                   | 警告 | 2 分钟   |
+| [主机时钟偏差](https://n9e.io/zh/alert-rules/linux/nodeclockskewdetected.md)                                   | 警告 | 2 分钟   |
 | 主机时钟不同步                                                                                                 | 警告 | 2 分钟   |
 | 节点文件系统空间填满-S2                                                                                        | 警告 | 60 分钟  |
 | 节点文件系统空间填满-S1                                                                                        | 紧急 | 60 分钟  |
-| 节点磁盘快满了-S2-space-5                                                                                      | 警告 | 60 分钟  |
-| 节点磁盘快满了-S1-space-3                                                                                      | 紧急 | 60 分钟  |
+| [节点磁盘快满了-S2-space-5](https://n9e.io/zh/alert-rules/linux/nodefilesystemalmostoutofspace.md)             | 警告 | 60 分钟  |
+| [节点磁盘快满了-S1-space-3](https://n9e.io/zh/alert-rules/linux/nodefilesystemalmostoutofspace.md)             | 紧急 | 60 分钟  |
 | 节点磁盘快满了-S2-inodes-40                                                                                    | 警告 | 60 分钟  |
 | 节点磁盘快满了-S1-inodes-20                                                                                    | 紧急 | 60 分钟  |
 | 节点磁盘快满了-S2-inodes-5                                                                                     | 警告 | 60 分钟  |
@@ -6102,18 +6115,7 @@ Linux 服务器与 Kubernetes 节点的主机级告警规则：内存耗尽与�
 
 节点内存不足 (instance {{ $labels.instance }})
 
-警告 · 2 分钟 · 触发条件:
-
-```
-node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes * 100 < 10
-```
-
-处置步骤:
-
-1. 登录节点用 free -h 确认 available 与 swap；
-2. ps aux --sort=-%mem | head 找出占用最高的进程；
-3. K8s 节点上优先用 kubectl top pod -A --sort-by=memory 定位是哪个 Pod；
-4. 泄漏的在应用侧定位，容量不足的迁走部分 Pod 或扩容节点。
+警告 · 2 分钟 · PromQL、常见原因与处置步骤：[HostOutOfMemory](https://n9e.io/zh/alert-rules/linux/hostoutofmemory.md)
 
 ### 主机内存有压力[​](#主机内存有压力 "主机内存有压力的直接链接")
 
@@ -6149,7 +6151,7 @@ sum by (instance) (rate(node_network_receive_bytes_total[2m])) / 1024 / 1024 > 1
 3. 确认是否已跑满网卡带宽，是则限流或错峰；
 4. 异常流量的排查是否有配置错误导致的流量环路。
 
-### 主机出口网络吞吐量异常[​](#主机出口网络吞吐�量异常 "主机出口网络吞吐量异常的直接链接")
+### 主机出口网络吞吐量异常[​](#主机出口网络吞吐量异常 "主机出口网络吞吐量异常的直接链接")
 
 主机异常网络吞吐量 出 (instance {{ $labels.instance }})
 
@@ -6306,18 +6308,7 @@ rate(node_disk_write_time_seconds_total[1m]) / rate(node_disk_writes_completed_t
 
 主机 CPU 负载高 (instance {{ $labels.instance }})
 
-警告 · — · 触发条件:
-
-```
-100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100) > 80
-```
-
-处置步骤:
-
-1. 用 uptime 看 1/5/15 分钟趋势判断是突发还是持续；
-2. top 里看 %wa，高说明瓶颈在磁盘而非 CPU；
-3. vmstat 1 用 r/b 列区分 CPU 密集与 IO 阻塞；
-4. K8s 节点上用 kubectl top pod 定位高负载 Pod 并考虑迁走。
+警告 · — · PromQL、常见原因与处置步骤：[HostHighCpuLoad](https://n9e.io/zh/alert-rules/linux/hosthighcpuload.md)
 
 ### 有其他云主机窃取cpu[​](#有其他云主机窃取cpu "有其他云主机窃取cpu的直接链接")
 
@@ -6408,18 +6399,7 @@ count(sum(label_replace(node_uname_info, "kernel", "$1", "release", "([0-9]+.[0-
 
 检测到主机 OOM 终止 (instance {{ $labels.instance }})
 
-警告 · — · 触发条件:
-
-```
-increase(node_vmstat_oom_kill[1m]) > 0
-```
-
-处置步骤:
-
-1. 用 dmesg -T | grep -i 'killed process' 确认被杀进程与当时内存；
-2. 对照 kubectl get pod -A 找出对应的 Pod，看是否是 limit 设置过低；
-3. 节点整体内存紧张的迁走部分 Pod 或扩容；
-4. 反复被杀的必须在应用侧定位内存泄漏，只调 limit 会反复复发。
+警告 · — · PromQL、常见原因与处置步骤：[HostOomKillDetected](https://n9e.io/zh/alert-rules/linux/hostoomkilldetected.md)
 
 ### 主机网络接收错误[​](#主机网络接收错误 "主机网络接收错误的直接链接")
 
@@ -6493,18 +6473,7 @@ node_nf_conntrack_entries / node_nf_conntrack_entries_limit > 0.8
 
 主机时钟偏差 (instance {{ $labels.instance }})
 
-警告 · 2 分钟 · 触发条件:
-
-```
-(node_timex_offset_seconds > 0.05 and deriv(node_timex_offset_seconds[5m]) >= 0) or (node_timex_offset_seconds < -0.05 and deriv(node_timex_offset_seconds[5m]) <= 0)
-```
-
-处置步骤:
-
-1. 用 chronyc tracking 确认偏移量与上游源状态；
-2. 确认 chronyd/ntpd 服务在运行且开机自启；
-3. 检查到 NTP 服务器的网络是否放行 123/UDP；
-4. 偏移过大用 chronyc makestep 强制对时，之后确认所有节点时间一致。
+警告 · 2 分钟 · PromQL、常见原因与处置步骤：[NodeClockSkewDetected](https://n9e.io/zh/alert-rules/linux/nodeclockskewdetected.md)
 
 ### 主机时钟不同步[​](#主机时钟不同步 "主机时钟不同步的直接链接")
 
@@ -6585,51 +6554,13 @@ and
 
 Filesystem on {{ $labels.device }} at {{ $labels.instance }} has only {{ printf "%.2f" $value }}% available space left.
 
-警告 · 60 分钟 · 触发条件:
-
-```
-(
-
-  node_filesystem_avail_bytes{job="node-exporter",fstype!=""} / node_filesystem_size_bytes{job="node-exporter",fstype!=""} * 100 < 5
-
-and
-
-  node_filesystem_readonly{job="node-exporter",fstype!=""} == 0
-
-)
-```
-
-处置步骤:
-
-1. 用 df -h 定位挂载点，用 du -x --max-depth=1 逐层找占用大的目录；
-2. 容器运行时目录（/var/lib/containerd 或 /var/lib/docker）用 crictl rmi --prune 清理无用镜像；
-3. 清理容器日志（/var/log/pods），并确认日志轮转配置生效；
-4. 用 lsof +L1 检查已删除但句柄未释放的文件。
+警告 · 60 分钟 · PromQL、常见原因与处置步骤：[NodeFilesystemAlmostOutOfSpace](https://n9e.io/zh/alert-rules/linux/nodefilesystemalmostoutofspace.md)
 
 ### 节点磁盘快满了-S1-space-3[​](#节点磁盘快满了-s1-space-3 "节点磁盘快满了-S1-space-3的直接链接")
 
 Filesystem on {{ $labels.device }} at {{ $labels.instance }} has only {{ printf "%.2f" $value }}% available space left.
 
-紧急 · 60 分钟 · 触发条件:
-
-```
-(
-
-  node_filesystem_avail_bytes{job="node-exporter",fstype!=""} / node_filesystem_size_bytes{job="node-exporter",fstype!=""} * 100 < 3
-
-and
-
-  node_filesystem_readonly{job="node-exporter",fstype!=""} == 0
-
-)
-```
-
-处置步骤:
-
-1. 用 df -h 定位挂载点，用 du -x --max-depth=1 逐层找占用大的目录；
-2. 容器运行时目录（/var/lib/containerd 或 /var/lib/docker）用 crictl rmi --prune 清理无用镜像；
-3. 清理容器日志（/var/log/pods），并确认日志轮转配置生效；
-4. 用 lsof +L1 检查已删除但句柄未释放的文件。
+紧急 · 60 分钟 · PromQL、常见原因与处置步骤：[NodeFilesystemAlmostOutOfSpace](https://n9e.io/zh/alert-rules/linux/nodefilesystemalmostoutofspace.md)
 
 ### 节点磁盘快满了-S2-inodes-40[​](#节点磁盘快满了-s2-inodes-40 "节点磁盘快满了-S2-inodes-40的直接链接")
 
@@ -7342,7 +7273,7 @@ procstat_lookup_count == 0
 3. 按服务自身流程拉起，并确认 systemd 的 Restart 策略是否生效；
 4. 若反复退出，先定位根因再拉起，避免陷入重启循环。
 
-### 进程监控-进程句柄限制过小[​](#进程监控-进程句柄限制过小 "进程监控-进程句柄限制过小的直接链接")
+### 进程监控-进程句柄限制过小[​](#进程监控-进程句柄限制过小 "进程监控-进程句柄限制过�小的直接链接")
 
 提醒 · 1 分钟 · 触发条件:
 
@@ -7455,11 +7386,559 @@ procstat_lookup_running == 0
 
 ---
 
+# HostHighCpuLoad 告警：含义、常见原因与处置
+
+Prometheus 告警 HostHighCpuLoad 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
+
+最后校对于 2026-12-19
+
+[↓ 下载 linux.yml](https://n9e.io/zh/alert-rules/linux.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=linux)
+
+主机最近 2 分钟全核平均非空闲 CPU 占比超过 80%（`100 - avg(rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100 > 80`）。注意“非空闲”不仅包含用户态计算（`user`），还包含内核态（`system`）、磁盘等待（`iowait`）、软中断（`softirq`）以及云主机虚拟化抢占（`steal`），排障时第一步要先看是哪一种模式冲高。
+
+* **级别**：警告（`warning`）
+* **持续**：—
+* 属于 [Linux 告警规则](https://n9e.io/zh/alert-rules/linux.md)
+* **下载与导入**：[`linux.yml`](https://n9e.io/zh/alert-rules/linux.yml)（全部 Linux Prometheus 规则）· [导入夜莺](https://n9e.io/zh/docs/data/integrations/import.md) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
+
+## 规则[​](#规则 "规则的直接链接")
+
+```
+100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100) > 80
+```
+
+告警信息：`主机 CPU 负载高 (instance {{ $labels.instance }})`
+
+## 常见原因[​](#常见原因 "常见原因的直接链接")
+
+* 用户态算力打满（`mode="user"`）：流量洪峰、死循环/复杂正则回溯、JVM 内存不足引发频繁 Full GC，或本地数据库全表扫描。
+* I/O 等待冲高（`mode="iowait"`）：磁盘吞吐见顶或网络存储卡顿，大量线程挂在磁盘 I/O 等待上把非空闲比例拉高。
+* 内核态或软中断异常（`mode="system"` / `mode="softirq"`）：海量连接短连接建连、高频上下文切换或高 PPS 小包冲击。
+* 云宿主机争抢（`mode="steal"`）：共享型云主机上邻居超卖抢占物理核，或触发积分型实例限频。
+
+## 处置步骤[​](#处置步骤 "处置步骤的直接链接")
+
+1. 用 uptime 看 1/5/15 分钟趋势判断是突发还是持续；
+2. top 里看 %wa，高说明瓶颈在磁盘而非 CPU；
+3. vmstat 1 用 r/b 列区分 CPU 密集与 IO 阻塞；
+4. K8s 节点上用 kubectl top pod 定位高负载 Pod 并考虑迁走。
+
+## 区分 CPU 消耗模式并抓出热点线程[​](#区分-cpu-消耗模式并抓出热点线程 "区分 CPU 消耗模式并抓出热点线程的直接链接")
+
+先用 `mpstat` / `vmstat` 看是 `%us`、`%sy`、`%wa` 还是 `%st` 高，再定位到具体进程与线程：
+
+```
+mpstat -P ALL 1 3
+
+vmstat 1 5
+
+pidstat -u -t 1 3 | head -n 25
+```
+
+若 `%wa` 占大头，应转查 `iostat -xz 1 3` 看磁盘延迟；若 `%us` 集中在某个业务进程，重启止血前先抓一份 30 秒火焰图（Go pprof、Java async-profiler 或 `perf`）留存根因证据。
+
+## 补充说明[​](#补充说明 "补充说明的直接链接")
+
+* 模板默认 `for: 0` 以便开箱验证；生产环境强烈建议设为持续 5–10 分钟（`for: 5m`），过滤短时毛刺和定时任务，并优先配合业务延迟/错误率判断是否需要夜间叫醒。详见[高 CPU 告警设计指南](https://n9e.io/zh/docs/faq/cpu-alerting.md)。
+
+## 用到的指标[​](#用到的指标 "用到的指标的直接链接")
+
+* `node_cpu_seconds_total`（node\_exporter）
+
+## 相关告警[​](#相关告警 "相关告警的直接链接")
+
+* [HostOutOfMemory](https://n9e.io/zh/alert-rules/linux/hostoutofmemory.md)：节点内存不足 (instance …)
+* [NodeFilesystemAlmostOutOfSpace](https://n9e.io/zh/alert-rules/linux/nodefilesystemalmostoutofspace.md)：Filesystem on … at … has only …% available space left.
+
+## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
+
+加到通过 `rule_files` 加载的规则文件里即可；也可以一次下载全部 Linux 规则：[`linux.yml`](https://n9e.io/zh/alert-rules/linux.yml)。
+
+```
+- alert: HostHighCpuLoad
+
+  expr: |-
+
+    100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100) > 80
+
+  labels:
+
+    severity: warning
+
+  annotations:
+
+    summary: "Host high CPU load (instance {{ $labels.instance }})"
+
+    runbook_url: "https://n9e.io/alert-rules/linux/hosthighcpuload"
+```
+
+**用夜莺**：这条规则内置在 [Kubernetes 集成](https://n9e.io/zh/integrations/kubernetes.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
+
+## 来源与许可[​](#来源与许可 "来源与许可的直接链接")
+
+规则表达式改编自 [awesome-prometheus-alerts](https://github.com/samber/awesome-prometheus-alerts)（CC BY 4.0）。处置步骤来自[夜莺的集成模板](https://github.com/ccfos/nightingale/tree/main/integrations)（Apache-2.0），含义和常见原因为本页撰写。
+
+
+---
+
+# HostOomKillDetected 告警：含义、常见原因与处置
+
+Prometheus 告警 HostOomKillDetected 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
+
+最后校对于 2026-12-19
+
+[↓ 下载 linux.yml](https://n9e.io/zh/alert-rules/linux.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=linux)
+
+过去 1 分钟内内核 `/proc/vmstat` 中的 `oom_kill` 计数发生增长（`increase(node_vmstat_oom_kill[1m]) > 0`），说明这台机器上至少有一个宿主机进程或容器因整机物理内存耗尽，或触及 cgroup 内存上限，被 Linux 内核直接发送 `SIGKILL` 强行终止。
+
+* **级别**：警告（`warning`）
+* **持续**：—
+* 属于 [Linux 告警规则](https://n9e.io/zh/alert-rules/linux.md)
+* **下载与导入**：[`linux.yml`](https://n9e.io/zh/alert-rules/linux.yml)（全部 Linux Prometheus 规则）· [导入夜莺](https://n9e.io/zh/docs/data/integrations/import.md) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
+
+## 规则[​](#规则 "规则的直接链接")
+
+```
+increase(node_vmstat_oom_kill[1m]) > 0
+```
+
+告警信息：`检测到主机 OOM 终止 (instance {{ $labels.instance }})`
+
+## 常见原因[​](#常见原因 "常见原因的直接链接")
+
+* Kubernetes 或 Docker 容器突破了自身的 cgroup `memory.max` / `resources.limits.memory`（此时宿主机整体空闲内存可能仍然充裕，但单容器已触发 cgroup OOM）。
+* 整机物理内存与 Swap 彻底耗尽，触发全局 OOM Killer 按 `oom_score` 挑选占用最大的进程强杀。
+* JVM 的 `-Xmx` 设得与容器内存上限几乎相等，没给堆外内存（Metaspace、线程栈、Direct Buffer）预留 20%–25% 余量。
+* 慢查询、大报表导出或批处理任务一次性把海量结果集拉进内存。
+
+## 处置步骤[​](#处置步骤 "处置步骤的直接链接")
+
+1. 用 dmesg -T | grep -i 'killed process' 确认被杀进程与当时内存；
+2. 对照 kubectl get pod -A 找出对应的 Pod，看是否是 limit 设置过低；
+3. 节点整体内存紧张的迁走部分 Pod 或扩容；
+4. 反复被杀的必须在应用侧定位内存泄漏，只调 limit 会反复复发。
+
+## 确认被杀进程与触发层级（整机还是单容器）[​](#确认被杀进程与触发层级整机还是单容器 "确认被杀进程与触发层级（整机还是单容器）的直接链接")
+
+从内核日志读取精确的被杀 PID、进程名、物理页占用以及是否属于 cgroup 限制：
+
+```
+dmesg -T | grep -iE 'out of memory|oom-kill|killed process|memory cgroup' | tail -n 30
+
+journalctl -k --since "30 minutes ago" | grep -iE 'oom|killed process'
+```
+
+若日志包含 `Memory cgroup out of memory`，说明是单个容器突破自身限额（应调优该负载内存配置）；若无 cgroup 字样而直接打印 `Out of memory: Killed process`，说明宿主机全局内存被打穿。
+
+## 补充说明[​](#补充说明 "补充说明的直接链接")
+
+* 在主流内核版本中，容器级 cgroup OOM 同样会累加宿主机的 `node_vmstat_oom_kill`。建议在 K8s 场景下配合 Pod `OOMKilled` / `KubePodCrashLooping` 一起定位到具体业务命名空间。
+
+## 用到的指标[​](#用到��的指标 "用到的指标的直接链接")
+
+* `node_vmstat_oom_kill`（node\_exporter）
+
+## 相关告警[​](#相关告警 "相关告警的直接链接")
+
+* [HostOutOfMemory](https://n9e.io/zh/alert-rules/linux/hostoutofmemory.md)：节点内存不足 (instance …)
+* [HostHighCpuLoad](https://n9e.io/zh/alert-rules/linux/hosthighcpuload.md)：主机 CPU 负载高 (instance …)
+
+## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
+
+加到通过 `rule_files` 加载的规则文件里即可；也可以一次下载全部 Linux 规则：[`linux.yml`](https://n9e.io/zh/alert-rules/linux.yml)。
+
+```
+- alert: HostOomKillDetected
+
+  expr: |-
+
+    increase(node_vmstat_oom_kill[1m]) > 0
+
+  labels:
+
+    severity: warning
+
+  annotations:
+
+    summary: "Host OOM kill detected (instance {{ $labels.instance }})"
+
+    runbook_url: "https://n9e.io/alert-rules/linux/hostoomkilldetected"
+```
+
+**用夜莺**：这条规则内置在 [Kubernetes 集成](https://n9e.io/zh/integrations/kubernetes.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
+
+## 来源与许可[​](#来源与许可 "来源与许可的直接链接")
+
+规则表达式改编自 [awesome-prometheus-alerts](https://github.com/samber/awesome-prometheus-alerts)（CC BY 4.0）。处置步骤来自[夜莺的集成模板](https://github.com/ccfos/nightingale/tree/main/integrations)（Apache-2.0），含义和常见原因为本页撰写。
+
+
+---
+
+# HostOutOfMemory 告警：含义、常见原因与处置
+
+Prometheus 告警 HostOutOfMemory 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
+
+最后校对于 2026-12-19
+
+[↓ 下载 linux.yml](https://n9e.io/zh/alert-rules/linux.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=linux)
+
+主机可用内存（`/proc/meminfo` 中的 `MemAvailable`，由 node\_exporter 暴露）连续 2 分钟低于物理总内存的 10%。与 `MemFree` 不同，`MemAvailable` 已经把内核无需换页即可回收的 Page Cache 和可回收 Slab 算了进去。跌破 10% 代表可用内存真正见底：内核会进入直接内存回收（direct reclaim）导致业务延迟陡增，下一步往往触发内核 OOM Killer 强杀进程。
+
+* **级别**：警告（`warning`）
+* **持续**：2 分钟
+* 属于 [Linux 告警规则](https://n9e.io/zh/alert-rules/linux.md)
+* **下载与导入**：[`linux.yml`](https://n9e.io/zh/alert-rules/linux.yml)（全部 Linux Prometheus 规则）· [导入夜莺](https://n9e.io/zh/docs/data/integrations/import.md) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
+
+## 规则[​](#规则 "规则的直接链接")
+
+```
+node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes * 100 < 10
+```
+
+告警信息：`节点内存不足 (instance {{ $labels.instance }})`
+
+## 常见原因[​](#常见原因 "常见原因的直接链接")
+
+* 常驻业务进程（JVM 堆/堆外内存、Go 服务、Python Worker、数据库缓冲池）存在内存泄漏，或配置上限超过物理内存。
+* Kubernetes 节点上存在未设 `resources.limits.memory` 的 Pod，或节点整体内存超卖后多个负载同时吃满工作集。
+* `tmpfs` 内存盘（`/dev/shm`、`/run` 或内存临时目录）写入了大量文件，占用了无法释放的匿名页。
+* 内核 Slab 缓存（`dentry`、`inode_cache`）或预留大页内存（`HugePages_Total`）锁死了物理内存。
+* 批处理定时任务或突发流量在短时间内拉起大量子进程，单进程 RSS 叠加打满机器内存。
+
+## 处置步骤[​](#处置步骤 "处置步骤的直接链接")
+
+1. 登录节点用 free -h 确认 available 与 swap；
+2. ps aux --sort=-%mem | head 找出占用最高的进程；
+3. K8s 节点上优先用 kubectl top pod -A --sort-by=memory 定位是哪个 Pod；
+4. 泄漏的在应用侧定位，容量不足的迁走部分 Pod 或扩容节点。
+
+## 定位内存占用大户[​](#定位内存占用大户 "定位内存占用大户的直接链接")
+
+重启服务前先保留现场，核对 `/proc/meminfo` 分项与进程 RSS 排行：
+
+```
+free -h
+
+awk '/MemTotal|MemFree|MemAvailable|Buffers|^Cached|Slab|Shmem|HugePages_Total/ {print}' /proc/meminfo
+
+ps -eo pid,ppid,user,%mem,rss,comm --sort=-rss | head -n 15
+```
+
+如果排名前列进程的 `RSS` 之和远小于已用内存，重点检查 `Shmem`（用 `df -h -t tmpfs` 查内存盘文件）与 `Slab`（用 `slabtop -o` 查看内核对象占用）。
+
+## 补充说明[​](#补充说明 "补充说明的直接链接")
+
+* 不要把表达式改成 `node_memory_MemFree_bytes`：Linux 会主动用空闲内存做磁盘缓存，健康机器的 `MemFree` 常年低于 10%，只有 `MemAvailable` 才能反映真实可用水位。
+
+## 用到的指标[​](#用到的指标 "用到的指标的直接链接")
+
+* `node_memory_MemAvailable_bytes`（node\_exporter）
+* `node_memory_MemTotal_bytes`（node\_exporter）
+
+## 相关告警[​](#相关告警 "相关告警的直接链接")
+
+* [HostOomKillDetected](https://n9e.io/zh/alert-rules/linux/hostoomkilldetected.md)：检测到主机 OOM 终止 (instance …)
+* [HostHighCpuLoad](https://n9e.io/zh/alert-rules/linux/hosthighcpuload.md)：主机 CPU 负载高 (instance …)
+* [NodeFilesystemAlmostOutOfSpace](https://n9e.io/zh/alert-rules/linux/nodefilesystemalmostoutofspace.md)：Filesystem on … at … has only …% available space left.
+
+## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
+
+加到通过 `rule_files` 加载的规则文件里即可；也可以一次下载全部 Linux 规则：[`linux.yml`](https://n9e.io/zh/alert-rules/linux.yml)。
+
+```
+- alert: HostOutOfMemory
+
+  expr: |-
+
+    node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes * 100 < 10
+
+  for: 2m
+
+  labels:
+
+    severity: warning
+
+  annotations:
+
+    summary: "Node out of memory (instance {{ $labels.instance }})"
+
+    runbook_url: "https://n9e.io/alert-rules/linux/hostoutofmemory"
+```
+
+**用夜莺**：这条规则内置在 [Kubernetes 集成](https://n9e.io/zh/integrations/kubernetes.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
+
+## 来源与许可[​](#来源与许可 "来源与许可的直接链接")
+
+规则表达式改编自 [awesome-prometheus-alerts](https://github.com/samber/awesome-prometheus-alerts)（CC BY 4.0）。处置步骤来自[夜莺的集成模板](https://github.com/ccfos/nightingale/tree/main/integrations)（Apache-2.0），含义和常见原因为本页撰写。
+
+
+---
+
+# NodeClockSkewDetected 告警：含义、常见原因与处置
+
+Prometheus 告警 NodeClockSkewDetected 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
+
+最后校对于 2026-12-19
+
+[↓ 下载 linux.yml](https://n9e.io/zh/alert-rules/linux.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=linux)
+
+主机系统时钟与 NTP 参考源的偏差超过 50 毫秒（`0.05s`），且最近 5 分钟偏差没有向 0 收敛（`deriv(node_timex_offset_seconds[5m])` 与偏移同号），持续 2 分钟。分布式数据库事务一致性（TiDB、CockroachDB、Cassandra）、AWS SigV4 / OAuth / Kerberos 签名校验、短期证书生效判定以及跨机日志/链路时间对齐都会被时钟漂移直接打坏。
+
+* **级别**：警告（`warning`）
+* **持续**：2 分钟
+* 属于 [Linux 告警规则](https://n9e.io/zh/alert-rules/linux.md)
+* **下载与导入**：[`linux.yml`](https://n9e.io/zh/alert-rules/linux.yml)（全部 Linux Prometheus 规则）· [导入夜莺](https://n9e.io/zh/docs/data/integrations/import.md) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
+
+## 规则[​](#规则 "规则的直接链接")
+
+```
+(node_timex_offset_seconds > 0.05 and deriv(node_timex_offset_seconds[5m]) >= 0) or (node_timex_offset_seconds < -0.05 and deriv(node_timex_offset_seconds[5m]) <= 0)
+```
+
+告警信息：`主机时钟偏差 (instance {{ $labels.instance }})`
+
+## 常见原因[​](#常见原因 "常见原因的直接链接")
+
+* 主机上的时间同步服务（`chronyd`、`ntpd` 或 `systemd-timesyncd`）未启动、异常退出或开机自启未打开。
+* 防火墙、安全组或内网路由拦截了访问上游 NTP 服务器的出向 `UDP 123` 端口。
+* 虚拟机刚经历热迁移、挂起恢复或宿主机严重 CPU 超卖，导致客机时钟跳变幅度超过渐进调频（slew）速度。
+* 上游内网 NTP 源自身失步（变为 `stratum 16`）或全部不可达。
+
+## 处置步骤[​](#处置步骤 "处置步骤的直接链接")
+
+1. 用 chronyc tracking 确认偏移量与上游源状态；
+2. 确认 chronyd/ntpd 服务在运行且开机自启；
+3. 检查到 NTP 服务器的网络是否放行 123/UDP；
+4. 偏移过大用 chronyc makestep 强制对时，之后确认所有节点时间一致。
+
+## 核查时间同步状态与 NTP 上游连通性[​](#核查时间同步状态与-ntp-上游连通性 "核查时间同步状态与 NTP 上游连通性的直接链接")
+
+检查当前时钟偏移量、Stratum 层级以及上游源可达掩码（正常稳定时 `Reach` 为八进制 `377`）：
+
+```
+timedatectl status
+
+chronyc tracking
+
+chronyc sources -v
+```
+
+若 `Reach` 为 `0`，优先打通内网 NTP 源的 `UDP 123` 网络策略并恢复 `chronyd`；如果该节点正在运行对时间回拨敏感的数据库，应让 `chronyd` 平滑渐进追平，避免直接强制向后跳变系统时间。
+
+## 补充说明[​](#补充说明 "补充说明的直接链接")
+
+* 表达式同时判断了 `deriv(node_timex_offset_seconds[5m])` 的方向：如果偏差虽大于 50ms 但正在由 `chronyd` 正常往 0 收敛，规则不会误报；只有在偏差停滞或继续扩大时才触发。
+
+## 用到的指标[​](#用到的指标 "用到的指标的直接链接")
+
+* `node_timex_offset_seconds`（node\_exporter）
+
+## 相关告警[​](#相关告警 "相关告警的直接链接")
+
+* [HostHighCpuLoad](https://n9e.io/zh/alert-rules/linux/hosthighcpuload.md)：主机 CPU 负载高 (instance …)
+
+## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
+
+加到通过 `rule_files` 加载的规则文件里即可；也可以一次下载全部 Linux 规则：[`linux.yml`](https://n9e.io/zh/alert-rules/linux.yml)。
+
+```
+- alert: NodeClockSkewDetected
+
+  expr: |-
+
+    (node_timex_offset_seconds > 0.05 and deriv(node_timex_offset_seconds[5m]) >= 0) or (node_timex_offset_seconds < -0.05 and deriv(node_timex_offset_seconds[5m]) <= 0)
+
+  for: 2m
+
+  labels:
+
+    severity: warning
+
+  annotations:
+
+    summary: "Host clock skew (instance {{ $labels.instance }})"
+
+    runbook_url: "https://n9e.io/alert-rules/linux/nodeclockskewdetected"
+```
+
+**用夜莺**：这条规则内置在 [Kubernetes 集成](https://n9e.io/zh/integrations/kubernetes.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
+
+## 来源与许可[​](#来源与许可 "来源与许可的直接链接")
+
+规则表达式改编自 [awesome-prometheus-alerts](https://github.com/samber/awesome-prometheus-alerts)（CC BY 4.0）。处置步骤来自[夜莺的集成模板](https://github.com/ccfos/nightingale/tree/main/integrations)（Apache-2.0），含义和常见原因为本页撰写。
+
+
+---
+
+# NodeFilesystemAlmostOutOfSpace 告警：含义、常见原因与处置
+
+Prometheus 告警 NodeFilesystemAlmostOutOfSpace 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
+
+最后校对于 2026-12-19
+
+[↓ 下载 linux.yml](https://n9e.io/zh/alert-rules/linux.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=linux)
+
+某个可写挂载点（`node_filesystem_readonly == 0`）的可用空间比例连续 1 小时低于 5%（警告）或 3%（紧急）。一旦根分区、数据库目录或容器运行时分区真正写满到 0，业务写入会直接报 `ENOSPC`，数据库事务日志可能卡死甚至损坏，Kubernetes 节点也会触发 `DiskPressure` 驱逐 Pod。
+
+* 属于 [Linux 告警规则](https://n9e.io/zh/alert-rules/linux.md)
+* **下载与导入**：[`linux.yml`](https://n9e.io/zh/alert-rules/linux.yml)（全部 Linux Prometheus 规则）· [导入夜莺](https://n9e.io/zh/docs/data/integrations/import.md) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
+
+## 规则[​](#规则 "规则的直接链接")
+
+模板把这个告警按阈值、时间窗口和级别拆成了 2 条规则，请一起加载。
+
+### Node disk almost full - S2 - space - 5[​](#node-disk-almost-full---s2---space---5 "Node disk almost full - S2 - space - 5的直接链接")
+
+警告（`warning`） · 持续：60 分钟
+
+```
+(
+
+  node_filesystem_avail_bytes{job="node-exporter",fstype!=""} / node_filesystem_size_bytes{job="node-exporter",fstype!=""} * 100 < 5
+
+and
+
+  node_filesystem_readonly{job="node-exporter",fstype!=""} == 0
+
+)
+```
+
+### Node disk almost full - S1 - space - 3[​](#node-disk-almost-full---s1---space---3 "Node disk almost full - S1 - space - 3的�直接链接")
+
+紧急（`critical`） · 持续：60 分钟
+
+```
+(
+
+  node_filesystem_avail_bytes{job="node-exporter",fstype!=""} / node_filesystem_size_bytes{job="node-exporter",fstype!=""} * 100 < 3
+
+and
+
+  node_filesystem_readonly{job="node-exporter",fstype!=""} == 0
+
+)
+```
+
+告警信息：`Filesystem on {{ $labels.device }} at {{ $labels.instance }} has only {{ printf "%.2f" $value }}% available space left.`
+
+## 常见原因[​](#常见原因 "常见原因的直接链接")
+
+* 应用日志未配置 `logrotate` 轮转、线上误开 Debug 日志，或 `/var/log/journal` 持续膨胀。
+* `/var/lib/docker` 或 `/var/lib/containerd` 下堆积了大量旧镜像层、退出的容器日志或残留 overlay2 目录。
+* MySQL `binlog`、PostgreSQL 因失效复制槽阻塞而无法回收的 WAL 日志，或留在本地磁盘的备份文件占满分区。
+* 大文件被 `rm` 删除后仍被运行中的进程句柄占用，导致 `df` 显示磁盘已满但 `du` 统计不到对应大小。
+* 进程崩溃产生的 core dump 文件或 `/tmp`、`/var/tmp` 下的临时排序/上传文件未清理。
+
+## 处置步骤[​](#处置步骤 "处置步骤的直接链接")
+
+1. 用 df -h 定位挂载点，用 du -x --max-depth=1 逐层找占用大的目录；
+2. 容器运行时目录（/var/lib/containerd 或 /var/lib/docker）用 crictl rmi --prune 清理无用镜像；
+3. 清理容器日志（/var/log/pods），并确认日志轮转配置生效；
+4. 用 lsof +L1 检查已删除但句柄未释放的文件。
+
+## 快速定位占用目录与未释放句柄的已删大文件[​](#快速定位占用目录与未释放句柄的已删大文件 "快速定位占用目录与未释放句柄的已删大文件的直接链接")
+
+在目标挂载点上加 `-x`（不跨文件系统）逐层统计目录大小，并同时排查被进程占住的已删除文件：
+
+```
+df -hT
+
+du -xh --max-depth=2 /var | sort -hr | head -n 20
+
+lsof +L1 2>/dev/null | head -n 20
+```
+
+若 `lsof +L1` 查出已删除的大日志文件，通知该进程 reload（如 `kill -USR1`）或重启释放句柄即可立即回收空间；切勿手动删除数据库的 WAL / binlog 数据文件。
+
+## 补充说明[​](#补充说明 "补充说明的直接链接")
+
+* 表达式限定了 `node_filesystem_readonly == 0`，会自动排除只读的 squashfs / snap 软件包挂载点和光盘镜像，避免它们因恒为 100% 占用而误报。
+* `node_filesystem_avail_bytes` 统计的是非 root 用户可用空间（扣除了 ext4 默认给 root 预留的 5% 块），因此普通账号运行的业务进程会在该指标归零时立即遇到 `ENOSPC`。
+* 表达式里限定了 `job="node-exporter"`。如果你的采集任务或命名空间叫别的名字，要改掉这些匹配条件，否则规则永远匹配不到数据。
+
+## 用到的指标[​](#用到的指标 "用到的指标的直接链接")
+
+* `node_filesystem_avail_bytes`（node\_exporter）
+* `node_filesystem_size_bytes`（node\_exporter）
+* `node_filesystem_readonly`（node\_exporter）
+
+## 相关告警[​](#相关告警 "相关告警的直接链接")
+
+* [HostOutOfMemory](https://n9e.io/zh/alert-rules/linux/hostoutofmemory.md)：节点内存不足 (instance …)
+* [HostHighCpuLoad](https://n9e.io/zh/alert-rules/linux/hosthighcpuload.md)：主机 CPU 负载高 (instance …)
+
+## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
+
+加到通过 `rule_files` 加载的规则文件里即可；也可以一次下载全部 Linux 规则：[`linux.yml`](https://n9e.io/zh/alert-rules/linux.yml)。
+
+```
+- alert: NodeFilesystemAlmostOutOfSpace
+
+  expr: |-
+
+    (
+
+      node_filesystem_avail_bytes{job="node-exporter",fstype!=""} / node_filesystem_size_bytes{job="node-exporter",fstype!=""} * 100 < 5
+
+    and
+
+      node_filesystem_readonly{job="node-exporter",fstype!=""} == 0
+
+    )
+
+  for: 60m
+
+  labels:
+
+    severity: warning
+
+  annotations:
+
+    summary: "Filesystem on {{ $labels.device }} at {{ $labels.instance }} has only {{ printf \"%.2f\" $value }}% available space left."
+
+    runbook_url: "https://n9e.io/alert-rules/linux/nodefilesystemalmostoutofspace"
+
+- alert: NodeFilesystemAlmostOutOfSpace
+
+  expr: |-
+
+    (
+
+      node_filesystem_avail_bytes{job="node-exporter",fstype!=""} / node_filesystem_size_bytes{job="node-exporter",fstype!=""} * 100 < 3
+
+    and
+
+      node_filesystem_readonly{job="node-exporter",fstype!=""} == 0
+
+    )
+
+  for: 60m
+
+  labels:
+
+    severity: critical
+
+  annotations:
+
+    summary: "Filesystem on {{ $labels.device }} at {{ $labels.instance }} has only {{ printf \"%.2f\" $value }}% available space left."
+
+    runbook_url: "https://n9e.io/alert-rules/linux/nodefilesystemalmostoutofspace"
+```
+
+**用夜莺**：这条规则内置在 [Kubernetes 集成](https://n9e.io/zh/integrations/kubernetes.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
+
+## 来源与许可[​](#来源与许可 "来源与许可的直接链接")
+
+规则表达式改编自 [awesome-prometheus-alerts](https://github.com/samber/awesome-prometheus-alerts)（CC BY 4.0）。处置步骤来自[夜莺的集成模板](https://github.com/ccfos/nightingale/tree/main/integrations)（Apache-2.0），含义和常见原因为本页撰写。
+
+
+---
+
 # MongoDB 告警规则：8 条 PromQL 规则与处置步骤
 
 8 条开箱可用的 MongoDB 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 mongodb\_exporter。可下载为 Prometheus 规则文件，或导入夜莺。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 mongodb.yml](https://n9e.io/zh/alert-rules/mongodb.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=mongodb)
 
@@ -7630,7 +8109,7 @@ mongodb_up == 0
 
 11 条开箱可用的 MySQL 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 mysqld\_exporter, Categraf。可下载为 Prometheus 规则文件，或导入夜莺。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 mysql.yml](https://n9e.io/zh/alert-rules/mysql.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=mysql)
 
@@ -7646,19 +8125,19 @@ MySQL 告警规则，覆盖实际最常把人叫起来的几类问题：实例�
 
 ## 规则一览[​](#规则一览 "规则一览的直接链接")
 
-| 规则                                                                        | 级别 | 持续   |
-| --------------------------------------------------------------------------- | ---- | ------ |
-| More than 60% of the connections in MySQL are in a running state            | 警告 | 2 分钟 |
-| More than 80% of MySQL files open                                           | 警告 | 2 分钟 |
-| MySQL connection count has exceeded 80%                                     | 警告 | 2 分钟 |
-| Mysql has just restarted. Please be advised - exporter                      | 提醒 | —      |
-| MySQL slow queries are piling up                                            | 警告 | 2 分钟 |
-| MysqlInnodbLogWaits - exporter                                              | 警告 | —      |
-| MysqlSlaveIoThreadNotRunning - exporter                                     | 紧急 | —      |
-| MysqlSlaveReplicationLag - exporter                                         | 紧急 | 1 分钟 |
-| MysqlSlaveSqlThreadNotRunning - exporter                                    | 紧急 | —      |
-| The MySQL instance is down                                                  | 紧急 | —      |
-| Mysql has opened a large number of file handles. Please be aware - categraf | 警告 | 2 分钟 |
+| 规则                                                                                                   | 级别 | 持续   |
+| ------------------------------------------------------------------------------------------------------ | ---- | ------ |
+| More than 60% of the connections in MySQL are in a running state                                       | 警告 | 2 分钟 |
+| More than 80% of MySQL files open                                                                      | 警告 | 2 分钟 |
+| MySQL connection count has exceeded 80%                                                                | 警告 | 2 分钟 |
+| Mysql has just restarted. Please be advised - exporter                                                 | 提醒 | —      |
+| [MySQL slow queries are piling up](https://n9e.io/zh/alert-rules/mysql/mysqlslowqueries.md)            | 警告 | 2 分钟 |
+| MysqlInnodbLogWaits - exporter                                                                         | 警告 | —      |
+| MysqlSlaveIoThreadNotRunning - exporter                                                                | 紧急 | —      |
+| [MysqlSlaveReplicationLag - exporter](https://n9e.io/zh/alert-rules/mysql/mysqlslavereplicationlag.md) | 紧急 | 1 分钟 |
+| MysqlSlaveSqlThreadNotRunning - exporter                                                               | 紧急 | —      |
+| [The MySQL instance is down](https://n9e.io/zh/alert-rules/mysql/mysqldown.md)                         | 紧急 | —      |
+| Mysql has opened a large number of file handles. Please be aware - categraf                            | 警告 | 2 分钟 |
 
 ## Prometheus exporter（10）[​](#prometheus-exporter10 "Prometheus exporter（10）的直接链接")
 
@@ -7730,22 +8209,11 @@ mysql_global_status_uptime < 60
 3. 若非计划内重启，检查 systemd 或容器编排是否在反复拉起；
 4. 重启后确认主从复制已自动恢复、应用连接池已重连。
 
-### MySQL slow queries are piling up[​](#mysql-slow-queries-are-piling-up "MySQL slow queries are piling up的直接链接")
+### MySQL slow queries are piling up[​](#mysql-slow-queries-are-piling-up "MySQL slow queries are piling up的直接链��接")
 
 MySQL slow queries are piling up over the last 5 minutes
 
-警告 · 2 分钟 · 触发条件:
-
-```
-increase(mysql_global_status_slow_queries[5m]) > 10
-```
-
-处置步骤:
-
-1. SHOW FULL PROCESSLIST 找当前长时间运行的 SQL，必要时 KILL \<id> 先止血；
-2. 用 mysqldumpslow -s t -t 10 \<slow\_log> 或 pt-query-digest 定位 TOP 慢 SQL；
-3. 对定位到的 SQL 执行 EXPLAIN 看执行计划，补索引或改写；
-4. 若是 long\_query\_time 设置过低导致的噪音，调整该参数而不是忽略告警。
+警告 · 2 分钟 · PromQL、常见原因与处置步骤：[MysqlSlowQueries](https://n9e.io/zh/alert-rules/mysql/mysqlslowqueries.md)
 
 ### MysqlInnodbLogWaits - exporter[​](#mysqlinnodblogwaits---exporter "MysqlInnodbLogWaits - exporter的直接链接")
 
@@ -7783,18 +8251,7 @@ mysql_slave_status_master_server_id > 0 and ON (instance) mysql_slave_status_sla
 
 ### MysqlSlaveReplicationLag - exporter[​](#mysqlslavereplicationlag---exporter "MysqlSlaveReplicationLag - exporter的直接链接")
 
-紧急 · 1 分钟 · 触发条件:
-
-```
-mysql_slave_status_master_server_id > 0 and ON (instance) (mysql_slave_status_seconds_behind_master - mysql_slave_status_sql_delay) > 30
-```
-
-处置步骤:
-
-1. SHOW SLAVE STATUS\G 看 Seconds\_Behind\_Master 与 SQL 线程当前正在执行的事件；
-2. 到主库用 SHOW PROCESSLIST 找是否有大事务或批量 DML 正在灌数据；
-3. 从库若是单线程回放，开启并行复制（slave\_parallel\_workers / slave\_parallel\_type=LOGICAL\_CLOCK）；
-4. 延迟持续扩大时先把读流量切回主库或其他从库。
+紧急 · 1 分钟 · PromQL、常见原因与处置步骤：[MysqlSlaveReplicationLag](https://n9e.io/zh/alert-rules/mysql/mysqlslavereplicationlag.md)
 
 ### MysqlSlaveSqlThreadNotRunning - exporter[​](#mysqlslavesqlthreadnotrunning---exporter "MysqlSlaveSqlThreadNotRunning - exporter的直接链接")
 
@@ -7815,18 +8272,7 @@ mysql_slave_status_master_server_id > 0 and ON (instance) mysql_slave_status_sla
 
 ### The MySQL instance is down[​](#the-mysql-instance-is-down "The MySQL instance is down的直接链接")
 
-紧急 · — · 触发条件:
-
-```
-mysql_up == 0
-```
-
-处置步骤:
-
-1. 登录主机用 systemctl status mysqld 或 docker ps 确认进程是否存活；
-2. 进程存活则用 mysql -h\<host> -P\<port> -u\<user> -p 手工连一次，区分是实例夯住还是网络/账号问题；
-3. 进程不在则先看 error log 尾部定位崩溃原因（OOM、磁盘满、数据文件损坏）再拉起，不要盲目重启；
-4. 有主从的立即评估是否需要切主，并确认应用已摘除该节点。
+紧急 · — · PromQL、常见原因与处置步骤：[MysqlDown](https://n9e.io/zh/alert-rules/mysql/mysqldown.md)
 
 ## Categraf（1）[​](#categraf1 "Categraf（1）的直接链接")
 
@@ -7867,11 +8313,313 @@ avg by (instance) (mysql_global_status_open_files) / avg by (instance)(mysql_glo
 
 ---
 
+# MysqlDown 告警：含义、常见原因与处置
+
+Prometheus 告警 MysqlDown 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
+
+最后校对于 2026-12-19
+
+[↓ 下载 mysql.yml](https://n9e.io/zh/alert-rules/mysql.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=mysql)
+
+Prometheus 能正常抓取 `mysqld_exporter`，但 exporter 连接目标 MySQL 实例失败（`mysql_up == 0`）。这意味着要么 `mysqld` 数据库进程已停机/崩溃，要么网络与 Socket 不通，要么实例连接池彻底耗尽连监控探活账号都无法建连。
+
+* **级别**：紧急（`critical`）
+* **持续**：—
+* 属于 [MySQL 告警规则](https://n9e.io/zh/alert-rules/mysql.md)
+* **下载与导入**：[`mysql.yml`](https://n9e.io/zh/alert-rules/mysql.yml)（全部 MySQL Prometheus 规则）· [导入夜莺](https://n9e.io/zh/docs/data/integrations/import.md) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
+
+## 规则[​](#规则 "规则的直接链接")
+
+```
+mysql_up == 0
+```
+
+## 常见原因[​](#常见原因 "常见原因的直接链接")
+
+* `mysqld` 因 `innodb_buffer_pool_size` + 连接线程内存超出宿主机/容器上限被内核 OOM Killer 强杀，或触发内部断言崩溃。
+* 业务连接打满 `max_connections`（报 `Too many connections`），未走独立 `admin_port` 的 exporter 同样进不去，导致 `mysql_up` 跌为 0。
+* `datadir`、`tmpdir` 或 `binlog` 所在磁盘写满（`ENOSPC`），导致实例挂起或异常退出。
+* exporter 使用的监控账号密码过期、权限被回收，或触发 `Host is blocked because of many connection errors`。
+* 监控远端 RDS / 云数据库时，白名单、安全组或 TLS 证书变更阻断了 exporter 访问。
+
+## 处置步骤[​](#处置步骤 "处置步骤的直接链接")
+
+1. 登录主机用 systemctl status mysqld 或 docker ps 确认进程是否存活；
+2. 进程存活则用 mysql -h\<host> -P\<port> -u\<user> -p 手工连一次，区分是实例夯住还是网络/账号问题；
+3. 进程不在则先看 error log 尾部定位崩溃原因（OOM、磁盘满、数据文件损坏）再拉起，不要盲目重启；
+4. 有主从的立即评估是否需要切主，并确认应用已摘除该节点。
+
+## 区分数据库真宕机与连接满/鉴权报错[​](#区分数据库真宕机与连接满鉴权报错 "区分数据库真宕机与连接满/鉴权报错的直接链接")
+
+先看 `mysqld_exporter` 自身日志里的具体报错（一眼就能区分 `connection refused`、`Too many connections` 与密码错误），再查数据库进程和宿主机资源：
+
+```
+journalctl -u mysqld_exporter -n 30 --no-pager
+
+systemctl status mysqld || systemctl status mysql
+
+dmesg -T | grep -iE 'oom|killed process.*mysqld' | tail -n 10
+
+df -h
+```
+
+若确认 `mysqld` 进程已退出，拉起前务必先看 MySQL 错误日志（`log_error`）末尾 100 行和磁盘空间，避免在磁盘 100% 满的情况下反复重启失败。
+
+## 补充说明[​](#补充说明 "补充说明的直接链接")
+
+* 注意：如果 `mysqld_exporter` 进程本身挂掉，`mysql_up` 指标会直接断流（没有样本）而不是等于 `0`。生产中应同时保留采集目标存活告警 `up{job=~".*mysql.*"} == 0` 与本规则互补。
+
+## 用到的指标[​](#用到的指标 "用到的指标的直接链接")
+
+* `mysql_up`（mysqld\_exporter）
+
+## 相关告警[​](#相关告警 "相关告警的直接链接")
+
+* [MysqlSlaveReplicationLag](https://n9e.io/zh/alert-rules/mysql/mysqlslavereplicationlag.md)
+* [MysqlSlowQueries](https://n9e.io/zh/alert-rules/mysql/mysqlslowqueries.md)：MySQL slow queries are piling up over the last 5 minutes
+
+## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
+
+加到通过 `rule_files` 加载的规则文件里即可；也可以一次下载全部 MySQL 规则：[`mysql.yml`](https://n9e.io/zh/alert-rules/mysql.yml)。
+
+```
+- alert: MysqlDown
+
+  expr: |-
+
+    mysql_up == 0
+
+  labels:
+
+    severity: critical
+
+  annotations:
+
+    runbook_url: "https://n9e.io/alert-rules/mysql/mysqldown"
+```
+
+**用夜莺**：这条规则内置在 [MySQL 集成](https://n9e.io/zh/integrations/mysql.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
+
+## 来源与许可[​](#来源与许可 "来源与许可的直接链接")
+
+处置步骤和其余规则来自夜莺的集成模板（[MySQL](https://github.com/ccfos/nightingale/tree/main/integrations/MySQL)，Apache-2.0），欢迎在那里提 PR 修正。
+
+
+---
+
+# MysqlSlaveReplicationLag 告警：含义、常见原因与处置
+
+Prometheus 告警 MysqlSlaveReplicationLag 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
+
+最后校对于 2026-12-19
+
+[↓ 下载 mysql.yml](https://n9e.io/zh/alert-rules/mysql.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=mysql)
+
+MySQL 从库（`mysql_slave_status_master_server_id > 0`）在扣除人为设置的延迟复制时间后，主从复制延迟连续 1 分钟超过 30 秒（`mysql_slave_status_seconds_behind_master - mysql_slave_status_sql_delay > 30`）。期间路由到该从库的读请求会读到旧数据，且主库故障时的主从切换 RTO 与数据一致性风险显著上升。
+
+* **级别**：紧急（`critical`）
+* **持续**：1 分钟
+* 属于 [MySQL 告警规则](https://n9e.io/zh/alert-rules/mysql.md)
+* **下载与导入**：[`mysql.yml`](https://n9e.io/zh/alert-rules/mysql.yml)（全部 MySQL Prometheus 规则）· [导入夜莺](https://n9e.io/zh/docs/data/integrations/import.md) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
+
+## 规则[​](#规则 "规则的直接链接")
+
+```
+mysql_slave_status_master_server_id > 0 and ON (instance) (mysql_slave_status_seconds_behind_master - mysql_slave_status_sql_delay) > 30
+```
+
+## 常见原因[​](#常见原因 "常见原因的直接链接")
+
+* 主库执行了大事务（未分批的大表 `DELETE` / `UPDATE` 或非 Online DDL），binlog 在从库回放耗时数分钟。
+* 从库未开启多线程并行复制（`replica_parallel_workers` / `slave_parallel_workers` 仍为 0 或过小），单线程追不上主库高并发写入。
+* `ROW` 格式 binlog 下某张被频繁更新/删除的表缺少主键或唯一索引，导致从库每回放一行都要做一次全表扫描。
+* 从库机器规格偏小、磁盘 IOPS 打满，或从库上正在跑慢报表查询阻塞了回放线程。
+* 跨机房主从链路带宽受限，IO 线程拉取大体积 binlog 滞后。
+
+## 处置步骤[​](#处置步骤 "处置步骤的直接链接")
+
+1. SHOW SLAVE STATUS\G 看 Seconds\_Behind\_Master 与 SQL 线程当前正在执行的事件；
+2. 到主库用 SHOW PROCESSLIST 找是否有大事务或批量 DML 正在灌数据；
+3. 从库若是单线程回放，开启并行复制（slave\_parallel\_workers / slave\_parallel\_type=LOGICAL\_CLOCK）；
+4. 延迟持续扩大时先把读流量切回主库或其他从库。
+
+## 判断是 IO 拉取慢还是 SQL 回放慢[​](#判断是-io-拉取慢还是-sql-回放慢 "判断是 IO 拉取慢还是 SQL 回放慢的直接链接")
+
+登录告警从库，检查复制状态与当前回放线程卡在哪条事件或表上：
+
+```
+SHOW REPLICA STATUS\G
+
+-- （MySQL 5.7 或旧版使用 SHOW SLAVE STATUS\G）
+
+SHOW FULL PROCESSLIST;
+```
+
+对比 `Read_Master_Log_Pos` 与 `Exec_Master_Log_Pos` 是否拉开差距，并在 `SHOW FULL PROCESSLIST` 中查看 SQL Worker 线程的 `State` 与耗时（无主键表回放常见长时间停在 `Executing event` / `System lock`）。
+
+## 补充说明[​](#补充说明 "补充说明的直接链接")
+
+* 表达式减去了 `mysql_slave_status_sql_delay`，因此故意设置了 `MASTER_DELAY`（如防误删延迟 1 小时）的灾备从库不会误报，只有超出约定延迟 30 秒以上才会告警。
+* 一旦 IO 线程或 SQL 线程彻底报错停止（`No`），MySQL 的 `Seconds_Behind_Master` 会变成 `NULL`，因此务必同时启用 `MysqlSlaveIoThreadNotRunning` 与 `MysqlSlaveSqlThreadNotRunning` 两条规则。
+
+## 用到的指标[​](#用到的指标 "用到的指标的直接链接")
+
+* `mysql_slave_status_master_server_id`（mysqld\_exporter）
+* `ON`
+* `instance`
+* `mysql_slave_status_seconds_behind_master`（mysqld\_exporter）
+* `mysql_slave_status_sql_delay`（mysqld\_exporter）
+
+## 相关告警[​](#相关告警 "相关告警的直接链接")
+
+* [MysqlDown](https://n9e.io/zh/alert-rules/mysql/mysqldown.md)
+* [MysqlSlowQueries](https://n9e.io/zh/alert-rules/mysql/mysqlslowqueries.md)：MySQL slow queries are piling up over the last 5 minutes
+
+## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
+
+加到通过 `rule_files` 加载的规则文件里即可；也可以一次下载全部 MySQL 规则：[`mysql.yml`](https://n9e.io/zh/alert-rules/mysql.yml)。
+
+```
+- alert: MysqlSlaveReplicationLag
+
+  expr: |-
+
+    mysql_slave_status_master_server_id > 0 and ON (instance) (mysql_slave_status_seconds_behind_master - mysql_slave_status_sql_delay) > 30
+
+  for: 1m
+
+  labels:
+
+    severity: critical
+
+  annotations:
+
+    runbook_url: "https://n9e.io/alert-rules/mysql/mysqlslavereplicationlag"
+```
+
+**用夜莺**：这条规则内置在 [MySQL 集成](https://n9e.io/zh/integrations/mysql.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
+
+## 来源与许可[​](#来源与许可 "来源与许可的直接链接")
+
+处置步骤和其余规则来自夜莺的集成模板（[MySQL](https://github.com/ccfos/nightingale/tree/main/integrations/MySQL)，Apache-2.0），欢迎在那里提 PR 修正。
+
+
+---
+
+# MysqlSlowQueries 告警：含义、常见原因与处置
+
+Prometheus 告警 MysqlSlowQueries 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
+
+最后校对于 2026-12-19
+
+[↓ 下载 mysql.yml](https://n9e.io/zh/alert-rules/mysql.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=mysql)
+
+MySQL 实例最近 5 分钟新增慢查询超过 10 条（`increase(mysql_global_status_slow_queries[5m]) > 10`），且持续 2 分钟。每当 SQL 执行耗时超过 `long_query_time`（或开启了记录未走索引查询）时该计数器就会累加；慢查询持续堆积往往是活跃线程暴涨、行锁阻塞乃至连接池打满的前兆。
+
+* **级别**：警告（`warning`）
+* **持续**：2 分钟
+* 属于 [MySQL 告警规则](https://n9e.io/zh/alert-rules/mysql.md)
+* **下载与导入**：[`mysql.yml`](https://n9e.io/zh/alert-rules/mysql.yml)（全部 MySQL Prometheus 规则）· [导入夜莺](https://n9e.io/zh/docs/data/integrations/import.md) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
+
+## 规则[​](#规则 "规则的直接链接")
+
+```
+increase(mysql_global_status_slow_queries[5m]) > 10
+```
+
+告警信息：`MySQL slow queries are piling up over the last 5 minutes`
+
+## 常见原因[​](#常见原因 "常见原因的直接链接")
+
+* 新上线功能漏建联合索引，或表数据量跨过临界点后优化器执行计划突变，退化为全表扫描。
+* 长事务未提交或 DDL 引发元数据锁（`Waiting for table metadata lock`）/ 行锁等待，把原本几毫秒的正常 SQL 拖成慢查询。
+* 底层磁盘 I/O 抖动或缓冲池命中率骤降，物理读延迟把整批查询耗时拉高。
+* 实例开启了 `log_queries_not_using_indexes = ON`，导致极快的小表全扫也被计入 `Slow_queries`。
+
+## 处置步骤[​](#处置步骤 "处置步骤的直接链接")
+
+1. SHOW FULL PROCESSLIST 找当前长时间运行的 SQL，必要时 KILL \<id> 先止血；
+2. 用 mysqldumpslow -s t -t 10 \<slow\_log> 或 pt-query-digest 定位 TOP 慢 SQL；
+3. 对定位到的 SQL 执行 EXPLAIN 看执行计划，补索引或改写；
+4. 若是 long\_query\_time 设置过低导致的噪音，调整该参数而不是忽略告警。
+
+## 查看现场活跃会话与 Top 慢 SQL 指纹[​](#查看现场活跃会话与-top-慢-sql-指纹 "查看现场活跃会话与 Top 慢 SQL 指纹的直接链接")
+
+先看当前是否有长耗时 SQL 或锁等待阻塞现场，再按 SQL 指纹汇总总耗时与扫描行数最高的语句：
+
+```
+SHOW FULL PROCESSLIST;
+
+
+
+SELECT DIGEST_TEXT, COUNT_STAR,
+
+       ROUND(SUM_TIMER_WAIT / 1e12, 2) AS total_sec,
+
+       ROUND(AVG_TIMER_WAIT / 1e12, 3) AS avg_sec,
+
+       SUM_ROWS_EXAMINED
+
+FROM performance_schema.events_statements_summary_by_digest
+
+ORDER BY SUM_TIMER_WAIT DESC
+
+LIMIT 10;
+```
+
+若 `SUM_ROWS_EXAMINED`（扫描行数）远大于返回行数，优先用 `EXPLAIN` 补索引；若 `SHOW FULL PROCESSLIST` 中大量会话卡在锁等待，优先查出阻塞源事务处理。
+
+## 补充说明[​](#补充说明 "补充说明的直接链接")
+
+* 启用前建议核对实例的 `long_query_time`（MySQL 默认 10 秒，生产常调为 0.5s 或 1s），按你的慢日志口径相应微调规则中的 `> 10` 阈值。
+
+## 用到的指标[​](#用到的指标 "用到的指标的直接链接")
+
+* `mysql_global_status_slow_queries`（mysqld\_exporter）
+
+## 相关告警[​](#相关告警 "相关告警的直接链接")
+
+* [MysqlDown](https://n9e.io/zh/alert-rules/mysql/mysqldown.md)
+* [MysqlSlaveReplicationLag](https://n9e.io/zh/alert-rules/mysql/mysqlslavereplicationlag.md)
+
+## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
+
+加到通过 `rule_files` 加载的规则文件里即可；也可以一次下载全部 MySQL 规则：[`mysql.yml`](https://n9e.io/zh/alert-rules/mysql.yml)。
+
+```
+- alert: MysqlSlowQueries
+
+  expr: |-
+
+    increase(mysql_global_status_slow_queries[5m]) > 10
+
+  for: 2m
+
+  labels:
+
+    severity: warning
+
+  annotations:
+
+    summary: "MySQL slow queries are piling up over the last 5 minutes"
+
+    runbook_url: "https://n9e.io/alert-rules/mysql/mysqlslowqueries"
+```
+
+**用夜莺**：这条规则内置在 [MySQL 集成](https://n9e.io/zh/integrations/mysql.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
+
+## 来源与许可[​](#来源与许可 "来源与许可的直接链接")
+
+处置步骤和其余规则来自夜莺的集成模板（[MySQL](https://github.com/ccfos/nightingale/tree/main/integrations/MySQL)，Apache-2.0），欢迎在那里提 PR 修正。
+
+
+---
+
 # Prometheus 告警规则：30 条 PromQL 规则与处置步骤
 
 30 条开箱可用的 Prometheus 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 Prometheus's own /metrics, Prometheus Operator。可下载为 Prometheus 规则文件，或导入夜莺。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
 
@@ -7920,7 +8668,7 @@ avg by (instance) (mysql_global_status_open_files) / avg by (instance)(mysql_glo
 | PrometheusTSDBCompactionsFailing                                                                                           | 警告 | 240 分钟 |
 | PrometheusTSDBReloadsFailing                                                                                               | 警告 | 240 分钟 |
 
-## Prometheus 自监控（30）[​](#prometheus-自监控30 "Prometheus 自监控（30）的�直接链接")
+## Prometheus 自监控（30）[​](#prometheus-自监控30 "Prometheus 自监控（30）的直接链接")
 
 ### ConfigReloaderSidecarErrors[​](#configreloadersidecarerrors "ConfigReloaderSidecarErrors的直接链接")
 
@@ -8449,7 +9197,7 @@ increase(prometheus_tsdb_reloads_failures_total{job="prometheus-k8s",namespace="
 
 Prometheus 告警 PrometheusBadConfig 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
 
@@ -8499,7 +9247,7 @@ max_over_time(prometheus_config_last_reload_successful{job="prometheus-k8s",name
 
 * [PrometheusRuleFailures](https://n9e.io/zh/alert-rules/prometheus/prometheusrulefailures.md)：Prometheus …/… has failed to evaluate … rules in the last 5m.
 * [PrometheusOperatorRejectedResources](https://n9e.io/zh/alert-rules/prometheus/prometheusoperatorrejectedresources.md)：Prometheus operator in … namespace rejected … …/… resources.
-* [PrometheusOperatorReconcileErrors](https://n9e.io/zh/alert-rules/prometheus.md#prometheusoperatorreconcileerrors)：… of reconciling operations failed for … controller in … namespace.
+* [PrometheusOperatorReconcileErrors](https://n9e.io/zh/alert-rules/prometheus.md)：… of reconciling operations failed for … controller in … namespace.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
 
@@ -8542,7 +9290,7 @@ max_over_time(prometheus_config_last_reload_successful{job="prometheus-k8s",name
 
 Prometheus 告警 PrometheusNotConnectedToAlertmanagers 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
 
@@ -8572,7 +9320,7 @@ max_over_time(prometheus_notifications_alertmanagers_discovered{job="prometheus-
 * Prometheus 没有 RBAC 权限列出 Alertmanager 服务的 endpoints。
 * Alertmanager 的 Pod 全挂了，服务下没有任何 endpoint。
 
-## 处置步骤[​](#处置步骤 "处置步骤的直��接链接")
+## 处置步骤[​](#处置步骤 "处置步骤的直接链接")
 
 1. 检查 Alertmanager 实例是否健康、网络是否连通；
 2. 在 Prometheus 的 /status 页确认 Alertmanager 发现是否正常；
@@ -8590,9 +9338,9 @@ max_over_time(prometheus_notifications_alertmanagers_discovered{job="prometheus-
 
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
-* [PrometheusErrorSendingAlertsToAnyAlertmanager](https://n9e.io/zh/alert-rules/prometheus.md#prometheuserrorsendingalertstoanyalertmanager)：…% minimum errors while sending alerts from Prometheus …/… to any Alertmanager.
-* [PrometheusErrorSendingAlertsToSomeAlertmanagers](https://n9e.io/zh/alert-rules/prometheus.md#prometheuserrorsendingalertstosomealertmanagers)：…% errors while sending alerts from Prometheus …/… to Alertmanager ….
-* [PrometheusNotificationQueueRunningFull](https://n9e.io/zh/alert-rules/prometheus.md#prometheusnotificationqueuerunningfull)：Alert notification queue of Prometheus …/… is running full.
+* [PrometheusErrorSendingAlertsToAnyAlertmanager](https://n9e.io/zh/alert-rules/prometheus.md)：…% minimum errors while sending alerts from Prometheus …/… to any Alertmanager.
+* [PrometheusErrorSendingAlertsToSomeAlertmanagers](https://n9e.io/zh/alert-rules/prometheus.md)：…% errors while sending alerts from Prometheus …/… to Alertmanager ….
+* [PrometheusNotificationQueueRunningFull](https://n9e.io/zh/alert-rules/prometheus.md)：Alert notification queue of Prometheus …/… is running full.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
 
@@ -8635,7 +9383,7 @@ max_over_time(prometheus_notifications_alertmanagers_discovered{job="prometheus-
 
 Prometheus 告警 PrometheusOperatorRejectedResources 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
 
@@ -8673,14 +9421,14 @@ min_over_time(prometheus_operator_managed_resources{state="rejected",job="promet
 * 告警上的 `controller` 和 `resource` 标签说明了被拒的是哪类对象，Operator 日志里有具体对象名和原因。
 * 表达式里限定了 `job="prometheus-operator"`、`namespace="monitoring"`。如果你的采集任务或命名空间叫别的名字，要改掉这些匹配条件，否则规则永远匹配不到数据。
 
-## 用到的指标[​](#用到的指标 "用到的指标的直接链接")
+## 用到的指标[​](#用到的指标 "用到的指标的直接�链接")
 
 * `prometheus_operator_managed_resources`（Prometheus Operator）
 
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
-* [PrometheusOperatorReconcileErrors](https://n9e.io/zh/alert-rules/prometheus.md#prometheusoperatorreconcileerrors)：… of reconciling operations failed for … controller in … namespace.
-* [PrometheusOperatorSyncFailed](https://n9e.io/zh/alert-rules/prometheus.md#prometheusoperatorsyncfailed)：Controller … in … namespace fails to reconcile … objects.
+* [PrometheusOperatorReconcileErrors](https://n9e.io/zh/alert-rules/prometheus.md)：… of reconciling operations failed for … controller in … namespace.
+* [PrometheusOperatorSyncFailed](https://n9e.io/zh/alert-rules/prometheus.md)：Controller … in … namespace fails to reconcile … objects.
 * [PrometheusBadConfig](https://n9e.io/zh/alert-rules/prometheus/prometheusbadconfig.md)：Prometheus …/… has failed to reload its configuration.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
@@ -8720,7 +9468,7 @@ min_over_time(prometheus_operator_managed_resources{state="rejected",job="promet
 
 Prometheus 告警 PrometheusRemoteWriteBehind 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
 
@@ -8753,7 +9501,7 @@ Remote Write 落后超过 2 分钟：Prometheus 已接收的最新样本，比�
 
 告警信息：`Prometheus {{$labels.namespace}}/{{$labels.pod}} remote write is {{ printf "%.1f" $value }}s behind for {{ $labels.remote_name}}:{{ $labels.url }}.`
 
-## 常见原因[​](#常见原因 "常见原��因的直接链接")
+## 常见原因[​](#常见原因 "常见原因的直接链接")
 
 * 远端写入慢或拒绝写入：过载、用 HTTP 429 限流，或者返回错误。
 * Prometheus 到远端的网络延迟或带宽撑不住写入量。
@@ -8780,9 +9528,9 @@ Remote Write 落后超过 2 分钟：Prometheus 已接收的最新样本，比�
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
 * [PrometheusRemoteWriteDesiredShards](https://n9e.io/zh/alert-rules/prometheus/prometheusremotewritedesiredshards.md)：Prometheus …/… remote write desired shards calculation wants to run … shards for queue …:…, which is more than the max of {{ printf `prometheus_remote_storage_shards_max\{instance="%s",job="prometheus-k8s",namespace="monitoring"\}` $labels.instance | query | first | value }}.
-* [PrometheusRemoteStorageFailures](https://n9e.io/zh/alert-rules/prometheus.md#prometheusremotestoragefailures)：Prometheus …/… failed to send …% of the samples to …:…
+* [PrometheusRemoteStorageFailures](https://n9e.io/zh/alert-rules/prometheus.md)：Prometheus …/… failed to send …% of the samples to …:…
 
-## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
+## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直��接链接")
 
 加到通过 `rule_files` 加载的规则文件里即可；也可以一次下载全部 Prometheus 规则：[`prometheus.yml`](https://n9e.io/zh/alert-rules/prometheus.yml)。
 
@@ -8833,7 +9581,7 @@ Remote Write 落后超过 2 分钟：Prometheus 已接收的最新样本，比�
 
 Prometheus 告警 PrometheusRemoteWriteDesiredShards 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
 
@@ -8877,7 +9625,7 @@ Remote Write 会根据进来的样本速度，计算需要多少个并行分片�
 3. 本地存储失败的检查磁盘空间与权限，TSDB 损坏时可能需要清理 WAL；
 4. 确认队列积压是否在下降，持续积压需要调大 queue\_config 或降低写入量。
 
-## 补充说明[​](#补充说明 "补充说明的直接链接")
+## 补充说明[​](#补充说明 "补充说明的�直接链接")
 
 * 先解决原因，再调上限。远端慢的话，加分片只会给它更大压力；写入量确实涨了，再调大 `max_shards`，或调大 `max_samples_per_send` 让每批发得更多，同时确认 Prometheus 有足够的内存承载更大的队列。
 * 表达式里限定了 `job="prometheus-k8s"`、`namespace="monitoring"`。如果你的采集任务或命名空间叫别的名字，要改掉这些匹配条件，否则规则永远匹配不到数据。
@@ -8890,7 +9638,7 @@ Remote Write 会根据进来的样本速度，计算需要多少个并行分片�
 ## 相关告警[​](#相关告警 "相关告警的直接链接")
 
 * [PrometheusRemoteWriteBehind](https://n9e.io/zh/alert-rules/prometheus/prometheusremotewritebehind.md)：Prometheus …/… remote write is …s behind for …:….
-* [PrometheusRemoteStorageFailures](https://n9e.io/zh/alert-rules/prometheus.md#prometheusremotestoragefailures)：Prometheus …/… failed to send …% of the samples to …:…
+* [PrometheusRemoteStorageFailures](https://n9e.io/zh/alert-rules/prometheus.md)：Prometheus …/… failed to send …% of the samples to …:…
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
 
@@ -8941,7 +9689,7 @@ Remote Write 会根据进来的样本速度，计算需要多少个并行分片�
 
 Prometheus 告警 PrometheusRuleFailures 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
 
@@ -8983,9 +9731,9 @@ increase(prometheus_rule_evaluation_failures_total{job="prometheus-k8s",namespac
 
 * `prometheus_rule_evaluation_failures_total`（Prometheus 自身指标）
 
-## 相关告警[​](#相关告警 "相关告警的直接链接")
+## 相关告警[​](#相关告警 "相关告警�的直接链接")
 
-* [PrometheusMissingRuleEvaluations](https://n9e.io/zh/alert-rules/prometheus.md#prometheusmissingruleevaluations)：Prometheus …/… has missed … rule group evaluations in the last 5m.
+* [PrometheusMissingRuleEvaluations](https://n9e.io/zh/alert-rules/prometheus.md)：Prometheus …/… has missed … rule group evaluations in the last 5m.
 * [PrometheusBadConfig](https://n9e.io/zh/alert-rules/prometheus/prometheusbadconfig.md)：Prometheus …/… has failed to reload its configuration.
 * [PrometheusOperatorRejectedResources](https://n9e.io/zh/alert-rules/prometheus/prometheusoperatorrejectedresources.md)：Prometheus operator in … namespace rejected … …/… resources.
 
@@ -9026,7 +9774,7 @@ increase(prometheus_rule_evaluation_failures_total{job="prometheus-k8s",namespac
 
 Prometheus 告警 PrometheusTargetLimitHit 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 prometheus.yml](https://n9e.io/zh/alert-rules/prometheus.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=prometheus)
 
@@ -9037,7 +9785,7 @@ Prometheus 告警 PrometheusTargetLimitHit 是什么意思、常见原因有哪�
 * 属于 [Prometheus 告警规则](https://n9e.io/zh/alert-rules/prometheus.md)
 * **下载与导入**：[`prometheus.yml`](https://n9e.io/zh/alert-rules/prometheus.yml)（全部 Prometheus Prometheus 规则）· [导入夜莺](https://n9e.io/zh/docs/data/integrations/import.md) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
 
-## 规则[​](#规则 "规则��的直接链接")
+## 规则[​](#规则 "规则的直接链接")
 
 ```
 increase(prometheus_target_scrape_pool_exceeded_target_limit_total{job="prometheus-k8s",namespace="monitoring"}[5m]) > 0
@@ -9068,11 +9816,11 @@ increase(prometheus_target_scrape_pool_exceeded_target_limit_total{job="promethe
 
 * `prometheus_target_scrape_pool_exceeded_target_limit_total`（Prometheus 自身指标）
 
-## 相关告警[​](#相关告警 "相关告警的直接链接")
+## 相关告警[​](#相关�告警 "相关告警的直接链接")
 
-* [PrometheusScrapeSampleLimitHit](https://n9e.io/zh/alert-rules/prometheus.md#prometheusscrapesamplelimithit)：Prometheus …/… has failed … scrapes in the last 5m because some targets exceeded the configured sample\_limit.
-* [PrometheusLabelLimitHit](https://n9e.io/zh/alert-rules/prometheus.md#prometheuslabellimithit)：Prometheus …/… has dropped … targets because some samples exceeded the configured label\_limit, label\_name\_length\_limit or label\_value\_length\_limit.
-* [PrometheusTargetSyncFailure](https://n9e.io/zh/alert-rules/prometheus.md#prometheustargetsyncfailure)：… targets in Prometheus …/… have failed to sync because invalid configuration was supplied.
+* [PrometheusScrapeSampleLimitHit](https://n9e.io/zh/alert-rules/prometheus.md)：Prometheus …/… has failed … scrapes in the last 5m because some targets exceeded the configured sample\_limit.
+* [PrometheusLabelLimitHit](https://n9e.io/zh/alert-rules/prometheus.md)：Prometheus …/… has dropped … targets because some samples exceeded the configured label\_limit, label\_name\_length\_limit or label\_value\_length\_limit.
+* [PrometheusTargetSyncFailure](https://n9e.io/zh/alert-rules/prometheus.md)：… targets in Prometheus …/… have failed to sync because invalid configuration was supplied.
 
 ## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
 
@@ -9111,7 +9859,7 @@ increase(prometheus_target_scrape_pool_exceeded_target_limit_total{job="promethe
 
 12 条开箱可用的 Redis 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 redis\_exporter, Categraf。可下载为 Prometheus 规则文件，或导入夜莺。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 redis.yml](https://n9e.io/zh/alert-rules/redis.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=redis)
 
@@ -9127,20 +9875,20 @@ Redis 告警规则：内存使用率过高、key 驱逐速率升高、连接被�
 
 ## 规则一览[​](#规则一览 "规则一览的直接链接")
 
-| 规则                                                      | 级别 | 持续   |
-| --------------------------------------------------------- | ---- | ------ |
-| High Redis client connection count - exporter             | 警告 | 1 分钟 |
-| High Redis eviction rate - exporter                       | 警告 | 1 分钟 |
-| High Redis latency - exporter                             | 警告 | 1 分钟 |
-| High Redis memory usage rate - exporter                   | 警告 | 1 分钟 |
-| Low Redis hit rate - exporter                             | 警告 | 1 分钟 |
-| Redis connection refused - exporter                       | 警告 | —      |
-| Redis has just been restarted, please be aware - exporter | 提醒 | —      |
-| High Redis eviction rate                                  | 警告 | 1 分钟 |
-| High Redis memory usage rate                              | 警告 | 1 分钟 |
-| High Redis Ping latency (above 100 milliseconds)          | 警告 | 1 分钟 |
-| Low Redis hit rate                                        | 警告 | 1 分钟 |
-| Redis connection refused                                  | 警告 | —      |
+| 规则                                                                                                   | 级别 | 持续   |
+| ------------------------------------------------------------------------------------------------------ | ---- | ------ |
+| High Redis client connection count - exporter                                                          | 警告 | 1 分钟 |
+| High Redis eviction rate - exporter                                                                    | 警告 | 1 分钟 |
+| High Redis latency - exporter                                                                          | 警告 | 1 分钟 |
+| [High Redis memory usage rate - exporter](https://n9e.io/zh/alert-rules/redis/redisoutofmemory.md)     | 警告 | 1 分钟 |
+| Low Redis hit rate - exporter                                                                          | 警告 | 1 分钟 |
+| [Redis connection refused - exporter](https://n9e.io/zh/alert-rules/redis/redisrejectedconnections.md) | 警告 | —      |
+| Redis has just been restarted, please be aware - exporter                                              | 提醒 | —      |
+| High Redis eviction rate                                                                               | 警告 | 1 分钟 |
+| High Redis memory usage rate                                                                           | 警告 | 1 分钟 |
+| High Redis Ping latency (above 100 milliseconds)                                                       | 警告 | 1 分钟 |
+| Low Redis hit rate                                                                                     | 警告 | 1 分钟 |
+| Redis connection refused                                                                               | 警告 | —      |
 
 ## Prometheus exporter（7）[​](#prometheus-exporter7 "Prometheus exporter（7）的直接链接")
 
@@ -9193,18 +9941,7 @@ sum without (cmd) (rate(redis_commands_duration_seconds_total[5m])) / rate(redis
 
 ### High Redis memory usage rate - exporter[​](#high-redis-memory-usage-rate---exporter "High Redis memory usage rate - exporter的直接链接")
 
-警告 · 1 分钟 · 触发条件:
-
-```
-redis_memory_max_bytes > 0 and (redis_memory_used_bytes / redis_memory_max_bytes) > 0.85
-```
-
-处置步骤:
-
-1. INFO memory 确认 used\_memory\_rss 与碎片率 mem\_fragmentation\_ratio，碎片高可开启 activedefrag；
-2. 用 redis-cli --bigkeys / --memkeys 定位大 key 并拆分或补 TTL；
-3. 检查是否有未设过期时间的 key 在持续堆积；
-4. 确认 maxmemory-policy 后按需扩容内存或分片。
+警告 · 1 分钟 · PromQL、常见原因与处置步骤：[RedisOutOfMemory](https://n9e.io/zh/alert-rules/redis/redisoutofmemory.md)
 
 ### Low Redis hit rate - exporter[​](#low-redis-hit-rate---exporter "Low Redis hit rate - exporter的直接链接")
 
@@ -9229,18 +9966,7 @@ rate(redis_keyspace_hits_total[5m])
 
 ### Redis connection refused - exporter[​](#redis-connection-refused---exporter "Redis connection refused - exporter的直接链接")
 
-警告 · — · 触发条件:
-
-```
-(rate(redis_rejected_connections_total[5m])) > 0
-```
-
-处置步骤:
-
-1. INFO clients 对比 connected\_clients 与 CONFIG GET maxclients；
-2. 用 CLIENT LIST 按来源地址统计，定位连接泄漏的应用；
-3. 应急执行 CONFIG SET maxclients <更大值>，同时确认系统 ulimit -n 足够；
-4. 根因侧收敛应用连接池大小、开启连接复用。
+警告 · — · PromQL、常见原因与处置步骤：[RedisRejectedConnections](https://n9e.io/zh/alert-rules/redis/redisrejectedconnections.md)
 
 ### Redis has just been restarted, please be aware - exporter[​](#redis-has-just-been-restarted-please-be-aware---exporter "Redis has just been restarted, please be aware - exporter的直接链接")
 
@@ -9351,7 +10077,7 @@ rate(redis_keyspace_hits[5m])
 
 处置步骤和其余规则来自夜莺的集成模板（[Redis](https://github.com/ccfos/nightingale/tree/main/integrations/Redis)，Apache-2.0），欢迎在那里提 PR 修正。
 
-## 相关链接[​](#相关链接 "相关链接的直接链接")
+## 相关链接[​](#相关链��接 "相关链接的直接链接")
 
 * [用夜莺监控 Redis](https://n9e.io/zh/integrations/redis.md)：采集配置、仪表盘与指标说明
 * [在夜莺里写指标告警规则](https://n9e.io/zh/docs/alerting/metric-rules.md)
@@ -9360,11 +10086,194 @@ rate(redis_keyspace_hits[5m])
 
 ---
 
+# RedisOutOfMemory 告警：含义、常见原因与处置
+
+Prometheus 告警 RedisOutOfMemory 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
+
+最后校对于 2026-12-19
+
+[↓ 下载 redis.yml](https://n9e.io/zh/alert-rules/redis.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=redis)
+
+配置了内存上限（`redis_memory_max_bytes > 0`）的 Redis 实例，已用内存占 `maxmemory` 的比例连续 1 分钟超过 85%（`redis_memory_used_bytes / redis_memory_max_bytes > 0.85`）。一旦触顶到 100%，在 `noeviction` 策略下所有写命令会直接报错 `OOM command not allowed`；在 LRU/LFU 淘汰策略下则会在每次写入时高频驱逐数据，导致缓存命中率跳水、尾延迟升高。
+
+* **级别**：警告（`warning`）
+* **持续**：1 分钟
+* 属于 [Redis 告警规则](https://n9e.io/zh/alert-rules/redis.md)
+* **下载与导入**：[`redis.yml`](https://n9e.io/zh/alert-rules/redis.yml)（全部 Redis Prometheus 规则）· [导入夜莺](https://n9e.io/zh/docs/data/integrations/import.md) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
+
+## 规则[​](#规则 "规则的直接链接")
+
+```
+redis_memory_max_bytes > 0 and (redis_memory_used_bytes / redis_memory_max_bytes) > 0.85
+```
+
+## 常见原因[​](#常见原因 "常见原因的直接链接")
+
+* 新业务写入大量未设置过期时间（TTL）的 Key，把缓存实例当成了无上限持久化库。
+* 存在体积失控的 BigKey（百万级元素的 Hash / Set / ZSet / List 或大体积 Value）。
+* 主从全量同步重连、慢 Pub/Sub 订阅端或误开 `MONITOR`，导致复制输出缓冲区（Client Output Buffer）暴涨占满 `used_memory`。
+* 缓存版本切换（更换 Key 前缀）或大促预热使新旧两份数据在过期窗口内同时驻留。
+
+## 处置步骤[​](#处置步骤 "处置步骤的直接链接")
+
+1. INFO memory 确认 used\_memory\_rss 与碎片率 mem\_fragmentation\_ratio，碎片高可开启 activedefrag；
+2. 用 redis-cli --bigkeys / --memkeys 定位大 key 并拆分或补 TTL；
+3. 检查是否有未设过期时间的 key 在持续堆积；
+4. 确认 maxmemory-policy 后按需扩容内存或分片。
+
+## 核查内存分项构成、淘汰策略与大 Key 分布[​](#核查内存分项构成淘汰策略与大-key-分布 "核查内存分项构成、淘汰策略与大 Key 分布的直接链接")
+
+先通过 `INFO memory` 区分是业务数据集膨胀还是客户端/复制缓冲区占用（严禁在线上执行 `KEYS *`）：
+
+```
+redis-cli INFO memory | grep -E 'used_memory_human|used_memory_rss_human|used_memory_dataset_perc|maxmemory_human|maxmemory_policy|mem_fragmentation_ratio'
+
+redis-cli INFO stats | grep -E 'evicted_keys'
+
+redis-cli --memkeys
+```
+
+`--memkeys` 基于渐进式 `SCAN` 采样分析内存分布；在延迟极敏感的核心主库上，建议优先在从库执行大 Key 扫描。
+
+## 补充说明[​](#补充说明 "补充说明的直接链接")
+
+* 表达式开头的 `redis_memory_max_bytes > 0` 用于过滤未配置 `maxmemory`（值为 0）的实例。生产环境务必显式配置 `maxmemory`（通常预留机器/容器内存的 25%–30% 给主从复制缓冲与持久化 fork 写时复制），并同时开启主机级 `HostOutOfMemory` 告警。
+
+## 用到的指标[​](#用到的指标 "用到的指标的直接链接")
+
+* `redis_memory_max_bytes`（redis\_exporter）
+* `redis_memory_used_bytes`（redis\_exporter）
+
+## 相关告警[​](#相关告警 "相关告警的直接链接")
+
+* [RedisRejectedConnections](https://n9e.io/zh/alert-rules/redis/redisrejectedconnections.md)
+
+## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
+
+加到通过 `rule_files` 加载的规则文件里即可；也可以一次下载全部 Redis 规则：[`redis.yml`](https://n9e.io/zh/alert-rules/redis.yml)。
+
+```
+- alert: RedisOutOfMemory
+
+  expr: |-
+
+    redis_memory_max_bytes > 0 and (redis_memory_used_bytes / redis_memory_max_bytes) > 0.85
+
+  for: 1m
+
+  labels:
+
+    severity: warning
+
+  annotations:
+
+    runbook_url: "https://n9e.io/alert-rules/redis/redisoutofmemory"
+```
+
+**用夜莺**：这条规则内置在 [Redis 集成](https://n9e.io/zh/integrations/redis.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
+
+## 来源与许可[​](#来源与许可 "来源与许可的直接链接")
+
+处置步骤和其余规则来自夜莺的集成模板（[Redis](https://github.com/ccfos/nightingale/tree/main/integrations/Redis)，Apache-2.0），欢迎在那里提 PR 修正。
+
+
+---
+
+# RedisRejectedConnections 告警：含义、常见原因与处置
+
+Prometheus 告警 RedisRejectedConnections 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
+
+最后校对于 2026-12-19
+
+[↓ 下载 redis.yml](https://n9e.io/zh/alert-rules/redis.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=redis)
+
+最近 5 分钟内 Redis 出现了拒绝客户端新建连接的情况（`rate(redis_rejected_connections_total[5m]) > 0`），原因是当前连接数触达了 `maxclients` 上限。此时客户端已建立连接却立即收到 `-ERR max number of clients reached` 并被断开，业务侧会直接报错。
+
+* **级别**：警告（`warning`）
+* **持续**：—
+* 属于 [Redis 告警规则](https://n9e.io/zh/alert-rules/redis.md)
+* **下载与导入**：[`redis.yml`](https://n9e.io/zh/alert-rules/redis.yml)（全部 Redis Prometheus 规则）· [导入夜莺](https://n9e.io/zh/docs/data/integrations/import.md) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
+
+## 规则[​](#规则 "规则的直接链接")
+
+```
+(rate(redis_rejected_connections_total[5m])) > 0
+```
+
+## 常见原因[​](#常见原因 "常见原因的直接链接")
+
+* 业务代码或 Serverless 函数每次请求新建连接而未复用连接池，或在异常分支发生连接泄漏。
+* 业务容器在流量高峰横向扩容（HPA 副本数翻倍），`单实例连接池大小 × Pod 副本数` 超过了 Redis 的 `maxclients`。
+* Redis `timeout` 设为 `0`（不主动断开空闲连接），客户端退场或网络闪断留下的大量死连接长期占满槽位。
+* 操作系统或 systemd 给 `redis-server` 进程配置的 `LimitNOFILE`（`ulimit -n`）过小，导致 Redis 启动时自动把实际生效的 `maxclients` 压低（例如被压到 `1024 - 32 = 992`）。
+
+## 处置步骤[​](#处置步骤 "处置步骤的直接链接")
+
+1. INFO clients 对比 connected\_clients 与 CONFIG GET maxclients；
+2. 用 CLIENT LIST 按来源地址统计，定位连接泄漏的应用；
+3. 应急执行 CONFIG SET maxclients <更大值>，同时确认系统 ulimit -n 足够；
+4. 根因侧收敛应用连接池大小、开启连接复用。
+
+## 核查实际生效的 maxclients 与来源客户端分布[​](#核查实际生效的-maxclients-与来源客户端分布 "核查实际生效的 maxclients 与来源客户端分布的直接链接")
+
+先对比 `connected_clients` 与实际生效的 `maxclients`（看是否被系统文件句柄数截断），再按来源 IP 统计是谁占满了连接：
+
+```
+redis-cli INFO clients
+
+redis-cli CONFIG GET maxclients timeout
+
+redis-cli CLIENT LIST | awk '{for(i=1;i<=NF;i++) if($i~/^addr=/) {sub(/addr=/,"",$i); sub(/:[0-9]+$/,"",$i); print $i}}' | sort | uniq -c | sort -rn | head -n 15
+```
+
+若 `CONFIG GET maxclients` 返回 `992` 或 `4064` 等异常偏小的值，执行 `cat /proc/$(pidof redis-server)/limits | grep "Max open files"` 检查进程句柄上限，调高 systemd 的 `LimitNOFILE`。
+
+## 补充说明[​](#补充说明 "补充说明的直接链接")
+
+* 应急止血时无需重启 Redis：若存在大量空闲死连接（`CLIENT LIST` 中 `idle=` 很大），可动态执行 `CONFIG SET timeout 300` 让服务端自动回收空闲连接，并在句柄允许范围内用 `CONFIG SET maxclients` 临时扩容。
+
+## 用到的指标[​](#用到的指标 "用到的指标的直接链接")
+
+* `redis_rejected_connections_total`（redis\_exporter）
+
+## 相关告警[​](#相关告警 "相关告警的直接链接")
+
+* [RedisOutOfMemory](https://n9e.io/zh/alert-rules/redis/redisoutofmemory.md)
+
+## Prometheus 规则 YAML[​](#prometheus-规则-yaml "Prometheus 规则 YAML的直接链接")
+
+加到通过 `rule_files` 加载的规则文件里即可；也可以一次下载全部 Redis 规则：[`redis.yml`](https://n9e.io/zh/alert-rules/redis.yml)。
+
+```
+- alert: RedisRejectedConnections
+
+  expr: |-
+
+    (rate(redis_rejected_connections_total[5m])) > 0
+
+  labels:
+
+    severity: warning
+
+  annotations:
+
+    runbook_url: "https://n9e.io/alert-rules/redis/redisrejectedconnections"
+```
+
+**用夜莺**：这条规则内置在 [Redis 集成](https://n9e.io/zh/integrations/redis.md)模板里，[导入到业务组](https://n9e.io/zh/docs/data/integrations/import.md)后，夜莺发出的每条告警都会带上处置步骤。
+
+## 来源与许可[​](#来源与许可 "来源与许可的直接链接")
+
+处置步骤和其余规则来自夜莺的集成模板（[Redis](https://github.com/ccfos/nightingale/tree/main/integrations/Redis)，Apache-2.0），欢迎在那里提 PR 修正。
+
+
+---
+
 # Windows 告警规则：13 条 PromQL 规则与处置步骤
 
 13 条开箱可用的 Windows 告警规则（PromQL），每条附级别、持续时间和处置步骤。指标来自 windows\_exporter, Categraf。可下载为 Prometheus 规则文件，或导入夜莺。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 [↓ 下载 windows.yml](https://n9e.io/zh/alert-rules/windows.yml)[导入夜莺业务组](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=windows)
 
@@ -11403,7 +12312,7 @@ MCPToolsets = ["alerts", "dashboards", "metrics"]
 
 ---
 
-# 常见排查工作流
+# 夜莺 AI 常见告警排障与根因排查工作流
 
 可直接粘贴的排查提示词，配上回答它们的内置 Skill：分诊活跃事件、找最吵的规则、解释一次指标尖峰。
 
@@ -11451,7 +12360,7 @@ MCPToolsets = ["alerts", "dashboards", "metrics"]
 
 > 这台机器为什么失联了？
 
-## 这条告警为什么触发，那条规则为什么没触发[​](#这条告警为什么触发那条规则为什么没触发 "这条告��警为什么触发，那条规则为什么没触发的直接链接")
+## 这条告警为什么触发，那条规则为什么没触发[​](#这条告警为什么触发那条规则为什么没触发 "这条告警为什么触发，那条规则为什么没触发的直接链接")
 
 这是两个不同的问题，对应两个不同的 Skill，说清楚问的是哪个才拿得到对的那个。
 
@@ -16051,7 +16960,7 @@ Url = "http://victoriametrics:8428/api/v1/write"
 
 ---
 
-# 活跃事件与历史事件
+# 夜莺活跃告警与历史告警事件查询
 
 活跃事件列表放着尚未恢复的告警，恢复后转入历史事件；两张表都能按标签、级别、业务组检索并批量处置。
 
@@ -16138,7 +17047,7 @@ Url = "http://victoriametrics:8428/api/v1/write"
 
 ---
 
-# 事件聚合与去重
+# 夜莺告警事件聚合视图与通知去重配置
 
 同一规则 + 同一标签集只对应一个事件，重复判定不会再建一条；聚合视图按表达式把上百条活跃事件折成几张卡片。
 
@@ -16201,7 +17110,7 @@ Url = "http://victoriametrics:8428/api/v1/write"
 
 ---
 
-# AI 摘要处理器
+# 夜莺事件 Pipeline AI 告警摘要处理器
 
 通知之前让大模型给每个事件写一段摘要：模型怎么接、提示词模板怎么写、结果落在哪、调用失败会怎样。
 
@@ -16287,7 +17196,7 @@ Url = "http://victoriametrics:8428/api/v1/write"
 
 ---
 
-# 查看 Pipeline 执行记录
+# 查看夜莺事件 Pipeline 执行记录与排障
 
 Pipeline 执行记录逐事件记下每个处理器改了什么、事件是否被丢弃、最终送到了哪里。
 
@@ -16453,7 +17362,7 @@ Pipeline 执行记录逐事件记下每个处理器改了什么、事件是否�
 
 ---
 
-# 降噪模式
+# 夜莺监控常见告警降噪模式与实战配置
 
 经得起生产考验的套路：抖动、发布期间的风暴、重复数据源，以及什么根本不该叫醒人。
 
@@ -16681,7 +17590,7 @@ Pipeline 执行记录逐事件记下每个处理器改了什么、事件是否�
 
 ---
 
-# 改写标签与补充上下文
+# 在夜莺事件 Pipeline 中改写标签与补充上下文
 
 重命名或新增标签，或者调用你自己的接口，把返回的内容写回事件。
 
@@ -16814,7 +17723,7 @@ Pipeline 执行记录逐事件记下每个处理器改了什么、事件是否�
 
 ---
 
-# 条件路由
+# 夜莺按标签与告警级别做条件通知路由
 
 根据标签和级别把事件送到不同的媒介或团队。
 
@@ -16828,7 +17737,7 @@ Pipeline 执行记录逐事件记下每个处理器改了什么、事件是否�
 
 一条通知配置 = **一个媒介 + 一个消息模板 + 一组接收人 + 一组筛选条件**。 筛选条件不满足就跳过这条配置，其余配置照常。
 
-## 1. 在一条通知规则里按条件分流[​](#1-在一条通知规则里按条件分流 "1. 在一条通知规则里按条件分�流的直接链接")
+## 1. 在一条通知规则里按条件分流[​](#1-在一条通知规则里按条件分流 "1. 在一条通知规则里按条件分流的直接链接")
 
 **告警通知 → 通知规则**，编辑一条规则，在 **通知配置** 里点「添加通知配置」， 每加一条就是一个分流出口。每条上的四组条件都留空表示不限制，之间是「与」：
 
@@ -17091,7 +18000,7 @@ ident=$(echo "$tags" | jq -r .ident)
 
 ---
 
-# 用模拟事件试跑
+# 用模拟告警事件试跑与调试夜莺 Pipeline
 
 对一条手写的事件跑一遍 Pipeline，在上线前看每个处理器的输出。
 
@@ -18233,7 +19142,7 @@ curl -s http://127.0.0.1:17000/ping
 
 ---
 
-# 配置文件布局
+# 夜莺监控 etc/ 配置文件目录结构说明
 
 配置是一个目录：config.toml 供 n9e、alert、pushgw 读取，etc/edge 供 n9e-edge 读取；环境变量只填空缺，不覆盖已有配置。
 
@@ -19122,7 +20031,7 @@ Enable = false
 
 ---
 
-# 离线部署
+# 夜莺监控内网离线部署指南
 
 在没有外网的机器上安装：需要提前准备的包、镜像和集成模板。
 
@@ -20232,7 +21141,7 @@ v9 重排了导航。从 v8 上来最容易找不到的是这几个——它们*
 
 ---
 
-# 通知架构
+# 夜莺监控告警通知分发架构（规则/媒介/模板）
 
 一条通知经过三个对象：通知规则决定发给谁，媒介决定怎么发，模板决定发什么；三者靠媒介类型对上，缺一环通知就静默消失。
 
@@ -20285,7 +21194,7 @@ v9 重排了导航。从 v8 上来最容易找不到的是这几个——它们*
 * **筛选是「与」的关系，但空值的含义不一样。** 时段、标签、属性留空表示不限制； **级别留空表示匹配不到任何事件**，等于把这条通知配置停用了。
 * **屏蔽规则和订阅规则不在这条链路里**，它们发生在事件落库那一步，比通知规则更早。 完整的先后顺序见[降噪与路由模型](https://n9e.io/zh/docs/concepts/noise-routing.md)。
 
-## 模板和媒介靠「媒介类型」字符串对上[​](#模板和媒介靠媒��介类型字符串对上 "模板和媒介靠「媒介类型」字符串对上的直接链接")
+## 模板和媒介靠「媒介类型」字符串对上[​](#模板和媒介靠媒介类型字符串对上 "模板和媒介靠「媒介类型」字符串对上的直接链接")
 
 消息模板上有一个 `notify_channel_ident`（界面上叫**媒介类型**），媒介上有一个同名字段。 通知规则里选好媒介之后，模板下拉框只列出媒介类型相同的模板——**这是一次字符串匹配， 不是外键**。
 
@@ -20642,7 +21551,7 @@ Bot 方式（`slackbot` / `mattermostbot`）的 token 放在请求头里， 写�
 
 ---
 
-# 重试与投递状态
+# 夜莺告警通知重试机制与投递状态排查
 
 通知发送失败只对「连不上」自动重试，参数按发送类型各不相同；每条消息的投递结果在通知记录里可查，记录保留 7 天。
 
@@ -21013,7 +21922,7 @@ printf '(100 - cpu_usage_idle{ident="%s",cpu="cpu-total"}) + 1000 * (time() > bo
 
 ---
 
-# PagerDuty / FlashDuty / Jira
+# 夜莺告警接入 PagerDuty、Flashduty 与 Jira
 
 把事件交给值班平台或开工单，附各家要求的字段映射。
 
@@ -21294,7 +22203,7 @@ PagerDuty 的 `dedup_key` 和 JSM 的 `alias` 用的都是夜莺的**事件哈�
 
 ---
 
-# 脚本媒介
+# 夜莺自定义告警通知脚本配置（脚本媒介）
 
 把事件交给你自己的程序：脚本怎么保存和执行、stdin 里收到什么、成功和失败怎么记录。
 
@@ -21419,7 +22328,7 @@ stdout 和 stderr 合在一起收集，**前 512 字节**作为响应内容写�
 
 ---
 
-# 模板与变量
+# 夜莺告警通知模板编写与 Go 模板变量
 
 消息模板用 Go text/template，变量都挂在 $event 上；写错的变量不报错、只在消息里留空白，预览能提前发现。
 
@@ -21548,7 +22457,7 @@ stdout 和 stderr 合在一起收集，**前 512 字节**作为响应内容写�
 
 ---
 
-# 端到端测试一条通知
+# 端到端测试夜莺告警通知渠道
 
 在凌晨三点依赖它之前，先通过真实媒介从规则到手机完整发一条测试消息。
 
@@ -21708,7 +22617,7 @@ stdout 和 stderr 合在一起收集，**前 512 字节**作为响应内容写�
 
 ---
 
-# 备份与恢复
+# 夜莺监控数据库与配置备份恢复指南
 
 夜莺真正不可再生的只有元数据库和 etc/ 目录，两者必须定期备份并演练恢复；内置时序库可选，指标丢了可以重新采集。
 
@@ -21822,7 +22731,7 @@ Redis **不需要恢复**。它存的是登录态、设备心跳时间戳和主�
 
 ---
 
-# 容量规划
+# 夜莺监控容量规划与水平扩容评估指标
 
 夜莺的资源消耗由规则数、序列数、事件量和数据库负载决定；量出四个数就知道该往哪个方向扩，这里不提供规格表。
 
@@ -22156,7 +23065,7 @@ Issue 提到 [ccfos/nightingale](https://github.com/ccfos/nightingale/issues)。
 
 ---
 
-# 边缘断网行为
+# 夜莺边缘机房（n9e-edge）断网自治与同步行为
 
 n9e-edge 失联时会怎样：判定继续、通知走本地、之后什么会同步回来。
 
@@ -22471,7 +23380,7 @@ Enable = false
 
 ---
 
-# 内置指标与健康检查
+# 夜莺监控自身健康检查接口与内置指标
 
 每个进程暴露的 /metrics 与健康检查端点，以及值得画出来的那几个。
 
@@ -22575,7 +23484,7 @@ Prometheus 的 `CounterVec` 只有在某个标签组合第一次被记录时才�
 * `/metrics` 只让内网的采集器访问，网关上按路径放行；
 * `/dumper/sync` 本身就只接受本机请求，不用额外处理。
 
-## 相关[​](#相关 "相关的直接链接")
+## 相关[​](#相��关 "相关的直接链接")
 
 * [监控夜莺自身](https://n9e.io/zh/docs/operations/self-monitoring.md)
 * [日志与诊断包](https://n9e.io/zh/docs/operations/diagnostics.md)
@@ -23019,7 +23928,7 @@ n9e_center_uptime
 
 ---
 
-# 生产拓扑
+# 夜莺监控生产部署拓扑（单机/集群/边缘机房）
 
 单团队、单公司、多机房带边缘告警的参考布局。
 
@@ -23156,7 +24065,7 @@ Address = "redis:6379"
 
 ---
 
-# 升级与数据库迁移
+# 夜莺监控版本升级与数据库迁移操作指南
 
 schema 迁移在启动时怎么跑，以及多实例部署该按什么顺序升级。
 
@@ -23212,7 +24121,7 @@ grep -iE "failed to migrate table|failed to create index" /opt/n9e/logs/*.log
 
 **预期结果**：没有输出。有输出的话几乎都是权限问题——`[DB] DSN` 里那个账号能读能写， 但没有 `CREATE` / `ALTER` 权限。补上授权重启，或者按 [v8 升级 v9](https://n9e.io/zh/docs/migration/v8-to-v9.md) 里的说法，把 `docker/migratesql/migrate.sql` 里对应版本的段落交给 DBA 执行。
 
-## 先让一个实例把迁移跑完，再滚其余的[​](#先让�一个实例把迁移跑完再滚其余的 "先让一个实例把迁移跑完，再滚其余的的直接链接")
+## 先让一个实例把迁移跑完，再滚其余的[​](#先让一个实例把迁移跑完再滚其余的 "先让一个实例把迁移跑完，再滚其余的的直接链接")
 
 迁移代码里针对「多实例同时启动」写了两处显式防御，这说明这两件事是真会发生的：
 
@@ -24022,7 +24931,7 @@ Prometheus / vmagent 的抓取是 Pull：采集端知道一次抓取是否成功
 
 ---
 
-# 内置指标视图
+# 夜莺监控内置主机与中间件快捷指标视图
 
 面向主机、容器和常见中间件的预置视图，以及怎么加自己的。
 
@@ -24088,7 +24997,7 @@ Prometheus / vmagent 的抓取是 Pull：采集端知道一次抓取是否成功
 
 创建、修改、删除分别受 `/builtin-metrics/add`、`/put`、`/del` 三个权限点控制。
 
-## 目录是从哪儿来的[​](#目录是从哪儿来的 "目录是从哪儿来的的直接链接")
+## 目录是从哪儿来的[​](#目录是从哪儿来的 "目录是从��哪儿来的的直接链接")
 
 这一点决定了你该去哪儿改：
 
@@ -24437,7 +25346,7 @@ org_role = Viewer
 
 ---
 
-# 日志检索与索引模式
+# 夜莺监控日志检索器（ES / Loki / VictoriaLogs）
 
 检索 ElasticSearch、Loki、VictoriaLogs，定义索引模式，从一条日志跳到一条规则。
 
@@ -24563,7 +25472,7 @@ KQL       method: GET
 
 ---
 
-# 即时查询
+# 夜莺监控指标即时查询（PromQL Metrics Explorer）
 
 对任意已注册数据源即席写 PromQL，用的是和规则相同的查询编辑器。
 
@@ -24620,7 +25529,7 @@ up
 
 **它不是「添加到仪表盘」。** 加出来的面板只活在这个页面上，刷新就没了。要留下来得去 [创建仪表盘](https://n9e.io/zh/docs/query/dashboards.md)。
 
-## 把这条查询带走[​](#把这条查询带走 "把这条查询带走的直接�链接")
+## 把这条查询带走[​](#把这条查询带走 "把这条查询带走的直接链接")
 
 跑通之后，同一段 PromQL 有四个去处：
 
@@ -24713,7 +25622,7 @@ up
 
 ---
 
-# 记录规则
+# 在夜莺监控中配置记录规则（Recording Rules）
 
 按计划预先计算开销大的表达式，改为对结果告警。
 
@@ -24840,7 +25749,7 @@ service:http_latency:p99_5m > 1
 
 ---
 
-# 匿名限时分享
+# 夜莺仪表盘匿名限时分享链接配置
 
 通过一条会过期的链接分享某一个仪表盘，不用给对方开账号。
 
@@ -24884,7 +25793,7 @@ https://<你的夜莺地址>/dashboards/share/<仪表盘 id>?__token=<uuid>
 
 已经过期的链接不会自动从表格里消失（显示「已过期」），可以顺手一起清掉。
 
-## 链接持有者能做什么[​](#链接持有��者能做什么 "链接持有者能做什么的直接链接")
+## 链接持有者能做什么[​](#链接持有者能做什么 "链接持有者能做什么的直接链接")
 
 能做的：
 
@@ -24902,7 +25811,7 @@ https://<你的夜莺地址>/dashboards/share/<仪表盘 id>?__token=<uuid>
 * **链接的有效性和「公开」设置是解耦的。** 校验令牌发生在公开判定之前，所以把板改回 「不公开」并不会让已经发出去的链接失效。界面在你改类型时会提示「该仪表盘还有 N 条 在有效期内的匿名分享链接」，问你要不要一并注销——认真回答这个提示。
 * **没有「永不过期」这个选项。** 有效期上限是 99 年；要长期公开就把单位选「年」， 但它仍然是一条能被注销的链接，而不是一个永久开关。
 
-## 什么情况下签不出来[​](#什么情况下签不出来 "什么情况下签不出来的直接链接")
+## 什么情况下签不出来[​](#什么情况下签不出来 "什么情况下签不出来的直��接链接")
 
 * **仪表盘用了「机器标识（Host ident）」类型的变量。** 这类变量要走登录态接口，匿名 打开必然是空的，所以生成按钮被直接禁掉，提示「仪表盘已配置机器标识变量，无法匿名 访问」。想分享就先把这个变量换成普通的查询变量。
 * **仪表盘配置读不出来。** 这时同样禁掉生成，提示「仪表盘配置读取失败」。这是故意的： 读不到就按「不确定 → 不允许匿名」处理。
@@ -24922,7 +25831,7 @@ https://<你的夜莺地址>/dashboards/share/<仪表盘 id>?__token=<uuid>
 
 ---
 
-# 变量与筛选
+# 夜莺监控仪表盘模板变量与级联筛选配置
 
 仪表盘变量在盘顶生成下拉框，选项由标签值驱动、可互相联动；选一台机器或一个集群，整屏图表跟着切换。
 
@@ -25046,7 +25955,7 @@ cpu_usage_idle{ident=~"$ident"}
 
 ---
 
-# 内置指标
+# 夜莺监控自身暴露的 Prometheus 内置指标参考
 
 每个夜莺进程在 /metrics 上暴露的自身指标。
 
@@ -25124,7 +26033,7 @@ curl http://n9e:17000/metrics
 | `n9e_cron_duration`    | gauge | Cron method use duration, unit: ms. |
 | `n9e_cron_sync_number` | gauge | Cron sync number.                   |
 
-### `n9e_db_*`[​](#n9e_db_ "n9e_db_的直接链接")
+### `n9e_db_*`[​](#n9e_db_ "n9e_db_的�直接链接")
 
 | 指标                                      | 类型      | 含义                                                             |
 | ----------------------------------------- | --------- | ---------------------------------------------------------------- |
@@ -25171,7 +26080,7 @@ curl http://n9e:17000/metrics
 
 ---
 
-# 命令行
+# 夜莺监控命令行参数与服务进程参考
 
 夜莺的命令行很薄：n9e、n9e-edge 等进程只有三个参数，配置全在 etc/ 的 toml 文件里，没有管理规则的子命令。
 
@@ -25318,7 +26227,7 @@ Go 1.25。前端是 Vite + React，构建脚本见 `n9e/fe` 仓库。
 
 ---
 
-# 配置项
+# 夜莺监控配置文件参考手册（config.toml）
 
 config.toml 与 etc/edge/edge.toml 的每一个键：默认值、由哪个进程读取。
 
@@ -25394,7 +26303,7 @@ N9E_CONFIGS=/etc/n9e ./n9e
 | `Enable`  | `true`                                              |                               |
 | `user001` | `"ccc26da7b9aba533cbb263a36c07dcc5"` （默认注释掉） | \[HTTP.APIForAgent.BasicAuth] |
 
-### `[HTTP.APIForService]`[​](#httpapiforservice "httpapiforservice的直接�链接")
+### `[HTTP.APIForService]`[​](#httpapiforservice "httpapiforservice的直接链接")
 
 | 配置项   | 默认值  | 说明 |
 | -------- | ------- | ---- |
@@ -25717,7 +26626,7 @@ N9E_CONFIGS=/etc/n9e ./n9e
 
 ---
 
-# 环境变量
+# 夜莺监控环境变量配置参考手册
 
 夜莺读的环境变量，以及为什么配置项本身不能用环境变量覆盖。
 
@@ -26051,7 +26960,7 @@ integrations/MySQL/
 
 ---
 
-# MCP 工具
+# 夜莺内置 MCP Server 工具集参考手册
 
 13 个工具集共 74 个工具的参数，以及读写之分。
 
@@ -26263,7 +27172,7 @@ User and user group management tools
 
 ---
 
-# 通知模板变量
+# 夜莺告警通知模板可用变量参考手册
 
 消息模板里可用的事件字段与辅助函数。
 
@@ -26545,7 +27454,7 @@ User and user group management tools
 
 ---
 
-# 端口与网络流向
+# 夜莺监控默认端口与网络通信流向参考
 
 所有监听端口与所有出向连接，一张表就能写出防火墙规则。
 
@@ -26602,7 +27511,7 @@ User and user group management tools
 
 ---
 
-# 数据写入协议
+# 夜莺监控指标写入协议参考（Remote Write / OpenTSDB）
 
 Prometheus Remote Write、OpenTSDB、Datadog、Falcon：端点、报文、标签处理。
 
@@ -27013,7 +27922,7 @@ curl -i -X POST https://<你的夜莺地址>/v1/n9e/heartbeat
 
 ---
 
-# 网络与 TLS 加固
+# 夜莺监控网络安全与 HTTPS / TLS 加固指南
 
 终结 TLS、限制写入端点、哪些端口绝不能暴露到公网。
 
@@ -27166,7 +28075,7 @@ BasicAuthPass = ""
 
 ---
 
-# 角色与权限矩阵
+# 夜莺监控角色体系与菜单接口权限矩阵
 
 内置角色、自定义角色，以及各自授予哪些菜单和 API 操作。
 
@@ -27700,7 +28609,7 @@ Teams = [1, 2]
 
 ---
 
-# Token 与凭据轮换
+# 夜莺监控个人 API Token 与凭据轮换
 
 个人 Token、给 MCP 和 API 用的服务账号，以及不停机地轮换它们。
 
@@ -27759,7 +28668,7 @@ Token 管理页在**头像菜单 → 个人中心 → Token 管理**（`/account
 * 每个服务账号下的 Token 数量应当是 1，多出来的通常是上一轮轮换没删干净；
 * **删用户会连同他名下的全部 Token 一起删掉**——这就是离职处理的正确动作， 不需要先登录进去一个个删。
 
-## 4. 别忘了另外几套凭据[​](#4-别忘了另外几套凭据 "4. 别忘了另外几套凭��据的直接链接")
+## 4. 别忘了另外几套凭据[​](#4-别忘了另外几套凭据 "4. 别�忘了另外几套凭据的直接链接")
 
 Token 只是其中一种。真正做一次凭据轮换，下面这些要一起过：
 
@@ -30377,7 +31286,7 @@ INFO dispatch/dispatch.go:453 notify send timeMatch:true severityMatch:true tagM
 
 通过云监控 OpenAPI 拉取 ECS、RDS、Redis、SLB、CDN、ARMS 等产品的指标，模板里有几十张按产品划分的仪表盘和告警规则。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 阿里云插件用 `aliyun` 插件调用云监控（CloudMonitor）的 OpenAPI，按 namespace 拉取各产品的指标：ECS、RDS、Redis、MongoDB、SLB/ALB、OSS、CDN、消息队列、ARMS 应用监控等。拉下来的指标以 `aliyun_<namespace>_<metric>` 命名，带实例 ID 和地域标签。
 
@@ -31611,7 +32520,7 @@ AliyunSlb_DropConnection{} > 10
 
 调用 rocm-smi 采集 AMD GPU 的利用率、显存、温度、功耗和时钟，规则覆盖过热和显存吃满。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 AMD ROCm SMI 插件从 Telegraf 移植，执行 ROCm 自带的 `rocm-smi` 二进制并解析输出，得到每张 AMD GPU 的使用率、显存占用、温度、功耗、风扇和各级时钟。
 
@@ -31722,7 +32631,7 @@ amd_rocm_smi_temperature_sensor_memory > 95
 
 读取 mod\_status 的 server-status?auto 输出，采集请求速率、busy/idle worker、CPU 和流量，规则盯 worker 耗尽和服务不可达。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Apache httpd 开启 `mod_status` 后，`/server-status?auto` 以机器可读格式输出运行状态。插件抓这个页面，得到总访问量与流量、每秒请求数、busy 与 idle worker、CPU 负载、运行时长，以及各个 worker 的状态分布。
 
@@ -31854,7 +32763,7 @@ apache_uptime_seconds_total < 300
 
 AutoMQ 通过 OTel Collector 或自身的 Prometheus 端点暴露指标，模板覆盖集群总览、Broker、Topic、消费组和明细。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 AutoMQ 是存算分离的 Kafka 兼容消息系统。它把指标发给 OTel Collector 的 Prometheus exporter，或直接在自己的端点（实测用的是 8890）暴露 Prometheus 格式数据，用 Categraf 的 `prometheus` 插件抓取即可，端口按部署配置为准。
 
@@ -32189,7 +33098,7 @@ sum(rate(kafka_broker_network_io_bytes_total{direction="out"}[1m])) by (job) > 2
 
 通过 Azure Monitor API 按资源类型拉取指标，用服务主体鉴权，只需 Monitoring Reader 角色。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Azure 插件调用 Azure Monitor 的指标 API，按订阅、资源组或资源类型（虚拟机、存储账户、SQL 数据库、应用服务等）拉取指标，配置里可以按资源类型指定要采的指标名和聚合方式。
 
@@ -32350,7 +33259,7 @@ Azure 插件调用 Azure Monitor 的指标 API，按订阅、资源组或资源�
 
 通过 BIND 的 statistics channel（XML v3）采集查询计数、响应码、缓存和内存上下文，规则盯 SERVFAIL 升高和服务不可达。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 BIND 插件从 Telegraf 移植，读取 named 的 statistics channel（默认 `http://localhost:8053/xml/v3`）：收到的各类查询、按 rcode 分类的响应、递归客户端数、socket 与网络计数、各 view 的缓存状态，以及内存上下文的使用。
 
@@ -32482,7 +33391,7 @@ sum without (type) (increase(bind_counter_QryDropped[5m])) > 0
 
 抓 kubelet 内置或独立部署的 cAdvisor，拿到每个容器的 CPU、内存、文件系统和网络指标，kubelet 模式下还能附加 Pod 的 label 和 annotation。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 cAdvisor 插件采集 cAdvisor 暴露的 `container_*` 指标：容器级的 CPU 使用与限流、内存工作集与 OOM、文件系统读写、网络收发与丢包。两种接法：`type = "kubelet"` 抓 kubelet 的 `/metrics/cadvisor`（10250 端口，需要鉴权），并且可以把 Pod 的 label 和 annotation 附加到指标上；`type = "cadvisor"` 直接抓独立部署的 cAdvisor（默认 8080）。
 
@@ -32725,7 +33634,7 @@ rate(container_network_receive_packets_dropped_total{name!=""}[5m]) > 1
 
 开启 Ceph 的 prometheus mgr 模块后直接抓 9283 端口，模板覆盖集群健康、OSD、PG、池容量和 IOPS。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Ceph 的 mgr 自带 prometheus 模块：`ceph mgr module enable prometheus` 之后在 9283 端口暴露 `/metrics`，用 Categraf 的 `prometheus` 插件抓取即可，不需要专门插件。
 
@@ -33033,7 +33942,7 @@ ceph_osd_up == 0
 
 通过 HTTP 接口读取 system.metrics、system.events 和 system.asynchronous\_metrics，查询、合并、复制队列和内存都有指标说明。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 ClickHouse 插件通过 HTTP 接口（默认 8123）查询 `system.metrics`、`system.events`、`system.asynchronous_metrics` 和 `system.parts` 等系统表：并发查询、合并与 mutation、复制队列与延迟、内存与缓存、parts 数量、ZooKeeper 会话。已在 ClickHouse 24.8 真实负载上验证。
 
@@ -33532,7 +34441,7 @@ increase(ClickHouseMetrics_InterserverConnection[5m]) > 0
 
 通过 CloudWatch API 拉取任意 namespace 的指标统计值，EC2、RDS、ELB、Lambda 都能接；模板带 RDS 仪表盘和常用规则。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 CloudWatch 插件从 Telegraf 移植，调用 CloudWatch 的 GetMetricData API 按 namespace（`AWS/EC2`、`AWS/RDS`、`AWS/ELB` 等）拉取指标的统计值，可以按维度过滤只采自己关心的资源。认证走标准的凭证链：`role_arn`、显式 AK/SK、profile、环境变量、共享凭证文件、EC2 实例角色，按这个顺序尝试。
 
@@ -33910,7 +34819,7 @@ cloudwatch_aws_rds_swap_usage_average > 268435456
 
 通过 Consul API 采集所有注册服务的健康检查状态，哪个服务在哪个节点上 critical 或 warning 一目了然。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Consul 插件调用 Consul 的健康检查 API，把每一项注册的 health check 转成指标：服务名、节点、检查名、当前状态（passing、warning、critical）。它不采集 Consul 自身的 telemetry（那部分 Consul 可以通过 StatsD 或自带的 Prometheus 端点输出），专注于「注册在 Consul 里的服务有没有挂」这一个问题。
 
@@ -34140,7 +35049,7 @@ consul_serf_lan_member_status != 1
 
 用本机或指定的 DNS 服务器查询一组域名，上报解析耗时、返回码和记录数，第一时间发现解析慢或解析失败。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 dns\_query 插件向指定的 DNS 服务器（可以是本机配置的，也可以是外部的公共 DNS）查询 `domains` 里的域名，支持 A、AAAA、CNAME、MX、TXT 等记录类型，上报查询耗时、rcode、返回的记录数和结果值。
 
@@ -34318,7 +35227,7 @@ dns_query_result_value == 2
 
 通过 Docker API 采集每个容器的 CPU、内存、块设备和网络 IO 以及守护进程状态，仪表盘按 docker\_\* 指标编写并经过真实验证。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Docker 插件基于 Telegraf 的 docker 插件，连接 Docker 守护进程的 socket（`unix:///var/run/docker.sock`）或 TCP 端点，采集引擎层面的容器数量与状态、镜像数、存储驱动信息，以及每个容器的 CPU、内存、blkio 和网络 IO。可选采集 Swarm service 和扩展内存统计。
 
@@ -34584,7 +35493,7 @@ rate(docker_container_cpu_throttling_throttled_periods[5m]) / rate(docker_contai
 
 FE 和 BE 都自带 Prometheus 格式的 /metrics，用 Categraf 的 prometheus 插件抓取即可，模板覆盖查询、导入、Compaction 和节点状态。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Doris 的 FE（默认 8030）和 BE（默认 8040）进程都通过 `/metrics` 暴露 Prometheus 协议的监控数据，不需要专门插件。给每类节点打上 `group` 和 `job` 标签，仪表盘按这两个标签区分 FE/BE 和集群。
 
@@ -34994,7 +35903,7 @@ increase(doris_fe_txn_counter{type="reject"}[5m]) > 0
 
 通过 ES 自己的 HTTP 接口采集集群健康、节点 JVM、线程池、索引和分片状态，小集群抓一个节点即可拿到全集群数据。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Elasticsearch 通过 HTTP JSON 接口暴露自身状态，插件抓 `_cluster/health`、`_cluster/stats`、`_nodes/stats` 和索引统计：集群颜色、未分配分片、节点 JVM 堆与 GC、断路器、线程池拒绝、索引写入与查询延迟、磁盘水位。
 
@@ -35236,7 +36145,7 @@ Elasticsearch 通过 HTTP JSON 接口暴露自身状态，插件抓 `_cluster/he
 
 通过 EMQX Dashboard API 采集节点状态、连接数、订阅、消息收发与丢弃，支持 v3、v4、v5 三代版本。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 EMQX 插件调用 Dashboard API（默认 18083）采集：先从 `/nodes` 拿到每个节点的版本、运行状态、连接数、进程与内存，再采集集群级的订阅数、路由、消息收发与丢弃计数、会话与保留消息。一个集群写多个节点地址会随机挑一个可用的连，多个集群拆成多个 `[[instances]]`。
 
@@ -35429,7 +36338,7 @@ emqx_node_uptime_seconds < 300
 
 现成插件覆盖不到的东西，写个脚本按 Prometheus、InfluxDB 行协议或 Open-Falcon 格式打印到 stdout，Categraf 负责采集和上报。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 exec 插件是 Categraf 的万能兜底：你写脚本，脚本把监控数据打印到标准输出，Categraf 定时执行并解析。脚本用什么语言无所谓，输出格式三选一：Prometheus 文本格式、InfluxDB 行协议（`measurement,label=v field=1`）或 Open-Falcon 的 JSON，由 `data_format` 指定。
 
@@ -35498,7 +36407,7 @@ exec 插件是 Categraf 的万能兜底：你写脚本，脚本把监控数据�
 
 GitLab 软件包内置多个 exporter，分别抓主机、Rails/Sidekiq、Gitaly、Workhorse、PostgreSQL、Redis 和 NGINX 的指标，模板有五张仪表盘。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 GitLab Linux Package 自带一整套 exporter：node\_exporter（主机）、gitlab\_exporter（Rails 与 Sidekiq）、Gitaly、Workhorse、postgres\_exporter、redis\_exporter 和 NGINX VTS。模板里的五张仪表盘（总览、机器性能、NGINX、PostgreSQL、Redis）各用其中一部分，要完整使用需要把这些端点都抓下来，而不是只抓一个 `/metrics`。
 
@@ -35740,7 +36649,7 @@ S2 警告 · 触发条件:
 
 读取 HAProxy 的 CSV stats 页面或 Runtime API，拿到每个 frontend、backend 和 server 的会话、队列、错误和健康状态。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 HAProxy 插件读取 stats 页面的 CSV 输出（`/stats;csv`）或 Runtime API 的 Unix socket，按 frontend、backend、server 三个层级采集当前与最大会话数、队列长度、请求速率、各类状态码、连接与响应错误、重试与重分发，以及每个后端 server 的健康检查结果。已在真实后端流量上验证。
 
@@ -35952,7 +36861,7 @@ increase(haproxy_backend_connection_errors_total[5m]) > 0
 
 用华为云 cloudeye-exporter 把云监控（CES）指标转成 Prometheus 格式后抓取，模板覆盖 ECS、RDS、DCS、ELB、Kafka、RocketMQ、CSS 和 WAF。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 华为云的指标来自云监控服务（Cloud Eye）。华为云官方维护的 `cloudeye-exporter` 会按产品 namespace 把 CES 指标转成 `huaweicloud_sys_<service>_<metric>` 形式的 Prometheus 指标，用 Categraf 的 `prometheus` 插件抓取即可。
 
@@ -36855,7 +37764,7 @@ huaweicloud_sys_dms_broker_memory_usage > 85
 
 通过 IPMI 读取服务器带外的温度、风扇、电压、电源和传感器状态，本地或远程 BMC 都能采。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 IPMI 插件从 ipmi\_exporter 移植而来，原理是执行 FreeIPMI 的一系列命令并把输出转换成指标：温度、风扇转速、电压、功耗、各传感器的健康状态，以及机箱电源状态。这些数据来自 BMC，操作系统挂了也能读到。
 
@@ -37058,7 +37967,7 @@ ipmi_system_temp > 90 or ipmi_pch_temp > 90
 
 JVM 内存、GC、线程和类加载，用 JMX Exporter 或 OpenTelemetry Java Agent 暴露，模板按这两种指标名各备一套仪表盘。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 监控 Java 应用通常就是监控 JVM：堆与非堆内存、各代 GC 的次数与耗时、线程数与死锁、类加载、文件描述符。两种常见的暴露方式指标名不同，模板也分开：
 
@@ -37118,7 +38027,7 @@ labels = { job = "order-service" }
 
 Broker 指标走 JMX，消费者延迟靠内置的 kafka\_exporter 逻辑；模板分 Categraf 和 exporter 两套，规则盯积压、离线分区和 ISR 收缩。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Kafka 的核心指标通过 JMX 暴露，这部分用 jolokia 或 jmx\_exporter 采集即可。Categraf 的 `kafka` 插件解决的是 JMX 拿不到的那块：消费组的 lag、每个分区的 offset 和消费速率。它 fork 自 davidmparrott 版本的 kafka\_exporter，指标名和 danielqsj 版本略有差异，设置 `rename_uncommit_offset_to_lag = true` 可以切回更常见的 `kafka_consumergroup_lag` 命名。
 
@@ -37458,7 +38367,7 @@ max by (topic) (kafka_topic_partition_under_replicated_partition) > 0
 
 抓 apiserver、kubelet、controller-manager、scheduler、kube-proxy、CoreDNS、kube-state-metrics 和 node-exporter 的原生 /metrics，模板覆盖控制面到 Pod 的每一层。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Kubernetes 的每个组件都自带 Prometheus 格式的 `/metrics`，推荐用 Categraf 的 `prometheus` 插件直接抓取，再部署 kube-state-metrics（工作负载状态）和 node-exporter（节点资源）。旧的 Categraf kubernetes 插件已废弃，但模板里的仪表盘和规则照常可用。
 
@@ -38000,7 +38909,7 @@ Kubernetes 的每个组件都自带 Prometheus 格式的 `/metrics`，推荐用 
 
 读取 LDAP 服务器的 cn=Monitor 后端，采集连接、各类操作计数、等待者和线程状态，支持 OpenLDAP 和 389 Directory Server。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 LDAP 插件查询服务器的监控后端（`cn=Monitor`），得到当前与累计连接数、bind、search、modify、add、delete 等操作的计数、等待中的读写、线程池状态和运行时长。支持 OpenLDAP 和 389ds 两种方言，指标名按方言略有不同。
 
@@ -38190,7 +39099,7 @@ openldap_uptime_time < 300
 
 CPU、内存、磁盘、网络、进程到内核参数，Categraf 装上就有数据，模板覆盖 Categraf、node\_exporter 和 Telegraf 三种采集口径。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Linux 主机是绝大多数监控的起点。Categraf 自带的 cpu、mem、disk、diskio、net、netstat、kernel、processes 等插件默认开启，装好就上报，不用额外配置；下面列出的是那些有可调项的插件。
 
@@ -39138,7 +40047,7 @@ Linux 主机是绝大多数监控的起点。Categraf 自带的 cpu、mem、disk
 
 通过 Logstash 的节点 API 采集 pipeline 的事件进出与过滤耗时、队列和 JVM 状态，规则盯事件堆积和 JVM 压力。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Logstash 默认在 9600 端口提供 HTTP API，插件抓 `_node/stats`：每个 pipeline 的输入、过滤、输出事件数与耗时，持久化队列的容量与积压，JVM 堆、GC 与线程，以及进程的 CPU 和文件描述符。
 
@@ -39360,7 +40269,7 @@ logstash_process_cpu_percent > 90
 
 MinIO 自带 Prometheus 端点，要同时抓 cluster、bucket 和 node 三个路径，模板才能把对象、Bucket、进程和磁盘面板填满。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 MinIO 在 `/minio/v2/metrics/` 下按 `cluster`、`bucket`、`node` 三个路径暴露 Prometheus 指标。模板里的两张仪表盘同时用到三类指标，只抓 `/cluster` 会导致对象数、Bucket 用量、进程和磁盘面板缺数据。
 
@@ -39464,7 +40373,7 @@ avg_over_time(minio_cluster_nodes_offline_total{}[5m]) > 0
 
 内置 mongodb\_exporter 的采集逻辑，覆盖连接、操作计数、复制集与分片状态；仪表盘要求开启兼容模式的指标名。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 MongoDB 插件由 percona 的 mongodb\_exporter 封装而来，通过 `serverStatus`、`replSetGetStatus` 等命令采集连接数、操作计数、队列、WiredTiger 缓存、复制集成员状态和 oplog 窗口。分片集群用 `mongodb_cluster` 插件从 mongos 侧采集。
 
@@ -39749,7 +40658,7 @@ MongoDB 插件由 percona 的 mongodb\_exporter 封装而来，通过 `serverSta
 
 Categraf 内置了 mtail：用正则和表达式从日志里提取 counter、gauge、histogram，不用把日志先送进日志系统。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 mtail 插件把日志变成指标：输入是日志文件，输出是按 mtail 语法定义的 counter、gauge 和 histogram，本质是 Go 正则提取加表达式计算。适合从 Nginx 访问日志统计状态码分布、从应用日志数错误次数这类场景，不需要先把日志送进 Elasticsearch 或 Loki。
 
@@ -39802,7 +40711,7 @@ mtail 插件把日志变成指标：输入是日志文件，输出是按 mtail �
 
 连上实例跑 SHOW STATUS、SHOW VARIABLES 和复制状态，慢查询堆积、连接数打满、主从中断与延迟都有现成规则和处置步骤。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 MySQL 插件的原理很直接：连到实例，执行 `SHOW GLOBAL STATUS`、`SHOW GLOBAL VARIABLES`、`SHOW SLAVE STATUS` 等语句，把结果整理成指标。默认采集基础状态和复制状态，InnoDB 扩展指标、processlist、库表大小这些按需打开。还可以写自定义 SQL，把查询结果当指标上报。
 
@@ -40049,7 +40958,7 @@ MySQL 插件的原理很直接：连到实例，执行 `SHOW GLOBAL STATUS`、`S
 
 探测本机或远端的端口是否可连、响应是否符合预期，结果码 0 到 4 分别表示成功、超时、连接失败、读失败和内容不匹配。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 net\_response 插件对 `targets` 里的 `host:port` 做 TCP 连接或 UDP 收发探测，可选发送一段数据并用 `expect` 匹配响应。结果上报为 `net_response_result_code`：0 成功、1 超时、2 连接失败、3 读失败、4 响应内容不匹配，同时上报连接耗时。
 
@@ -40200,7 +41109,7 @@ net_response_result_code != 0
 
 stub\_status 够看连接和请求总量，VTS 模块能到每个 server 和 upstream 的状态码与延迟；另带 upstream\_check 健康检查插件。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Nginx 监控有三个层次。`stub_status` 模块自带，给出活跃连接、accepts、handled、requests 和读写等待数，够做存活与流量趋势。VTS 模块（`nginx-module-vts`）能按 server zone 和 upstream 细分请求数、状态码、响应时间和流量，是最推荐的方式，用 Categraf 的 `prometheus` 插件抓它的 `/status/format/prometheus`。第三个是 `nginx_upstream_check` 插件，读取 upstream\_check 模块的健康检查结果。
 
@@ -40477,7 +41386,7 @@ nginx_upstream_check_status_code == 2
 
 读取 nsqd 的 /stats 接口，拿到每个 topic 和 channel 的积压、在途消息、超时和客户端数，规则盯积压增长和消费者掉线。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 NSQ 插件从 Telegraf 移植，访问 nsqd 的 `/stats` HTTP 接口，采集 topic 级别的消息总数与积压、channel 级别的 depth、in-flight、deferred、requeue 和 timeout 计数，以及每个客户端连接的 ready 与 in-flight 状态。
 
@@ -40633,7 +41542,7 @@ rate(nsq_channel_requeue_count[5m]) > 10
 
 两条路采 NVIDIA GPU：nvidia-smi 轻量够用，DCGM 指标更全；模板带 GPU 总览、单卡和训练任务视角的仪表盘。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 NVIDIA GPU 有两种采集方式。`nvidia_smi` 插件执行本机的 `nvidia-smi` 命令并解析输出，不需要额外安装东西，利用率、显存、温度、功耗、时钟都有；也可以通过 SSH 采远端机器。`dcgm` 插件对接 NVIDIA DCGM，指标更细（SM 活跃度、NVLink、XID 错误等），但需要 Categraf 的 with-cgo-plugin 版本和主机上的 DCGM。
 
@@ -40886,7 +41795,7 @@ sum by (Hostname, modelName, gpu) (DCGM_FI_DEV_GPU_TEMP > 85)
 
 通过 OpenStack API 采集 Nova、Neutron、Cinder、Glance、Keystone 和 Heat 的资源与配额，以及每台实例的状态。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 OpenStack 插件以一个有读取权限的账号调用各服务的 API：Nova 的实例、hypervisor 与配额，Neutron 的网络、子网、端口、浮动 IP 与安全组，Cinder 的卷与快照，Glance 的镜像，Keystone 的项目与用户，Heat 的栈。每台实例的状态、所属项目和 flavor 也会作为指标上报。
 
@@ -41295,7 +42204,7 @@ openstack_hypervisor_local_gb_used / (openstack_hypervisor_local_gb > 0) * 100 >
 
 用只读账号跑一组可自定义的 SQL 采集会话、表空间、等待事件和缓存命中率，Linux 上的 Categraf 也能远程监控 Windows 上的 Oracle。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Oracle 插件连接实例并执行 `metric.toml` 里定义的一组 SQL：会话数、活动会话、表空间使用率、等待事件、SGA/PGA、缓存命中率、归档日志等，每条 SQL 都能改、能加。连接配置和查询定义分在两个文件，方便按版本和环境裁剪。
 
@@ -41761,7 +42670,7 @@ oracle_tablespace_bytes/oracle_tablespace_max_bytes*100>95
 
 开启 pm.status\_path 后，插件通过 HTTP 或 Unix socket 读取 PHP-FPM 的进程池状态：活跃与空闲进程、请求队列、慢请求和达到上限的次数。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 PHP-FPM 插件由 Telegraf 的 phpfpm 改造而来，读取进程池的状态页：接受的连接数、监听队列长度与最大值、空闲与活跃进程、总进程数、达到 `max_children` 的次数、慢请求数。这些是判断 PHP 应用是否被打满的直接依据。
 
@@ -41969,7 +42878,7 @@ phpfpm_start_since < 300
 
 从 Categraf 所在机器 ping 一批目标，得到丢包率、往返延迟和抖动，是判断机器存活最简单的手段。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 ping 插件向 `targets` 里的地址发 ICMP 探测，上报丢包率、最小/平均/最大/标准差 RTT 和 TTL。只要目标没禁 ping，这就是最省事的存活探测；也可以在多个机房各部署一个 Categraf，互相 ping 来观察链路质量。
 
@@ -42134,7 +43043,7 @@ ping_result_code != 0
 
 用 pg\_monitor 角色的只读账号采集连接、事务、缓存命中、锁和复制状态，支持自定义业务表查询。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 PostgreSQL 插件以客户端身份连上数据库，读取 `pg_stat_*` 系列监控视图：每个库的连接数、提交和回滚、缓存命中率、死锁、临时文件，以及复制延迟。还可以配自定义查询，把业务表里的数字当指标上报。
 
@@ -42365,7 +43274,7 @@ rate(postgresql_blks_hit[5m])*100/(rate(postgresql_blks_hit[5m])+rate(postgresql
 
 3.8 以上直接抓内置 Prometheus 插件的 15692 端口，旧版本走管理 API；模板按版本分开，规则盯队列积压、未确认消息和节点状态。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 RabbitMQ 3.8 起内置 `rabbitmq_prometheus` 插件，`rabbitmq-plugins enable rabbitmq_prometheus` 后在 15692 端口暴露 `/metrics`，推荐用 Categraf 的 `prometheus` 插件抓取。低于 3.8 的版本启用 `rabbitmq_management`，用 Categraf 的 `rabbitmq` 插件访问 15672 的管理 API。
 
@@ -42790,7 +43699,7 @@ sum (increase(rabbitmq_channel_messages_unroutable_dropped_total[5m])) >= 1 or s
 
 连上 Redis 执行 INFO 采集内存、命中率、连接、慢日志和主从状态，另带 Sentinel 插件和按 redis\_exporter 写的模板。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Redis 插件连上实例执行 `INFO` 命令并解析，得到内存使用与碎片率、键空间命中率、连接数、阻塞客户端、持久化状态、主从复制状态等指标。多个实例就写多个 `[[instances]]`，建议给每个实例一个 `instance` 标签，仪表盘靠它区分。
 
@@ -42964,7 +43873,7 @@ Sentinel 环境另有 `redis_sentinel` 插件采集哨兵视角的主从拓扑�
 
 调用 smartctl 读取 HDD、SSD 和 NVMe 的 S.M.A.R.T. 健康属性，在硬盘真正坏掉之前看到重映射扇区、温度和剩余寿命。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 S.M.A.R.T. 是硬盘和固态盘内建的自检机制。Categraf 的 smart 插件执行 `smartctl`（以及 NVMe 的 `nvme` 工具）读取这些属性，输出 `smart_device` 整体健康指标和 `smart_attribute` 逐项属性，重映射扇区、待处理扇区、温度、通电时间、SSD 磨损这些指标都在其中。
 
@@ -43236,7 +44145,7 @@ increase(smart_attribute_program_fail_count[1h]) > 0
 
 配置 OID 就能采任意网络设备，还能把 OID 的值当标签用；模板带 Cisco、Juniper 和通用交换机的仪表盘与几十条规则。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Categraf 从 v0.2.13 起集成了 Telegraf 的 snmp 插件。核心逻辑是：要采什么指标，配置对应的 OID；`[[instances.field]]` 采单个值，`[[instances.table]]` 按表采多行，表里的某些 OID（比如接口名）可以作为标签。通用 OID（接口流量、错误、状态）对绝大多数设备都有效，CPU、内存这类私有 OID 则按厂商和型号配置。
 
@@ -44333,7 +45242,7 @@ snmp_network_status_admin_status == 1 and snmp_network_status_ostatus offset 4m 
 
 引入 Actuator 和 micrometer-registry-prometheus，应用自己暴露 /actuator/prometheus，模板带按应用名区分的 JVM 仪表盘。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Spring Boot 应用不需要外挂 agent：引入 `spring-boot-starter-actuator` 和 `micrometer-registry-prometheus` 两个依赖，开放 prometheus 端点，应用就在 `/actuator/prometheus` 暴露 JVM、HTTP 请求、数据源连接池、线程池和自定义指标。Actuator 底层用的就是 Micrometer。
 
@@ -44463,7 +45372,7 @@ sum by (instance) (increase(logback_events_total{level="error"}[5m])) > 0
 
 基于 DMV 和性能计数器采集 SQL Server 的连接、等待、缓冲区、日志和数据库状态，只需 VIEW SERVER STATE 权限。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 SQL Server 插件基于 Telegraf 的同名插件，通过动态管理视图（DMV）和性能计数器采集：连接与请求、等待统计、缓冲区命中率、页生命周期、事务日志使用、数据库状态与大小、Always On 可用性组状态。已在 SQL Server 2022 上完成真实采集验证。
 
@@ -44864,7 +45773,7 @@ rate(sqlserver_database_io_write_latency_ms[5m]) / (rate(sqlserver_database_io_w
 
 给一组 IP 就能自动识别设备型号，采 CPU、内存和每个端口的流量、错包与状态，只支持 SNMP v2c。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 switch\_legacy 插件 fork 自 swcollector，面向「只想把交换机快速接进来」的场景：配置里给 IP 列表（单个、网段或范围），插件自动探测设备型号，用通用 OID 采集 CPU、内存使用率以及每个网口的流量、包数、错包、丢包和 up/down 状态，不用自己写 OID。
 
@@ -45176,7 +46085,7 @@ switch_legacy_if_out_speed_percent > 80
 
 通过 D-Bus 读取 systemd unit 的状态、重启次数和启动耗时，服务挂了或反复拉起都能第一时间告警。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 systemd 插件通过 D-Bus 接口和 systemd 通信，采集每个 unit 的运行状态、是否 enabled、重启次数、任务数和启动耗时。相比只看进程是否存在，它能分辨「服务在但处于 failed」和「服务被反复拉起」这两种更隐蔽的故障。
 
@@ -45336,7 +46245,7 @@ systemd_system_running == 0
 
 用 tencentcloud-exporter 把云监控指标转成 Prometheus 格式后抓取，模板覆盖 CVM、CKafka、PostgreSQL、Redis、TDSQL-C 和负载均衡。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 腾讯云的指标来自云监控（Cloud Monitor）。腾讯云官方维护的 `tencentcloud-exporter` 按产品把这些指标转成 `qce_<product>_<metric>` 形式的 Prometheus 指标，用 Categraf 的 `prometheus` 插件抓取即可。
 
@@ -45394,7 +46303,7 @@ labels = { job = "tencentcloud" }
 
 TiDB、PD、TiKV 都通过 /metrics 暴露 Prometheus 指标，模板覆盖 SQL 延迟、Region 调度、存储和节点健康。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 TiDB 集群的各组件都自带 Prometheus 指标端点：TiDB Server 在 10080、PD 在 2379、TiKV 在 20180，TiFlash、TiCDC 等按各自配置。用 Categraf 的 `prometheus` 插件逐个抓取，或者直接把 TiUP 部署时自带的 Prometheus 接成夜莺数据源。
 
@@ -45943,7 +46852,7 @@ S1 紧急 · 持续 1 分钟 · 触发条件:
 
 读取 Manager 应用的 /manager/status/all 接口，采集 JVM 内存、各连接器的线程与请求、流量和错误，需要 manager-gui 角色。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Tomcat 插件访问 Manager 应用的 `/manager/status/all` 接口，解析出 JVM 堆与各内存池的使用、每个连接器（HTTP、AJP）的线程池大小与忙碌数、请求数、处理时间、错误数、收发字节。
 
@@ -46142,7 +47051,7 @@ tomcat_jvm_memorypool_used{name=~".*Old Gen|Tenured Gen"} / (tomcat_jvm_memorypo
 
 单机版和集群版都自带 /metrics，模板分别覆盖 vmsingle 以及 vmstorage、vmselect、vminsert 三个集群组件。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 VictoriaMetrics 通常既是夜莺的时序库，也是需要被监控的对象。单机版在 8428 端口暴露 `/metrics`；集群版要分别抓 vmstorage（8482）、vmselect（8481）和 vminsert（8480），只抓一个组件看不到全貌。
 
@@ -46338,7 +47247,7 @@ up{service=~"vmstorage.+"} < 1
 
 通过 vCenter API 采集 ESXi 主机、虚拟机、数据存储和集群的 CPU、内存、磁盘与网络性能计数器。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 vSphere 插件通过 vCenter Server 的 API 拉取性能数据，覆盖数据中心、集群、ESXi 主机、虚拟机和数据存储五个层级：CPU 就绪时间与使用率、内存活跃与 ballooning、磁盘延迟与 IOPS、网络吞吐、数据存储容量。监控 vSphere 必须有 vCenter，直接连 ESXi 不行。
 
@@ -46866,7 +47775,7 @@ sum(vsphere_datastore_disk_used_latest{vcenter=~".+"}/vsphere_datastore_disk_cap
 
 Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规则可以复用；另有按 windows\_exporter 指标写的 AD、DNS、ADFS 仪表盘。
 
-最后校对于 2026-12-18
+最后校对于 2026-12-19
 
 Categraf 同样支持 Windows，而且 CPU、内存、磁盘、网络这些基础指标的命名和 Linux 保持一致，所以主机类的告警规则和仪表盘不用为 Windows 另写一份。
 
@@ -46983,7 +47892,7 @@ S1CPU 使用率持续高于 90%
 
 已送达![钉钉](https://n9e.io/zh/img/logos/dingtalk.png)![飞书](https://n9e.io/zh/img/logos/feishu.png)![Slack](https://n9e.io/zh/img/logos/slack.png)
 
-13,592GitHub Stars
+13,590GitHub Stars
 
 10+数据源类型
 

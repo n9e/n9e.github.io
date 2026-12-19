@@ -1,8 +1,8 @@
 # MySQL Monitoring: Categraf Config, Dashboards & Alert Rules
 
-Connects to the instance and runs SHOW STATUS, SHOW VARIABLES and replica status; slow-query pileups, connection exhaustion and broken or lagging replication come with rules and runbooks.
+Collect MySQL SHOW STATUS, SHOW VARIABLES and replication metrics, with dashboards, PromQL alert rules and runbooks for slow queries, connections and lag.
 
-Last reviewed 2026-12-18
+Last reviewed 2026-12-19
 
 The MySQL input is straightforward: it connects to the instance, runs `SHOW GLOBAL STATUS`, `SHOW GLOBAL VARIABLES`, `SHOW SLAVE STATUS` and friends, and turns the results into metrics. Basic status and replication are collected by default; extended InnoDB metrics, the processlist and schema and table sizes are opt-in. Custom SQL can also be turned into metrics.
 
