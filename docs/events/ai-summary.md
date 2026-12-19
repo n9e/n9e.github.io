@@ -1,6 +1,6 @@
 # AI Alert Summary Processor in Event Pipelines
 
-Have an LLM write a short summary onto each event before it is notified: model setup, the prompt template, where the result lands, and what happens when the call fails.
+Attach an LLM-generated summary to each alert event before notification: model setup, prompt template, output field and fallback behavior on failure.
 
 Last reviewed 2026-10-10
 

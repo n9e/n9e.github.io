@@ -26,7 +26,7 @@ See the [download page](https://n9e.io/download.md) for the exact commands per m
 
 ## [Helm / Kubernetes](https://n9e.io/docs/install/helm.md)
 
-[A community-maintained Helm chart deploys Nightingale on Kubernetes with MySQL, Redis, Prometheus and Categraf; values can point it at databases outside the cluster.](https://n9e.io/docs/install/helm.md)
+[Deploy Nightingale on Kubernetes via the Helm chart with bundled MySQL, Redis, Prometheus and Categraf, or point values.yaml at external databases.](https://n9e.io/docs/install/helm.md)
 
 ## [MySQL / PostgreSQL / SQLite and Redis](https://n9e.io/docs/install/databases.md)
 
@@ -54,7 +54,7 @@ See the [download page](https://n9e.io/download.md) for the exact commands per m
 
 ## [Edge data centers](https://n9e.io/docs/install/edge.md)
 
-[Compare central evaluation, GitOps and Nightingale. Configure n9e-edge at two Prometheus sites and verify which rules run and which notifications arrive during a network partition.](https://n9e.io/docs/install/edge.md)
+[Compare central evaluation, GitOps and n9e-edge. Deploy n9e-edge across two Prometheus sites and verify local alerting and sync during network partitions.](https://n9e.io/docs/install/edge.md)
 
 ## [Upgrade](https://n9e.io/docs/install/upgrade.md)
 

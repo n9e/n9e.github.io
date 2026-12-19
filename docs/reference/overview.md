@@ -1,6 +1,6 @@
 # Reference
 
-Lookup material — configuration keys, the HTTP API, MCP tools, notification variables, write protocols and built-in metrics. Generated from the source tree wherever possible.
+Nightingale reference documentation: TOML config keys, HTTP API, MCP tools, notification variables, write protocols and built-in metrics from source.
 
 Last reviewed 2026-10-10
 

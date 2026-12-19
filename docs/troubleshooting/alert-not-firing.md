@@ -1,6 +1,6 @@
 # Nightingale Alert Rule Not Firing When Query Has Results
 
-Query has data but nothing fires: the evaluation records hold the answer — for-duration not met, wrong datasource\_queries, group or window mismatch, disabled, muted.
+Query returns data but no alert fires: check evaluation records for unmet for-duration, datasource filters, window mismatch, disabled or muted rules.
 
 Last reviewed 2026-10-10
 

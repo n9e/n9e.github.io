@@ -32,7 +32,7 @@ Downstream of the rule: mute rules, subscriptions, and event pipelines — group
 
 ## [AI summary processor](https://n9e.io/docs/events/ai-summary.md)
 
-[Have an LLM write a short summary onto each event before it is notified: model setup, the prompt template, where the result lands, and what happens when the call fails.](https://n9e.io/docs/events/ai-summary.md)
+[Attach an LLM-generated summary to each alert event before notification: model setup, prompt template, output field and fallback behavior on failure.](https://n9e.io/docs/events/ai-summary.md)
 
 ## [Conditional routing](https://n9e.io/docs/events/routing.md)
 

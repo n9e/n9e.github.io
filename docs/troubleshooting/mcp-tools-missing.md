@@ -1,6 +1,6 @@
 # Why are MCP tools missing or denied?
 
-"No such tool" has three shapes — write tools not enabled, toolset disabled, or the token's user lacks the permission — and the tools/list response tells them apart.
+"No such tool" in MCP comes from disabled write tools, a disabled toolset, or missing token user permissions — use tools/list to tell them apart.
 
 Last reviewed 2026-10-10
 

@@ -1,6 +1,6 @@
 # Why is embedded TSDB data fragmented or missing?
 
-Gaps in the embedded TSDB rarely raise errors — retention, disk pressure or restarts; three timestamp metrics show whether the gap is on the write or the query side.
+Embedded TSDB gaps rarely log errors — check retention, disk pressure and restarts, plus three timestamp metrics that isolate write vs query gaps.
 
 Last reviewed 2026-10-10
 

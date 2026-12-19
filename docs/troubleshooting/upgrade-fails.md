@@ -1,6 +1,6 @@
 # Nightingale Upgrade & Database Schema Migration Troubleshooting
 
-Unknown column errors, blank pages or a hung process after an upgrade mean the schema did not fully migrate — usually missing database privileges or an interrupted run.
+Unknown column errors, blank pages or startup hangs after an upgrade indicate an incomplete schema migration, usually from missing DB privileges.
 
 Last reviewed 2026-10-10
 

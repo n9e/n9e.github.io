@@ -16,7 +16,7 @@ The recommended collector: one agent, 100+ input plugins, pushing over Prometheu
 
 ## [Remote write](https://n9e.io/docs/data/categraf/remote-write.md)
 
-[Categraf batches metrics and ships them over Prometheus Remote Write; several writers can feed Nightingale and a second backend at once; failed writes are not retried.](https://n9e.io/docs/data/categraf/remote-write.md)
+[Categraf batches and ships metrics over Prometheus Remote Write; multiple writers can feed Nightingale and another backend in parallel (no retries).](https://n9e.io/docs/data/categraf/remote-write.md)
 
 ## [Targets and heartbeat](https://n9e.io/docs/data/categraf/targets.md)
 

@@ -1,6 +1,6 @@
 # Centralized Prometheus Alert Management with Local Rule Evaluation Across Multiple Data Centers
 
-Compare central evaluation, GitOps and Nightingale. Configure n9e-edge at two Prometheus sites and verify which rules run and which notifications arrive during a network partition.
+Compare central evaluation, GitOps and n9e-edge. Deploy n9e-edge across two Prometheus sites and verify local alerting and sync during network partitions.
 
 Last reviewed 2026-12-18
 

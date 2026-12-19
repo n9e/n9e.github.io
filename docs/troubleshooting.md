@@ -15,11 +15,11 @@ Organised by symptom, not by component: find the line that matches what you are 
 
 ## [Why does the alert not fire when the query returns results?](https://n9e.io/docs/troubleshooting/alert-not-firing.md)
 
-[Query has data but nothing fires: the evaluation records hold the answer — for-duration not met, wrong datasource\_queries, group or window mismatch, disabled, muted.](https://n9e.io/docs/troubleshooting/alert-not-firing.md)
+[Query returns data but no alert fires: check evaluation records for unmet for-duration, datasource filters, window mismatch, disabled or muted rules.](https://n9e.io/docs/troubleshooting/alert-not-firing.md)
 
 ## [Why are evaluation records missing or dropped?](https://n9e.io/docs/troubleshooting/evaluation-missing.md)
 
-[Missing evaluation records mean one of four things: not recorded, not evaluated, query rejected or cycle skipped; overload and datasource timeouts are the usual causes.](https://n9e.io/docs/troubleshooting/evaluation-missing.md)
+[Missing evaluation records point to four causes: not recorded, not evaluated, query rejected or cycle skipped — usually overload or datasource timeouts.](https://n9e.io/docs/troubleshooting/evaluation-missing.md)
 
 ## [Why does an alert fire repeatedly or never recover?](https://n9e.io/docs/troubleshooting/alert-flapping.md)
 
@@ -39,11 +39,11 @@ Organised by symptom, not by component: find the line that matches what you are 
 
 ## [Why does a workflow Try run succeed but production execution fail?](https://n9e.io/docs/troubleshooting/workflow-prod-fails.md)
 
-[Try run passes, production fails: real events may lack labels the mock had, and the alert process — not the UI — runs the workflow with its own permissions and network.](https://n9e.io/docs/troubleshooting/workflow-prod-fails.md)
+[Pipeline Try run passes but production fails: real events may lack mock labels, and the alert process executes workflows under its own network and perms.](https://n9e.io/docs/troubleshooting/workflow-prod-fails.md)
 
 ## [Why is embedded TSDB data fragmented or missing?](https://n9e.io/docs/troubleshooting/embedded-tsdb-data.md)
 
-[Gaps in the embedded TSDB rarely raise errors — retention, disk pressure or restarts; three timestamp metrics show whether the gap is on the write or the query side.](https://n9e.io/docs/troubleshooting/embedded-tsdb-data.md)
+[Embedded TSDB gaps rarely log errors — check retention, disk pressure and restarts, plus three timestamp metrics that isolate write vs query gaps.](https://n9e.io/docs/troubleshooting/embedded-tsdb-data.md)
 
 ## [Why does the edge lose contact with the center?](https://n9e.io/docs/troubleshooting/edge-disconnected.md)
 
@@ -55,11 +55,11 @@ Organised by symptom, not by component: find the line that matches what you are 
 
 ## [Why are MCP tools missing or denied?](https://n9e.io/docs/troubleshooting/mcp-tools-missing.md)
 
-["No such tool" has three shapes — write tools not enabled, toolset disabled, or the token's user lacks the permission — and the tools/list response tells them apart.](https://n9e.io/docs/troubleshooting/mcp-tools-missing.md)
+["No such tool" in MCP comes from disabled write tools, a disabled toolset, or missing token user permissions — use tools/list to tell them apart.](https://n9e.io/docs/troubleshooting/mcp-tools-missing.md)
 
 ## [Why does an upgrade or database migration fail?](https://n9e.io/docs/troubleshooting/upgrade-fails.md)
 
-[Unknown column errors, blank pages or a hung process after an upgrade mean the schema did not fully migrate — usually missing database privileges or an interrupted run.](https://n9e.io/docs/troubleshooting/upgrade-fails.md)
+[Unknown column errors, blank pages or startup hangs after an upgrade indicate an incomplete schema migration, usually from missing DB privileges.](https://n9e.io/docs/troubleshooting/upgrade-fails.md)
 
 ## [Why is Nightingale slow or backlogged?](https://n9e.io/docs/troubleshooting/performance.md)
 

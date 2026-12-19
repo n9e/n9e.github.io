@@ -1,6 +1,6 @@
 # Nightingale Guided Live Demo Tour (No Sign-In)
 
-Explore a pre-loaded public Nightingale instance — from live hosts, PromQL and log queries to firing alert rules, AI triage and notification routing — with no install or sign-in.
+Explore a pre-loaded public Nightingale workspace — live hosts, PromQL and log queries, firing alert rules, AI triage and routing — with no sign-in.
 
 Last reviewed 2026-12-18
 

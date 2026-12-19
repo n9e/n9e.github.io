@@ -24,7 +24,7 @@ Need ready-to-use templates? Browse and download [238 Prometheus alert rules wit
 
 ## [Scope by business group and data source](https://n9e.io/docs/alerting/scope.md)
 
-[A rule has two scopes: the business group decides who may edit it and owns its events; the data source list decides which instances it queries, and can span several.](https://n9e.io/docs/alerting/scope.md)
+[A rule has two scopes: its business group controls who edits it and owns events; its datasource list picks which instances it queries across clusters.](https://n9e.io/docs/alerting/scope.md)
 
 ## [Labels, annotations and severity](https://n9e.io/docs/alerting/labels-severity.md)
 

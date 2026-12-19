@@ -10,7 +10,7 @@ Nightingale does not collect anything itself. [Categraf](https://n9e.io/categraf
 
 ## [Auto-registered Embedded TSDB datasource](https://n9e.io/docs/data/embedded-tsdb.md)
 
-[A fresh install auto-registers a Prometheus-type source named embedded-tsdb; Pushgw writes into it by default, and it is queried like any external Prometheus source.](https://n9e.io/docs/data/embedded-tsdb.md)
+[Fresh installs auto-register a Prometheus-type embedded-tsdb source; Pushgw writes to it by default, and rules query it like any external Prometheus.](https://n9e.io/docs/data/embedded-tsdb.md)
 
 ## [Prometheus](https://n9e.io/docs/data/prometheus.md)
 
