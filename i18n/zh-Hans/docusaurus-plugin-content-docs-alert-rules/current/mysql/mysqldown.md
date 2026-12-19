@@ -78,6 +78,8 @@ df -h
     runbook_url: "https://n9e.io/alert-rules/mysql/mysqldown"
 ```
 
+整包 YAML 保留了原始告警名（`The MySQL instance is down`）。按 `alertname` 路由时，请核对实际加载的文件中的名称。
+
 **用夜莺**：这条规则内置在 [MySQL 集成](/integrations/mysql)模板里，[导入到业务组](/docs/data/integrations/import)后，夜莺发出的每条告警都会带上处置步骤。
 
 ## 来源与许可

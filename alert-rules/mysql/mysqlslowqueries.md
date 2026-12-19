@@ -86,6 +86,8 @@ Add this to a rules file loaded through `rule_files`, or download every MySQL ru
     runbook_url: "https://n9e.io/alert-rules/mysql/mysqlslowqueries"
 ```
 
+The full YAML file keeps the original alert names (`MySQL slow queries are piling up`). If you route by `alertname`, check the name in the file you load.
+
 **With Nightingale**: this rule ships in the [MySQL integration](/integrations/mysql) template; [import it into a business group](/docs/data/integrations/import) and Nightingale attaches the runbook to every alert it sends.
 
 ## Sources and license

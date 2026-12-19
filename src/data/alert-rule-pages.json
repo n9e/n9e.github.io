@@ -1,0 +1,238 @@
+{
+  "/alert-rules/kubernetes/kubeclientcertificateexpiration": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubeClientCertificateExpiration-S2"
+    },
+    {
+      "ident": "Kubernetes",
+      "name": "KubeClientCertificateExpiration-S1"
+    }
+  ],
+  "/alert-rules/kubernetes/kubeapierrorbudgetburn": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubeAPIErrorBudgetBurn-S1-120秒"
+    },
+    {
+      "ident": "Kubernetes",
+      "name": "KubeAPIErrorBudgetBurn-S1-900秒"
+    },
+    {
+      "ident": "Kubernetes",
+      "name": "KubeAPIErrorBudgetBurn-S2-3600秒"
+    },
+    {
+      "ident": "Kubernetes",
+      "name": "KubeAPIErrorBudgetBurn-S2-10800秒"
+    }
+  ],
+  "/alert-rules/kubernetes/kubeaggregatedapidown": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubeAggregatedAPIDown"
+    }
+  ],
+  "/alert-rules/kubernetes/kubecontainerwaiting": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubeContainerWaiting"
+    }
+  ],
+  "/alert-rules/kubernetes/kubecpuovercommit": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubeCPUOvercommit"
+    }
+  ],
+  "/alert-rules/kubernetes/kubedaemonsetmisscheduled": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubeDaemonSetMisScheduled"
+    }
+  ],
+  "/alert-rules/kubernetes/kubedeploymentreplicasmismatch": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubeDeploymentReplicasMismatch"
+    }
+  ],
+  "/alert-rules/kubernetes/kubedeploymentrolloutstuck": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubeDeploymentRolloutStuck"
+    }
+  ],
+  "/alert-rules/kubernetes/kubehpamaxedout": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubeHpaMaxedOut"
+    }
+  ],
+  "/alert-rules/kubernetes/kubejobfailed": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubeJobFailed"
+    }
+  ],
+  "/alert-rules/kubernetes/kubeletdown": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubeletDown"
+    }
+  ],
+  "/alert-rules/kubernetes/kubelettoomanypods": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubeletTooManyPods"
+    }
+  ],
+  "/alert-rules/kubernetes/kubememoryovercommit": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubeMemoryOvercommit"
+    }
+  ],
+  "/alert-rules/kubernetes/kubenodenotready": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubeNodeNotReady"
+    }
+  ],
+  "/alert-rules/kubernetes/kubepersistentvolumefillingup": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubePersistentVolumeFillingUp"
+    }
+  ],
+  "/alert-rules/kubernetes/kubepodcrashlooping": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubePodCrashLooping"
+    }
+  ],
+  "/alert-rules/kubernetes/kubepodnotready": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubePodNotReady"
+    }
+  ],
+  "/alert-rules/kubernetes/kubequotaalmostfull": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubeQuotaAlmostFull"
+    }
+  ],
+  "/alert-rules/kubernetes/kubestatefulsetreplicasmismatch": [
+    {
+      "ident": "Kubernetes",
+      "name": "KubeStatefulSetReplicasMismatch"
+    }
+  ],
+  "/alert-rules/prometheus/prometheusoperatorrejectedresources": [
+    {
+      "ident": "Kubernetes",
+      "name": "PrometheusOperatorRejectedResources"
+    }
+  ],
+  "/alert-rules/prometheus/prometheusbadconfig": [
+    {
+      "ident": "Kubernetes",
+      "name": "PrometheusBadConfig"
+    }
+  ],
+  "/alert-rules/prometheus/prometheusnotconnectedtoalertmanagers": [
+    {
+      "ident": "Kubernetes",
+      "name": "PrometheusNotConnectedToAlertmanagers"
+    }
+  ],
+  "/alert-rules/prometheus/prometheusremotewritebehind": [
+    {
+      "ident": "Kubernetes",
+      "name": "PrometheusRemoteWriteBehind"
+    }
+  ],
+  "/alert-rules/prometheus/prometheusremotewritedesiredshards": [
+    {
+      "ident": "Kubernetes",
+      "name": "PrometheusRemoteWriteDesiredShards"
+    }
+  ],
+  "/alert-rules/prometheus/prometheusrulefailures": [
+    {
+      "ident": "Kubernetes",
+      "name": "PrometheusRuleFailures"
+    }
+  ],
+  "/alert-rules/prometheus/prometheustargetlimithit": [
+    {
+      "ident": "Kubernetes",
+      "name": "PrometheusTargetLimitHit"
+    }
+  ],
+  "/alert-rules/linux/hostoutofmemory": [
+    {
+      "ident": "Kubernetes",
+      "name": "主机内存不足"
+    }
+  ],
+  "/alert-rules/linux/hosthighcpuload": [
+    {
+      "ident": "Kubernetes",
+      "name": "节点cpu负载高"
+    }
+  ],
+  "/alert-rules/linux/hostoomkilldetected": [
+    {
+      "ident": "Kubernetes",
+      "name": "检测到 HostOomKill"
+    }
+  ],
+  "/alert-rules/linux/nodeclockskewdetected": [
+    {
+      "ident": "Kubernetes",
+      "name": "主机时钟偏差"
+    }
+  ],
+  "/alert-rules/linux/nodefilesystemalmostoutofspace": [
+    {
+      "ident": "Kubernetes",
+      "name": "节点磁盘快满了-S2-space-5"
+    },
+    {
+      "ident": "Kubernetes",
+      "name": "节点磁盘快满了-S1-space-3"
+    }
+  ],
+  "/alert-rules/mysql/mysqlslowqueries": [
+    {
+      "ident": "MySQL",
+      "name": "MySQL slow queries are piling up"
+    }
+  ],
+  "/alert-rules/mysql/mysqlslavereplicationlag": [
+    {
+      "ident": "MySQL",
+      "name": "MysqlSlaveReplicationLag - exporter"
+    }
+  ],
+  "/alert-rules/mysql/mysqldown": [
+    {
+      "ident": "MySQL",
+      "name": "The MySQL instance is down"
+    }
+  ],
+  "/alert-rules/redis/redisoutofmemory": [
+    {
+      "ident": "Redis",
+      "name": "High Redis memory usage rate - exporter"
+    }
+  ],
+  "/alert-rules/redis/redisrejectedconnections": [
+    {
+      "ident": "Redis",
+      "name": "Redis connection refused - exporter"
+    }
+  ]
+}

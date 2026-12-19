@@ -11,6 +11,7 @@ import MDXContent from '@theme/MDXContent';
 import type { Props } from '@theme/DocItem/Content';
 import Planned from '@site/src/components/docs/Planned';
 import { DEMO_URL, withDemoUtm } from '@site/src/data/site';
+import { rulePage } from '@site/src/data/ruleAttribution';
 
 /**
  * 覆盖官方 DocItem/Content（升级时对照 theme-classic/lib/theme/DocItem/Content 同步）。
@@ -36,7 +37,7 @@ function useSyntheticTitle(): string | null {
   return shouldRender ? metadata.title : null;
 }
 
-type N9eFrontMatter = { planned?: boolean; last_reviewed?: string | Date };
+type N9eFrontMatter = { planned?: boolean; last_reviewed?: string | Date; yaml_import?: string };
 
 /** front matter 里的日期 YAML 会解析成 Date；统一成 YYYY-MM-DD 字符串 */
 function isoDate(value: string | Date | undefined): string | undefined {
@@ -45,7 +46,6 @@ function isoDate(value: string | Date | undefined): string | undefined {
   return /^\d{4}-\d{2}-\d{2}/.test(text) ? text.slice(0, 10) : undefined;
 }
 
-const ALERT_RULE_SERVICE_RE = /^(?:\/zh)?\/alert-rules\/([a-z0-9-]+)(?:\/|$)/;
 const ENTRY_DOC_RE = /^(?:\/zh)?\/docs\/(?:get-started\/(?:introduction|quick-start)|install\/overview)\/?$/;
 
 export default function DocItemContent({ children }: Props): ReactNode {
@@ -53,10 +53,10 @@ export default function DocItemContent({ children }: Props): ReactNode {
   const { siteConfig, i18n } = useDocusaurusContext();
   const isZh = i18n.currentLocale !== 'en';
   const syntheticTitle = useSyntheticTitle();
-  const { planned = false, last_reviewed } = frontMatter as N9eFrontMatter;
+  const { planned = false, last_reviewed, yaml_import: yamlGuide } = frontMatter as N9eFrontMatter;
   const lead = !planned && syntheticTitle ? frontMatter.description : undefined;
   const reviewed = planned ? undefined : isoDate(last_reviewed);
-  const ruleService = !planned ? metadata.permalink.match(ALERT_RULE_SERVICE_RE)?.[1] : undefined;
+  const rule = !planned ? rulePage(metadata.permalink) : null;
   const isEntryDoc = !planned && ENTRY_DOC_RE.test(metadata.permalink);
   const article = reviewed && {
     '@context': 'https://schema.org',
@@ -97,20 +97,27 @@ export default function DocItemContent({ children }: Props): ReactNode {
                 </Translate>
               </p>
             )}
-            {ruleService && (
+            {rule && (
               <div className="n9e-doc-actions">
-                <a
-                  className="n9e-btn n9e-btn--primary n9e-btn--sm"
-                  href={`/alert-rules/${ruleService}.yml`}
-                  download
-                >
-                  {isZh ? `↓ 下载 ${ruleService}.yml` : `↓ Download ${ruleService}.yml`}
+                <a className="n9e-btn n9e-btn--primary n9e-btn--sm" href={`/alert-rules/${rule.service}.yml`} download>
+                  {isZh ? `↓ 下载 ${rule.service}.yml` : `↓ Download ${rule.service}.yml`}
                 </a>
+                {yamlGuide && (
+                  <Link className="n9e-btn n9e-btn--ghost n9e-btn--sm" to={yamlGuide}>
+                    {isZh ? '导入 YAML' : 'Import YAML'}
+                  </Link>
+                )}
                 <Link className="n9e-btn n9e-btn--ghost n9e-btn--sm" to="/docs/data/integrations/import">
-                  {isZh ? '导入夜莺业务组' : 'Import in Nightingale'}
+                  {yamlGuide
+                    ? isZh
+                      ? '使用内置模板'
+                      : 'Use built-in template'
+                    : isZh
+                      ? '导入夜莺业务组'
+                      : 'Import in Nightingale'}
                 </Link>
                 {DEMO_URL && (
-                  <Link className="n9e-btn n9e-btn--ghost n9e-btn--sm" to={withDemoUtm('alert-rules', ruleService)}>
+                  <Link className="n9e-btn n9e-btn--ghost n9e-btn--sm" to={withDemoUtm('alert-rules', rule.content)}>
                     {isZh ? '在线体验' : 'Try live demo'}
                   </Link>
                 )}

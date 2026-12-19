@@ -122,6 +122,8 @@ lsof +L1 2>/dev/null | head -n 20
     runbook_url: "https://n9e.io/alert-rules/linux/nodefilesystemalmostoutofspace"
 ```
 
+整包 YAML 保留了原始告警名（`Node disk almost full - S2 - space - 5`、`Node disk almost full - S1 - space - 3`）。按 `alertname` 路由时，请核对实际加载的文件中的名称。
+
 **用夜莺**：这条规则内置在 [Kubernetes 集成](/integrations/kubernetes)模板里，[导入到业务组](/docs/data/integrations/import)后，夜莺发出的每条告警都会带上处置步骤。
 
 ## 来源与许可

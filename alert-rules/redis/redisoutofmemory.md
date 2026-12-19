@@ -78,6 +78,8 @@ Add this to a rules file loaded through `rule_files`, or download every Redis ru
     runbook_url: "https://n9e.io/alert-rules/redis/redisoutofmemory"
 ```
 
+The full YAML file keeps the original alert names (`High Redis memory usage rate - exporter`). If you route by `alertname`, check the name in the file you load.
+
 **With Nightingale**: this rule ships in the [Redis integration](/integrations/redis) template; [import it into a business group](/docs/data/integrations/import) and Nightingale attaches the runbook to every alert it sends.
 
 ## Sources and license

@@ -34,6 +34,12 @@ const UPSTREAM = 'https://github.com/ccfos/nightingale/tree/main/integrations';
 const SOURCE_ORDER = ['default', 'exporter', 'native', 'categraf', 'telegraf'];
 const PROM_SEVERITY = { 1: 'critical', 2: 'warning', 3: 'info' };
 const ALERTS_SOURCE = 'https://github.com/n9e/n9e.github.io/blob/main/scripts/alert-rules/alerts.mjs';
+// E01: keep the other Kubernetes runbooks as the comparison group.
+const YAML_PILOT = new Set(['KubeJobFailed', 'KubeHpaMaxedOut', 'KubePodCrashLooping']);
+const YAML_GUIDE = {
+  en: '/docs/alerting/import-export#import-prometheus-alerting-rules',
+  zh: '/docs/alerting/import-export#导入-prometheus-原生告警规则',
+};
 
 const T = {
   en: {
@@ -512,12 +518,14 @@ function renderAlert(lang, s, group, position, fetchedAt, findRule) {
   const r = group[0];
   const name = r.alertName ?? baseName(r.name_en);
   const entry = ALERTS[name];
+  const yamlGuide = s.slug === 'kubernetes' && YAML_PILOT.has(name) ? YAML_GUIDE[lang] : null;
   const c = entry[lang];
   const exprs = group.flatMap(promqlOf);
   const out = [];
   out.push('---');
   out.push(`title: ${yamlStr(t.alertTitle(name))}`);
   out.push(`sidebar_label: ${yamlStr(name)}`);
+  if (yamlGuide) out.push(`yaml_import: ${yamlStr(yamlGuide)}`);
   out.push(`sidebar_position: ${position}`);
   out.push(`description: ${yamlStr(t.alertDescription(name))}`);
   out.push(`last_reviewed: ${fetchedAt}`);
@@ -532,7 +540,13 @@ function renderAlert(lang, s, group, position, fetchedAt, findRule) {
     out.push(`- **${t.aFor}**${t.colon}${t.forDuration(r.for)}`);
   }
   out.push(`- ${t.aService(s)}`);
-  out.push(`- ${t.aQuickUse(s)}`, '');
+  if (yamlGuide) {
+    out.push(lang === 'en'
+      ? '- The download includes all Kubernetes rules. For just this rule, copy the YAML below.'
+      : '- 下载包包含全部 Kubernetes 规则。只需要这一条时，复制下方的 YAML 即可。', '');
+  } else {
+    out.push(`- ${t.aQuickUse(s)}`, '');
+  }
 
   out.push(`## ${t.aRule}`, '');
   if (group.length === 1) out.push(fence(exprs.join('\n\n'), 'promql'), '');
@@ -581,7 +595,19 @@ function renderAlert(lang, s, group, position, fetchedAt, findRule) {
 
   out.push(`## ${t.aYaml}`, '', t.aYamlLead(s), '');
   out.push(fence(group.map(ruleYaml).join('\n'), 'yaml'), '');
-  out.push(t.aNightingale(r.ident), '');
+  if (entry.match) {
+    const names = group.map((rule) => `\`${rule.name_en}\``).join(lang === 'en' ? ', ' : '、');
+    out.push(lang === 'en'
+      ? `The full YAML file keeps the original alert names (${names}). If you route by \`alertname\`, check the name in the file you load.`
+      : `整包 YAML 保留了原始告警名（${names}）。按 \`alertname\` 路由时，请核对实际加载的文件中的名称。`, '');
+  }
+  if (yamlGuide) {
+    out.push(lang === 'en'
+      ? `**In Nightingale**, [import this YAML](${yamlGuide}) into a test business group and select your Prometheus data source. You can also [use the built-in Kubernetes template](/docs/data/integrations/import) without a file. Choose one method to avoid duplicate rules. Check the labels and notification settings before enabling the rule.`
+      : `在夜莺中，选好测试业务组后，可以[导入这份 YAML](${yamlGuide}) 并指定 Prometheus 数据源，也可以直接[使用内置 Kubernetes 模板](/docs/data/integrations/import)。两种方式选一种即可，避免重复建规则。启用前请核对标签和通知配置。`, '');
+  } else {
+    out.push(t.aNightingale(r.ident), '');
+  }
 
   out.push(`## ${t.licenseHead}`, '');
   const up = s.upstream ? UPSTREAMS[s.upstream] : null;
@@ -652,6 +678,12 @@ async function main() {
   const built = [];
   for (const s of SERVICES) built.push({ s, rules: (await collect(s, cache)).rules });
   const report = assignPages(built, cache);
+  // Preserve the exact mapping from public runbooks to upstream template names.
+  // A page can combine several thresholds and its slug may differ from every name.
+  const pages = Object.fromEntries(built.flatMap(({ groups }) => groups.map((group) => [
+    group[0].page, group.map(({ ident, name }) => ({ ident, name })),
+  ])));
+  await writeFile(join(ROOT, 'src/data/alert-rule-pages.json'), JSON.stringify(pages, null, 2) + '\n');
   const findRule = (name) => {
     for (const { s, rules } of built) {
       const r =

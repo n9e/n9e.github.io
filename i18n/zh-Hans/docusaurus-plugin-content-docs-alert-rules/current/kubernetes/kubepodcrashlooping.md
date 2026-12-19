@@ -1,6 +1,7 @@
 ---
 title: "KubePodCrashLooping 告警：含义、常见原因与处置"
 sidebar_label: "KubePodCrashLooping"
+yaml_import: "/docs/alerting/import-export#导入-prometheus-原生告警规则"
 sidebar_position: 16
 description: "Prometheus 告警 KubePodCrashLooping 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。"
 last_reviewed: 2026-10-13
@@ -15,7 +16,7 @@ mdx:
 - **级别**：警告（`warning`）
 - **持续**：15 分钟
 - 属于 [Kubernetes 告警规则](/alert-rules/kubernetes)
-- **下载与导入**：[`kubernetes.yml`](pathname:///alert-rules/kubernetes.yml)（全部 Kubernetes Prometheus 规则）· [导入夜莺](/docs/data/integrations/import) · [夜莺 GitHub](https://github.com/ccfos/nightingale)
+- 下载包包含全部 Kubernetes 规则。只需要这一条时，复制下方的 YAML 即可。
 
 ## 规则
 
@@ -94,7 +95,7 @@ kubectl get pod "$pod" -n "$ns" -w
     runbook_url: "https://n9e.io/alert-rules/kubernetes/kubepodcrashlooping"
 ```
 
-**用夜莺**：这条规则内置在 [Kubernetes 集成](/integrations/kubernetes)模板里，[导入到业务组](/docs/data/integrations/import)后，夜莺发出的每条告警都会带上处置步骤。
+在夜莺中，选好测试业务组后，可以[导入这份 YAML](/docs/alerting/import-export#导入-prometheus-原生告警规则) 并指定 Prometheus 数据源，也可以直接[使用内置 Kubernetes 模板](/docs/data/integrations/import)。两种方式选一种即可，避免重复建规则。启用前请核对标签和通知配置。
 
 ## 来源与许可
 

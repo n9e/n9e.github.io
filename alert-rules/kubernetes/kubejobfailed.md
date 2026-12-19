@@ -1,6 +1,7 @@
 ---
 title: "KubeJobFailed alert: what it means and how to fix it"
 sidebar_label: "KubeJobFailed"
+yaml_import: "/docs/alerting/import-export#import-prometheus-alerting-rules"
 sidebar_position: 10
 description: "What the KubeJobFailed Prometheus alert means, common causes, PromQL rule, runbook steps to fix it and ready-to-use YAML."
 last_reviewed: 2026-10-13
@@ -15,7 +16,7 @@ A Job has been marked `Failed` (`kube_job_failed > 0`): it used up its `backoffL
 - **Severity**: Warning (`warning`)
 - **Fires after**: 15m
 - Part of the [Kubernetes alert rules](/alert-rules/kubernetes)
-- **Download & import**: [`kubernetes.yml`](pathname:///alert-rules/kubernetes.yml) (all Kubernetes rules in Prometheus YAML) · [Import in Nightingale](/docs/data/integrations/import) · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
+- The download includes all Kubernetes rules. For just this rule, copy the YAML below.
 
 ## The rule
 
@@ -89,7 +90,7 @@ Add this to a rules file loaded through `rule_files`, or download every Kubernet
     runbook_url: "https://n9e.io/alert-rules/kubernetes/kubejobfailed"
 ```
 
-**With Nightingale**: this rule ships in the [Kubernetes integration](/integrations/kubernetes) template; [import it into a business group](/docs/data/integrations/import) and Nightingale attaches the runbook to every alert it sends.
+**In Nightingale**, [import this YAML](/docs/alerting/import-export#import-prometheus-alerting-rules) into a test business group and select your Prometheus data source. You can also [use the built-in Kubernetes template](/docs/data/integrations/import) without a file. Choose one method to avoid duplicate rules. Check the labels and notification settings before enabling the rule.
 
 ## Sources and license
 

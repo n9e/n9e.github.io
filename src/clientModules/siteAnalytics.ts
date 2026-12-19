@@ -1,5 +1,5 @@
 /**
- * 补齐两处 GA4 默认增强型衡量采集不到的站内关键交互：
+ * 补齐 GA4 默认增强型衡量采集不到的站内关键交互：
  *
  * 1. Live Demo 点击（demo_click）：
  *    官网迁到 n9e.io 后，play.n9e.io 属于同主域子域名，GA4 不再把它当外链 click 自动上报。
@@ -12,6 +12,7 @@
  *    直接对接 GA4 内置的 searchTerm 维度；已在 /search 页时跳过，避免和内置采集重复。
  */
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
+import { ruleImportEvent } from '@site/src/data/ruleAttribution';
 
 declare global {
   interface Window {
@@ -68,6 +69,19 @@ if (ExecutionEnvironment.canUseDOM) {
       try {
         url = new URL(a.href, window.location.href);
       } catch {
+        return;
+      }
+      if (url.origin === window.location.origin) {
+        if (!a.closest('.theme-doc-markdown')) return;
+        // Four fixed event names let GA4 report method and position without custom dimensions.
+        const event = ruleImportEvent(window.location.pathname, url.pathname, Boolean(a.closest('.n9e-doc-header')));
+        if (event) {
+          window.gtag('event', event.name, {
+            ...event.params,
+            page_path: window.location.pathname,
+            transport_type: 'beacon',
+          });
+        }
         return;
       }
       if (url.hostname !== 'play.n9e.io') return;

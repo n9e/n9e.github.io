@@ -79,6 +79,8 @@ pidstat -u -t 1 3 | head -n 25
     runbook_url: "https://n9e.io/alert-rules/linux/hosthighcpuload"
 ```
 
+整包 YAML 保留了原始告警名（`Node CPU load high`）。按 `alertname` 路由时，请核对实际加载的文件中的名称。
+
 **用夜莺**：这条规则内置在 [Kubernetes 集成](/integrations/kubernetes)模板里，[导入到业务组](/docs/data/integrations/import)后，夜莺发出的每条告警都会带上处置步骤。
 
 ## 来源与许可
