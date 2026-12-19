@@ -1,7 +1,7 @@
 ---
 title: "Auto-registered Embedded TSDB datasource"
 sidebar_label: "Auto-registered Embedded TSDB datasource"
-description: "A fresh install auto-registers a Prometheus-type source named embedded-tsdb; Pushgw writes into it by default, and it is queried like any external Prometheus source."
+description: "Fresh installs auto-register a Prometheus-type embedded-tsdb source; Pushgw writes to it by default, and rules query it like any external Prometheus."
 last_reviewed: 2026-10-10
 ---
 

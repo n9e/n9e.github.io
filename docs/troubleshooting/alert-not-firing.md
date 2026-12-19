@@ -1,7 +1,7 @@
 ---
 title: "Nightingale Alert Rule Not Firing When Query Has Results"
 sidebar_label: "Why does the alert not fire when the query returns results?"
-description: "Query has data but nothing fires: the evaluation records hold the answer — for-duration not met, wrong datasource_queries, group or window mismatch, disabled, muted."
+description: "Query returns data but no alert fires: check evaluation records for unmet for-duration, datasource filters, window mismatch, disabled or muted rules."
 last_reviewed: 2026-10-10
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Scope Alert Rules by Business Group & Datasource"
 sidebar_label: "Scope by business group and data source"
-description: "A rule has two scopes: the business group decides who may edit it and owns its events; the data source list decides which instances it queries, and can span several."
+description: "A rule has two scopes: its business group controls who edits it and owns events; its datasource list picks which instances it queries across clusters."
 last_reviewed: 2026-10-10
 ---
 

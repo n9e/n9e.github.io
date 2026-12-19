@@ -1,7 +1,7 @@
 ---
 title: "Why are evaluation records missing or dropped?"
 sidebar_label: "Why are evaluation records missing or dropped?"
-description: "Missing evaluation records mean one of four things: not recorded, not evaluated, query rejected or cycle skipped; overload and datasource timeouts are the usual causes."
+description: "Missing evaluation records point to four causes: not recorded, not evaluated, query rejected or cycle skipped — usually overload or datasource timeouts."
 last_reviewed: 2026-10-10
 ---
 

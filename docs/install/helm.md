@@ -1,7 +1,7 @@
 ---
 title: "Deploy Nightingale on Kubernetes with Helm"
 sidebar_label: "Helm / Kubernetes"
-description: "A community-maintained Helm chart deploys Nightingale on Kubernetes with MySQL, Redis, Prometheus and Categraf; values can point it at databases outside the cluster."
+description: "Deploy Nightingale on Kubernetes via the Helm chart with bundled MySQL, Redis, Prometheus and Categraf, or point values.yaml at external databases."
 last_reviewed: 2026-12-04
 ---
 

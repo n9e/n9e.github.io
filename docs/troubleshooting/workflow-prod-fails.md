@@ -1,7 +1,7 @@
 ---
 title: "Why does a workflow Try run succeed but production execution fail?"
 sidebar_label: "Why does a workflow Try run succeed but production execution fail?"
-description: "Try run passes, production fails: real events may lack labels the mock had, and the alert process — not the UI — runs the workflow with its own permissions and network."
+description: "Pipeline Try run passes but production fails: real events may lack mock labels, and the alert process executes workflows under its own network and perms."
 last_reviewed: 2026-10-10
 ---
 
