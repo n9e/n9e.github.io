@@ -2,7 +2,7 @@
 title: "12 Redis Prometheus Alert Rules with Runbooks (YAML)"
 sidebar_label: "Redis"
 sidebar_position: 5
-description: "12 ready-to-use Redis alert rules in PromQL, each with severity, duration and runbook steps. Metrics from redis_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale."
+description: "12 Redis Prometheus alert rules in PromQL (redis_exporter, Categraf) with severity, duration, runbook steps and free YAML."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Redis
 toc_max_heading_level: 2
@@ -27,9 +27,9 @@ Redis alert rules for high memory usage, a rising eviction rate, rejected connec
 | High Redis client connection count - exporter | Warning | 1m |
 | High Redis eviction rate - exporter | Warning | 1m |
 | High Redis latency - exporter | Warning | 1m |
-| High Redis memory usage rate - exporter | Warning | 1m |
+| [High Redis memory usage rate - exporter](/alert-rules/redis/redisoutofmemory) | Warning | 1m |
 | Low Redis hit rate - exporter | Warning | 1m |
-| Redis connection refused - exporter | Warning | — |
+| [Redis connection refused - exporter](/alert-rules/redis/redisrejectedconnections) | Warning | — |
 | Redis has just been restarted, please be aware - exporter | Info | — |
 | High Redis eviction rate | Warning | 1m |
 | High Redis memory usage rate | Warning | 1m |
@@ -88,18 +88,7 @@ Runbook:
 
 ### High Redis memory usage rate - exporter
 
-Warning · 1m · Trigger:
-
-```promql
-redis_memory_max_bytes > 0 and (redis_memory_used_bytes / redis_memory_max_bytes) > 0.85
-```
-
-Runbook:
-
-1. Check used_memory_rss and the fragmentation ratio mem_fragmentation_ratio in INFO memory — enable activedefrag if fragmentation is high;
-1. Use redis-cli --bigkeys / --memkeys to find big keys and split them or add TTLs;
-1. Check whether keys without an expiry are piling up;
-1. Confirm maxmemory-policy, then scale up memory or shard as needed.
+Warning · 1m · PromQL, common causes and runbook: [RedisOutOfMemory](/alert-rules/redis/redisoutofmemory)
 
 ### Low Redis hit rate - exporter
 
@@ -121,18 +110,7 @@ Runbook:
 
 ### Redis connection refused - exporter
 
-Warning · — · Trigger:
-
-```promql
-(rate(redis_rejected_connections_total[5m])) > 0
-```
-
-Runbook:
-
-1. Compare connected_clients from INFO clients against CONFIG GET maxclients;
-1. Use CLIENT LIST grouped by source address to find the application leaking connections;
-1. As an emergency measure run CONFIG SET maxclients \<larger value>, confirming the system ulimit -n is high enough;
-1. For the root cause, cap the application connection pool and enable connection reuse.
+Warning · — · PromQL, common causes and runbook: [RedisRejectedConnections](/alert-rules/redis/redisrejectedconnections)
 
 ### Redis has just been restarted, please be aware - exporter
 

@@ -1,7 +1,7 @@
 ---
 title: "DNS Query Monitoring: Categraf Config & Alert Rules"
 sidebar_label: "DNS Query"
-description: "Resolves a list of domains against the local or a named DNS server and reports query time, return code and record count, so slow or failing resolution shows up immediately."
+description: "Probe domain resolution against local or specified DNS servers and report query latency, rcode and record count to catch slow or failing DNS fast."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Dns_Query
 toc_max_heading_level: 2

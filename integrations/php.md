@@ -1,7 +1,7 @@
 ---
 title: "PHP-FPM Monitoring: Categraf Config & Alert Rules"
 sidebar_label: "PHP"
-description: "With pm.status_path enabled, the input reads the PHP-FPM pool status over HTTP or a Unix socket: active and idle processes, request queue, slow requests and max-children hits."
+description: "Read PHP-FPM pool status via pm.status_path over HTTP or Unix socket: active/idle workers, listen queue, slow requests and max_children saturation."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/PHP
 toc_max_heading_level: 2

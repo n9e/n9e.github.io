@@ -1,5 +1,5 @@
 ---
-title: "Try a workflow with a mock event"
+title: "Test an Event Pipeline with a Mock Alert Event"
 sidebar_label: "Try a workflow with a mock event"
 description: "Run a pipeline against a hand-written event and see each processor's output before anything is live."
 last_reviewed: 2026-10-10

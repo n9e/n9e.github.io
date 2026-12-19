@@ -1,5 +1,5 @@
 ---
-title: "Built-in metrics"
+title: "Nightingale Built-in Self-Monitoring Metrics"
 sidebar_label: "Built-in metrics"
 description: "What each Nightingale process exposes about itself on /metrics."
 last_reviewed: 2026-10-10

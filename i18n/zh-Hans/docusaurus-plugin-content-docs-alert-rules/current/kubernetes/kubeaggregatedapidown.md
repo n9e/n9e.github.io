@@ -50,9 +50,9 @@ mdx:
 
 ## 相关告警
 
-- [KubeAggregatedAPIErrors](/alert-rules/kubernetes#kubeaggregatedapierrors)：Kubernetes aggregated API …/… has reported errors. It has appeared unavailable … times averaged over the past 10m.
+- [KubeAggregatedAPIErrors](/alert-rules/kubernetes)：Kubernetes aggregated API …/… has reported errors. It has appeared unavailable … times averaged over the past 10m.
 - [KubeAPIErrorBudgetBurn](/alert-rules/kubernetes/kubeapierrorbudgetburn)：The API server is burning too much error budget.
-- [KubeHpaReplicasMismatch](/alert-rules/kubernetes#kubehpareplicasmismatch)：HPA …/… has not matched the desired number of replicas for longer than 15 minutes.
+- [KubeHpaReplicasMismatch](/alert-rules/kubernetes)：HPA …/… has not matched the desired number of replicas for longer than 15 minutes.
 
 ## Prometheus 规则 YAML
 

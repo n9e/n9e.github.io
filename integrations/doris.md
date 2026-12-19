@@ -1,7 +1,7 @@
 ---
 title: "Doris Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Doris"
-description: "FE and BE both expose Prometheus-format /metrics; scrape them with the Categraf prometheus input. Templates cover queries, loads, compaction and node state."
+description: "Scrape Apache Doris FE and BE Prometheus /metrics endpoints via Categraf, with dashboards for query latency, data loads, compaction and nodes."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Doris
 toc_max_heading_level: 2

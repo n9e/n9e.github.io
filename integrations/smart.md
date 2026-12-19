@@ -1,7 +1,7 @@
 ---
 title: "SMART Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "SMART"
-description: "Runs smartctl to read S.M.A.R.T. health attributes from HDDs, SSDs and NVMe drives, so you see reallocated sectors, temperature and wear before a disk actually dies."
+description: "Run smartctl to collect S.M.A.R.T. attributes from HDD, SSD and NVMe drives, catching reallocated sectors, high temperature and wear before failure."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/SMART
 toc_max_heading_level: 2

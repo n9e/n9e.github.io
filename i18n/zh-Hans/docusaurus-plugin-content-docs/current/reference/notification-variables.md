@@ -1,5 +1,5 @@
 ---
-title: "通知模板变量"
+title: "夜莺告警通知模板可用变量参考手册"
 sidebar_label: "通知模板变量"
 description: "消息模板里可用的事件字段与辅助函数。"
 last_reviewed: 2026-10-10

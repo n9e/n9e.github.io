@@ -1,5 +1,5 @@
 ---
-title: "Notification variables"
+title: "Alert Notification Template Variables Reference"
 sidebar_label: "Notification variables"
 description: "The event fields and helper functions available inside a message template."
 last_reviewed: 2026-10-10

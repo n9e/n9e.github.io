@@ -2,7 +2,7 @@
 title: "77 Kubernetes Prometheus Alert Rules with Runbooks (YAML)"
 sidebar_label: "Kubernetes"
 sidebar_position: 1
-description: "77 ready-to-use Kubernetes alert rules in PromQL, each with severity, duration and runbook steps. Metrics from kube-state-metrics, cAdvisor (kubelet), apiserver. Download as a Prometheus rules file or import into Nightingale."
+description: "77 Kubernetes Prometheus alert rules in PromQL (kube-state-metrics, cAdvisor (kubelet), apiserver) with severity, duration, runbook steps and free YAML."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Kubernetes
 toc_max_heading_level: 2

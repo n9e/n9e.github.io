@@ -1,5 +1,5 @@
 ---
-title: "CLI reference"
+title: "Nightingale CLI Flags & Process Reference"
 sidebar_label: "CLI reference"
 description: "The command line is thin: every process takes three flags, configuration lives in the toml files under etc/, and there are no subcommands for managing rules."
 last_reviewed: 2026-10-10

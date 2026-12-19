@@ -2,7 +2,7 @@
 title: "13 Windows Prometheus Alert Rules with Runbooks (YAML)"
 sidebar_label: "Windows"
 sidebar_position: 8
-description: "13 ready-to-use Windows alert rules in PromQL, each with severity, duration and runbook steps. Metrics from windows_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale."
+description: "13 Windows Prometheus alert rules in PromQL (windows_exporter, Categraf) with severity, duration, runbook steps and free YAML."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Windows
 toc_max_heading_level: 2

@@ -49,8 +49,8 @@ kube_daemonset_status_number_misscheduled{job="kube-state-metrics"} > 0
 
 ## 相关告警
 
-- [KubeDaemonSetNotScheduled](/alert-rules/kubernetes#kubedaemonsetnotscheduled)：… Pods of DaemonSet …/… are not scheduled.
-- [KubeDaemonSetRolloutStuck](/alert-rules/kubernetes#kubedaemonsetrolloutstuck)：DaemonSet …/… has not finished or progressed for at least 15 minutes.
+- [KubeDaemonSetNotScheduled](/alert-rules/kubernetes)：… Pods of DaemonSet …/… are not scheduled.
+- [KubeDaemonSetRolloutStuck](/alert-rules/kubernetes)：DaemonSet …/… has not finished or progressed for at least 15 minutes.
 
 ## Prometheus 规则 YAML
 

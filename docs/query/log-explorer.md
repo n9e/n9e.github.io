@@ -1,5 +1,5 @@
 ---
-title: "Log explorer and index patterns"
+title: "Nightingale Log Explorer & Index Patterns"
 sidebar_label: "Log explorer and index patterns"
 description: "Search ElasticSearch, Loki and VictoriaLogs sources, define index patterns, and pivot from a log line to a rule."
 last_reviewed: 2026-10-10

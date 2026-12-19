@@ -1,7 +1,7 @@
 ---
 title: "MongoDB Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "MongoDB"
-description: "Embeds the mongodb_exporter collector for connections, op counters, replica set and sharding state; the dashboards need the compatible metric names turned on."
+description: "Collect MongoDB connections, opcounters, replica set lag and sharding state via embedded mongodb_exporter (enable compatible metric names for views)."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/MongoDB
 toc_max_heading_level: 2

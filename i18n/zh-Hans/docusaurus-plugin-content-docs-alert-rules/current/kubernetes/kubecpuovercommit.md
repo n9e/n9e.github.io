@@ -54,7 +54,7 @@ and
 ## 相关告警
 
 - [KubeMemoryOvercommit](/alert-rules/kubernetes/kubememoryovercommit)：Cluster … has overcommitted memory resource requests for Pods by … bytes and cannot tolerate node failure.
-- [KubeCPUQuotaOvercommit](/alert-rules/kubernetes#kubecpuquotaovercommit)：Cluster …  has overcommitted CPU resource requests for Namespaces.
+- [KubeCPUQuotaOvercommit](/alert-rules/kubernetes)：Cluster …  has overcommitted CPU resource requests for Namespaces.
 - [KubeHpaMaxedOut](/alert-rules/kubernetes/kubehpamaxedout)：HPA …/… has been running at max replicas for longer than 15 minutes.
 
 ## Prometheus 规则 YAML

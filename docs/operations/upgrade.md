@@ -1,5 +1,5 @@
 ---
-title: "Upgrade and database migration"
+title: "Nightingale Version Upgrade & Database Migration"
 sidebar_label: "Upgrade and database migration"
 description: "How schema migrations run on startup, and how to upgrade a multi-instance deployment in order."
 last_reviewed: 2026-10-10

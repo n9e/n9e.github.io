@@ -1,5 +1,5 @@
 ---
-title: "AI summary processor"
+title: "AI Alert Summary Processor in Event Pipelines"
 sidebar_label: "AI summary processor"
 description: "Have an LLM write a short summary onto each event before it is notified: model setup, the prompt template, where the result lands, and what happens when the call fails."
 last_reviewed: 2026-10-10

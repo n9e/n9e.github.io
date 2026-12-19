@@ -1,7 +1,7 @@
 ---
 title: "AWS CloudWatch Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "CloudWatch"
-description: "Pulls metric statistics from any CloudWatch namespace through the API, so EC2, RDS, ELB and Lambda all fit; the template ships an RDS dashboard and common rules."
+description: "Pull AWS CloudWatch metrics from any namespace (EC2, RDS, ELB, Lambda) via API, with a prebuilt RDS dashboard and ready-to-use PromQL alert rules."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/CloudWatch
 toc_max_heading_level: 2

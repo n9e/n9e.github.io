@@ -1,5 +1,5 @@
 ---
-title: "日志检索与索引模式"
+title: "夜莺监控日志检索器（ES / Loki / VictoriaLogs）"
 sidebar_label: "日志检索与索引模式"
 description: "检索 ElasticSearch、Loki、VictoriaLogs，定义索引模式，从一条日志跳到一条规则。"
 last_reviewed: 2026-10-10

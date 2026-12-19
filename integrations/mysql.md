@@ -1,7 +1,7 @@
 ---
 title: "MySQL Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "MySQL"
-description: "Connects to the instance and runs SHOW STATUS, SHOW VARIABLES and replica status; slow-query pileups, connection exhaustion and broken or lagging replication come with rules and runbooks."
+description: "Collect MySQL SHOW STATUS, SHOW VARIABLES and replication metrics, with dashboards, PromQL alert rules and runbooks for slow queries, connections and lag."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/MySQL
 toc_max_heading_level: 2

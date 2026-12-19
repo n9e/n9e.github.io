@@ -1,7 +1,7 @@
 ---
 title: "Spring Boot Monitoring: Built-in Dashboards & Alert Rules"
 sidebar_label: "SpringBoot"
-description: "Add Actuator and micrometer-registry-prometheus and the application exposes /actuator/prometheus itself; the template ships JVM dashboards split by application name."
+description: "Expose /actuator/prometheus via Spring Boot Actuator and Micrometer, then import prebuilt JVM, thread, GC and HTTP dashboards grouped by app name."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/SpringBoot
 toc_max_heading_level: 2

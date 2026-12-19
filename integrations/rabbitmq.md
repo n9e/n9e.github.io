@@ -1,7 +1,7 @@
 ---
 title: "RabbitMQ Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "RabbitMQ"
-description: "On 3.8+ scrape the built-in Prometheus plugin on port 15692; older versions go through the management API. Templates are split by version; rules watch queue backlog, unacked messages and node state."
+description: "Scrape RabbitMQ 3.8+ on port 15692 via its Prometheus plugin (or management API on 3.7), with dashboards and rules for queue backlog and unacked messages."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/RabbitMQ
 toc_max_heading_level: 2

@@ -1,7 +1,7 @@
 ---
 title: "Apache Monitoring: Categraf Config & Alert Rules"
 sidebar_label: "Apache"
-description: "Reads the server-status?auto output of mod_status for request rate, busy and idle workers, CPU and traffic; rules watch worker exhaustion and unreachable servers."
+description: "Scrape Apache mod_status (server-status?auto) for request rate, busy/idle workers, CPU and traffic, with rules for worker exhaustion and downtime."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Apache
 toc_max_heading_level: 2

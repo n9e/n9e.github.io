@@ -1,7 +1,7 @@
 ---
 title: "Tomcat Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Tomcat"
-description: "Reads the /manager/status/all endpoint of the Manager app for JVM memory, per-connector threads and requests, traffic and errors; needs the manager-gui role."
+description: "Poll Tomcat /manager/status/all (manager-gui role) for JVM heap, per-connector thread pools, request throughput, traffic and 5xx error counts."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Tomcat
 toc_max_heading_level: 2

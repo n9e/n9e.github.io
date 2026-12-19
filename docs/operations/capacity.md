@@ -1,5 +1,5 @@
 ---
-title: "Capacity planning"
+title: "Nightingale Capacity Planning & Scaling Metrics"
 sidebar_label: "Capacity planning"
 description: "Load is driven by rule count, series count, event volume and database traffic; measure four numbers to know where to scale — there is deliberately no sizing table."
 last_reviewed: 2026-10-10

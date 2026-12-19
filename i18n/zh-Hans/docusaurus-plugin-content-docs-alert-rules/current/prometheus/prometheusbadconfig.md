@@ -54,7 +54,7 @@ max_over_time(prometheus_config_last_reload_successful{job="prometheus-k8s",name
 
 - [PrometheusRuleFailures](/alert-rules/prometheus/prometheusrulefailures)：Prometheus …/… has failed to evaluate … rules in the last 5m.
 - [PrometheusOperatorRejectedResources](/alert-rules/prometheus/prometheusoperatorrejectedresources)：Prometheus operator in … namespace rejected … …/… resources.
-- [PrometheusOperatorReconcileErrors](/alert-rules/prometheus#prometheusoperatorreconcileerrors)：… of reconciling operations failed for … controller in … namespace.
+- [PrometheusOperatorReconcileErrors](/alert-rules/prometheus)：… of reconciling operations failed for … controller in … namespace.
 
 ## Prometheus 规则 YAML
 

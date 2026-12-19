@@ -2,7 +2,7 @@
 title: "76 Linux Prometheus Alert Rules with Runbooks (YAML)"
 sidebar_label: "Linux"
 sidebar_position: 3
-description: "76 ready-to-use Linux alert rules in PromQL, each with severity, duration and runbook steps. Metrics from node_exporter, Categraf, Telegraf. Download as a Prometheus rules file or import into Nightingale."
+description: "76 Linux Prometheus alert rules in PromQL (node_exporter, Categraf, Telegraf) with severity, duration, runbook steps and free YAML."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Kubernetes
 toc_max_heading_level: 2
@@ -24,7 +24,7 @@ Host-level alert rules for Linux servers and Kubernetes nodes: memory exhaustion
 
 | Rule | Severity | For |
 | --- | --- | --- |
-| Host out of memory | Warning | 2m |
+| [Host out of memory](/alert-rules/linux/hostoutofmemory) | Warning | 2m |
 | Host under memory pressure | Warning | 2m |
 | Host inbound network throughput abnormal | Warning | 5m |
 | Host outbound network throughput abnormal | Warning | 5m |
@@ -36,23 +36,23 @@ Host-level alert rules for Linux servers and Kubernetes nodes: memory exhaustion
 | Filesystem inodes will fill up within 24 hours | Warning | 2m |
 | Host disk read latency abnormal | Warning | 2m |
 | Host disk write latency abnormal | Warning | 2m |
-| Node CPU load high | Warning | — |
+| [Node CPU load high](/alert-rules/linux/hosthighcpuload) | Warning | — |
 | CPU stolen by other cloud guests | Warning | — |
 | Host context switching abnormal | Warning | — |
 | Host swap almost full | Warning | 2m |
 | Host system service crashed | Warning | — |
 | Host kernel version deviation | Warning | 360m |
-| HostOomKill detected | Warning | — |
+| [HostOomKill detected](/alert-rules/linux/hostoomkilldetected) | Warning | — |
 | Host network receive errors | Warning | 2m |
 | Host network transmit errors | Warning | 2m |
 | Host network interface saturated | Warning | 1m |
 | Conntrack entries approaching the limit | Warning | 5m |
-| Host clock skew | Warning | 2m |
+| [Host clock skew](/alert-rules/linux/nodeclockskewdetected) | Warning | 2m |
 | Host clock not synchronising | Warning | 2m |
 | Node filesystem filling up - S2 | Warning | 60m |
 | Node filesystem filling up - S1 | Critical | 60m |
-| Node disk almost full - S2 - space - 5 | Warning | 60m |
-| Node disk almost full - S1 - space - 3 | Critical | 60m |
+| [Node disk almost full - S2 - space - 5](/alert-rules/linux/nodefilesystemalmostoutofspace) | Warning | 60m |
+| [Node disk almost full - S1 - space - 3](/alert-rules/linux/nodefilesystemalmostoutofspace) | Critical | 60m |
 | Node disk almost full - S2 - inodes - 40 | Warning | 60m |
 | Node disk almost full - S1 - inodes - 20 | Critical | 60m |
 | Node disk almost full - S2 - inodes - 5 | Warning | 60m |
@@ -107,18 +107,7 @@ Host-level alert rules for Linux servers and Kubernetes nodes: memory exhaustion
 
 Node out of memory (instance \{\{ $labels.instance \}\})
 
-Warning · 2m · Trigger:
-
-```promql
-node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes * 100 < 10
-```
-
-Runbook:
-
-1. On the node run free -h to check available memory and swap;
-1. Run ps aux --sort=-%mem | head for the biggest consumers;
-1. On Kubernetes nodes, prefer kubectl top pod -A --sort-by=memory to find the Pod;
-1. For a leak, fix it in the application; for capacity, move Pods off or add nodes.
+Warning · 2m · PromQL, common causes and runbook: [HostOutOfMemory](/alert-rules/linux/hostoutofmemory)
 
 ### Host under memory pressure
 
@@ -311,18 +300,7 @@ Runbook:
 
 Host high CPU load (instance \{\{ $labels.instance \}\})
 
-Warning · — · Trigger:
-
-```promql
-100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100) > 80
-```
-
-Runbook:
-
-1. Run uptime to see the 1/5/15 minute trend and judge spike versus sustained;
-1. Check %wa in top — high means the bottleneck is disk rather than CPU;
-1. Use the r/b columns in vmstat 1 to separate CPU-bound from IO-blocked;
-1. On Kubernetes nodes use kubectl top pod to find the heavy Pods and consider moving them.
+Warning · — · PromQL, common causes and runbook: [HostHighCpuLoad](/alert-rules/linux/hosthighcpuload)
 
 ### CPU stolen by other cloud guests
 
@@ -413,18 +391,7 @@ Runbook:
 
 Host OOM kill detected (instance \{\{ $labels.instance \}\})
 
-Warning · — · Trigger:
-
-```promql
-increase(node_vmstat_oom_kill[1m]) > 0
-```
-
-Runbook:
-
-1. Run dmesg -T | grep -i 'killed process' to see which process was killed and how much memory it held;
-1. Match it against kubectl get pod -A to find the Pod and whether its limit is set too low;
-1. If the node is tight overall, move Pods off or add capacity;
-1. Repeated kills require finding the application memory leak — raising the limit alone will just recur.
+Warning · — · PromQL, common causes and runbook: [HostOomKillDetected](/alert-rules/linux/hostoomkilldetected)
 
 ### Host network receive errors
 
@@ -498,18 +465,7 @@ Runbook:
 
 Host clock skew (instance \{\{ $labels.instance \}\})
 
-Warning · 2m · Trigger:
-
-```promql
-(node_timex_offset_seconds > 0.05 and deriv(node_timex_offset_seconds[5m]) >= 0) or (node_timex_offset_seconds < -0.05 and deriv(node_timex_offset_seconds[5m]) <= 0)
-```
-
-Runbook:
-
-1. Run chronyc tracking to check the offset and upstream source state;
-1. Confirm chronyd/ntpd is running and enabled at boot;
-1. Check that 123/UDP to the NTP server is allowed;
-1. For a large offset use chronyc makestep, then confirm all nodes agree on the time.
+Warning · 2m · PromQL, common causes and runbook: [NodeClockSkewDetected](/alert-rules/linux/nodeclockskewdetected)
 
 ### Host clock not synchronising
 
@@ -578,43 +534,13 @@ Runbook:
 
 Filesystem on \{\{ $labels.device \}\} at \{\{ $labels.instance \}\} has only \{\{ printf "%.2f" $value \}\}% available space left.
 
-Warning · 60m · Trigger:
-
-```promql
-(
-  node_filesystem_avail_bytes{job="node-exporter",fstype!=""} / node_filesystem_size_bytes{job="node-exporter",fstype!=""} * 100 < 5
-and
-  node_filesystem_readonly{job="node-exporter",fstype!=""} == 0
-)
-```
-
-Runbook:
-
-1. Run df -h to find the mount point and du -x --max-depth=1 to drill into the largest directories;
-1. For the container runtime directory (/var/lib/containerd or /var/lib/docker) run crictl rmi --prune to clean unused images;
-1. Clean container logs (/var/log/pods) and confirm log rotation is working;
-1. Use lsof +L1 for deleted files whose handles are still open.
+Warning · 60m · PromQL, common causes and runbook: [NodeFilesystemAlmostOutOfSpace](/alert-rules/linux/nodefilesystemalmostoutofspace)
 
 ### Node disk almost full - S1 - space - 3
 
 Filesystem on \{\{ $labels.device \}\} at \{\{ $labels.instance \}\} has only \{\{ printf "%.2f" $value \}\}% available space left.
 
-Critical · 60m · Trigger:
-
-```promql
-(
-  node_filesystem_avail_bytes{job="node-exporter",fstype!=""} / node_filesystem_size_bytes{job="node-exporter",fstype!=""} * 100 < 3
-and
-  node_filesystem_readonly{job="node-exporter",fstype!=""} == 0
-)
-```
-
-Runbook:
-
-1. Run df -h to find the mount point and du -x --max-depth=1 to drill into the largest directories;
-1. For the container runtime directory (/var/lib/containerd or /var/lib/docker) run crictl rmi --prune to clean unused images;
-1. Clean container logs (/var/log/pods) and confirm log rotation is working;
-1. Use lsof +L1 for deleted files whose handles are still open.
+Critical · 60m · PromQL, common causes and runbook: [NodeFilesystemAlmostOutOfSpace](/alert-rules/linux/nodefilesystemalmostoutofspace)
 
 ### Node disk almost full - S2 - inodes - 40
 

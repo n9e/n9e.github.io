@@ -1,5 +1,5 @@
 ---
-title: "内置指标"
+title: "夜莺监控自身暴露的 Prometheus 内置指标参考"
 sidebar_label: "内置指标"
 description: "每个夜莺进程在 /metrics 上暴露的自身指标。"
 last_reviewed: 2026-10-10

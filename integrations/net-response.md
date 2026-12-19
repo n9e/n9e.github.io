@@ -1,7 +1,7 @@
 ---
 title: "TCP/UDP Port Probes (net_response): Categraf Config, Dashboards & Rules"
 sidebar_label: "Net Response"
-description: "Checks whether a local or remote port accepts connections and responds as expected; result codes 0 to 4 mean success, timeout, connection failure, read failure and content mismatch."
+description: "Probe local or remote TCP/UDP ports for connectivity and payload match, reporting codes 0–4 for success, timeout, connection/read error and mismatch."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Net_Response
 toc_max_heading_level: 2

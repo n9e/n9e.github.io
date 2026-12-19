@@ -1,5 +1,5 @@
 ---
-title: "Backup and restore"
+title: "Nightingale Database Backup & Restore Guide"
 sidebar_label: "Backup and restore"
 description: "Only the metadata database and the etc/ directory are irreplaceable: back both up on a schedule and rehearse the restore; embedded TSDB metrics can be re-collected."
 last_reviewed: 2026-10-10

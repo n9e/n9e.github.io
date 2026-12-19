@@ -43,8 +43,8 @@ const T = {
         : `${n} ${s.name} Prometheus Alert Rules with Runbooks (YAML)`,
     description: (s, n) =>
       s.slug === 'prometheus'
-        ? `${n} ready-to-use Prometheus self-monitoring alert rules in PromQL, each with severity, duration and runbook steps. Metrics from ${s.exporter}. Download as a Prometheus rules file or import into Nightingale.`
-        : `${n} ready-to-use ${s.name} alert rules in PromQL, each with severity, duration and runbook steps. Metrics from ${s.exporter}. Download as a Prometheus rules file or import into Nightingale.`,
+        ? `${n} Prometheus self-monitoring alert rules in PromQL (${s.exporter}) with severity, runbooks and downloadable YAML.`
+        : `${n} ${s.name} Prometheus alert rules in PromQL (${s.exporter}) with severity, duration, runbook steps and free YAML.`,
     glance: 'At a glance',
     gRules: (n) => `**${n} rules**, each with a PromQL condition, a severity, a \`for\` duration and runbook steps`,
     gMetrics: (e) => `**Metrics from**: ${e}`,
@@ -80,7 +80,8 @@ const T = {
     // ---------- 单条告警页 ----------
     seePage: (name, url) => `PromQL, common causes and runbook: [${name}](${url})`,
     alertTitle: (n) => `${n} alert: what it means and how to fix it`,
-    alertDescription: (n) => `What the ${n} Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML.`,
+    alertDescription: (n) =>
+      `What the ${n} Prometheus alert means, common causes, PromQL rule, runbook steps to fix it and ready-to-use YAML.`,
     aSeverity: 'Severity',
     aFor: 'Fires after',
     aService: (s) => `Part of the [${s.name} alert rules](/alert-rules/${s.slug})`,
@@ -97,21 +98,22 @@ const T = {
     paren: (x) => ` (${x})`,
     aSelectors: (sel) => `The expression selects ${sel}. If your scrape job or namespace is named differently, change these matchers or the rule never matches.`,
     aMetrics: 'Metrics it uses',
-    aMetricFrom: { 'kube-state-metrics': 'kube-state-metrics', kubelet: 'kubelet', apiserver: 'kube-apiserver', cadvisor: 'cAdvisor (kubelet)', operator: 'Prometheus Operator', prometheus: "Prometheus's own metrics", node: 'node_exporter', recording: 'recording rule from kubernetes-mixin', other: '' },
+    aMetricFrom: { 'kube-state-metrics': 'kube-state-metrics', kubelet: 'kubelet', apiserver: 'kube-apiserver', cadvisor: 'cAdvisor (kubelet)', operator: 'Prometheus Operator', prometheus: "Prometheus's own metrics", node: 'node_exporter', mysqld: 'mysqld_exporter', redis: 'redis_exporter', recording: 'recording rule from kubernetes-mixin', other: '' },
     aRelated: 'Related alerts',
     aYaml: 'Prometheus rule YAML',
     aYamlLead: (s) => `Add this to a rules file loaded through \`rule_files\`, or download every ${s.name} rule at once as [\`${s.slug}.yml\`](pathname:///alert-rules/${s.slug}.yml).`,
     aNightingale: (ident) => `**With Nightingale**: this rule ships in the [${ident} integration](/integrations/${integrationSlug(ident)}) template; [import it into a business group](/docs/data/integrations/import) and Nightingale attaches the runbook to every alert it sends.`,
     aLicense: (u) => `The rule expression is adapted from [${u.name}](${u.url}) (${u.license}). The runbook steps come from [Nightingale's integration templates](${UPSTREAM}) (Apache-2.0); the explanation and causes are written for this page.`,
     hubByName: 'Runbooks by alert name',
-    hubByNameLead: 'These standard alert names, used by kubernetes-mixin and kube-prometheus, each have their own page with the meaning, common causes, the rule and the runbook.',
+    hubByNameLead:
+      'These standard alert names — used across kubernetes-mixin, kube-prometheus and awesome-prometheus-alerts — each have their own page with the meaning, common causes, PromQL expression and runbook.',
     relIntegration: (n, slug) => `[Monitor ${n} with Nightingale](/integrations/${slug}): collector config, dashboards and metric reference`,
     relWrite: '[Write a metric rule in Nightingale](/docs/alerting/metric-rules)',
     relForDuration: '[How long should a Prometheus alert wait? Data from 692 rules](/blog/prometheus-alert-for-duration)',
     // ---------- 目录页 ----------
     hubTitle: (n) => `${n} Prometheus Alert Rules with Runbooks (Free YAML)`,
     hubDescription: (n, k) =>
-      `${n} Prometheus alert rules for ${k} services, including Kubernetes, Linux, MySQL and Redis. Every rule has a PromQL condition, a severity, a duration and runbook steps. Free to download as Prometheus rules files.`,
+      `${n} Prometheus alert rules across ${k} services (Kubernetes, Linux, MySQL, Redis & more) with PromQL, severity, for duration, runbooks and free YAML files.`,
     hubIntro: (n) =>
       `An alert rule is only half the job: when it fires at 3 a.m., someone needs to know what to check first. This library collects ${n} PromQL alert rules from Nightingale's integration templates, and every one of them comes with runbook steps written for the person on call. The rules use standard exporter metric names (node_exporter, kube-state-metrics, mysqld_exporter and so on), so they work with plain Prometheus as well as with Nightingale.`,
     hubCols: ['Service', 'Rules', 'Metrics from', 'Download'],
@@ -188,14 +190,14 @@ const T = {
     paren: (x) => `（${x}）`,
     aSelectors: (sel) => `表达式里限定了 ${sel}。如果你的采集任务或命名空间叫别的名字，要改掉这些匹配条件，否则规则永远匹配不到数据。`,
     aMetrics: '用到的指标',
-    aMetricFrom: { 'kube-state-metrics': 'kube-state-metrics', kubelet: 'kubelet', apiserver: 'kube-apiserver', cadvisor: 'cAdvisor（kubelet）', operator: 'Prometheus Operator', prometheus: 'Prometheus 自身指标', node: 'node_exporter', recording: 'kubernetes-mixin 的 recording rule', other: '' },
+    aMetricFrom: { 'kube-state-metrics': 'kube-state-metrics', kubelet: 'kubelet', apiserver: 'kube-apiserver', cadvisor: 'cAdvisor（kubelet）', operator: 'Prometheus Operator', prometheus: 'Prometheus 自身指标', node: 'node_exporter', mysqld: 'mysqld_exporter', redis: 'redis_exporter', recording: 'kubernetes-mixin 的 recording rule', other: '' },
     aRelated: '相关告警',
     aYaml: 'Prometheus 规则 YAML',
     aYamlLead: (s) => `加到通过 \`rule_files\` 加载的规则文件里即可；也可以一次下载全部 ${s.name} 规则：[\`${s.slug}.yml\`](pathname:///alert-rules/${s.slug}.yml)。`,
     aNightingale: (ident) => `**用夜莺**：这条规则内置在 [${ident} 集成](/integrations/${integrationSlug(ident)})模板里，[导入到业务组](/docs/data/integrations/import)后，夜莺发出的每条告警都会带上处置步骤。`,
     aLicense: (u) => `规则表达式改编自 [${u.name}](${u.url})（${u.license}）。处置步骤来自[夜莺的集成模板](${UPSTREAM})（Apache-2.0），含义和常见原因为本页撰写。`,
     hubByName: '按告警名查处置手册',
-    hubByNameLead: '下面这些是 kubernetes-mixin 和 kube-prometheus 使用的标准告警名，每个都有单独一页，写明含义、常见原因、规则和处置步骤。',
+    hubByNameLead: '下面这些是 kubernetes-mixin、kube-prometheus 与 awesome-prometheus-alerts 常用的标准告警名，每个都有独立页面写明含义、常见原因、PromQL 规则和处置步骤。',
     relIntegration: (n, slug) => `[用夜莺监控 ${n}](/integrations/${slug})：采集配置、仪表盘与指标说明`,
     relWrite: '[在夜莺里写指标告警规则](/docs/alerting/metric-rules)',
     hubTitle: (n) => `${n} 条 Prometheus 告警规则库（附处置步骤与 YAML 下载）`,
@@ -327,7 +329,7 @@ function renderService(lang, s, rules, position, fetchedAt, totalRules) {
       const note = esc(pick(lang, r.note, r.note_en)).trim();
       if (note) out.push(note, '');
       if (r.page) {
-        out.push(`${t.severity[r.severity] ?? ''} · ${t.forDuration(r.for)} · ${t.seePage(baseName(r.name_en), r.page)}`, '');
+        out.push(`${t.severity[r.severity] ?? ''} · ${t.forDuration(r.for)} · ${t.seePage(r.alertName ?? baseName(r.name_en), r.page)}`, '');
         continue;
       }
       out.push(`${t.severity[r.severity] ?? ''} · ${t.forDuration(r.for)} · ${t.trigger}:`, '');
@@ -378,7 +380,7 @@ function renderHub(lang, built, fetchedAt) {
   if (paged.length) {
     out.push(`## ${t.hubByName}`, '', t.hubByNameLead, '');
     for (const { s, groups } of paged) {
-      const links = groups.map((g) => `[${baseName(g[0].name_en)}](${g[0].page})`);
+      const links = groups.map((g) => `[${g[0].alertName ?? baseName(g[0].name_en)}](${g[0].page})`);
       out.push(`- **${s.name}**: ${links.join(', ')}`);
     }
     out.push('');
@@ -458,6 +460,8 @@ function metricSource(m) {
   if (m.startsWith('prometheus_operator_')) return 'operator';
   if (m.startsWith('prometheus_')) return 'prometheus';
   if (m.startsWith('node_')) return 'node';
+  if (m === 'mysql_up' || m.startsWith('mysql_')) return 'mysqld';
+  if (m === 'redis_up' || m.startsWith('redis_')) return 'redis';
   return 'other';
 }
 /** 表达式里写死的 job / namespace 匹配条件，单页上提醒用户按自己的环境改 */
@@ -480,10 +484,11 @@ function uniqueShare(entry, r, actionUse) {
 
 function ruleYaml(r) {
   const lines = [];
+  const yamlAlert = ALERTS[r.alertName]?.match ? r.alertName : r.name_en;
   for (const q of r.queries) {
     const expr = (q.promql ?? '').trim();
     if (!expr) continue;
-    lines.push(`- alert: ${r.name_en}`, '  expr: |-');
+    lines.push(`- alert: ${yamlAlert}`, '  expr: |-');
     for (const l of expr.split('\n')) lines.push(l ? `    ${l}` : '');
     if (r.for) lines.push(`  for: ${r.for % 60 === 0 ? `${r.for / 60}m` : `${r.for}s`}`);
     lines.push('  labels:', `    severity: ${PROM_SEVERITY[q.severity ?? r.severity] ?? 'warning'}`, '  annotations:');
@@ -493,10 +498,19 @@ function ruleYaml(r) {
   return lines.join('\n');
 }
 
+function resolveAlertName(r, serviceSlug) {
+  const base = baseName(r.name_en);
+  if (ALERTS[base]?.service === serviceSlug) return base;
+  for (const [key, entry] of Object.entries(ALERTS)) {
+    if (entry.service === serviceSlug && entry.match?.includes(r.name_en)) return key;
+  }
+  return null;
+}
+
 function renderAlert(lang, s, group, position, fetchedAt, findRule) {
   const t = T[lang];
   const r = group[0];
-  const name = baseName(r.name_en);
+  const name = r.alertName ?? baseName(r.name_en);
   const entry = ALERTS[name];
   const c = entry[lang];
   const exprs = group.flatMap(promqlOf);
@@ -557,7 +571,8 @@ function renderAlert(lang, s, group, position, fetchedAt, findRule) {
     .map((n) => {
       const hit = findRule(n);
       if (!hit) return null;
-      const url = hit.r.page ?? `/alert-rules/${hit.s.slug}#${hit.r.name_en.toLowerCase()}`;
+      const anchor = hit.r.name_en.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const url = hit.r.page ?? (lang === 'en' ? `/alert-rules/${hit.s.slug}#${anchor}` : `/alert-rules/${hit.s.slug}`);
       const desc = esc(pick(lang, hit.r.note, hit.r.note_en).replace(/\{\{[^}]*\}\}/g, '…')).trim();
       return `- [${n}](${url})${desc ? `${t.colon}${desc}` : ''}`;
     })
@@ -584,9 +599,8 @@ function assignPages(built, cache) {
     b.groups = [];
     const byName = new Map();
     for (const r of b.rules) {
-      const name = baseName(r.name_en);
-      const entry = ALERTS[name];
-      if (!entry || entry.service !== b.s.slug) continue;
+      const name = resolveAlertName(r, b.s.slug);
+      if (!name) continue;
       if (!byName.has(name)) byName.set(name, []);
       byName.get(name).push(r);
     }
@@ -597,7 +611,10 @@ function assignPages(built, cache) {
         report.held.push(`${name}（独有内容 ${Math.round(share * 100)}%）`);
         continue;
       }
-      for (const r of group) r.page = `/alert-rules/${b.s.slug}/${alertSlug(name)}`;
+      for (const r of group) {
+        r.page = `/alert-rules/${b.s.slug}/${alertSlug(name)}`;
+        r.alertName = name;
+      }
       b.groups.push(group);
       report.pages++;
     }
@@ -637,7 +654,10 @@ async function main() {
   const report = assignPages(built, cache);
   const findRule = (name) => {
     for (const { s, rules } of built) {
-      const r = rules.find((x) => x.name_en === name) ?? rules.find((x) => baseName(x.name_en) === name);
+      const r =
+        rules.find((x) => x.alertName === name) ??
+        rules.find((x) => x.name_en === name) ??
+        rules.find((x) => baseName(x.name_en) === name);
       if (r) return { s, r };
     }
     return null;
@@ -658,7 +678,7 @@ async function main() {
       await writeFile(join(dir, 'index.md'), renderService(lang, s, rules, i + 1, fetchedAt, total));
       if (lang === 'en') await writeFile(join(dir, '_category_.json'), `${JSON.stringify({ label: s.name, position: i + 1, collapsed: true }, null, 2)}\n`);
       for (const [j, group] of paged.entries()) {
-        await writeFile(join(dir, `${alertSlug(baseName(group[0].name_en))}.md`), renderAlert(lang, s, group, j + 1, fetchedAt, findRule));
+        await writeFile(join(dir, `${alertSlug(group[0].alertName ?? baseName(group[0].name_en))}.md`), renderAlert(lang, s, group, j + 1, fetchedAt, findRule));
       }
     }
   }

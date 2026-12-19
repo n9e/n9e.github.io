@@ -1,5 +1,5 @@
 ---
-title: "命令行"
+title: "夜莺监控命令行参数与服务进程参考"
 sidebar_label: "命令行"
 description: "夜莺的命令行很薄：n9e、n9e-edge 等进程只有三个参数，配置全在 etc/ 的 toml 文件里，没有管理规则的子命令。"
 last_reviewed: 2026-10-10

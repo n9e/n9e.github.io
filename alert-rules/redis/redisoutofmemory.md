@@ -1,0 +1,85 @@
+---
+title: "RedisOutOfMemory alert: what it means and how to fix it"
+sidebar_label: "RedisOutOfMemory"
+sidebar_position: 1
+description: "What the RedisOutOfMemory Prometheus alert means, common causes, PromQL rule, runbook steps to fix it and ready-to-use YAML."
+last_reviewed: 2026-10-13
+custom_edit_url: https://github.com/n9e/n9e.github.io/blob/main/scripts/alert-rules/alerts.mjs
+toc_max_heading_level: 2
+mdx:
+  format: md
+---
+
+A Redis instance with a configured memory cap (`redis_memory_max_bytes > 0`) has used more than 85% of `maxmemory` for 1 minute (`redis_memory_used_bytes / redis_memory_max_bytes > 0.85`). Once usage hits 100%, Redis either rejects all write commands with `OOM command not allowed when used memory > 'maxmemory'` (under `noeviction`) or aggressively evicts keys on every write, hurting latency and cache hit ratio.
+
+- **Severity**: Warning (`warning`)
+- **Fires after**: 1m
+- Part of the [Redis alert rules](/alert-rules/redis)
+- **Download & import**: [`redis.yml`](pathname:///alert-rules/redis.yml) (all Redis rules in Prometheus YAML) · [Import in Nightingale](/docs/data/integrations/import) · [Nightingale on GitHub](https://github.com/ccfos/nightingale)
+
+## The rule
+
+```promql
+redis_memory_max_bytes > 0 and (redis_memory_used_bytes / redis_memory_max_bytes) > 0.85
+```
+
+## Common causes
+
+- Keys are written without a TTL (`EXPIRE`), turning a cache cluster into unbounded permanent storage.
+- One or more hot "big keys" (multi-megabyte hashes, lists, sets or sorted sets) grew unexpectedly.
+- Client output buffers (`client-output-buffer-limit`) or replication backlog buffers swelled because a slow replica, `MONITOR` session or Pub/Sub consumer fell behind.
+- A traffic surge or cache-key prefix migration doubled active keys before old keys expired.
+
+## How to fix it
+
+1. Check used_memory_rss and the fragmentation ratio mem_fragmentation_ratio in INFO memory — enable activedefrag if fragmentation is high;
+1. Use redis-cli --bigkeys / --memkeys to find big keys and split them or add TTLs;
+1. Check whether keys without an expiry are piling up;
+1. Confirm maxmemory-policy, then scale up memory or shard as needed.
+
+## Check memory breakdown, eviction policy and big keys
+
+Inspect `INFO memory` to separate dataset memory from replication/client buffers and fragmentation, then sample key sizes safely (never run `KEYS *` in production):
+
+```bash
+redis-cli INFO memory | grep -E 'used_memory_human|used_memory_rss_human|used_memory_dataset_perc|maxmemory_human|maxmemory_policy|mem_fragmentation_ratio'
+redis-cli INFO stats | grep -E 'evicted_keys'
+redis-cli --memkeys
+```
+
+Note that `--memkeys` uses non-blocking `SCAN` sampling; run it against a read replica during peak hours if the primary is latency-sensitive.
+
+## Notes
+
+- The `redis_memory_max_bytes > 0` guard is deliberate: when `maxmemory` is unset (`0`, the default on 64-bit Redis without an explicit cap), `redis_memory_max_bytes` reports `0`. Set `maxmemory` explicitly on every production Redis instance and monitor host `HostOutOfMemory` alongside this rule.
+- Also watch `used_memory_rss` vs `used_memory`: during `BGSAVE` or `BGREWRITEAOF`, copy-on-write fork pages can push OS RSS well past `maxmemory` even when `used_memory` sits at 80%.
+
+## Metrics it uses
+
+- `redis_memory_max_bytes` (redis_exporter)
+- `redis_memory_used_bytes` (redis_exporter)
+
+## Related alerts
+
+- [RedisRejectedConnections](/alert-rules/redis/redisrejectedconnections)
+
+## Prometheus rule YAML
+
+Add this to a rules file loaded through `rule_files`, or download every Redis rule at once as [`redis.yml`](pathname:///alert-rules/redis.yml).
+
+```yaml
+- alert: RedisOutOfMemory
+  expr: |-
+    redis_memory_max_bytes > 0 and (redis_memory_used_bytes / redis_memory_max_bytes) > 0.85
+  for: 1m
+  labels:
+    severity: warning
+  annotations:
+    runbook_url: "https://n9e.io/alert-rules/redis/redisoutofmemory"
+```
+
+**With Nightingale**: this rule ships in the [Redis integration](/integrations/redis) template; [import it into a business group](/docs/data/integrations/import) and Nightingale attaches the runbook to every alert it sends.
+
+## Sources and license
+
+The runbook steps and the remaining rules come from Nightingale's integration templates ([Redis](https://github.com/ccfos/nightingale/tree/main/integrations/Redis), Apache-2.0). Corrections are welcome as pull requests there.

@@ -1,5 +1,5 @@
 ---
-title: "内置指标视图"
+title: "夜莺监控内置主机与中间件快捷指标视图"
 sidebar_label: "内置指标视图"
 description: "面向主机、容器和常见中间件的预置视图，以及怎么加自己的。"
 last_reviewed: 2026-10-10

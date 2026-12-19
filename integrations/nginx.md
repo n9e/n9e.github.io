@@ -1,7 +1,7 @@
 ---
 title: "Nginx Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Nginx"
-description: "stub_status covers connections and request totals, the VTS module adds per-server and per-upstream status codes and latency; an upstream_check input reads health-check results."
+description: "Monitor NGINX connections and requests via stub_status, per-vhost/upstream status codes and latency via VTS, plus upstream_check health-check results."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Nginx
 toc_max_heading_level: 2

@@ -59,7 +59,7 @@ Remote Write 落后超过 2 分钟：Prometheus 已接收的最新样本，比�
 ## 相关告警
 
 - [PrometheusRemoteWriteDesiredShards](/alert-rules/prometheus/prometheusremotewritedesiredshards)：Prometheus …/… remote write desired shards calculation wants to run … shards for queue …:…, which is more than the max of \{\{ printf `prometheus_remote_storage_shards_max\{instance="%s",job="prometheus-k8s",namespace="monitoring"\}` $labels.instance | query | first | value \}\}.
-- [PrometheusRemoteStorageFailures](/alert-rules/prometheus#prometheusremotestoragefailures)：Prometheus …/… failed to send …% of the samples to …:…
+- [PrometheusRemoteStorageFailures](/alert-rules/prometheus)：Prometheus …/… failed to send …% of the samples to …:…
 
 ## Prometheus 规则 YAML
 

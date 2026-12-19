@@ -50,9 +50,9 @@ increase(prometheus_target_scrape_pool_exceeded_target_limit_total{job="promethe
 
 ## 相关告警
 
-- [PrometheusScrapeSampleLimitHit](/alert-rules/prometheus#prometheusscrapesamplelimithit)：Prometheus …/… has failed … scrapes in the last 5m because some targets exceeded the configured sample_limit.
-- [PrometheusLabelLimitHit](/alert-rules/prometheus#prometheuslabellimithit)：Prometheus …/… has dropped … targets because some samples exceeded the configured label_limit, label_name_length_limit or label_value_length_limit.
-- [PrometheusTargetSyncFailure](/alert-rules/prometheus#prometheustargetsyncfailure)：… targets in Prometheus …/… have failed to sync because invalid configuration was supplied.
+- [PrometheusScrapeSampleLimitHit](/alert-rules/prometheus)：Prometheus …/… has failed … scrapes in the last 5m because some targets exceeded the configured sample_limit.
+- [PrometheusLabelLimitHit](/alert-rules/prometheus)：Prometheus …/… has dropped … targets because some samples exceeded the configured label_limit, label_name_length_limit or label_value_length_limit.
+- [PrometheusTargetSyncFailure](/alert-rules/prometheus)：… targets in Prometheus …/… have failed to sync because invalid configuration was supplied.
 
 ## Prometheus 规则 YAML
 

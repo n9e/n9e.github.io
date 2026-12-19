@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes Monitoring: Built-in Dashboards & Alert Rules"
 sidebar_label: "Kubernetes"
-description: "Scrapes the native /metrics of the apiserver, kubelet, controller-manager, scheduler, kube-proxy, CoreDNS, kube-state-metrics and node-exporter; templates cover every layer from control plane to Pod."
+description: "Scrape apiserver, kubelet, scheduler, CoreDNS, kube-state-metrics and node-exporter /metrics, with dashboards and alert rules from control plane to Pod."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Kubernetes
 toc_max_heading_level: 2

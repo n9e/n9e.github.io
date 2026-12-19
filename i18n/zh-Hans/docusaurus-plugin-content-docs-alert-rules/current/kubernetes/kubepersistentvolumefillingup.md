@@ -65,8 +65,8 @@ kube_persistentvolumeclaim_labels{label_excluded_from_alerts="true"} == 1
 
 ## 相关告警
 
-- [KubePersistentVolumeInodesFillingUp](/alert-rules/kubernetes#kubepersistentvolumeinodesfillingup)：The PersistentVolume claimed by … in Namespace … only has … free inodes.
-- [KubePersistentVolumeErrors](/alert-rules/kubernetes#kubepersistentvolumeerrors)：The persistent volume … has status ….
+- [KubePersistentVolumeInodesFillingUp](/alert-rules/kubernetes)：The PersistentVolume claimed by … in Namespace … only has … free inodes.
+- [KubePersistentVolumeErrors](/alert-rules/kubernetes)：The persistent volume … has status ….
 - [KubeStatefulSetReplicasMismatch](/alert-rules/kubernetes/kubestatefulsetreplicasmismatch)：StatefulSet …/… has not matched the expected number of replicas for longer than 15 minutes.
 
 ## Prometheus 规则 YAML

@@ -1,5 +1,5 @@
 ---
-title: "匿名限时分享"
+title: "夜莺仪表盘匿名限时分享链接配置"
 sidebar_label: "匿名限时分享"
 description: "通过一条会过期的链接分享某一个仪表盘，不用给对方开账号。"
 last_reviewed: 2026-10-10

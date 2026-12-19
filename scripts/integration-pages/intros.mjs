@@ -47,7 +47,7 @@ The templates come in three sets, written against Categraf, node_exporter and Te
       connect: `Categraf 的 Windows 版本以服务方式安装，步骤见 [Categraf 安装](/docs/data/categraf/install)。基础插件默认开启，不需要为 Windows 单独写采集配置。用 windows_exporter 的话，用 Categraf 的 \`prometheus\` 插件抓 \`http://<host>:9182/metrics\`，或把已有的 Prometheus [接成数据源](/docs/data/prometheus)。`,
     },
     en: {
-      summary: 'Categraf reports the same metric names on Windows as on Linux, so host dashboards and rules carry over; extra dashboards cover AD, DNS and ADFS via windows_exporter.',
+      summary: 'Categraf shares host metric names across Windows and Linux so dashboards and rules carry over, plus AD, DNS and ADFS views via windows_exporter.',
       intro: `Categraf runs on Windows too, and the basic CPU, memory, disk and network metrics keep the same names as on Linux. Host-level alert rules and dashboards therefore do not need a separate Windows edition.
 
 The template also ships a set of dashboards written against windows_exporter metric names, covering Windows Server itself plus Active Directory, DNS and ADFS. Import the "by Categraf" dashboard if you collect with Categraf, or the "exporter" set if you run windows_exporter.`,
@@ -77,7 +77,7 @@ All units are collected by default, minus the noisy automount, device, mount, sc
 模板里的规则盯的是会导致数据丢失的前兆：健康检查失败、重映射扇区增长、温度过高。需要主机上装有 smartmontools，并给 Categraf 执行 smartctl 的权限（通常是 sudo 免密）。`,
     },
     en: {
-      summary: 'Runs smartctl to read S.M.A.R.T. health attributes from HDDs, SSDs and NVMe drives, so you see reallocated sectors, temperature and wear before a disk actually dies.',
+      summary: 'Run smartctl to collect S.M.A.R.T. attributes from HDD, SSD and NVMe drives, catching reallocated sectors, high temperature and wear before failure.',
       intro: `S.M.A.R.T. is the self-monitoring built into hard drives and SSDs. The Categraf smart input runs \`smartctl\` (and the \`nvme\` tool for NVMe devices) and emits \`smart_device\` for overall health plus \`smart_attribute\` for individual attributes: reallocated sectors, pending sectors, temperature, power-on hours, SSD wear and more.
 
 The bundled rules watch the precursors of data loss: failed health checks, growing reallocated-sector counts and high temperature. The host needs smartmontools installed and Categraf needs permission to run smartctl, usually via passwordless sudo.`,
@@ -105,7 +105,7 @@ Collect locally on each server, or point one collector at a list of remote BMC a
 仪表盘分别按两种指标写，GPU 总览、单卡明细和按任务汇总各一张。规则关注显存吃满和温度过高。`,
     },
     en: {
-      summary: 'Two ways to collect NVIDIA GPUs: nvidia-smi is light and usually enough, DCGM gives more; dashboards cover a fleet overview, single cards and training jobs.',
+      summary: 'Monitor NVIDIA GPUs via lightweight nvidia-smi or full DCGM exporters, with dashboards for fleet overview, single-GPU telemetry and training jobs.',
       intro: `There are two collection paths for NVIDIA GPUs. The \`nvidia_smi\` input runs the local \`nvidia-smi\` command and parses its output, so nothing else needs installing; utilization, memory, temperature, power and clocks are all there, and remote hosts can be reached over SSH. The \`dcgm\` input talks to NVIDIA DCGM for finer metrics such as SM activity, NVLink traffic and XID errors, but needs the with-cgo-plugin build of Categraf and DCGM on the host.
 
 The dashboards are written for each metric family: a fleet overview, per-card detail and a per-job view. The rules watch for full memory and high temperature.`,
@@ -136,7 +136,7 @@ ROCm must be installed on the host; the default binary path is \`/opt/rocm/bin/r
     },
     en: {
       title: 'Custom Script Metrics (Exec): Categraf Collector Config',
-      summary: 'For anything no plugin covers: write a script that prints Prometheus, InfluxDB line protocol or Open-Falcon format to stdout, and Categraf collects and ships it.',
+      summary: 'Run custom scripts that print Prometheus, InfluxDB line protocol or Open-Falcon metrics to stdout, and let Categraf schedule and ship them.',
       intro: `The exec input is Categraf's catch-all. You write a script, the script prints metrics to standard output, and Categraf runs it on a schedule and parses the result. Any language works; the output must be one of three formats, chosen with \`data_format\`: Prometheus text exposition, InfluxDB line protocol (\`measurement,label=v field=1\`) or Open-Falcon JSON.
 
 Use it for business metrics, health checks of legacy systems and one-off inspection scripts. Keep the script's run time below the collection interval, and remember that values must be numeric.`,
@@ -155,7 +155,7 @@ Use it for business metrics, health checks of legacy systems and one-off inspect
 给监控账号 \`PROCESS\`、\`REPLICATION CLIENT\` 和 \`SELECT\` 权限即可，不要用 root。`,
     },
     en: {
-      summary: 'Connects to the instance and runs SHOW STATUS, SHOW VARIABLES and replica status; slow-query pileups, connection exhaustion and broken or lagging replication come with rules and runbooks.',
+      summary: 'Collect MySQL SHOW STATUS, SHOW VARIABLES and replication metrics, with dashboards, PromQL alert rules and runbooks for slow queries, connections and lag.',
       intro: `The MySQL input is straightforward: it connects to the instance, runs \`SHOW GLOBAL STATUS\`, \`SHOW GLOBAL VARIABLES\`, \`SHOW SLAVE STATUS\` and friends, and turns the results into metrics. Basic status and replication are collected by default; extended InnoDB metrics, the processlist and schema and table sizes are opt-in. Custom SQL can also be turned into metrics.
 
 The bundled rules cover the incidents that actually happen: slow queries piling up, connections approaching max_connections, too many threads running, replica IO or SQL thread stopped, replication lag, unexpected restarts and open files near the limit, each with runbook steps. The dashboards come in three flavours for local collection, remote multi-instance by address, and by instance label, plus a set written for mysqld_exporter metric names.
@@ -171,7 +171,7 @@ Grant the monitoring account \`PROCESS\`, \`REPLICATION CLIENT\` and \`SELECT\`;
 建一个专用账号并授予 \`pg_monitor\` 角色就够了，只有自定义查询才需要再给对应 schema 的 SELECT。规则覆盖连接数打满、长事务、缓存命中率下降和复制延迟。`,
     },
     en: {
-      summary: 'Collects connections, transactions, cache hit ratio, locks and replication state with a read-only pg_monitor account; custom queries against business tables are supported.',
+      summary: 'Collect PostgreSQL connections, transactions, cache hit ratio, locks and replication lag via a read-only pg_monitor role, plus custom SQL metrics.',
       intro: `The PostgreSQL input connects as a client and reads the \`pg_stat_*\` monitoring views: connections per database, commits and rollbacks, cache hit ratio, deadlocks, temp files and replication lag. Custom queries can turn numbers from your own tables into metrics as well.
 
 A dedicated account with the \`pg_monitor\` role is all it needs; only custom queries require extra SELECT grants on the relevant schemas. The rules cover connection exhaustion, long-running transactions, falling cache hit ratio and replication lag.`,
@@ -186,7 +186,7 @@ A dedicated account with the \`pg_monitor\` role is all it needs; only custom qu
 Sentinel 环境另有 \`redis_sentinel\` 插件采集哨兵视角的主从拓扑。模板里的仪表盘分 Categraf 和 redis_exporter 两套，规则覆盖内存逼近 maxmemory、命中率下降、连接数异常、主从断开和实例重启。`,
     },
     en: {
-      summary: 'Runs INFO against Redis to collect memory, hit ratio, connections, slowlog and replication state; includes a Sentinel input and templates for redis_exporter.',
+      summary: 'Collect Redis memory, hit ratio, clients, slowlog and replication via INFO (plus Sentinel), with dashboards and rules for Categraf and redis_exporter.',
       intro: `The Redis input connects to the instance, runs \`INFO\` and parses the result into memory usage and fragmentation, keyspace hit ratio, connected and blocked clients, persistence state and replication status. Add one \`[[instances]]\` block per instance and give each an \`instance\` label; the dashboards filter on it.
 
 For Sentinel deployments the \`redis_sentinel\` input collects the topology from the sentinel's point of view. Dashboards come in Categraf and redis_exporter editions; the rules cover memory nearing maxmemory, dropping hit ratio, abnormal connection counts, broken replication and restarts.`,
@@ -200,7 +200,7 @@ For Sentinel deployments the \`redis_sentinel\` input collects the topology from
 模板里的仪表盘按 \`mongodb_ss_*\` 这类 0.1x 兼容指标名编写，所以 Categraf 配置里必须设置 \`compatible_mode = true\`，并给每个实例一个 \`instance\` 标签。规则覆盖连接数、复制延迟、副本集成员异常和实例不可达。`,
     },
     en: {
-      summary: 'Embeds the mongodb_exporter collector for connections, op counters, replica set and sharding state; the dashboards need the compatible metric names turned on.',
+      summary: 'Collect MongoDB connections, opcounters, replica set lag and sharding state via embedded mongodb_exporter (enable compatible metric names for views).',
       intro: `The MongoDB input wraps Percona's mongodb_exporter and collects connections, op counters, queues, WiredTiger cache, replica set member state and oplog window via \`serverStatus\`, \`replSetGetStatus\` and related commands. For sharded clusters, the \`mongodb_cluster\` input collects from the mongos side.
 
 The bundled dashboards are written against the 0.1x-compatible metric names such as \`mongodb_ss_*\`, so the Categraf config must set \`compatible_mode = true\` and give every instance an \`instance\` label. The rules cover connection counts, replication lag, unhealthy replica set members and unreachable instances.`,
@@ -215,7 +215,7 @@ The bundled dashboards are written against the 0.1x-compatible metric names such
 插件默认不能跑在 Windows 上，但可以用 Linux 上的 Categraf 远程连接 Windows 上的 Oracle。监控账号给 \`CREATE SESSION\` 和 \`SELECT_CATALOG_ROLE\` 即可；某条 SQL 报 ORA-00942 或 ORA-01031 时，补该视图的读取权限，不要换业务账号。`,
     },
     en: {
-      summary: 'Runs a customizable set of SQL queries with a read-only account to collect sessions, tablespaces, wait events and cache hit ratios; a Linux Categraf can monitor Oracle on Windows remotely.',
+      summary: 'Collect Oracle sessions, tablespaces, wait events and cache hit ratios via customizable read-only SQL queries, locally or remotely from a Linux Categraf.',
       intro: `The Oracle input connects to the instance and runs the queries defined in \`metric.toml\`: session counts, active sessions, tablespace usage, wait events, SGA and PGA, cache hit ratios, archive logs and more. Every query can be edited or extended. Connection settings and query definitions live in separate files so they can be trimmed per version and environment.
 
 The input does not run on Windows itself, but a Categraf on Linux can connect to an Oracle instance hosted on Windows. The monitoring account needs \`CREATE SESSION\` and \`SELECT_CATALOG_ROLE\`; if a query fails with ORA-00942 or ORA-01031, grant read access on that view rather than switching to an application account.`,
@@ -229,7 +229,7 @@ The input does not run on Windows itself, but a Categraf on Linux can connect to
 在 master 库里建一个登录名并授予 \`VIEW SERVER STATE\`、\`VIEW ANY DEFINITION\`，2022 及以上再加 \`VIEW SERVER PERFORMANCE STATE\`。规则覆盖阻塞、死锁、日志空间、缓冲区命中率下降和数据库离线。`,
     },
     en: {
-      summary: 'Collects connections, waits, buffer pool, log usage and database state from DMVs and performance counters; VIEW SERVER STATE is all the permission it needs.',
+      summary: 'Query SQL Server DMVs and performance counters (requiring only VIEW SERVER STATE) for connections, wait stats, buffer pool, log usage and DB health.',
       intro: `The SQL Server input is based on the Telegraf plugin of the same name and reads dynamic management views (DMVs) and performance counters: connections and requests, wait statistics, buffer cache hit ratio, page life expectancy, transaction log usage, database state and size, and Always On availability group health. It has been verified against SQL Server 2022.
 
 Create a login in master and grant \`VIEW SERVER STATE\` and \`VIEW ANY DEFINITION\`; on 2022 and later add \`VIEW SERVER PERFORMANCE STATE\`. The rules cover blocking, deadlocks, log space, falling cache hit ratio and databases going offline.`,
@@ -244,7 +244,7 @@ Create a login in master and grant \`VIEW SERVER STATE\` and \`VIEW ANY DEFINITI
 小集群设 \`local = false\`，从任意一个节点抓就能拿到所有节点的数据；大集群建议每个节点部署 Categraf 并设 \`local = true\` 只抓本机。模板里的仪表盘分 Categraf 和 elasticsearch_exporter 两套，规则覆盖集群变红变黄、分片未分配、JVM 堆逼近上限、线程池拒绝和磁盘水位。`,
     },
     en: {
-      summary: "Collects cluster health, node JVM, thread pools, index and shard state through Elasticsearch's own HTTP API; one node is enough to see the whole cluster on small deployments.",
+      summary: "Collect cluster health, node JVM heap, thread pools, indices and shard state via Elasticsearch's HTTP API, with prebuilt dashboards and PromQL rules.",
       intro: `Elasticsearch exposes its state over HTTP JSON. The input reads \`_cluster/health\`, \`_cluster/stats\`, \`_nodes/stats\` and index statistics: cluster colour, unassigned shards, node JVM heap and GC, circuit breakers, thread pool rejections, indexing and search latency, and disk watermarks.
 
 On a small cluster set \`local = false\` and scrape any one node to get data for all of them; on a large cluster run Categraf on every node with \`local = true\`. Dashboards come in Categraf and elasticsearch_exporter editions; the rules cover the cluster turning yellow or red, unassigned shards, JVM heap near the limit, thread pool rejections and disk watermarks.`,
@@ -259,7 +259,7 @@ On a small cluster set \`local = false\` and scrape any one node to get data for
 模板里的两张仪表盘用的指标族不同：\`ClickHouse_Categraf\` 对应本插件，\`ClickHouse_Exporter\` 对应 ClickHouse 自带的 Prometheus 端点暴露的 \`clickhouse_*\` 指标，不能互换。规则覆盖查询堆积、复制延迟、parts 过多、内存逼近上限和 ZooKeeper 断连。`,
     },
     en: {
-      summary: 'Reads system.metrics, system.events and system.asynchronous_metrics over HTTP; queries, merges, replication queues and memory all come with metric descriptions.',
+      summary: 'Query ClickHouse system.metrics, system.events and asynchronous_metrics over HTTP to monitor queries, background merges, replication queues and RAM.',
       intro: `The ClickHouse input queries the system tables over HTTP (port 8123 by default): \`system.metrics\`, \`system.events\`, \`system.asynchronous_metrics\`, \`system.parts\` and others. That yields concurrent queries, merges and mutations, replication queue and lag, memory and caches, part counts and ZooKeeper sessions. Verified against a real ClickHouse 24.8 workload.
 
 The two dashboards use different metric families and are not interchangeable: \`ClickHouse_Categraf\` expects this input, \`ClickHouse_Exporter\` expects the \`clickhouse_*\` metrics from ClickHouse's built-in Prometheus endpoint. The rules cover query backlog, replication lag, too many parts, memory near the limit and lost ZooKeeper sessions.`,
@@ -275,7 +275,7 @@ The two dashboards use different metric families and are not interchangeable: \`
       connect: CATEGRAF_PROM.zh,
     },
     en: {
-      summary: 'FE and BE both expose Prometheus-format /metrics; scrape them with the Categraf prometheus input. Templates cover queries, loads, compaction and node state.',
+      summary: 'Scrape Apache Doris FE and BE Prometheus /metrics endpoints via Categraf, with dashboards for query latency, data loads, compaction and nodes.',
       intro: `Doris FE (port 8030 by default) and BE (8040) processes both expose Prometheus metrics on \`/metrics\`, so no dedicated plugin is needed. Label each node type with \`group\` and \`job\`; the dashboards use those labels to separate FE from BE and one cluster from another.
 
 The templates cover query QPS and latency, load jobs, compaction backlog, tablet state, BE disk and memory, and node liveness.`,
@@ -381,7 +381,7 @@ For the cluster edition, point \`urls\` at each component and set the \`service\
 模板里的仪表盘分 Categraf 和 kafka_exporter 两套。规则覆盖消费积压持续增长、分区离线、under-replicated、ISR 收缩和 Broker 掉线。`,
     },
     en: {
-      summary: 'Broker metrics come from JMX, consumer lag from the embedded kafka_exporter logic; templates come in Categraf and exporter editions, rules watch lag, offline partitions and shrinking ISR.',
+      summary: 'Collect Kafka broker JMX metrics and consumer lag via embedded kafka_exporter logic, with Categraf/exporter dashboards and rules for lag and shrinking ISR.',
       intro: `Kafka's core broker metrics are exposed over JMX; collect those with jolokia or jmx_exporter. The Categraf \`kafka\` input fills the gap JMX cannot: consumer group lag, per-partition offsets and consumption rate. It is forked from the davidmparrott flavour of kafka_exporter, whose metric names differ slightly from the danielqsj flavour; set \`rename_uncommit_offset_to_lag = true\` to switch to the more common \`kafka_consumergroup_lag\` naming.
 
 Dashboards come in Categraf and kafka_exporter editions. The rules cover steadily growing consumer lag, offline partitions, under-replicated partitions, shrinking ISR and brokers dropping out.`,
@@ -395,7 +395,7 @@ Dashboards come in Categraf and kafka_exporter editions. The rules cover steadil
 两条链路的指标名不同，模板里的仪表盘也按 3.8+ 和 3.8- 分开，别导错。规则覆盖队列消息堆积、未确认消息过多、消费者为零、内存与磁盘告警阈值触发、节点宕机。模板要看到吞吐和积压面板，需要真实的 exchange、queue 和收发流量。`,
     },
     en: {
-      summary: 'On 3.8+ scrape the built-in Prometheus plugin on port 15692; older versions go through the management API. Templates are split by version; rules watch queue backlog, unacked messages and node state.',
+      summary: 'Scrape RabbitMQ 3.8+ on port 15692 via its Prometheus plugin (or management API on 3.7), with dashboards and rules for queue backlog and unacked messages.',
       intro: `RabbitMQ 3.8 and later ship the \`rabbitmq_prometheus\` plugin: run \`rabbitmq-plugins enable rabbitmq_prometheus\` and \`/metrics\` appears on port 15692, which the Categraf \`prometheus\` input scrapes. Versions below 3.8 enable \`rabbitmq_management\` instead and use the Categraf \`rabbitmq\` input against the management API on 15672.
 
 The two paths produce different metric names, so the dashboards are split into 3.8+ and 3.8- editions; import the right one. The rules cover message backlog, too many unacked messages, queues without consumers, memory and disk alarms, and nodes going down. The throughput and backlog panels only show data once real exchanges, queues and traffic exist.`,
@@ -438,7 +438,7 @@ Set \`version\` to match the EMQX major version (v3, v4 or v5), and supply Dashb
       connect: CATEGRAF_PROM.zh,
     },
     en: {
-      summary: 'AutoMQ exposes metrics through an OTel Collector or its own Prometheus endpoint; templates cover cluster overview, brokers, topics, consumer groups and detail.',
+      summary: 'Scrape AutoMQ via its Prometheus endpoint or OTel Collector, with dashboards covering cluster overview, brokers, topics and consumer group lag.',
       intro: `AutoMQ is a Kafka-compatible messaging system with separated compute and storage. It sends metrics to an OTel Collector's Prometheus exporter or exposes Prometheus-format data on its own endpoint (8890 in the reference test). Scrape that with the Categraf \`prometheus\` input, using whatever port your deployment configures.
 
 The template ships five dashboards (cluster overview, broker, topic, consumer group and detail) and metric descriptions for requests, throughput, latency, storage and object-store operations. The rules cover brokers going offline, request error rate, consumer lag and failed storage operations.`,
@@ -455,7 +455,7 @@ The template ships five dashboards (cluster overview, broker, topic, consumer gr
 模板里三张仪表盘分别对应 stub_status、upstream 健康检查和 VTS。规则覆盖 Nginx 不可达、活跃连接突增和 upstream 节点被判定为 down。`,
     },
     en: {
-      summary: 'stub_status covers connections and request totals, the VTS module adds per-server and per-upstream status codes and latency; an upstream_check input reads health-check results.',
+      summary: 'Monitor NGINX connections and requests via stub_status, per-vhost/upstream status codes and latency via VTS, plus upstream_check health-check results.',
       intro: `Nginx can be monitored at three levels. The built-in \`stub_status\` module reports active connections, accepts, handled, requests and reading/writing/waiting counts, enough for liveness and traffic trends. The VTS module (\`nginx-module-vts\`) breaks requests, status codes, response time and traffic down by server zone and upstream, which is the recommended path; scrape its \`/status/format/prometheus\` with the Categraf \`prometheus\` input. The third is the \`nginx_upstream_check\` input, which reads the results of the upstream_check module.
 
 The three dashboards map to stub_status, upstream health checks and VTS. The rules cover Nginx being unreachable, active connections spiking and upstream nodes marked down.`,
@@ -469,7 +469,7 @@ The three dashboards map to stub_status, upstream health checks and VTS. The rul
 规则覆盖 idle worker 耗尽、请求排队、httpd 不可达和重启。记得限制 server-status 的访问来源。`,
     },
     en: {
-      summary: 'Reads the server-status?auto output of mod_status for request rate, busy and idle workers, CPU and traffic; rules watch worker exhaustion and unreachable servers.',
+      summary: 'Scrape Apache mod_status (server-status?auto) for request rate, busy/idle workers, CPU and traffic, with rules for worker exhaustion and downtime.',
       intro: `With \`mod_status\` enabled, Apache httpd serves a machine-readable status page at \`/server-status?auto\`. The input scrapes it for total accesses and traffic, requests per second, busy and idle workers, CPU load, uptime and the distribution of worker states.
 
 The rules cover idle workers running out, requests queuing, httpd being unreachable and restarts. Remember to restrict who can reach the status page.`,
@@ -498,7 +498,7 @@ The rules cover backend servers marked DOWN, backends with no servers left, queu
 这个接口需要鉴权：在 \`tomcat-users.xml\` 里添加 manager-gui 角色的用户，并放开 \`webapps/manager/META-INF/context.xml\` 里的 RemoteAddrValve 限制（默认只允许本机访问），否则会收到 403。规则覆盖线程池耗尽、堆内存逼近上限、错误率升高和实例不可达。`,
     },
     en: {
-      summary: 'Reads the /manager/status/all endpoint of the Manager app for JVM memory, per-connector threads and requests, traffic and errors; needs the manager-gui role.',
+      summary: 'Poll Tomcat /manager/status/all (manager-gui role) for JVM heap, per-connector thread pools, request throughput, traffic and 5xx error counts.',
       intro: `The Tomcat input calls the Manager app's \`/manager/status/all\` endpoint and parses JVM heap and memory pool usage, thread pool size and busy count per connector (HTTP, AJP), request counts, processing time, errors and bytes sent and received.
 
 The endpoint requires authentication: add a user with the manager-gui role in \`tomcat-users.xml\` and relax the RemoteAddrValve in \`webapps/manager/META-INF/context.xml\`, which only allows localhost by default, or you get a 403. The rules cover thread pool exhaustion, heap near the limit, rising error rate and unreachable instances.`,
@@ -571,7 +571,7 @@ management.prometheus.metrics.export.enabled=true
     },
     en: {
       subject: 'Spring Boot',
-      summary: 'Add Actuator and micrometer-registry-prometheus and the application exposes /actuator/prometheus itself; the template ships JVM dashboards split by application name.',
+      summary: 'Expose /actuator/prometheus via Spring Boot Actuator and Micrometer, then import prebuilt JVM, thread, GC and HTTP dashboards grouped by app name.',
       intro: `Spring Boot applications need no external agent. Add the \`spring-boot-starter-actuator\` and \`micrometer-registry-prometheus\` dependencies, expose the prometheus endpoint, and the application serves JVM, HTTP request, datasource pool, executor and custom metrics on \`/actuator/prometheus\`. Actuator is built on Micrometer underneath.
 
 The two JVM dashboards are written against Actuator metric names (\`jvm_memory_used_bytes\`, \`http_server_requests_seconds\` and so on); one of them separates services by the \`application\` label. The rules cover heap near the limit, long GC pauses, rising HTTP 5xx and abnormal thread counts.`,
@@ -596,7 +596,7 @@ On 2.x the last line is \`management.metrics.export.prometheus.enabled=true\`. C
     },
     en: {
       subject: 'PHP-FPM',
-      summary: 'With pm.status_path enabled, the input reads the PHP-FPM pool status over HTTP or a Unix socket: active and idle processes, request queue, slow requests and max-children hits.',
+      summary: 'Read PHP-FPM pool status via pm.status_path over HTTP or Unix socket: active/idle workers, listen queue, slow requests and max_children saturation.',
       intro: `The PHP-FPM input is adapted from Telegraf's phpfpm plugin and reads the pool status page: accepted connections, listen queue length and maximum, idle and active processes, total processes, how often \`max_children\` was reached and the slow request count. These are the direct indicators of a saturated PHP application.
 
 Enable \`pm.status_path = /status\` in \`php-fpm.conf\` or the pool config. Over HTTP the input supports timeouts, Basic Auth, custom headers and TLS; over a Unix socket, Categraf must run on the same host with read access to the socket. The rules cover a full process pool, listen queue backlog, rising slow requests and FPM being unreachable.`,
@@ -642,7 +642,7 @@ The server must have the monitor backend enabled (\`olcDatabase=monitor\` on Ope
     },
     en: {
       subject: 'BIND DNS',
-      summary: "Collects query counts, response codes, cache and memory contexts from BIND's statistics channel (XML v3); rules watch rising SERVFAIL and unreachable servers.",
+      summary: "Collect DNS query rates, rcodes, cache and memory stats from BIND's XML v3 statistics-channels, with alert rules for SERVFAIL spikes and outages.",
       intro: `The BIND input is ported from Telegraf and reads the statistics channel of named (\`http://localhost:8053/xml/v3\` by default): incoming queries by type, responses by rcode, recursive clients, socket and network counters, cache state per view and memory context usage.
 
 Configure \`statistics-channels\` in \`named.conf\` and restrict who can reach it. The rules cover rising SERVFAIL and REFUSED ratios, recursive clients near the limit, query volume dropping and named being unreachable.`,
@@ -672,7 +672,7 @@ If the API has Basic Auth or TLS enabled, configure the username, password and c
     },
     en: {
       title: 'Extract Metrics from Logs with mtail: Categraf Config',
-      summary: 'Categraf embeds mtail: extract counters, gauges and histograms from log files with regular expressions and expressions, without shipping the logs to a log system first.',
+      summary: 'Extract Prometheus counters, gauges and histograms directly from local log files via Categraf’s embedded mtail engine without shipping raw logs.',
       intro: `The mtail input turns logs into metrics. Input is a log file, output is a set of counters, gauges and histograms defined in mtail syntax; underneath it is Go regular expressions plus expression evaluation. It suits cases such as status-code distribution from Nginx access logs or error counts from application logs, with no need to ship the logs into Elasticsearch or Loki first.
 
 Each \`[[instances]]\` block points at a set of \`progs\` (mtail program files or a directory) and the log paths to follow. Give different instances different progs, or distinguish them with \`labels\`, or their metrics will collide.`,
@@ -702,7 +702,7 @@ Each \`[[instances]]\` block points at a set of \`progs\` (mtail program files o
 控制面组件的端点需要 ServiceAccount token 或客户端证书，Categraf 以 DaemonSet 部署在集群内时用 \`bearer_token_file\` 读取挂载的 token。K3s 等发行版的 scheduler、controller-manager 和 kube-proxy 可能只监听 loopback，要在控制面节点本机采集；不要为了方便把这些无鉴权端点暴露到公网。`,
     },
     en: {
-      summary: 'Scrapes the native /metrics of the apiserver, kubelet, controller-manager, scheduler, kube-proxy, CoreDNS, kube-state-metrics and node-exporter; templates cover every layer from control plane to Pod.',
+      summary: 'Scrape apiserver, kubelet, scheduler, CoreDNS, kube-state-metrics and node-exporter /metrics, with dashboards and alert rules from control plane to Pod.',
       intro: `Every Kubernetes component exposes Prometheus-format \`/metrics\`. The recommended path is to scrape them directly with the Categraf \`prometheus\` input and deploy kube-state-metrics (workload state) and node-exporter (node resources). The old Categraf kubernetes input is deprecated, but the dashboards and rules in this template keep working.
 
 | Source | Typical endpoint | Templates it feeds |
@@ -730,7 +730,7 @@ Control-plane endpoints need a ServiceAccount token or client certificate; when 
 模板里的 \`Docker Dashboard\` 按这些 \`docker_*\` 指标编写并完成真实验证，所以必须启用本插件。cAdvisor 也是推荐的容器采集方式，但它输出的是 \`container_*\` 指标，要用 [cAdvisor 集成](/integrations/cadvisor)的仪表盘，两者不能混用。规则覆盖容器 OOM、异常退出、CPU 与内存超限和守护进程不可达。`,
     },
     en: {
-      summary: 'Collects per-container CPU, memory, block and network IO plus daemon state through the Docker API; the dashboard is written against docker_* metrics and verified on real hosts.',
+      summary: 'Collect per-container CPU, memory, disk and network I/O plus daemon state via the Docker API, with a prebuilt dashboard built on docker_* metrics.',
       intro: `The Docker input is based on Telegraf's docker plugin. It connects to the Docker daemon socket (\`unix:///var/run/docker.sock\`) or a TCP endpoint and collects engine-level container counts and states, image count and storage driver information, plus CPU, memory, blkio and network IO for every container. Swarm services and extended memory statistics are optional.
 
 The bundled \`Docker Dashboard\` is written against these \`docker_*\` metrics and verified on real hosts, so this input must be enabled for it. cAdvisor is also a recommended way to collect containers, but it emits \`container_*\` metrics and needs the dashboards from the [cAdvisor integration](/integrations/cadvisor); the two do not mix. The rules cover container OOM kills, abnormal exits, CPU and memory over limits and the daemon being unreachable.`,
@@ -744,7 +744,7 @@ The bundled \`Docker Dashboard\` is written against these \`docker_*\` metrics a
 模板里的仪表盘按容器维度展示资源使用，指标说明逐条解释 \`container_*\` 指标的含义。规则覆盖容器 CPU 被限流、内存逼近 limit、OOM 和网络丢包。`,
     },
     en: {
-      summary: 'Scrapes the cAdvisor built into kubelet or a standalone one for per-container CPU, memory, filesystem and network metrics; in kubelet mode it can attach Pod labels and annotations.',
+      summary: 'Scrape kubelet-embedded or standalone cAdvisor for container CPU, memory, disk and network metrics, attaching Pod labels and annotations in kubelet mode.',
       intro: `The cAdvisor input collects the \`container_*\` metrics that cAdvisor exposes: per-container CPU usage and throttling, memory working set and OOM events, filesystem reads and writes, network traffic and drops. Two ways to connect: \`type = "kubelet"\` scrapes the kubelet's \`/metrics/cadvisor\` (port 10250, authenticated) and can attach Pod labels and annotations to the metrics; \`type = "cadvisor"\` scrapes a standalone cAdvisor (port 8080 by default).
 
 The dashboard shows resource usage per container and the metric reference explains each \`container_*\` metric. The rules cover CPU throttling, memory near the limit, OOM kills and network drops.`,
@@ -866,7 +866,7 @@ Give Categraf a vCenter account with a read-only role rather than administrator.
     },
     en: {
       subject: 'Alibaba Cloud',
-      summary: 'Pulls ECS, RDS, Redis, SLB, CDN, ARMS and other product metrics through the CloudMonitor OpenAPI; the template ships dozens of per-product dashboards and rules.',
+      summary: 'Pull Alibaba Cloud ECS, RDS, Redis, SLB, CDN and ARMS metrics via CloudMonitor OpenAPI, with dozens of per-service dashboards and alert rules.',
       intro: `The \`aliyun\` input calls the CloudMonitor OpenAPI and pulls metrics per namespace: ECS, RDS, Redis, MongoDB, SLB/ALB, OSS, CDN, message queues, ARMS application monitoring and more. Metrics arrive named \`aliyun_<namespace>_<metric>\` with instance ID and region labels.
 
 Create a RAM user, grant \`AliyunCloudMonitorReadOnlyAccess\` and issue an AccessKey. CloudMonitor metrics are usually at 60-second granularity, so do not collect more often than that. This is one of the dashboard-richest templates in the catalog, one per product, and the rules cover ECS CPU and disk, RDS connections and IOPS, Redis memory, SLB backend health, CDN status codes and other everyday cases.`,
@@ -932,7 +932,7 @@ labels = { job = "tencentcloud" }
     },
     en: {
       subject: 'Tencent Cloud',
-      summary: 'Scrape Cloud Monitor metrics converted to Prometheus format by the tencentcloud-exporter; templates cover CVM, CKafka, PostgreSQL, Redis, TDSQL-C and load balancers.',
+      summary: 'Scrape Tencent Cloud Monitor metrics via tencentcloud-exporter, with dashboards and alert rules for CVM, CKafka, PostgreSQL, Redis, TDSQL-C and CLB.',
       intro: `Tencent Cloud metrics come from its Cloud Monitor service. The \`tencentcloud-exporter\` maintained by Tencent Cloud converts them per product into Prometheus metrics named \`qce_<product>_<metric>\`, which the Categraf \`prometheus\` input scrapes.
 
 The templates ship one dashboard per product: CVM instances, CKafka, Cloud PostgreSQL, Redis (memory edition), TDSQL-C for MySQL, and public and private load balancers. The metric reference further down lists Tencent Cloud's monitoring metrics per product with meaning, unit and dimensions.`,
@@ -958,7 +958,7 @@ CloudWatch 按 API 调用计费，采集周期和 namespace 范围要和账单�
     },
     en: {
       subject: 'AWS CloudWatch',
-      summary: 'Pulls metric statistics from any CloudWatch namespace through the API, so EC2, RDS, ELB and Lambda all fit; the template ships an RDS dashboard and common rules.',
+      summary: 'Pull AWS CloudWatch metrics from any namespace (EC2, RDS, ELB, Lambda) via API, with a prebuilt RDS dashboard and ready-to-use PromQL alert rules.',
       intro: `The CloudWatch input is ported from Telegraf. It calls the GetMetricData API to pull statistics per namespace (\`AWS/EC2\`, \`AWS/RDS\`, \`AWS/ELB\` and so on), with dimension filters to limit collection to the resources you care about. Authentication follows the standard credential chain: \`role_arn\`, explicit access keys, a named profile, environment variables, the shared credentials file and the EC2 instance profile, tried in that order.
 
 CloudWatch bills per API call, so choose the interval and namespace scope with the invoice in mind. The template ships an RDS dashboard, and the rules cover EC2 status check failures, sustained high CPU, RDS connections and storage, ELB 5xx and unhealthy backends.`,
@@ -993,7 +993,7 @@ Register a service principal, grant it the \`Monitoring Reader\` role, and put t
     },
     en: {
       subject: 'SNMP Network',
-      summary: 'Collect any network device by listing OIDs, with OID values usable as labels; the template ships Cisco, Juniper and generic switch dashboards and dozens of rules.',
+      summary: 'Poll network switches, routers and firewalls over SNMP OIDs with dynamic label mapping, plus Cisco, Juniper and generic switch dashboards and rules.',
       intro: `Categraf has included Telegraf's snmp input since v0.2.13. The idea is simple: list the OIDs for the metrics you want. \`[[instances.field]]\` reads single values, \`[[instances.table]]\` walks a table into multiple rows, and selected OIDs in a table (interface names, say) can become labels. Generic OIDs for interface traffic, errors and state work on almost every device; vendor-specific OIDs for CPU and memory are configured per vendor and model.
 
 The template ships dashboards for a generic switch overview, device traffic, access switches, and Cisco and Juniper device detail. The rules cover interfaces going down, traffic near bandwidth, errors and discards, high CPU and memory, and unreachable devices. The \`Cisco.toml\` in the template directory is a starting point for per-model configs.`,
@@ -1044,7 +1044,7 @@ Split targets into several \`[[instances]]\` blocks with labels such as \`region
     },
     en: {
       title: 'TCP/UDP Port Probes (net_response): Categraf Config, Dashboards & Rules',
-      summary: 'Checks whether a local or remote port accepts connections and responds as expected; result codes 0 to 4 mean success, timeout, connection failure, read failure and content mismatch.',
+      summary: 'Probe local or remote TCP/UDP ports for connectivity and payload match, reporting codes 0–4 for success, timeout, connection/read error and mismatch.',
       intro: `The net_response input opens a TCP connection or exchanges a UDP packet with each \`host:port\` in \`targets\`, optionally sending a payload and matching the reply against \`expect\`. The outcome is reported as \`net_response_result_code\`: 0 success, 1 timeout, 2 connection failed, 3 read failed, 4 response mismatch, along with the connect time.
 
 It answers "can this port be reached from here right now", which is a different question from process liveness or ping reachability. The rules cover unreachable ports and probes taking too long.`,
@@ -1060,7 +1060,7 @@ It answers "can this port be reached from here right now", which is a different 
     },
     en: {
       title: 'DNS Query Monitoring: Categraf Config & Alert Rules',
-      summary: 'Resolves a list of domains against the local or a named DNS server and reports query time, return code and record count, so slow or failing resolution shows up immediately.',
+      summary: 'Probe domain resolution against local or specified DNS servers and report query latency, rcode and record count to catch slow or failing DNS fast.',
       intro: `The dns_query input resolves the names in \`domains\` against the configured DNS servers (the host's own resolver or external public ones), supporting A, AAAA, CNAME, MX, TXT and other record types. It reports query time, rcode, the number of records returned and the result values.
 
 You rarely need it on every host; pick one or two probe points, list your business domains and critical third-party domains, and label by probe point and DNS server. The rules cover failed resolution, slow queries and unexpected return codes.`,
@@ -1098,7 +1098,7 @@ gitaly['configuration'] = { prometheus_listen_addr: '0.0.0.0:9236' }
     },
     en: {
       subject: 'GitLab',
-      summary: 'The GitLab package bundles several exporters for the host, Rails/Sidekiq, Gitaly, Workhorse, PostgreSQL, Redis and NGINX; the template ships five dashboards.',
+      summary: 'Scrape Omnibus GitLab’s bundled exporters for Rails, Sidekiq, Gitaly, Workhorse, PostgreSQL, Redis and NGINX, with five prebuilt dashboards.',
       intro: `The GitLab Linux Package comes with a full set of exporters: node_exporter (host), gitlab_exporter (Rails and Sidekiq), Gitaly, Workhorse, postgres_exporter, redis_exporter and NGINX VTS. The five dashboards (overview, machine performance, NGINX, PostgreSQL, Redis) each use part of that set, so scrape all of these endpoints rather than a single \`/metrics\`.
 
 The rules cover Sidekiq queue backlog, Gitaly and Workhorse error rates, database connections and Redis memory, HTTP 5xx and host resources.`,

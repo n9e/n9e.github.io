@@ -1,7 +1,7 @@
 ---
 title: "GitLab Monitoring: Built-in Dashboards & Alert Rules"
 sidebar_label: "Gitlab"
-description: "The GitLab package bundles several exporters for the host, Rails/Sidekiq, Gitaly, Workhorse, PostgreSQL, Redis and NGINX; the template ships five dashboards."
+description: "Scrape Omnibus GitLab’s bundled exporters for Rails, Sidekiq, Gitaly, Workhorse, PostgreSQL, Redis and NGINX, with five prebuilt dashboards."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Gitlab
 toc_max_heading_level: 2

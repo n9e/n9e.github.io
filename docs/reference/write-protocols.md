@@ -1,5 +1,5 @@
 ---
-title: "Data write protocols"
+title: "Nightingale Metric Ingestion & Write Protocols"
 sidebar_label: "Data write protocols"
 description: "Prometheus Remote Write, OpenTSDB, Datadog and Falcon: endpoints, payloads and label handling."
 last_reviewed: 2026-10-10

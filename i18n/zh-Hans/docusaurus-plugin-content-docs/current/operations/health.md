@@ -1,5 +1,5 @@
 ---
-title: "内置指标与健康检查"
+title: "夜莺监控自身健康检查接口与内置指标"
 sidebar_label: "内置指标与健康检查"
 description: "每个进程暴露的 /metrics 与健康检查端点，以及值得画出来的那几个。"
 last_reviewed: 2026-10-10

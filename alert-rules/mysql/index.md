@@ -2,7 +2,7 @@
 title: "11 MySQL Prometheus Alert Rules with Runbooks (YAML)"
 sidebar_label: "MySQL"
 sidebar_position: 4
-description: "11 ready-to-use MySQL alert rules in PromQL, each with severity, duration and runbook steps. Metrics from mysqld_exporter, Categraf. Download as a Prometheus rules file or import into Nightingale."
+description: "11 MySQL Prometheus alert rules in PromQL (mysqld_exporter, Categraf) with severity, duration, runbook steps and free YAML."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/MySQL
 toc_max_heading_level: 2
@@ -28,12 +28,12 @@ MySQL alert rules for the failures that page people in practice: an instance tha
 | More than 80% of MySQL files open | Warning | 2m |
 | MySQL connection count has exceeded 80% | Warning | 2m |
 | Mysql has just restarted. Please be advised - exporter | Info | — |
-| MySQL slow queries are piling up | Warning | 2m |
+| [MySQL slow queries are piling up](/alert-rules/mysql/mysqlslowqueries) | Warning | 2m |
 | MysqlInnodbLogWaits - exporter | Warning | — |
 | MysqlSlaveIoThreadNotRunning - exporter | Critical | — |
-| MysqlSlaveReplicationLag - exporter | Critical | 1m |
+| [MysqlSlaveReplicationLag - exporter](/alert-rules/mysql/mysqlslavereplicationlag) | Critical | 1m |
 | MysqlSlaveSqlThreadNotRunning - exporter | Critical | — |
-| The MySQL instance is down | Critical | — |
+| [The MySQL instance is down](/alert-rules/mysql/mysqldown) | Critical | — |
 | Mysql has opened a large number of file handles. Please be aware - categraf | Warning | 2m |
 
 ## Prometheus exporter (10)
@@ -110,18 +110,7 @@ Runbook:
 
 MySQL slow queries are piling up over the last 5 minutes
 
-Warning · 2m · Trigger:
-
-```promql
-increase(mysql_global_status_slow_queries[5m]) > 10
-```
-
-Runbook:
-
-1. Run SHOW FULL PROCESSLIST to find long-running SQL and KILL \<id> to stop the bleeding if needed;
-1. Use mysqldumpslow -s t -t 10 \<slow_log> or pt-query-digest to find the top slow queries;
-1. Run EXPLAIN on the queries you found to inspect the plan, then add indexes or rewrite them;
-1. If the noise comes from long_query_time being set too low, tune that parameter instead of ignoring the alert.
+Warning · 2m · PromQL, common causes and runbook: [MysqlSlowQueries](/alert-rules/mysql/mysqlslowqueries)
 
 ### MysqlInnodbLogWaits - exporter
 
@@ -159,18 +148,7 @@ Runbook:
 
 ### MysqlSlaveReplicationLag - exporter
 
-Critical · 1m · Trigger:
-
-```promql
-mysql_slave_status_master_server_id > 0 and ON (instance) (mysql_slave_status_seconds_behind_master - mysql_slave_status_sql_delay) > 30
-```
-
-Runbook:
-
-1. Run SHOW SLAVE STATUS\G and read Seconds_Behind_Master together with the event the SQL thread is currently applying;
-1. On the primary, run SHOW PROCESSLIST to check for a large transaction or a bulk DML loading data;
-1. If the replica applies single-threaded, enable parallel replication (slave_parallel_workers / slave_parallel_type=LOGICAL_CLOCK);
-1. If the lag keeps growing, move read traffic back to the primary or to another replica.
+Critical · 1m · PromQL, common causes and runbook: [MysqlSlaveReplicationLag](/alert-rules/mysql/mysqlslavereplicationlag)
 
 ### MysqlSlaveSqlThreadNotRunning - exporter
 
@@ -191,18 +169,7 @@ Runbook:
 
 ### The MySQL instance is down
 
-Critical · — · Trigger:
-
-```promql
-mysql_up == 0
-```
-
-Runbook:
-
-1. Log in to the host and run systemctl status mysqld or docker ps to confirm the process is alive;
-1. If it is alive, connect by hand with mysql -h\<host> -P\<port> -u\<user> -p to tell a hung instance apart from a network or account problem;
-1. If it is not running, read the tail of the error log to identify the cause (OOM, full disk, corrupted data files) before starting it — do not blindly restart;
-1. If replication is in use, immediately assess whether to fail over, and confirm the application has taken this node out of rotation.
+Critical · — · PromQL, common causes and runbook: [MysqlDown](/alert-rules/mysql/mysqldown)
 
 ## Categraf (1)
 

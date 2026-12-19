@@ -1,7 +1,7 @@
 ---
 title: "Custom Script Metrics (Exec): Categraf Collector Config"
 sidebar_label: "Exec"
-description: "For anything no plugin covers: write a script that prints Prometheus, InfluxDB line protocol or Open-Falcon format to stdout, and Categraf collects and ships it."
+description: "Run custom scripts that print Prometheus, InfluxDB line protocol or Open-Falcon metrics to stdout, and let Categraf schedule and ship them."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Exec
 toc_max_heading_level: 2

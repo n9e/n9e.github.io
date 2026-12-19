@@ -2,7 +2,7 @@
 title: "KubeAPIErrorBudgetBurn alert: what it means and how to fix it"
 sidebar_label: "KubeAPIErrorBudgetBurn"
 sidebar_position: 2
-description: "What the KubeAPIErrorBudgetBurn Prometheus alert means, its common causes, the PromQL rule and the runbook steps to fix it, with a ready-to-use rule in YAML."
+description: "What the KubeAPIErrorBudgetBurn Prometheus alert means, common causes, PromQL rule, runbook steps to fix it and ready-to-use YAML."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/n9e/n9e.github.io/blob/main/scripts/alert-rules/alerts.mjs
 toc_max_heading_level: 2

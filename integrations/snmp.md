@@ -1,7 +1,7 @@
 ---
 title: "SNMP Network Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "SNMP"
-description: "Collect any network device by listing OIDs, with OID values usable as labels; the template ships Cisco, Juniper and generic switch dashboards and dozens of rules."
+description: "Poll network switches, routers and firewalls over SNMP OIDs with dynamic label mapping, plus Cisco, Juniper and generic switch dashboards and rules."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/SNMP
 toc_max_heading_level: 2

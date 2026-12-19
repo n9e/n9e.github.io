@@ -1,5 +1,5 @@
 ---
-title: "Noise reduction patterns"
+title: "Alert Noise Reduction Patterns in Nightingale"
 sidebar_label: "Noise reduction patterns"
 description: "Recipes that hold up in production: flapping, storms during deploys, duplicate sources, and what should never page a human."
 last_reviewed: 2026-10-10

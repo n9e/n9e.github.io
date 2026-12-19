@@ -1,7 +1,7 @@
 ---
 title: "Windows Monitoring: Built-in Dashboards & Alert Rules"
 sidebar_label: "Windows"
-description: "Categraf reports the same metric names on Windows as on Linux, so host dashboards and rules carry over; extra dashboards cover AD, DNS and ADFS via windows_exporter."
+description: "Categraf shares host metric names across Windows and Linux so dashboards and rules carry over, plus AD, DNS and ADFS views via windows_exporter."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Windows
 toc_max_heading_level: 2

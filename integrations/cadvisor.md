@@ -1,7 +1,7 @@
 ---
 title: "cAdvisor Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "cAdvisor"
-description: "Scrapes the cAdvisor built into kubelet or a standalone one for per-container CPU, memory, filesystem and network metrics; in kubelet mode it can attach Pod labels and annotations."
+description: "Scrape kubelet-embedded or standalone cAdvisor for container CPU, memory, disk and network metrics, attaching Pod labels and annotations in kubelet mode."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/cAdvisor
 toc_max_heading_level: 2

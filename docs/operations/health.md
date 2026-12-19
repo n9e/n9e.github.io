@@ -1,5 +1,5 @@
 ---
-title: "Built-in metrics and health checks"
+title: "Nightingale Built-in Metrics & Health Checks"
 sidebar_label: "Built-in metrics and health checks"
 description: "The /metrics and health endpoints each process exposes, and the handful worth graphing."
 last_reviewed: 2026-10-10

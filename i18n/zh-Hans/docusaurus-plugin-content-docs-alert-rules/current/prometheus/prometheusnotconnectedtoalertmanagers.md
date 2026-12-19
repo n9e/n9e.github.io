@@ -52,9 +52,9 @@ max_over_time(prometheus_notifications_alertmanagers_discovered{job="prometheus-
 
 ## 相关告警
 
-- [PrometheusErrorSendingAlertsToAnyAlertmanager](/alert-rules/prometheus#prometheuserrorsendingalertstoanyalertmanager)：…% minimum errors while sending alerts from Prometheus …/… to any Alertmanager.
-- [PrometheusErrorSendingAlertsToSomeAlertmanagers](/alert-rules/prometheus#prometheuserrorsendingalertstosomealertmanagers)：…% errors while sending alerts from Prometheus …/… to Alertmanager ….
-- [PrometheusNotificationQueueRunningFull](/alert-rules/prometheus#prometheusnotificationqueuerunningfull)：Alert notification queue of Prometheus …/… is running full.
+- [PrometheusErrorSendingAlertsToAnyAlertmanager](/alert-rules/prometheus)：…% minimum errors while sending alerts from Prometheus …/… to any Alertmanager.
+- [PrometheusErrorSendingAlertsToSomeAlertmanagers](/alert-rules/prometheus)：…% errors while sending alerts from Prometheus …/… to Alertmanager ….
+- [PrometheusNotificationQueueRunningFull](/alert-rules/prometheus)：Alert notification queue of Prometheus …/… is running full.
 
 ## Prometheus 规则 YAML
 

@@ -1,5 +1,5 @@
 ---
-title: "Templates and variables"
+title: "Alert Notification Templates & Variables in n9e"
 sidebar_label: "Templates and variables"
 description: "Templates are Go text/template with every variable under $event; a misspelled variable raises no error and just leaves a hole in the message — preview catches it."
 last_reviewed: 2026-10-10

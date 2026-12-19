@@ -1,5 +1,5 @@
 ---
-title: "Rewrite labels and enrich context"
+title: "Relabel & Enrich Alert Events in Pipelines"
 sidebar_label: "Rewrite labels and enrich context"
 description: "Rename or add labels, or call your own service and write what it returns back onto the event."
 last_reviewed: 2026-10-10

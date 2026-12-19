@@ -1,5 +1,5 @@
 ---
-title: "Environment variables"
+title: "Nightingale Environment Variables Reference"
 sidebar_label: "Environment variables"
 description: "The environment variables Nightingale reads, and why config keys cannot be overridden that way."
 last_reviewed: 2026-10-10

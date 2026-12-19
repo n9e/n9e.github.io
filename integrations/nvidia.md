@@ -1,7 +1,7 @@
 ---
 title: "NVIDIA Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "NVIDIA"
-description: "Two ways to collect NVIDIA GPUs: nvidia-smi is light and usually enough, DCGM gives more; dashboards cover a fleet overview, single cards and training jobs."
+description: "Monitor NVIDIA GPUs via lightweight nvidia-smi or full DCGM exporters, with dashboards for fleet overview, single-GPU telemetry and training jobs."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/NVIDIA
 toc_max_heading_level: 2

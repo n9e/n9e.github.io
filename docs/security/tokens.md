@@ -1,5 +1,5 @@
 ---
-title: "Tokens and credential rotation"
+title: "Nightingale API Tokens & Credential Rotation"
 sidebar_label: "Tokens and credential rotation"
 description: "Personal tokens, service accounts for MCP and the API, and rotating them without downtime."
 last_reviewed: 2026-10-10

@@ -1,5 +1,5 @@
 ---
-title: "常见排查工作流"
+title: "夜莺 AI 常见告警排障与根因排查工作流"
 sidebar_label: "常见排查工作流"
 description: "可直接粘贴的排查提示词，配上回答它们的内置 Skill：分诊活跃事件、找最吵的规则、解释一次指标尖峰。"
 last_reviewed: 2026-10-10

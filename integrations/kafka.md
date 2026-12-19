@@ -1,7 +1,7 @@
 ---
 title: "Kafka Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Kafka"
-description: "Broker metrics come from JMX, consumer lag from the embedded kafka_exporter logic; templates come in Categraf and exporter editions, rules watch lag, offline partitions and shrinking ISR."
+description: "Collect Kafka broker JMX metrics and consumer lag via embedded kafka_exporter logic, with Categraf/exporter dashboards and rules for lag and shrinking ISR."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Kafka
 toc_max_heading_level: 2

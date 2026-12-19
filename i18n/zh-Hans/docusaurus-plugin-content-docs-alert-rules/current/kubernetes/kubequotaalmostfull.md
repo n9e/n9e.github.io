@@ -53,8 +53,8 @@ kube_resourcequota{job="kube-state-metrics", type="used"}
 
 ## 相关告警
 
-- [KubeQuotaFullyUsed](/alert-rules/kubernetes#kubequotafullyused)：Namespace … is using … of its … quota.
-- [KubeQuotaExceeded](/alert-rules/kubernetes#kubequotaexceeded)：Namespace … is using … of its … quota.
+- [KubeQuotaFullyUsed](/alert-rules/kubernetes)：Namespace … is using … of its … quota.
+- [KubeQuotaExceeded](/alert-rules/kubernetes)：Namespace … is using … of its … quota.
 - [KubePodNotReady](/alert-rules/kubernetes/kubepodnotready)：Pod …/… has been in a non-ready state for longer than 15 minutes.
 
 ## Prometheus 规则 YAML

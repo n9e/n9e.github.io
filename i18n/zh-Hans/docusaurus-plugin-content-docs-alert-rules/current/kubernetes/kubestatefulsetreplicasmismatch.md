@@ -62,7 +62,7 @@ mdx:
 
 - [KubePodNotReady](/alert-rules/kubernetes/kubepodnotready)：Pod …/… has been in a non-ready state for longer than 15 minutes.
 - [KubePersistentVolumeFillingUp](/alert-rules/kubernetes/kubepersistentvolumefillingup)：The PersistentVolume claimed by … in Namespace … is only … free.
-- [KubePersistentVolumeErrors](/alert-rules/kubernetes#kubepersistentvolumeerrors)：The persistent volume … has status ….
+- [KubePersistentVolumeErrors](/alert-rules/kubernetes)：The persistent volume … has status ….
 - [KubeDeploymentReplicasMismatch](/alert-rules/kubernetes/kubedeploymentreplicasmismatch)：Deployment …/… has not matched the expected number of replicas for longer than 15 minutes.
 
 ## Prometheus 规则 YAML

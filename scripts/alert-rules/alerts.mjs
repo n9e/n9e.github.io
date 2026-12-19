@@ -974,4 +974,572 @@ kubectl get hpa "$hpa" -n "$ns" -w
       ],
     },
   },
+
+  // ---------------- Linux (node_exporter) ----------------
+  HostOutOfMemory: {
+    service: 'linux',
+    match: ['Host out of memory'],
+    related: ['HostOomKillDetected', 'HostHighCpuLoad', 'NodeFilesystemAlmostOutOfSpace'],
+    en: {
+      meaning:
+        'Available host memory (`MemAvailable` from `/proc/meminfo`, exported by node_exporter) has stayed below 10% of total physical RAM for 2 minutes. Unlike `MemFree`, `MemAvailable` already counts reclaimable page cache and slab caches that the kernel can free without swapping. Crossing below 10% means genuine memory exhaustion is close: the kernel is forced into direct reclaim, I/O stalls climb, and the Linux OOM killer may terminate processes next.',
+      causes: [
+        'A resident application (JVM, Go service, Python worker, database buffer pool) has a memory leak or a heap/cache limit sized larger than physical RAM.',
+        'On a Kubernetes node, Pods without memory limits or an overcommitted node schedule more working-set memory than the host can hold.',
+        'Large `tmpfs` mounts (`/dev/shm`, `/run`, in-memory build directories) are holding unswappable pages that count against `MemAvailable`.',
+        'Kernel slab caches (`dentry`, `inode_cache`) or hugepages (`HugePages_Total`) reserve physical memory that user processes cannot reclaim.',
+        'A sudden burst of concurrent worker processes (PHP-FPM, Celery, cron batch jobs) multiplied per-process RSS simultaneously.',
+      ],
+      diagnostics: `## Inspect memory consumers on the host
+
+Read \`/proc/meminfo\` and rank resident processes before restarting anything:
+
+\`\`\`bash
+free -h
+awk '/MemTotal|MemFree|MemAvailable|Buffers|^Cached|Slab|Shmem|HugePages_Total/ {print}' /proc/meminfo
+ps -eo pid,ppid,user,%mem,rss,comm --sort=-rss | head -n 15
+\`\`\`
+
+Compare \`Shmem\` and \`Slab\` against process \`RSS\`: if process RSS does not add up to used memory, check \`df -h -t tmpfs\` for full \`tmpfs\` mounts or \`slabtop -o\` for kernel slab growth.`,
+      notes: [
+        'Never rewrite this rule against `node_memory_MemFree_bytes`: Linux deliberately uses free RAM for page cache, so `MemFree < 10%` fires constantly on healthy servers while `MemAvailable` remains high.',
+      ],
+    },
+    zh: {
+      meaning:
+        '主机可用内存（`/proc/meminfo` 中的 `MemAvailable`，由 node_exporter 暴露）连续 2 分钟低于物理总内存的 10%。与 `MemFree` 不同，`MemAvailable` 已经把内核无需换页即可回收的 Page Cache 和可回收 Slab 算了进去。跌破 10% 代表可用内存真正见底：内核会进入直接内存回收（direct reclaim）导致业务延迟陡增，下一步往往触发内核 OOM Killer 强杀进程。',
+      causes: [
+        '常驻业务进程（JVM 堆/堆外内存、Go 服务、Python Worker、数据库缓冲池）存在内存泄漏，或配置上限超过物理内存。',
+        'Kubernetes 节点上存在未设 `resources.limits.memory` 的 Pod，或节点整体内存超卖后多个负载同时吃满工作集。',
+        '`tmpfs` 内存盘（`/dev/shm`、`/run` 或内存临时目录）写入了大量文件，占用了无法释放的匿名页。',
+        '内核 Slab 缓存（`dentry`、`inode_cache`）或预留大页内存（`HugePages_Total`）锁死了物理内存。',
+        '批处理定时任务或突发流量在短时间内拉起大量子进程，单进程 RSS 叠加打满机器内存。',
+      ],
+      diagnostics: `## 定位内存占用大户
+
+重启服务前先保留现场，核对 \`/proc/meminfo\` 分项与进程 RSS 排行：
+
+\`\`\`bash
+free -h
+awk '/MemTotal|MemFree|MemAvailable|Buffers|^Cached|Slab|Shmem|HugePages_Total/ {print}' /proc/meminfo
+ps -eo pid,ppid,user,%mem,rss,comm --sort=-rss | head -n 15
+\`\`\`
+
+如果排名前列进程的 \`RSS\` 之和远小于已用内存，重点检查 \`Shmem\`（用 \`df -h -t tmpfs\` 查内存盘文件）与 \`Slab\`（用 \`slabtop -o\` 查看内核对象占用）。`,
+      notes: [
+        '不要把表达式改成 `node_memory_MemFree_bytes`：Linux 会主动用空闲内存做磁盘缓存，健康机器的 `MemFree` 常年低于 10%，只有 `MemAvailable` 才能反映真实可用水位。',
+      ],
+    },
+  },
+
+  HostOomKillDetected: {
+    service: 'linux',
+    match: ['HostOomKill detected'],
+    related: ['HostOutOfMemory', 'HostHighCpuLoad'],
+    en: {
+      meaning:
+        'The Linux kernel `oom_kill` counter in `/proc/vmstat` incremented over the last minute (`increase(node_vmstat_oom_kill[1m]) > 0`). At least one process or container on this host was forcefully killed with `SIGKILL` because either host physical RAM + swap ran out, or a cgroup memory limit was exceeded.',
+      causes: [
+        'A container on a Kubernetes or Docker host exceeded its cgroup `memory.max` / `resources.limits.memory`, triggering a cgroup-scoped OOM kill even while host RAM still had headroom.',
+        'Host-wide memory and swap were completely exhausted, forcing the global kernel OOM killer to sacrifice the process with the highest `oom_score`.',
+        'JVM `-Xmx` (plus metaspace, thread stacks and direct buffers) was set equal to or above the container memory limit instead of leaving 20–25% headroom.',
+        'An unbounded query, export job or log batch loaded an entire result set into memory at once.',
+      ],
+      diagnostics: `## Identify the killed process and cgroup scope
+
+Kernel ring buffer logs record the exact victim PID, process name, RSS and whether the kill was global or cgroup-constrained:
+
+\`\`\`bash
+dmesg -T | grep -iE 'out of memory|oom-kill|killed process|memory cgroup' | tail -n 30
+journalctl -k --since "30 minutes ago" | grep -iE 'oom|killed process'
+\`\`\`
+
+Look for \`Memory cgroup out of memory\` (a container hit its own limit — tune the container limit or heap size) versus \`Out of memory: Killed process\` without a cgroup line (the entire host ran out of RAM).`,
+      notes: [
+        '`node_vmstat_oom_kill` counts both host-level and container cgroup OOM kills on most Linux kernels. Pair this rule with `KubePodCrashLooping` or container `OOMKilled` termination alerts so application owners and node owners each get the right signal.',
+      ],
+    },
+    zh: {
+      meaning:
+        '过去 1 分钟内内核 `/proc/vmstat` 中的 `oom_kill` 计数发生增长（`increase(node_vmstat_oom_kill[1m]) > 0`），说明这台机器上至少有一个宿主机进程或容器因整机物理内存耗尽，或触及 cgroup 内存上限，被 Linux 内核直接发送 `SIGKILL` 强行终止。',
+      causes: [
+        'Kubernetes 或 Docker 容器突破了自身的 cgroup `memory.max` / `resources.limits.memory`（此时宿主机整体空闲内存可能仍然充裕，但单容器已触发 cgroup OOM）。',
+        '整机物理内存与 Swap 彻底耗尽，触发全局 OOM Killer 按 `oom_score` 挑选占用最大的进程强杀。',
+        'JVM 的 `-Xmx` 设得与容器内存上限几乎相等，没给堆外内存（Metaspace、线程栈、Direct Buffer）预留 20%–25% 余量。',
+        '慢查询、大报表导出或批处理任务一次性把海量结果集拉进内存。',
+      ],
+      diagnostics: `## 确认被杀进程与触发层级（整机还是单容器）
+
+从内核日志读取精确的被杀 PID、进程名、物理页占用以及是否属于 cgroup 限制：
+
+\`\`\`bash
+dmesg -T | grep -iE 'out of memory|oom-kill|killed process|memory cgroup' | tail -n 30
+journalctl -k --since "30 minutes ago" | grep -iE 'oom|killed process'
+\`\`\`
+
+若日志包含 \`Memory cgroup out of memory\`，说明是单个容器突破自身限额（应调优该负载内存配置）；若无 cgroup 字样而直接打印 \`Out of memory: Killed process\`，说明宿主机全局内存被打穿。`,
+      notes: [
+        '在主流内核版本中，容器级 cgroup OOM 同样会累加宿主机的 `node_vmstat_oom_kill`。建议在 K8s 场景下配合 Pod `OOMKilled` / `KubePodCrashLooping` 一起定位到具体业务命名空间。',
+      ],
+    },
+  },
+
+  NodeFilesystemAlmostOutOfSpace: {
+    service: 'linux',
+    match: ['Node disk almost full - S2 - space - 5', 'Node disk almost full - S1 - space - 3'],
+    related: ['HostOutOfMemory', 'HostHighCpuLoad'],
+    en: {
+      meaning:
+        'A mounted writable filesystem (`node_filesystem_readonly == 0`) has less than 5% (Warning) or 3% (Critical) free space remaining for 1 hour. When a root, database or container runtime partition hits 0 bytes available, writes fail with `ENOSPC`, write-ahead logs stall or corrupt, systemd journals stop recording, and kubelet begins evicting Pods under `DiskPressure`.',
+      causes: [
+        'Unrotated application logs, `/var/log/journal` growth, or verbose debug logging left enabled in production.',
+        'Unused container images, stopped containers, build caches or orphaned overlay2 directories under `/var/lib/docker` or `/var/lib/containerd`.',
+        'Database write-ahead logs, MySQL binary logs (`binlog`), PostgreSQL WAL segments waiting on an inactive replication slot, or local backup dumps.',
+        'A deleted large file is still held open by a running process: `df` shows the disk full while `du` shows plenty of room.',
+        'Core dumps (`/var/lib/systemd/coredump`) or temporary upload/sort files in `/tmp` or `/var/tmp` were never cleaned up.',
+      ],
+      diagnostics: `## Locate the largest directories and unlinked open files
+
+Check both directory usage on the affected mount point and deleted files still held open by file descriptors:
+
+\`\`\`bash
+df -hT
+du -xh --max-depth=2 /var | sort -hr | head -n 20
+lsof +L1 2>/dev/null | head -n 20
+\`\`\`
+
+If \`lsof +L1\` lists a huge deleted log file, truncate its descriptor cleanly or restart/reload the process holding it (never \`rm\` active database data or WAL files manually).`,
+      notes: [
+        'The rule ignores read-only mounts (`node_filesystem_readonly == 0`), which automatically filters out immutable squashfs/snap mounts and ISO images that always report 0% free.',
+        '`node_filesystem_avail_bytes` measures blocks available to non-root users (excluding ext4\'s default 5% reserved blocks), so non-root services hit `ENOSPC` right when this metric reaches 0.',
+      ],
+    },
+    zh: {
+      meaning:
+        '某个可写挂载点（`node_filesystem_readonly == 0`）的可用空间比例连续 1 小时低于 5%（警告）或 3%（紧急）。一旦根分区、数据库目录或容器运行时分区真正写满到 0，业务写入会直接报 `ENOSPC`，数据库事务日志可能卡死甚至损坏，Kubernetes 节点也会触发 `DiskPressure` 驱逐 Pod。',
+      causes: [
+        '应用日志未配置 `logrotate` 轮转、线上误开 Debug 日志，或 `/var/log/journal` 持续膨胀。',
+        '`/var/lib/docker` 或 `/var/lib/containerd` 下堆积了大量旧镜像层、退出的容器日志或残留 overlay2 目录。',
+        'MySQL `binlog`、PostgreSQL 因失效复制槽阻塞而无法回收的 WAL 日志，或留在本地磁盘的备份文件占满分区。',
+        '大文件被 `rm` 删除后仍被运行中的进程句柄占用，导致 `df` 显示磁盘已满但 `du` 统计不到对应大小。',
+        '进程崩溃产生的 core dump 文件或 `/tmp`、`/var/tmp` 下的临时排序/上传文件未清理。',
+      ],
+      diagnostics: `## 快速定位占用目录与未释放句柄的已删大文件
+
+在目标挂载点上加 \`-x\`（不跨文件系统）逐层统计目录大小，并同时排查被进程占住的已删除文件：
+
+\`\`\`bash
+df -hT
+du -xh --max-depth=2 /var | sort -hr | head -n 20
+lsof +L1 2>/dev/null | head -n 20
+\`\`\`
+
+若 \`lsof +L1\` 查出已删除的大日志文件，通知该进程 reload（如 \`kill -USR1\`）或重启释放句柄即可立即回收空间；切勿手动删除数据库的 WAL / binlog 数据文件。`,
+      notes: [
+        '表达式限定了 `node_filesystem_readonly == 0`，会自动排除只读的 squashfs / snap 软件包挂载点和光盘镜像，避免它们因恒为 100% 占用而误报。',
+        '`node_filesystem_avail_bytes` 统计的是非 root 用户可用空间（扣除了 ext4 默认给 root 预留的 5% 块），因此普通账号运行的业务进程会在该指标归零时立即遇到 `ENOSPC`。',
+      ],
+    },
+  },
+
+  HostHighCpuLoad: {
+    service: 'linux',
+    match: ['Node CPU load high'],
+    related: ['HostOutOfMemory', 'NodeFilesystemAlmostOutOfSpace'],
+    en: {
+      meaning:
+        'Average non-idle CPU utilization across all cores on the host has exceeded 80% over the last 2 minutes (`100 - avg(rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100 > 80`). Notice that non-idle time includes `user`, `system`, `iowait`, `softirq` and `steal` — so a firing alert can mean hot application threads, kernel lock/syscall contention, disks stalling threads in I/O wait, or hypervisor CPU throttling.',
+      causes: [
+        'User-space compute saturation (`mode="user"`): traffic spike, expensive regex/serialization loops, GC thrashing (often right before an OOM), or unindexed local database scans.',
+        'High I/O wait (`mode="iowait"`): threads are blocked waiting on slow disks or network filesystems while CPU cores appear non-idle.',
+        'Kernel / interrupt overhead (`mode="system"` or `mode="softirq"`): massive context switching, high packet-per-second network floods, or short-lived process fork storms.',
+        'Hypervisor steal (`mode="steal"`): noisy neighbors on shared cloud VMs or host-level CPU quota throttling.',
+      ],
+      diagnostics: `## Break down CPU mode and hot threads
+
+First check which CPU mode dominates (\`%us\`, \`%sy\`, \`%wa\`, \`%st\`), then list the top threads:
+
+\`\`\`bash
+mpstat -P ALL 1 3
+vmstat 1 5
+pidstat -u -t 1 3 | head -n 25
+\`\`\`
+
+If \`%wa\` is high, switch to \`iostat -xz 1 3\` rather than profiling CPU code; if \`%us\` is high on a single process, capture a 30-second CPU profile (pprof, async-profiler or \`perf top\`) before restarting it.`,
+      notes: [
+        'In the template this rule ships with `for: 0` as a sensitive starting point. In production, set `for: 5m` (or `10m` on batch worker nodes) so brief compilation, GC or cron bursts do not page on-call engineers. See [High CPU Load Alerting Design](/docs/faq/cpu-alerting) for threshold guidance.',
+      ],
+    },
+    zh: {
+      meaning:
+        '主机最近 2 分钟全核平均非空闲 CPU 占比超过 80%（`100 - avg(rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100 > 80`）。注意“非空闲”不仅包含用户态计算（`user`），还包含内核态（`system`）、磁盘等待（`iowait`）、软中断（`softirq`）以及云主机虚拟化抢占（`steal`），排障时第一步要先看是哪一种模式冲高。',
+      causes: [
+        '用户态算力打满（`mode="user"`）：流量洪峰、死循环/复杂正则回溯、JVM 内存不足引发频繁 Full GC，或本地数据库全表扫描。',
+        'I/O 等待冲高（`mode="iowait"`）：磁盘吞吐见顶或网络存储卡顿，大量线程挂在磁盘 I/O 等待上把非空闲比例拉高。',
+        '内核态或软中断异常（`mode="system"` / `mode="softirq"`）：海量连接短连接建连、高频上下文切换或高 PPS 小包冲击。',
+        '云宿主机争抢（`mode="steal"`）：共享型云主机上邻居超卖抢占物理核，或触发积分型实例限频。',
+      ],
+      diagnostics: `## 区分 CPU 消耗模式并抓出热点线程
+
+先用 \`mpstat\` / \`vmstat\` 看是 \`%us\`、\`%sy\`、\`%wa\` 还是 \`%st\` 高，再定位到具体进程与线程：
+
+\`\`\`bash
+mpstat -P ALL 1 3
+vmstat 1 5
+pidstat -u -t 1 3 | head -n 25
+\`\`\`
+
+若 \`%wa\` 占大头，应转查 \`iostat -xz 1 3\` 看磁盘延迟；若 \`%us\` 集中在某个业务进程，重启止血前先抓一份 30 秒火焰图（Go pprof、Java async-profiler 或 \`perf\`）留存根因证据。`,
+      notes: [
+        '模板默认 `for: 0` 以便开箱验证；生产环境强烈建议设为持续 5–10 分钟（`for: 5m`），过滤短时毛刺和定时任务，并优先配合业务延迟/错误率判断是否需要夜间叫醒。详见[高 CPU 告警设计指南](/docs/faq/cpu-alerting)。',
+      ],
+    },
+  },
+
+  NodeClockSkewDetected: {
+    service: 'linux',
+    match: ['Host clock skew'],
+    related: ['HostHighCpuLoad'],
+    en: {
+      meaning:
+        'The host system clock has drifted more than 50 milliseconds (`0.05s`) away from its NTP reference AND the offset is not converging (`deriv(node_timex_offset_seconds[5m])` has the same sign as the offset) for 2 minutes. Even sub-second clock skew breaks distributed databases (CockroachDB, TiDB, Cassandra last-write-wins), Kerberos/OAuth/AWS SigV4 request signatures, TLS short-lived certificates, and cross-node log/trace ordering.',
+      causes: [
+        '`chronyd` or `systemd-timesyncd` / `ntpd` stopped, crashed, or was never enabled on the host.',
+        'Outbound UDP port `123` to upstream NTP servers is blocked by a firewall, security group or air-gapped VPC route.',
+        'A virtual machine resumed from pause/live-migration or suffered severe hypervisor CPU steal, causing the guest clock to jump faster than NTP slewing can correct.',
+        'All configured NTP peers became unreachable or lost quorum (`stratum 16` / unsynchronized upstream).',
+      ],
+      diagnostics: `## Check NTP daemon status and upstream reachability
+
+Inspect current offset, stratum and peer reachability (\`Reach\` should be non-zero, ideally \`377\` octal):
+
+\`\`\`bash
+timedatectl status
+chronyc tracking
+chronyc sources -v
+\`\`\`
+
+If \`chronyd\` is stopped or \`Reach\` is \`0\`, restore network access to UDP/123 on your internal NTP servers and restart \`chronyd\` (avoid forcing a backward \`makestep\` jump while transactional databases are actively writing on the host).`,
+      notes: [
+        'Including `deriv(node_timex_offset_seconds[5m])` prevents false alarms right after NTP reconnects: if the offset is 80ms but actively shrinking back toward zero, the rule stays quiet and only fires when drift is holding steady or worsening.',
+      ],
+    },
+    zh: {
+      meaning:
+        '主机系统时钟与 NTP 参考源的偏差超过 50 毫秒（`0.05s`），且最近 5 分钟偏差没有向 0 收敛（`deriv(node_timex_offset_seconds[5m])` 与偏移同号），持续 2 分钟。分布式数据库事务一致性（TiDB、CockroachDB、Cassandra）、AWS SigV4 / OAuth / Kerberos 签名校验、短期证书生效判定以及跨机日志/链路时间对齐都会被时钟漂移直接打坏。',
+      causes: [
+        '主机上的时间同步服务（`chronyd`、`ntpd` 或 `systemd-timesyncd`）未启动、异常退出或开机自启未打开。',
+        '防火墙、安全组或内网路由拦截了访问上游 NTP 服务器的出向 `UDP 123` 端口。',
+        '虚拟机刚经历热迁移、挂起恢复或宿主机严重 CPU 超卖，导致客机时钟跳变幅度超过渐进调频（slew）速度。',
+        '上游内网 NTP 源自身失步（变为 `stratum 16`）或全部不可达。',
+      ],
+      diagnostics: `## 核查时间同步状态与 NTP 上游连通性
+
+检查当前时钟偏移量、Stratum 层级以及上游源可达掩码（正常稳定时 \`Reach\` 为八进制 \`377\`）：
+
+\`\`\`bash
+timedatectl status
+chronyc tracking
+chronyc sources -v
+\`\`\`
+
+若 \`Reach\` 为 \`0\`，优先打通内网 NTP 源的 \`UDP 123\` 网络策略并恢复 \`chronyd\`；如果该节点正在运行对时间回拨敏感的数据库，应让 \`chronyd\` 平滑渐进追平，避免直接强制向后跳变系统时间。`,
+      notes: [
+        '表达式同时判断了 `deriv(node_timex_offset_seconds[5m])` 的方向：如果偏差虽大于 50ms 但正在由 `chronyd` 正常往 0 收敛，规则不会误报；只有在偏差停滞或继续扩大时才触发。',
+      ],
+    },
+  },
+
+  // ---------------- MySQL (mysqld_exporter) ----------------
+  MysqlDown: {
+    service: 'mysql',
+    match: ['The MySQL instance is down'],
+    related: ['MysqlSlaveReplicationLag', 'MysqlSlowQueries'],
+    en: {
+      meaning:
+        '`mysqld_exporter` is reachable by Prometheus, but its own ping/query to the target MySQL instance failed (`mysql_up == 0`). That means either the `mysqld` server process has crashed or stopped, the MySQL port/socket is unreachable from the exporter, or the database cannot accept new connections (for example `Too many connections` or expired exporter credentials).',
+      causes: [
+        '`mysqld` crashed (assertion failure, corrupted page) or was killed by the Linux OOM killer because `innodb_buffer_pool_size` + connection buffers exceeded host/container RAM.',
+        'All client slots are exhausted (`max_connections` reached), preventing even `mysqld_exporter` from opening a session unless it connects via MySQL 8.0+ `admin_port`.',
+        'Disk space on `datadir`, `tmpdir` or the binlog partition hit 100% (`ENOSPC`), freezing or aborting `mysqld`.',
+        'The monitoring user credentials expired, lost privileges, or hit `max_user_connections` / host-block limits (`Host is blocked because of many connection errors`).',
+        'Network ACLs, security groups or TLS certificate changes broke connectivity between `mysqld_exporter` and a remote RDS / MySQL endpoint.',
+      ],
+      diagnostics: `## Distinguish a dead mysqld from exporter connection failure
+
+First confirm whether \`mysqld_exporter\` itself is logging a connection error (such as \`Too many connections\` vs \`connection refused\`):
+
+\`\`\`bash
+journalctl -u mysqld_exporter -n 30 --no-pager
+systemctl status mysqld || systemctl status mysql
+dmesg -T | grep -iE 'oom|killed process.*mysqld' | tail -n 10
+df -h
+\`\`\`
+
+If \`mysqld\` is down, read the last 100 lines of the MySQL \`log_error\` file before restarting so you know whether crash recovery or full disk must be cleared first.`,
+      notes: [
+        'If `mysqld_exporter` itself crashes or becomes unreachable from Prometheus, `mysql_up` disappears rather than turning `0` — pair `MysqlDown` (`mysql_up == 0`) with a scrape-target `up{job=~".*mysql.*"} == 0` rule so neither failure mode goes unnoticed.',
+      ],
+    },
+    zh: {
+      meaning:
+        'Prometheus 能正常抓取 `mysqld_exporter`，但 exporter 连接目标 MySQL 实例失败（`mysql_up == 0`）。这意味着要么 `mysqld` 数据库进程已停机/崩溃，要么网络与 Socket 不通，要么实例连接池彻底耗尽连监控探活账号都无法建连。',
+      causes: [
+        '`mysqld` 因 `innodb_buffer_pool_size` + 连接线程内存超出宿主机/容器上限被内核 OOM Killer 强杀，或触发内部断言崩溃。',
+        '业务连接打满 `max_connections`（报 `Too many connections`），未走独立 `admin_port` 的 exporter 同样进不去，导致 `mysql_up` 跌为 0。',
+        '`datadir`、`tmpdir` 或 `binlog` 所在磁盘写满（`ENOSPC`），导致实例挂起或异常退出。',
+        'exporter 使用的监控账号密码过期、权限被回收，或触发 `Host is blocked because of many connection errors`。',
+        '监控远端 RDS / 云数据库时，白名单、安全组或 TLS 证书变更阻断了 exporter 访问。',
+      ],
+      diagnostics: `## 区分数据库真宕机与连接满/鉴权报错
+
+先看 \`mysqld_exporter\` 自身日志里的具体报错（一眼就能区分 \`connection refused\`、\`Too many connections\` 与密码错误），再查数据库进程和宿主机资源：
+
+\`\`\`bash
+journalctl -u mysqld_exporter -n 30 --no-pager
+systemctl status mysqld || systemctl status mysql
+dmesg -T | grep -iE 'oom|killed process.*mysqld' | tail -n 10
+df -h
+\`\`\`
+
+若确认 \`mysqld\` 进程已退出，拉起前务必先看 MySQL 错误日志（\`log_error\`）末尾 100 行和磁盘空间，避免在磁盘 100% 满的情况下反复重启失败。`,
+      notes: [
+        '注意：如果 `mysqld_exporter` 进程本身挂掉，`mysql_up` 指标会直接断流（没有样本）而不是等于 `0`。生产中应同时保留采集目标存活告警 `up{job=~".*mysql.*"} == 0` 与本规则互补。',
+      ],
+    },
+  },
+
+  MysqlSlaveReplicationLag: {
+    service: 'mysql',
+    match: ['MysqlSlaveReplicationLag - exporter'],
+    related: ['MysqlDown', 'MysqlSlowQueries'],
+    en: {
+      meaning:
+        'A MySQL replica (`mysql_slave_status_master_server_id > 0`) is more than 30 seconds behind its primary after subtracting any intentional delayed-replication window (`mysql_slave_status_seconds_behind_master - mysql_slave_status_sql_delay > 30`) for at least 1 minute. Read traffic routed to this replica sees stale data, and failover readiness is degraded until the replica catches up.',
+      causes: [
+        'A single large transaction on the primary (`ALTER TABLE`, bulk `DELETE`/`UPDATE` without batching) took minutes and is replaying serially on the replica.',
+        'Single-threaded SQL replay (`replica_parallel_workers = 0` or `1`) cannot keep up with highly concurrent primary writes.',
+        'A table on the primary lacks a primary key or unique index under `ROW`-format binlog, forcing the replica SQL thread to do a full table scan for every updated/deleted row.',
+        'Replica disk I/O saturation, heavy analytical reporting queries holding locks on the replica, or insufficient `innodb_buffer_pool_size` on a smaller replica host.',
+        'Network bandwidth throttling between primary and replica slowed the IO thread fetching bulky row binlogs.',
+      ],
+      diagnostics: `## Inspect replica thread state and current binlog event
+
+Log in to the lagging replica and check whether the IO thread is behind in fetching binlogs or the SQL workers are slow applying them:
+
+\`\`\`sql
+SHOW REPLICA STATUS\\G
+-- (On MySQL 5.7 / older 8.0: SHOW SLAVE STATUS\\G)
+SHOW FULL PROCESSLIST;
+\`\`\`
+
+Compare \`Master_Log_File\` / \`Read_Master_Log_Pos\` against \`Relay_Master_Log_File\` / \`Exec_Master_Log_Pos\`, and inspect \`State\` on the SQL worker threads in \`SHOW FULL PROCESSLIST\` (for example \`System lock\` or \`Executing event\` on a table missing an index).`,
+      notes: [
+        'Subtracting `mysql_slave_status_sql_delay` ensures an intentionally delayed disaster-recovery replica (configured via `MASTER_DELAY = 3600`) only alerts when it falls >30s behind its scheduled delay.',
+        'If the IO or SQL thread stops completely (`Slave_IO_Running: No` or `Slave_SQL_Running: No`), MySQL reports `Seconds_Behind_Master` as `NULL`, so pair this rule with `MysqlSlaveIoThreadNotRunning` and `MysqlSlaveSqlThreadNotRunning`.',
+      ],
+    },
+    zh: {
+      meaning:
+        'MySQL 从库（`mysql_slave_status_master_server_id > 0`）在扣除人为设置的延迟复制时间后，主从复制延迟连续 1 分钟超过 30 秒（`mysql_slave_status_seconds_behind_master - mysql_slave_status_sql_delay > 30`）。期间路由到该从库的读请求会读到旧数据，且主库故障时的主从切换 RTO 与数据一致性风险显著上升。',
+      causes: [
+        '主库执行了大事务（未分批的大表 `DELETE` / `UPDATE` 或非 Online DDL），binlog 在从库回放耗时数分钟。',
+        '从库未开启多线程并行复制（`replica_parallel_workers` / `slave_parallel_workers` 仍为 0 或过小），单线程追不上主库高并发写入。',
+        '`ROW` 格式 binlog 下某张被频繁更新/删除的表缺少主键或唯一索引，导致从库每回放一行都要做一次全表扫描。',
+        '从库机器规格偏小、磁盘 IOPS 打满，或从库上正在跑慢报表查询阻塞了回放线程。',
+        '跨机房主从链路带宽受限，IO 线程拉取大体积 binlog 滞后。',
+      ],
+      diagnostics: `## 判断是 IO 拉取慢还是 SQL 回放慢
+
+登录告警从库，检查复制状态与当前回放线程卡在哪条事件或表上：
+
+\`\`\`sql
+SHOW REPLICA STATUS\\G
+-- （MySQL 5.7 或旧版使用 SHOW SLAVE STATUS\\G）
+SHOW FULL PROCESSLIST;
+\`\`\`
+
+对比 \`Read_Master_Log_Pos\` 与 \`Exec_Master_Log_Pos\` 是否拉开差距，并在 \`SHOW FULL PROCESSLIST\` 中查看 SQL Worker 线程的 \`State\` 与耗时（无主键表回放常见长时间停在 \`Executing event\` / \`System lock\`）。`,
+      notes: [
+        '表达式减去了 `mysql_slave_status_sql_delay`，因此故意设置了 `MASTER_DELAY`（如防误删延迟 1 小时）的灾备从库不会误报，只有超出约定延迟 30 秒以上才会告警。',
+        '一旦 IO 线程或 SQL 线程彻底报错停止（`No`），MySQL 的 `Seconds_Behind_Master` 会变成 `NULL`，因此务必同时启用 `MysqlSlaveIoThreadNotRunning` 与 `MysqlSlaveSqlThreadNotRunning` 两条规则。',
+      ],
+    },
+  },
+
+  MysqlSlowQueries: {
+    service: 'mysql',
+    match: ['MySQL slow queries are piling up'],
+    related: ['MysqlDown', 'MysqlSlaveReplicationLag'],
+    en: {
+      meaning:
+        'MySQL recorded more than 10 slow queries over a 5-minute window (`increase(mysql_global_status_slow_queries[5m]) > 10`) for 2 minutes in a row. A query increments `Slow_queries` whenever its execution time exceeds `long_query_time` (or when `log_queries_not_using_indexes` is enabled). Sustained growth usually precedes thread-pool saturation, lock contention and connection exhaustion.',
+      causes: [
+        'A recent deployment introduced a query missing a composite index, or data growth pushed an existing query over a plan flip into a full table/index scan.',
+        'Row-lock or metadata-lock contention (`Waiting for table metadata lock` during DDL or long uncommitted transactions) made normally fast queries wait past `long_query_time`.',
+        'Buffer pool thrashing or disk I/O latency spikes slowed down physical page reads across many queries at once.',
+        '`log_queries_not_using_indexes = ON` is enabled in MySQL, causing fast small-table scans to count toward `Slow_queries`.',
+      ],
+      diagnostics: `## Group active and recent slow SQL fingerprints
+
+Check currently blocked or long-running sessions first, then aggregate top slow query fingerprints from \`performance_schema\`:
+
+\`\`\`sql
+SHOW FULL PROCESSLIST;
+
+SELECT DIGEST_TEXT, COUNT_STAR,
+       ROUND(SUM_TIMER_WAIT / 1e12, 2) AS total_sec,
+       ROUND(AVG_TIMER_WAIT / 1e12, 3) AS avg_sec,
+       SUM_ROWS_EXAMINED
+FROM performance_schema.events_statements_summary_by_digest
+ORDER BY SUM_TIMER_WAIT DESC
+LIMIT 10;
+\`\`\`
+
+Look for high \`SUM_ROWS_EXAMINED\` relative to rows returned (missing index) versus many sessions stuck in \`Waiting for ... lock\` in \`SHOW FULL PROCESSLIST\` (lock blocker).`,
+      notes: [
+        'Verify `SHOW GLOBAL VARIABLES LIKE \'long_query_time\'`: the MySQL default is `10` seconds, whereas many production teams tune it to `0.5` or `1` second — adjust the `> 10` threshold in the rule to match your `long_query_time` setting.',
+      ],
+    },
+    zh: {
+      meaning:
+        'MySQL 实例最近 5 分钟新增慢查询超过 10 条（`increase(mysql_global_status_slow_queries[5m]) > 10`），且持续 2 分钟。每当 SQL 执行耗时超过 `long_query_time`（或开启了记录未走索引查询）时该计数器就会累加；慢查询持续堆积往往是活跃线程暴涨、行锁阻塞乃至连接池打满的前兆。',
+      causes: [
+        '新上线功能漏建联合索引，或表数据量跨过临界点后优化器执行计划突变，退化为全表扫描。',
+        '长事务未提交或 DDL 引发元数据锁（`Waiting for table metadata lock`）/ 行锁等待，把原本几毫秒的正常 SQL 拖成慢查询。',
+        '底层磁盘 I/O 抖动或缓冲池命中率骤降，物理读延迟把整批查询耗时拉高。',
+        '实例开启了 `log_queries_not_using_indexes = ON`，导致极快的小表全扫也被计入 `Slow_queries`。',
+      ],
+      diagnostics: `## 查看现场活跃会话与 Top 慢 SQL 指纹
+
+先看当前是否有长耗时 SQL 或锁等待阻塞现场，再按 SQL 指纹汇总总耗时与扫描行数最高的语句：
+
+\`\`\`sql
+SHOW FULL PROCESSLIST;
+
+SELECT DIGEST_TEXT, COUNT_STAR,
+       ROUND(SUM_TIMER_WAIT / 1e12, 2) AS total_sec,
+       ROUND(AVG_TIMER_WAIT / 1e12, 3) AS avg_sec,
+       SUM_ROWS_EXAMINED
+FROM performance_schema.events_statements_summary_by_digest
+ORDER BY SUM_TIMER_WAIT DESC
+LIMIT 10;
+\`\`\`
+
+若 \`SUM_ROWS_EXAMINED\`（扫描行数）远大于返回行数，优先用 \`EXPLAIN\` 补索引；若 \`SHOW FULL PROCESSLIST\` 中大量会话卡在锁等待，优先查出阻塞源事务处理。`,
+      notes: [
+        '启用前建议核对实例的 `long_query_time`（MySQL 默认 10 秒，生产常调为 0.5s 或 1s），按你的慢日志口径相应微调规则中的 `> 10` 阈值。',
+      ],
+    },
+  },
+
+  // ---------------- Redis (redis_exporter) ----------------
+  RedisOutOfMemory: {
+    service: 'redis',
+    match: ['High Redis memory usage rate - exporter'],
+    related: ['RedisRejectedConnections'],
+    en: {
+      meaning:
+        'A Redis instance with a configured memory cap (`redis_memory_max_bytes > 0`) has used more than 85% of `maxmemory` for 1 minute (`redis_memory_used_bytes / redis_memory_max_bytes > 0.85`). Once usage hits 100%, Redis either rejects all write commands with `OOM command not allowed when used memory > \'maxmemory\'` (under `noeviction`) or aggressively evicts keys on every write, hurting latency and cache hit ratio.',
+      causes: [
+        'Keys are written without a TTL (`EXPIRE`), turning a cache cluster into unbounded permanent storage.',
+        'One or more hot "big keys" (multi-megabyte hashes, lists, sets or sorted sets) grew unexpectedly.',
+        'Client output buffers (`client-output-buffer-limit`) or replication backlog buffers swelled because a slow replica, `MONITOR` session or Pub/Sub consumer fell behind.',
+        'A traffic surge or cache-key prefix migration doubled active keys before old keys expired.',
+      ],
+      diagnostics: `## Check memory breakdown, eviction policy and big keys
+
+Inspect \`INFO memory\` to separate dataset memory from replication/client buffers and fragmentation, then sample key sizes safely (never run \`KEYS *\` in production):
+
+\`\`\`bash
+redis-cli INFO memory | grep -E 'used_memory_human|used_memory_rss_human|used_memory_dataset_perc|maxmemory_human|maxmemory_policy|mem_fragmentation_ratio'
+redis-cli INFO stats | grep -E 'evicted_keys'
+redis-cli --memkeys
+\`\`\`
+
+Note that \`--memkeys\` uses non-blocking \`SCAN\` sampling; run it against a read replica during peak hours if the primary is latency-sensitive.`,
+      notes: [
+        'The `redis_memory_max_bytes > 0` guard is deliberate: when `maxmemory` is unset (`0`, the default on 64-bit Redis without an explicit cap), `redis_memory_max_bytes` reports `0`. Set `maxmemory` explicitly on every production Redis instance and monitor host `HostOutOfMemory` alongside this rule.',
+        'Also watch `used_memory_rss` vs `used_memory`: during `BGSAVE` or `BGREWRITEAOF`, copy-on-write fork pages can push OS RSS well past `maxmemory` even when `used_memory` sits at 80%.',
+      ],
+    },
+    zh: {
+      meaning:
+        '配置了内存上限（`redis_memory_max_bytes > 0`）的 Redis 实例，已用内存占 `maxmemory` 的比例连续 1 分钟超过 85%（`redis_memory_used_bytes / redis_memory_max_bytes > 0.85`）。一旦触顶到 100%，在 `noeviction` 策略下所有写命令会直接报错 `OOM command not allowed`；在 LRU/LFU 淘汰策略下则会在每次写入时高频驱逐数据，导致缓存命中率跳水、尾延迟升高。',
+      causes: [
+        '新业务写入大量未设置过期时间（TTL）的 Key，把缓存实例当成了无上限持久化库。',
+        '存在体积失控的 BigKey（百万级元素的 Hash / Set / ZSet / List 或大体积 Value）。',
+        '主从全量同步重连、慢 Pub/Sub 订阅端或误开 `MONITOR`，导致复制输出缓冲区（Client Output Buffer）暴涨占满 `used_memory`。',
+        '缓存版本切换（更换 Key 前缀）或大促预热使新旧两份数据在过期窗口内同时驻留。',
+      ],
+      diagnostics: `## 核查内存分项构成、淘汰策略与大 Key 分布
+
+先通过 \`INFO memory\` 区分是业务数据集膨胀还是客户端/复制缓冲区占用（严禁在线上执行 \`KEYS *\`）：
+
+\`\`\`bash
+redis-cli INFO memory | grep -E 'used_memory_human|used_memory_rss_human|used_memory_dataset_perc|maxmemory_human|maxmemory_policy|mem_fragmentation_ratio'
+redis-cli INFO stats | grep -E 'evicted_keys'
+redis-cli --memkeys
+\`\`\`
+
+\`--memkeys\` 基于渐进式 \`SCAN\` 采样分析内存分布；在延迟极敏感的核心主库上，建议优先在从库执行大 Key 扫描。`,
+      notes: [
+        '表达式开头的 `redis_memory_max_bytes > 0` 用于过滤未配置 `maxmemory`（值为 0）的实例。生产环境务必显式配置 `maxmemory`（通常预留机器/容器内存的 25%–30% 给主从复制缓冲与持久化 fork 写时复制），并同时开启主机级 `HostOutOfMemory` 告警。',
+      ],
+    },
+  },
+
+  RedisRejectedConnections: {
+    service: 'redis',
+    match: ['Redis connection refused - exporter'],
+    related: ['RedisOutOfMemory'],
+    en: {
+      meaning:
+        'Redis rejected one or more incoming client connections over the last 5 minutes (`rate(redis_rejected_connections_total[5m]) > 0`) because `connected_clients` hit the configured `maxclients` ceiling. Unlike a network timeout, Redis accepted the TCP handshake and immediately closed the connection with `-ERR max number of clients reached`, causing immediate application errors.',
+      causes: [
+        'An application or serverless function opens a fresh Redis connection per request instead of reusing a bounded connection pool, or leaks connections on error paths.',
+        'Horizontal autoscaling (for example Kubernetes HPA multiplying Pod replicas) scaled total `pool_size × pod_count` past `maxclients`.',
+        'Idle client connections never close because Redis `timeout` is `0` (disabled) and application pools do not evict idle sockets.',
+        'The OS open-file limit (`ulimit -n` / systemd `LimitNOFILE`) on the `redis-server` process silently capped `maxclients` far below the value written in `redis.conf` (for example down to `1024 - 32 = 992`).',
+      ],
+      diagnostics: `## Check effective maxclients, LimitNOFILE and top client IPs
+
+Verify both the effective \`maxclients\` inside Redis (which Redis lowers automatically if OS \`LimitNOFILE\` is too small) and which client IPs hold the connections:
+
+\`\`\`bash
+redis-cli INFO clients
+redis-cli CONFIG GET maxclients timeout
+redis-cli CLIENT LIST | awk '{for(i=1;i<=NF;i++) if($i~/^addr=/) {sub(/addr=/,"",$i); sub(/:[0-9]+$/,"",$i); print $i}}' | sort | uniq -c | sort -rn | head -n 15
+\`\`\`
+
+If \`maxclients\` is unexpectedly low (like \`992\` or \`4064\`), check \`cat /proc/$(pidof redis-server)/limits | grep "Max open files"\` and raise \`LimitNOFILE\` in the systemd unit before raising \`maxclients\`.`,
+      notes: [
+        'To recover an instance immediately without restarting Redis, you can raise `CONFIG SET timeout 300` to drop long-idle leaked connections or `CONFIG SET maxclients <n>` (up to `LimitNOFILE - 32`) while rolling back the leaking client service.',
+      ],
+    },
+    zh: {
+      meaning:
+        '最近 5 分钟内 Redis 出现了拒绝客户端新建连接的情况（`rate(redis_rejected_connections_total[5m]) > 0`），原因是当前连接数触达了 `maxclients` 上限。此时客户端已建立连接却立即收到 `-ERR max number of clients reached` 并被断开，业务侧会直接报错。',
+      causes: [
+        '业务代码或 Serverless 函数每次请求新建连接而未复用连接池，或在异常分支发生连接泄漏。',
+        '业务容器在流量高峰横向扩容（HPA 副本数翻倍），`单实例连接池大小 × Pod 副本数` 超过了 Redis 的 `maxclients`。',
+        'Redis `timeout` 设为 `0`（不主动断开空闲连接），客户端退场或网络闪断留下的大量死连接长期占满槽位。',
+        '操作系统或 systemd 给 `redis-server` 进程配置的 `LimitNOFILE`（`ulimit -n`）过小，导致 Redis 启动时自动把实际生效的 `maxclients` 压低（例如被压到 `1024 - 32 = 992`）。',
+      ],
+      diagnostics: `## 核查实际生效的 maxclients 与来源客户端分布
+
+先对比 \`connected_clients\` 与实际生效的 \`maxclients\`（看是否被系统文件句柄数截断），再按来源 IP 统计是谁占满了连接：
+
+\`\`\`bash
+redis-cli INFO clients
+redis-cli CONFIG GET maxclients timeout
+redis-cli CLIENT LIST | awk '{for(i=1;i<=NF;i++) if($i~/^addr=/) {sub(/addr=/,"",$i); sub(/:[0-9]+$/,"",$i); print $i}}' | sort | uniq -c | sort -rn | head -n 15
+\`\`\`
+
+若 \`CONFIG GET maxclients\` 返回 \`992\` 或 \`4064\` 等异常偏小的值，执行 \`cat /proc/$(pidof redis-server)/limits | grep "Max open files"\` 检查进程句柄上限，调高 systemd 的 \`LimitNOFILE\`。`,
+      notes: [
+        '应急止血时无需重启 Redis：若存在大量空闲死连接（`CLIENT LIST` 中 `idle=` 很大），可动态执行 `CONFIG SET timeout 300` 让服务端自动回收空闲连接，并在句柄允许范围内用 `CONFIG SET maxclients` 临时扩容。',
+      ],
+    },
+  },
 };

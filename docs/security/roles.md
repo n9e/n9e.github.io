@@ -1,5 +1,5 @@
 ---
-title: "Roles and permission matrix"
+title: "Nightingale Built-in Roles & Permission Matrix"
 sidebar_label: "Roles and permission matrix"
 description: "Built-in roles, custom roles, and which menu and API operations each grants."
 last_reviewed: 2026-10-10

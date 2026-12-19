@@ -70,7 +70,7 @@ CronJob 后续生成的 Job 成功，不会移除旧的失败 Job。先核对各
 
 ## 相关告警
 
-- [KubeJobNotCompleted](/alert-rules/kubernetes#kubejobnotcompleted)：Job …/… is taking more than … to complete.
+- [KubeJobNotCompleted](/alert-rules/kubernetes)：Job …/… is taking more than … to complete.
 - [KubePodCrashLooping](/alert-rules/kubernetes/kubepodcrashlooping)：Pod …/… (…) is in waiting state (reason: "CrashLoopBackOff").
 
 ## Prometheus 规则 YAML

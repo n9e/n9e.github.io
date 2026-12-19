@@ -1,7 +1,7 @@
 ---
 title: "Docker Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Docker"
-description: "Collects per-container CPU, memory, block and network IO plus daemon state through the Docker API; the dashboard is written against docker_* metrics and verified on real hosts."
+description: "Collect per-container CPU, memory, disk and network I/O plus daemon state via the Docker API, with a prebuilt dashboard built on docker_* metrics."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Docker
 toc_max_heading_level: 2

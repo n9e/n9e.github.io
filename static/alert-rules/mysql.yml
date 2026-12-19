@@ -46,7 +46,7 @@ groups:
           severity: warning
         annotations:
           summary: "MySQL slow queries are piling up over the last 5 minutes"
-          runbook_url: "https://n9e.io/alert-rules/mysql"
+          runbook_url: "https://n9e.io/alert-rules/mysql/mysqlslowqueries"
       - alert: "MysqlInnodbLogWaits - exporter"
         expr: |-
           rate(mysql_global_status_innodb_log_waits[15m]) > 10
@@ -70,7 +70,7 @@ groups:
         labels:
           severity: critical
         annotations:
-          runbook_url: "https://n9e.io/alert-rules/mysql"
+          runbook_url: "https://n9e.io/alert-rules/mysql/mysqlslavereplicationlag"
       - alert: "MysqlSlaveSqlThreadNotRunning - exporter"
         expr: |-
           mysql_slave_status_master_server_id > 0 and ON (instance) mysql_slave_status_slave_sql_running == 0
@@ -85,7 +85,7 @@ groups:
         labels:
           severity: critical
         annotations:
-          runbook_url: "https://n9e.io/alert-rules/mysql"
+          runbook_url: "https://n9e.io/alert-rules/mysql/mysqldown"
   - name: "mysql-categraf"
     rules:
       - alert: "Mysql has opened a large number of file handles. Please be aware - categraf"

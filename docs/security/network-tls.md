@@ -1,5 +1,5 @@
 ---
-title: "Network and TLS hardening"
+title: "Nightingale Network Security & HTTPS/TLS Setup"
 sidebar_label: "Network and TLS hardening"
 description: "Terminate TLS, restrict the write endpoints, and which ports must not face the internet."
 last_reviewed: 2026-10-10

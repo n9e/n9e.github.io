@@ -1,5 +1,5 @@
 ---
-title: "配置文件布局"
+title: "夜莺监控 etc/ 配置文件目录结构说明"
 sidebar_label: "配置文件布局"
 description: "配置是一个目录：config.toml 供 n9e、alert、pushgw 读取，etc/edge 供 n9e-edge 读取；环境变量只填空缺，不覆盖已有配置。"
 last_reviewed: 2026-10-10

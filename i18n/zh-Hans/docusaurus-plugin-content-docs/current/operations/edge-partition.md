@@ -1,5 +1,5 @@
 ---
-title: "边缘断网行为"
+title: "夜莺边缘机房（n9e-edge）断网自治与同步行为"
 sidebar_label: "边缘断网行为"
 description: "n9e-edge 失联时会怎样：判定继续、通知走本地、之后什么会同步回来。"
 last_reviewed: 2026-12-18

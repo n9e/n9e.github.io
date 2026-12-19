@@ -1,5 +1,5 @@
 ---
-title: "Configuration reference"
+title: "Nightingale Configuration Reference (config.toml)"
 sidebar_label: "Configuration reference"
 description: "Every key in config.toml and etc/edge/edge.toml, with defaults and which process reads it."
 last_reviewed: 2026-10-10

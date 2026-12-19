@@ -27,9 +27,9 @@ Redis 告警规则：内存使用率过高、key 驱逐速率升高、连接被�
 | High Redis client connection count - exporter | 警告 | 1 分钟 |
 | High Redis eviction rate - exporter | 警告 | 1 分钟 |
 | High Redis latency - exporter | 警告 | 1 分钟 |
-| High Redis memory usage rate - exporter | 警告 | 1 分钟 |
+| [High Redis memory usage rate - exporter](/alert-rules/redis/redisoutofmemory) | 警告 | 1 分钟 |
 | Low Redis hit rate - exporter | 警告 | 1 分钟 |
-| Redis connection refused - exporter | 警告 | — |
+| [Redis connection refused - exporter](/alert-rules/redis/redisrejectedconnections) | 警告 | — |
 | Redis has just been restarted, please be aware - exporter | 提醒 | — |
 | High Redis eviction rate | 警告 | 1 分钟 |
 | High Redis memory usage rate | 警告 | 1 分钟 |
@@ -88,18 +88,7 @@ sum without (cmd) (rate(redis_commands_duration_seconds_total[5m])) / rate(redis
 
 ### High Redis memory usage rate - exporter
 
-警告 · 1 分钟 · 触发条件:
-
-```promql
-redis_memory_max_bytes > 0 and (redis_memory_used_bytes / redis_memory_max_bytes) > 0.85
-```
-
-处置步骤:
-
-1. INFO memory 确认 used_memory_rss 与碎片率 mem_fragmentation_ratio，碎片高可开启 activedefrag；
-1. 用 redis-cli --bigkeys / --memkeys 定位大 key 并拆分或补 TTL；
-1. 检查是否有未设过期时间的 key 在持续堆积；
-1. 确认 maxmemory-policy 后按需扩容内存或分片。
+警告 · 1 分钟 · PromQL、常见原因与处置步骤：[RedisOutOfMemory](/alert-rules/redis/redisoutofmemory)
 
 ### Low Redis hit rate - exporter
 
@@ -121,18 +110,7 @@ rate(redis_keyspace_hits_total[5m])
 
 ### Redis connection refused - exporter
 
-警告 · — · 触发条件:
-
-```promql
-(rate(redis_rejected_connections_total[5m])) > 0
-```
-
-处置步骤:
-
-1. INFO clients 对比 connected_clients 与 CONFIG GET maxclients；
-1. 用 CLIENT LIST 按来源地址统计，定位连接泄漏的应用；
-1. 应急执行 CONFIG SET maxclients \<更大值>，同时确认系统 ulimit -n 足够；
-1. 根因侧收敛应用连接池大小、开启连接复用。
+警告 · — · PromQL、常见原因与处置步骤：[RedisRejectedConnections](/alert-rules/redis/redisrejectedconnections)
 
 ### Redis has just been restarted, please be aware - exporter
 

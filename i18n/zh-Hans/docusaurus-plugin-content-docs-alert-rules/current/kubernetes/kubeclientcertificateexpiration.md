@@ -63,8 +63,8 @@ apiserver_client_certificate_expiration_seconds_count{job="apiserver"} > 0 and o
 
 ## 相关告警
 
-- [KubeletClientCertificateExpiration](/alert-rules/kubernetes#kubeletclientcertificateexpiration)：Client certificate for Kubelet on node … expires in ….
-- [KubeletServerCertificateExpiration](/alert-rules/kubernetes#kubeletservercertificateexpiration)：Server certificate for Kubelet on node … expires in ….
+- [KubeletClientCertificateExpiration](/alert-rules/kubernetes)：Client certificate for Kubelet on node … expires in ….
+- [KubeletServerCertificateExpiration](/alert-rules/kubernetes)：Server certificate for Kubelet on node … expires in ….
 - [KubeNodeNotReady](/alert-rules/kubernetes/kubenodenotready)：… has been unready for more than 15 minutes.
 
 ## Prometheus 规则 YAML

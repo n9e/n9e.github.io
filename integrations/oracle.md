@@ -1,7 +1,7 @@
 ---
 title: "Oracle Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Oracle"
-description: "Runs a customizable set of SQL queries with a read-only account to collect sessions, tablespaces, wait events and cache hit ratios; a Linux Categraf can monitor Oracle on Windows remotely."
+description: "Collect Oracle sessions, tablespaces, wait events and cache hit ratios via customizable read-only SQL queries, locally or remotely from a Linux Categraf."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Oracle
 toc_max_heading_level: 2

@@ -1,7 +1,7 @@
 ---
 title: "SQLServer Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "SQLServer"
-description: "Collects connections, waits, buffer pool, log usage and database state from DMVs and performance counters; VIEW SERVER STATE is all the permission it needs."
+description: "Query SQL Server DMVs and performance counters (requiring only VIEW SERVER STATE) for connections, wait stats, buffer pool, log usage and DB health."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/SQLServer
 toc_max_heading_level: 2

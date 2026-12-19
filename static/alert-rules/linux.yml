@@ -13,7 +13,7 @@ groups:
           severity: warning
         annotations:
           summary: "Node out of memory (instance {{ $labels.instance }})"
-          runbook_url: "https://n9e.io/alert-rules/linux"
+          runbook_url: "https://n9e.io/alert-rules/linux/hostoutofmemory"
       - alert: "Host under memory pressure"
         expr: |-
           rate(node_vmstat_pgmajfault[1m]) > 1000
@@ -120,7 +120,7 @@ groups:
           severity: warning
         annotations:
           summary: "Host high CPU load (instance {{ $labels.instance }})"
-          runbook_url: "https://n9e.io/alert-rules/linux"
+          runbook_url: "https://n9e.io/alert-rules/linux/hosthighcpuload"
       - alert: "CPU stolen by other cloud guests"
         expr: |-
           avg by(instance) (rate(node_cpu_seconds_total{mode="steal"}[5m])) * 100 > 10
@@ -170,7 +170,7 @@ groups:
           severity: warning
         annotations:
           summary: "Host OOM kill detected (instance {{ $labels.instance }})"
-          runbook_url: "https://n9e.io/alert-rules/linux"
+          runbook_url: "https://n9e.io/alert-rules/linux/hostoomkilldetected"
       - alert: "Host network receive errors"
         expr: |-
           rate(node_network_receive_errs_total[2m]) / rate(node_network_receive_packets_total[2m]) > 0.01
@@ -215,7 +215,7 @@ groups:
           severity: warning
         annotations:
           summary: "Host clock skew (instance {{ $labels.instance }})"
-          runbook_url: "https://n9e.io/alert-rules/linux"
+          runbook_url: "https://n9e.io/alert-rules/linux/nodeclockskewdetected"
       - alert: "Host clock not synchronising"
         expr: |-
           min_over_time(node_timex_sync_status[1m]) == 0 and node_timex_maxerror_seconds >= 16
@@ -267,7 +267,7 @@ groups:
           severity: warning
         annotations:
           summary: "Filesystem on {{ $labels.device }} at {{ $labels.instance }} has only {{ printf \"%.2f\" $value }}% available space left."
-          runbook_url: "https://n9e.io/alert-rules/linux"
+          runbook_url: "https://n9e.io/alert-rules/linux/nodefilesystemalmostoutofspace"
       - alert: "Node disk almost full - S1 - space - 3"
         expr: |-
           (
@@ -280,7 +280,7 @@ groups:
           severity: critical
         annotations:
           summary: "Filesystem on {{ $labels.device }} at {{ $labels.instance }} has only {{ printf \"%.2f\" $value }}% available space left."
-          runbook_url: "https://n9e.io/alert-rules/linux"
+          runbook_url: "https://n9e.io/alert-rules/linux/nodefilesystemalmostoutofspace"
       - alert: "Node disk almost full - S2 - inodes - 40"
         expr: |-
           (

@@ -1,7 +1,7 @@
 ---
 title: "AutoMQ Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "AutoMQ"
-description: "AutoMQ exposes metrics through an OTel Collector or its own Prometheus endpoint; templates cover cluster overview, brokers, topics, consumer groups and detail."
+description: "Scrape AutoMQ via its Prometheus endpoint or OTel Collector, with dashboards covering cluster overview, brokers, topics and consumer group lag."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/AutoMQ
 toc_max_heading_level: 2

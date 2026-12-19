@@ -1,7 +1,7 @@
 ---
 title: "Tencent Cloud Monitoring: Built-in Dashboards & Setup"
 sidebar_label: "Tencent Cloud"
-description: "Scrape Cloud Monitor metrics converted to Prometheus format by the tencentcloud-exporter; templates cover CVM, CKafka, PostgreSQL, Redis, TDSQL-C and load balancers."
+description: "Scrape Tencent Cloud Monitor metrics via tencentcloud-exporter, with dashboards and alert rules for CVM, CKafka, PostgreSQL, Redis, TDSQL-C and CLB."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Tencent
 toc_max_heading_level: 2

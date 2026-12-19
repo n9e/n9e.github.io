@@ -1,5 +1,5 @@
 ---
-title: "即时查询"
+title: "夜莺监控指标即时查询（PromQL Metrics Explorer）"
 sidebar_label: "即时查询"
 description: "对任意已注册数据源即席写 PromQL，用的是和规则相同的查询编辑器。"
 last_reviewed: 2026-10-10

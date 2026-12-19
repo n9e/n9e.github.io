@@ -1,5 +1,5 @@
 ---
-title: "记录规则"
+title: "在夜莺监控中配置记录规则（Recording Rules）"
 sidebar_label: "记录规则"
 description: "按计划预先计算开销大的表达式，改为对结果告警。"
 last_reviewed: 2026-10-10

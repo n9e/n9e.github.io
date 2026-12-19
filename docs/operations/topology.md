@@ -1,5 +1,5 @@
 ---
-title: "Production topology"
+title: "Nightingale Production Deployment Topologies"
 sidebar_label: "Production topology"
 description: "Reference layouts for one team, one company, and multi-site with edge alerting."
 last_reviewed: 2026-10-10

@@ -35,7 +35,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          runbook_url: "https://n9e.io/alert-rules/redis"
+          runbook_url: "https://n9e.io/alert-rules/redis/redisoutofmemory"
       - alert: "Low Redis hit rate - exporter"
         expr: |-
           rate(redis_keyspace_hits_total[5m])
@@ -53,7 +53,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          runbook_url: "https://n9e.io/alert-rules/redis"
+          runbook_url: "https://n9e.io/alert-rules/redis/redisrejectedconnections"
       - alert: "Redis has just been restarted, please be aware - exporter"
         expr: |-
           redis_uptime_in_seconds < 600

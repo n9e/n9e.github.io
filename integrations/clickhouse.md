@@ -1,7 +1,7 @@
 ---
 title: "ClickHouse Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "ClickHouse"
-description: "Reads system.metrics, system.events and system.asynchronous_metrics over HTTP; queries, merges, replication queues and memory all come with metric descriptions."
+description: "Query ClickHouse system.metrics, system.events and asynchronous_metrics over HTTP to monitor queries, background merges, replication queues and RAM."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/ClickHouse
 toc_max_heading_level: 2

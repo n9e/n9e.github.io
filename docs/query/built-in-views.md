@@ -1,5 +1,5 @@
 ---
-title: "Built-in metric views"
+title: "Nightingale Built-in Host Metric Views"
 sidebar_label: "Built-in metric views"
 description: "Pre-built views for hosts, containers and common middleware, and how to add your own."
 last_reviewed: 2026-10-10

@@ -1,5 +1,5 @@
 ---
-title: "Test a notification end to end"
+title: "Test an Alert Notification Channel End to End"
 sidebar_label: "Test a notification end to end"
 description: "Send a test message through a real channel, from rule to phone, before you rely on it at 3 a.m."
 last_reviewed: 2026-10-10

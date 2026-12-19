@@ -3,7 +3,7 @@ title: "238 Prometheus Alert Rules with Runbooks (Free YAML)"
 sidebar_label: "Overview"
 sidebar_position: 0
 slug: /
-description: "238 Prometheus alert rules for 8 services, including Kubernetes, Linux, MySQL and Redis. Every rule has a PromQL condition, a severity, a duration and runbook steps. Free to download as Prometheus rules files."
+description: "238 Prometheus alert rules across 8 services (Kubernetes, Linux, MySQL, Redis & more) with PromQL, severity, for duration, runbooks and free YAML files."
 last_reviewed: 2026-10-13
 custom_edit_url: null
 mdx:
@@ -36,10 +36,13 @@ Using Nightingale? Skip manual YAML management and [import the integration templ
 
 ## Runbooks by alert name
 
-These standard alert names, used by kubernetes-mixin and kube-prometheus, each have their own page with the meaning, common causes, the rule and the runbook.
+These standard alert names — used across kubernetes-mixin, kube-prometheus and awesome-prometheus-alerts — each have their own page with the meaning, common causes, PromQL expression and runbook.
 
 - **Kubernetes**: [KubeClientCertificateExpiration](/alert-rules/kubernetes/kubeclientcertificateexpiration), [KubeAPIErrorBudgetBurn](/alert-rules/kubernetes/kubeapierrorbudgetburn), [KubeAggregatedAPIDown](/alert-rules/kubernetes/kubeaggregatedapidown), [KubeContainerWaiting](/alert-rules/kubernetes/kubecontainerwaiting), [KubeCPUOvercommit](/alert-rules/kubernetes/kubecpuovercommit), [KubeDaemonSetMisScheduled](/alert-rules/kubernetes/kubedaemonsetmisscheduled), [KubeDeploymentReplicasMismatch](/alert-rules/kubernetes/kubedeploymentreplicasmismatch), [KubeDeploymentRolloutStuck](/alert-rules/kubernetes/kubedeploymentrolloutstuck), [KubeHpaMaxedOut](/alert-rules/kubernetes/kubehpamaxedout), [KubeJobFailed](/alert-rules/kubernetes/kubejobfailed), [KubeletDown](/alert-rules/kubernetes/kubeletdown), [KubeletTooManyPods](/alert-rules/kubernetes/kubelettoomanypods), [KubeMemoryOvercommit](/alert-rules/kubernetes/kubememoryovercommit), [KubeNodeNotReady](/alert-rules/kubernetes/kubenodenotready), [KubePersistentVolumeFillingUp](/alert-rules/kubernetes/kubepersistentvolumefillingup), [KubePodCrashLooping](/alert-rules/kubernetes/kubepodcrashlooping), [KubePodNotReady](/alert-rules/kubernetes/kubepodnotready), [KubeQuotaAlmostFull](/alert-rules/kubernetes/kubequotaalmostfull), [KubeStatefulSetReplicasMismatch](/alert-rules/kubernetes/kubestatefulsetreplicasmismatch)
 - **Prometheus**: [PrometheusOperatorRejectedResources](/alert-rules/prometheus/prometheusoperatorrejectedresources), [PrometheusBadConfig](/alert-rules/prometheus/prometheusbadconfig), [PrometheusNotConnectedToAlertmanagers](/alert-rules/prometheus/prometheusnotconnectedtoalertmanagers), [PrometheusRemoteWriteBehind](/alert-rules/prometheus/prometheusremotewritebehind), [PrometheusRemoteWriteDesiredShards](/alert-rules/prometheus/prometheusremotewritedesiredshards), [PrometheusRuleFailures](/alert-rules/prometheus/prometheusrulefailures), [PrometheusTargetLimitHit](/alert-rules/prometheus/prometheustargetlimithit)
+- **Linux**: [HostOutOfMemory](/alert-rules/linux/hostoutofmemory), [HostHighCpuLoad](/alert-rules/linux/hosthighcpuload), [HostOomKillDetected](/alert-rules/linux/hostoomkilldetected), [NodeClockSkewDetected](/alert-rules/linux/nodeclockskewdetected), [NodeFilesystemAlmostOutOfSpace](/alert-rules/linux/nodefilesystemalmostoutofspace)
+- **MySQL**: [MysqlSlowQueries](/alert-rules/mysql/mysqlslowqueries), [MysqlSlaveReplicationLag](/alert-rules/mysql/mysqlslavereplicationlag), [MysqlDown](/alert-rules/mysql/mysqldown)
+- **Redis**: [RedisOutOfMemory](/alert-rules/redis/redisoutofmemory), [RedisRejectedConnections](/alert-rules/redis/redisrejectedconnections)
 
 ## Rule format
 

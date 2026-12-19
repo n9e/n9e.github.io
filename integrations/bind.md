@@ -1,7 +1,7 @@
 ---
 title: "BIND DNS Monitoring: Categraf Config & Alert Rules"
 sidebar_label: "Bind"
-description: "Collects query counts, response codes, cache and memory contexts from BIND's statistics channel (XML v3); rules watch rising SERVFAIL and unreachable servers."
+description: "Collect DNS query rates, rcodes, cache and memory stats from BIND's XML v3 statistics-channels, with alert rules for SERVFAIL spikes and outages."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Bind
 toc_max_heading_level: 2

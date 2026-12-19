@@ -1,5 +1,5 @@
 ---
-title: "Inspect workflow execution records"
+title: "Inspect Event Pipeline Execution Records in n9e"
 sidebar_label: "Inspect workflow execution records"
 description: "Execution records trace each event through every processor: what each one changed, whether the event was dropped, and where it was sent."
 last_reviewed: 2026-10-10

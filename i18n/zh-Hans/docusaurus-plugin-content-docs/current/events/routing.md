@@ -1,5 +1,5 @@
 ---
-title: "条件路由"
+title: "夜莺按标签与告警级别做条件通知路由"
 sidebar_label: "条件路由"
 description: "根据标签和级别把事件送到不同的媒介或团队。"
 last_reviewed: 2026-10-10

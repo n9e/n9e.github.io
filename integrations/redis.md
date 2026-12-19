@@ -1,7 +1,7 @@
 ---
 title: "Redis Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Redis"
-description: "Runs INFO against Redis to collect memory, hit ratio, connections, slowlog and replication state; includes a Sentinel input and templates for redis_exporter."
+description: "Collect Redis memory, hit ratio, clients, slowlog and replication via INFO (plus Sentinel), with dashboards and rules for Categraf and redis_exporter."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Redis
 toc_max_heading_level: 2

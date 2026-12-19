@@ -1,5 +1,5 @@
 ---
-title: "改写标签与补充上下文"
+title: "在夜莺事件 Pipeline 中改写标签与补充上下文"
 sidebar_label: "改写标签与补充上下文"
 description: "重命名或新增标签，或者调用你自己的接口，把返回的内容写回事件。"
 last_reviewed: 2026-10-10

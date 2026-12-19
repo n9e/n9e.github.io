@@ -1,5 +1,5 @@
 ---
-title: "用模拟事件试跑"
+title: "用模拟告警事件试跑与调试夜莺 Pipeline"
 sidebar_label: "用模拟事件试跑"
 description: "对一条手写的事件跑一遍 Pipeline，在上线前看每个处理器的输出。"
 last_reviewed: 2026-10-10

@@ -1,5 +1,5 @@
 ---
-title: "AI 摘要处理器"
+title: "夜莺事件 Pipeline AI 告警摘要处理器"
 sidebar_label: "AI 摘要处理器"
 description: "通知之前让大模型给每个事件写一段摘要：模型怎么接、提示词模板怎么写、结果落在哪、调用失败会怎样。"
 last_reviewed: 2026-10-10

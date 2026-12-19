@@ -1,5 +1,5 @@
 ---
-title: "升级与数据库迁移"
+title: "夜莺监控版本升级与数据库迁移操作指南"
 sidebar_label: "升级与数据库迁移"
 description: "schema 迁移在启动时怎么跑，以及多实例部署该按什么顺序升级。"
 last_reviewed: 2026-10-10

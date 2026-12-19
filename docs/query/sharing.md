@@ -1,5 +1,5 @@
 ---
-title: "Anonymous time-limited sharing"
+title: "Time-Limited Anonymous Dashboard Sharing in n9e"
 sidebar_label: "Anonymous time-limited sharing"
 description: "Share one dashboard through a link that expires, without creating an account for the viewer."
 last_reviewed: 2026-10-10

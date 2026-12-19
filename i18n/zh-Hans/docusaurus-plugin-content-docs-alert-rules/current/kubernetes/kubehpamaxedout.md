@@ -85,7 +85,7 @@ kubectl get hpa "$hpa" -n "$ns" -w
 
 ## 相关告警
 
-- [KubeHpaReplicasMismatch](/alert-rules/kubernetes#kubehpareplicasmismatch)：HPA …/… has not matched the desired number of replicas for longer than 15 minutes.
+- [KubeHpaReplicasMismatch](/alert-rules/kubernetes)：HPA …/… has not matched the desired number of replicas for longer than 15 minutes.
 - [KubeCPUOvercommit](/alert-rules/kubernetes/kubecpuovercommit)：Cluster … has overcommitted CPU resource requests for Pods by … CPU shares and cannot tolerate node failure.
 - [KubeMemoryOvercommit](/alert-rules/kubernetes/kubememoryovercommit)：Cluster … has overcommitted memory resource requests for Pods by … bytes and cannot tolerate node failure.
 - [KubeDeploymentReplicasMismatch](/alert-rules/kubernetes/kubedeploymentreplicasmismatch)：Deployment …/… has not matched the expected number of replicas for longer than 15 minutes.

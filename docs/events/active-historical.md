@@ -1,5 +1,5 @@
 ---
-title: "Active and historical events"
+title: "Active vs Historical Alert Events in Nightingale"
 sidebar_label: "Active and historical events"
 description: "Active events hold alerts that have not recovered; on recovery they move to history. Both lists are searchable by label, severity and business group, in bulk."
 last_reviewed: 2026-10-10

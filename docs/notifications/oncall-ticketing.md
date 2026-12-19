@@ -1,5 +1,5 @@
 ---
-title: "PagerDuty / FlashDuty / Jira"
+title: "PagerDuty, Flashduty & Jira Alert Integration"
 sidebar_label: "PagerDuty / FlashDuty / Jira"
 description: "Hand events to an on-call platform or open a ticket, with the field mapping each one expects."
 last_reviewed: 2026-10-10

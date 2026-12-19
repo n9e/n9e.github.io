@@ -1,5 +1,5 @@
 ---
-title: "Metrics explorer"
+title: "Nightingale PromQL Metrics Explorer Guide"
 sidebar_label: "Metrics explorer"
 description: "Ad-hoc PromQL against any registered source, with the same query editor rules use."
 last_reviewed: 2026-10-10

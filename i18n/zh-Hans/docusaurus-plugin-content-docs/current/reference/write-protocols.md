@@ -1,5 +1,5 @@
 ---
-title: "数据写入协议"
+title: "夜莺监控指标写入协议参考（Remote Write / OpenTSDB）"
 sidebar_label: "数据写入协议"
 description: "Prometheus Remote Write、OpenTSDB、Datadog、Falcon：端点、报文、标签处理。"
 last_reviewed: 2026-10-10

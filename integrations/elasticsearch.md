@@ -1,7 +1,7 @@
 ---
 title: "Elasticsearch Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Elasticsearch"
-description: "Collects cluster health, node JVM, thread pools, index and shard state through Elasticsearch's own HTTP API; one node is enough to see the whole cluster on small deployments."
+description: "Collect cluster health, node JVM heap, thread pools, indices and shard state via Elasticsearch's HTTP API, with prebuilt dashboards and PromQL rules."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Elasticsearch
 toc_max_heading_level: 2

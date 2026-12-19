@@ -50,8 +50,8 @@ min_over_time(prometheus_operator_managed_resources{state="rejected",job="promet
 
 ## 相关告警
 
-- [PrometheusOperatorReconcileErrors](/alert-rules/prometheus#prometheusoperatorreconcileerrors)：… of reconciling operations failed for … controller in … namespace.
-- [PrometheusOperatorSyncFailed](/alert-rules/prometheus#prometheusoperatorsyncfailed)：Controller … in … namespace fails to reconcile … objects.
+- [PrometheusOperatorReconcileErrors](/alert-rules/prometheus)：… of reconciling operations failed for … controller in … namespace.
+- [PrometheusOperatorSyncFailed](/alert-rules/prometheus)：Controller … in … namespace fails to reconcile … objects.
 - [PrometheusBadConfig](/alert-rules/prometheus/prometheusbadconfig)：Prometheus …/… has failed to reload its configuration.
 
 ## Prometheus 规则 YAML

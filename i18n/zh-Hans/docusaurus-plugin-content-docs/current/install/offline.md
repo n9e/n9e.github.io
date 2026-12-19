@@ -1,5 +1,5 @@
 ---
-title: "离线部署"
+title: "夜莺监控内网离线部署指南"
 sidebar_label: "离线部署"
 description: "在没有外网的机器上安装：需要提前准备的包、镜像和集成模板。"
 last_reviewed: 2026-10-10

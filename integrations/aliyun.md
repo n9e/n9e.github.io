@@ -1,7 +1,7 @@
 ---
 title: "Alibaba Cloud Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "Alibaba Cloud"
-description: "Pulls ECS, RDS, Redis, SLB, CDN, ARMS and other product metrics through the CloudMonitor OpenAPI; the template ships dozens of per-product dashboards and rules."
+description: "Pull Alibaba Cloud ECS, RDS, Redis, SLB, CDN and ARMS metrics via CloudMonitor OpenAPI, with dozens of per-service dashboards and alert rules."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/AliYun
 toc_max_heading_level: 2

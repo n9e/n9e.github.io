@@ -1,5 +1,5 @@
 ---
-title: "模板与变量"
+title: "夜莺告警通知模板编写与 Go 模板变量"
 sidebar_label: "模板与变量"
 description: "消息模板用 Go text/template，变量都挂在 $event 上；写错的变量不报错、只在消息里留空白，预览能提前发现。"
 last_reviewed: 2026-10-10

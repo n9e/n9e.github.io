@@ -1,5 +1,5 @@
 ---
-title: "Retries and delivery status"
+title: "Alert Notification Retries & Delivery Status"
 sidebar_label: "Retries and delivery status"
 description: "Failed sends are retried only for connection failures, with parameters per send type; the outcome of every message is in the notification log, kept for seven days."
 last_reviewed: 2026-10-10

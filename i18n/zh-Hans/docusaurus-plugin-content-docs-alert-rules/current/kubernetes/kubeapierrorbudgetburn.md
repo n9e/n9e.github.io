@@ -92,8 +92,8 @@ sum(apiserver_request:burnrate6h) > (1.00 * 0.01000)
 
 ## 相关告警
 
-- [KubeAPIDown](/alert-rules/kubernetes#kubeapidown)：KubeAPI has disappeared from Prometheus target discovery.
-- [KubeClientErrors](/alert-rules/kubernetes#kubeclienterrors)：Kubernetes API server client '…/…' is experiencing … errors.'
+- [KubeAPIDown](/alert-rules/kubernetes)：KubeAPI has disappeared from Prometheus target discovery.
+- [KubeClientErrors](/alert-rules/kubernetes)：Kubernetes API server client '…/…' is experiencing … errors.'
 - [KubeAggregatedAPIDown](/alert-rules/kubernetes/kubeaggregatedapidown)：Kubernetes aggregated API …/… has been only …% available over the last 10m.
 
 ## Prometheus 规则 YAML

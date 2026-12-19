@@ -1,5 +1,5 @@
 ---
-title: "脚本媒介"
+title: "夜莺自定义告警通知脚本配置（脚本媒介）"
 sidebar_label: "脚本媒介"
 description: "把事件交给你自己的程序：脚本怎么保存和执行、stdin 里收到什么、成功和失败怎么记录。"
 last_reviewed: 2026-10-10

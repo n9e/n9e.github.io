@@ -2,7 +2,7 @@
 title: "30 Prometheus Self-Monitoring Alert Rules with Runbooks"
 sidebar_label: "Prometheus"
 sidebar_position: 2
-description: "30 ready-to-use Prometheus self-monitoring alert rules in PromQL, each with severity, duration and runbook steps. Metrics from Prometheus's own /metrics, Prometheus Operator. Download as a Prometheus rules file or import into Nightingale."
+description: "30 Prometheus self-monitoring alert rules in PromQL (Prometheus's own /metrics, Prometheus Operator) with severity, runbooks and downloadable YAML."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Kubernetes
 toc_max_heading_level: 2

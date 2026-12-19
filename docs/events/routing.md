@@ -1,5 +1,5 @@
 ---
-title: "Conditional routing"
+title: "Conditional Alert Routing by Labels & Severity"
 sidebar_label: "Conditional routing"
 description: "Send an event to different channels or teams depending on its labels and severity."
 last_reviewed: 2026-10-10

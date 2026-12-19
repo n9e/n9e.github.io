@@ -50,7 +50,7 @@ increase(prometheus_rule_evaluation_failures_total{job="prometheus-k8s",namespac
 
 ## 相关告警
 
-- [PrometheusMissingRuleEvaluations](/alert-rules/prometheus#prometheusmissingruleevaluations)：Prometheus …/… has missed … rule group evaluations in the last 5m.
+- [PrometheusMissingRuleEvaluations](/alert-rules/prometheus)：Prometheus …/… has missed … rule group evaluations in the last 5m.
 - [PrometheusBadConfig](/alert-rules/prometheus/prometheusbadconfig)：Prometheus …/… has failed to reload its configuration.
 - [PrometheusOperatorRejectedResources](/alert-rules/prometheus/prometheusoperatorrejectedresources)：Prometheus operator in … namespace rejected … …/… resources.
 

@@ -1,5 +1,5 @@
 ---
-title: "MCP 工具"
+title: "夜莺内置 MCP Server 工具集参考手册"
 sidebar_label: "MCP 工具"
 description: "13 个工具集共 74 个工具的参数，以及读写之分。"
 last_reviewed: 2026-10-10

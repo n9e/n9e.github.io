@@ -1,7 +1,7 @@
 ---
 title: "Extract Metrics from Logs with mtail: Categraf Config"
 sidebar_label: "Mtail"
-description: "Categraf embeds mtail: extract counters, gauges and histograms from log files with regular expressions and expressions, without shipping the logs to a log system first."
+description: "Extract Prometheus counters, gauges and histograms directly from local log files via Categraf’s embedded mtail engine without shipping raw logs."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/Mtail
 toc_max_heading_level: 2

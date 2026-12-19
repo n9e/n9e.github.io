@@ -1,5 +1,5 @@
 ---
-title: "环境变量"
+title: "夜莺监控环境变量配置参考手册"
 sidebar_label: "环境变量"
 description: "夜莺读的环境变量，以及为什么配置项本身不能用环境变量覆盖。"
 last_reviewed: 2026-10-10

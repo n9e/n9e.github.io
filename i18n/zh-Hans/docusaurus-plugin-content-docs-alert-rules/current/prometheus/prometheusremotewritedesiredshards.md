@@ -57,7 +57,7 @@ Remote Write 会根据进来的样本速度，计算需要多少个并行分片�
 ## 相关告警
 
 - [PrometheusRemoteWriteBehind](/alert-rules/prometheus/prometheusremotewritebehind)：Prometheus …/… remote write is …s behind for …:….
-- [PrometheusRemoteStorageFailures](/alert-rules/prometheus#prometheusremotestoragefailures)：Prometheus …/… failed to send …% of the samples to …:…
+- [PrometheusRemoteStorageFailures](/alert-rules/prometheus)：Prometheus …/… failed to send …% of the samples to …:…
 
 ## Prometheus 规则 YAML
 

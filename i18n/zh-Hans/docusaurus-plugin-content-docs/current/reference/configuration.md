@@ -1,5 +1,5 @@
 ---
-title: "配置项"
+title: "夜莺监控配置文件参考手册（config.toml）"
 sidebar_label: "配置项"
 description: "config.toml 与 etc/edge/edge.toml 的每一个键：默认值、由哪个进程读取。"
 last_reviewed: 2026-10-10

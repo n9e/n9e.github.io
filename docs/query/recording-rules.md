@@ -1,5 +1,5 @@
 ---
-title: "Recording rules"
+title: "Prometheus Recording Rules in Nightingale"
 sidebar_label: "Recording rules"
 description: "Precompute expensive expressions on a schedule and alert on the result instead."
 last_reviewed: 2026-10-10

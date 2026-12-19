@@ -1,5 +1,5 @@
 ---
-title: "MCP tool reference"
+title: "Nightingale Built-in MCP Server Tool Reference"
 sidebar_label: "MCP tool reference"
 description: "All 74 tools across 13 toolsets with parameters, and which are read versus write."
 last_reviewed: 2026-10-10

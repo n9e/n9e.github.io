@@ -24,7 +24,7 @@ Linux 服务器与 Kubernetes 节点的主机级告警规则：内存耗尽与�
 
 | 规则 | 级别 | 持续 |
 | --- | --- | --- |
-| 主机内存不足 | 警告 | 2 分钟 |
+| [主机内存不足](/alert-rules/linux/hostoutofmemory) | 警告 | 2 分钟 |
 | 主机内存有压力 | 警告 | 2 分钟 |
 | 主机入口网络吞吐量异常 | 警告 | 5 分钟 |
 | 主机出口网络吞吐量异常 | 警告 | 5 分钟 |
@@ -36,23 +36,23 @@ Linux 服务器与 Kubernetes 节点的主机级告警规则：内存耗尽与�
 | 文件系统inode将在24小时内填满 | 警告 | 2 分钟 |
 | 主机磁盘读取延迟异常 | 警告 | 2 分钟 |
 | 主机磁盘写入延迟异常 | 警告 | 2 分钟 |
-| 节点cpu负载高 | 警告 | — |
+| [节点cpu负载高](/alert-rules/linux/hosthighcpuload) | 警告 | — |
 | 有其他云主机窃取cpu | 警告 | — |
 | 主机上下文切换异常 | 警告 | — |
 | 主机交换内存快满了 | 警告 | 2 分钟 |
 | 主机系统服务崩溃 | 警告 | — |
 | 主机内核版本偏差 | 警告 | 360 分钟 |
-| 检测到 HostOomKill | 警告 | — |
+| [检测到 HostOomKill](/alert-rules/linux/hostoomkilldetected) | 警告 | — |
 | 主机网络接收错误 | 警告 | 2 分钟 |
 | 主机网络出口错误 | 警告 | 2 分钟 |
 | 主机网络接口饱和 | 警告 | 1 分钟 |
 | conntrack数量接近极限 | 警告 | 5 分钟 |
-| 主机时钟偏差 | 警告 | 2 分钟 |
+| [主机时钟偏差](/alert-rules/linux/nodeclockskewdetected) | 警告 | 2 分钟 |
 | 主机时钟不同步 | 警告 | 2 分钟 |
 | 节点文件系统空间填满-S2 | 警告 | 60 分钟 |
 | 节点文件系统空间填满-S1 | 紧急 | 60 分钟 |
-| 节点磁盘快满了-S2-space-5 | 警告 | 60 分钟 |
-| 节点磁盘快满了-S1-space-3 | 紧急 | 60 分钟 |
+| [节点磁盘快满了-S2-space-5](/alert-rules/linux/nodefilesystemalmostoutofspace) | 警告 | 60 分钟 |
+| [节点磁盘快满了-S1-space-3](/alert-rules/linux/nodefilesystemalmostoutofspace) | 紧急 | 60 分钟 |
 | 节点磁盘快满了-S2-inodes-40 | 警告 | 60 分钟 |
 | 节点磁盘快满了-S1-inodes-20 | 紧急 | 60 分钟 |
 | 节点磁盘快满了-S2-inodes-5 | 警告 | 60 分钟 |
@@ -107,18 +107,7 @@ Linux 服务器与 Kubernetes 节点的主机级告警规则：内存耗尽与�
 
 节点内存不足 (instance \{\{ $labels.instance \}\})
 
-警告 · 2 分钟 · 触发条件:
-
-```promql
-node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes * 100 < 10
-```
-
-处置步骤:
-
-1. 登录节点用 free -h 确认 available 与 swap；
-1. ps aux --sort=-%mem | head 找出占用最高的进程；
-1. K8s 节点上优先用 kubectl top pod -A --sort-by=memory 定位是哪个 Pod；
-1. 泄漏的在应用侧定位，容量不足的迁走部分 Pod 或扩容节点。
+警告 · 2 分钟 · PromQL、常见原因与处置步骤：[HostOutOfMemory](/alert-rules/linux/hostoutofmemory)
 
 ### 主机内存有压力
 
@@ -311,18 +300,7 @@ rate(node_disk_write_time_seconds_total[1m]) / rate(node_disk_writes_completed_t
 
 主机 CPU 负载高 (instance \{\{ $labels.instance \}\})
 
-警告 · — · 触发条件:
-
-```promql
-100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100) > 80
-```
-
-处置步骤:
-
-1. 用 uptime 看 1/5/15 分钟趋势判断是突发还是持续；
-1. top 里看 %wa，高说明瓶颈在磁盘而非 CPU；
-1. vmstat 1 用 r/b 列区分 CPU 密集与 IO 阻塞；
-1. K8s 节点上用 kubectl top pod 定位高负载 Pod 并考虑迁走。
+警告 · — · PromQL、常见原因与处置步骤：[HostHighCpuLoad](/alert-rules/linux/hosthighcpuload)
 
 ### 有其他云主机窃取cpu
 
@@ -413,18 +391,7 @@ count(sum(label_replace(node_uname_info, "kernel", "$1", "release", "([0-9]+.[0-
 
 检测到主机 OOM 终止 (instance \{\{ $labels.instance \}\})
 
-警告 · — · 触发条件:
-
-```promql
-increase(node_vmstat_oom_kill[1m]) > 0
-```
-
-处置步骤:
-
-1. 用 dmesg -T | grep -i 'killed process' 确认被杀进程与当时内存；
-1. 对照 kubectl get pod -A 找出对应的 Pod，看是否是 limit 设置过低；
-1. 节点整体内存紧张的迁走部分 Pod 或扩容；
-1. 反复被杀的必须在应用侧定位内存泄漏，只调 limit 会反复复发。
+警告 · — · PromQL、常见原因与处置步骤：[HostOomKillDetected](/alert-rules/linux/hostoomkilldetected)
 
 ### 主机网络接收错误
 
@@ -498,18 +465,7 @@ node_nf_conntrack_entries / node_nf_conntrack_entries_limit > 0.8
 
 主机时钟偏差 (instance \{\{ $labels.instance \}\})
 
-警告 · 2 分钟 · 触发条件:
-
-```promql
-(node_timex_offset_seconds > 0.05 and deriv(node_timex_offset_seconds[5m]) >= 0) or (node_timex_offset_seconds < -0.05 and deriv(node_timex_offset_seconds[5m]) <= 0)
-```
-
-处置步骤:
-
-1. 用 chronyc tracking 确认偏移量与上游源状态；
-1. 确认 chronyd/ntpd 服务在运行且开机自启；
-1. 检查到 NTP 服务器的网络是否放行 123/UDP；
-1. 偏移过大用 chronyc makestep 强制对时，之后确认所有节点时间一致。
+警告 · 2 分钟 · PromQL、常见原因与处置步骤：[NodeClockSkewDetected](/alert-rules/linux/nodeclockskewdetected)
 
 ### 主机时钟不同步
 
@@ -578,43 +534,13 @@ and
 
 Filesystem on \{\{ $labels.device \}\} at \{\{ $labels.instance \}\} has only \{\{ printf "%.2f" $value \}\}% available space left.
 
-警告 · 60 分钟 · 触发条件:
-
-```promql
-(
-  node_filesystem_avail_bytes{job="node-exporter",fstype!=""} / node_filesystem_size_bytes{job="node-exporter",fstype!=""} * 100 < 5
-and
-  node_filesystem_readonly{job="node-exporter",fstype!=""} == 0
-)
-```
-
-处置步骤:
-
-1. 用 df -h 定位挂载点，用 du -x --max-depth=1 逐层找占用大的目录；
-1. 容器运行时目录（/var/lib/containerd 或 /var/lib/docker）用 crictl rmi --prune 清理无用镜像；
-1. 清理容器日志（/var/log/pods），并确认日志轮转配置生效；
-1. 用 lsof +L1 检查已删除但句柄未释放的文件。
+警告 · 60 分钟 · PromQL、常见原因与处置步骤：[NodeFilesystemAlmostOutOfSpace](/alert-rules/linux/nodefilesystemalmostoutofspace)
 
 ### 节点磁盘快满了-S1-space-3
 
 Filesystem on \{\{ $labels.device \}\} at \{\{ $labels.instance \}\} has only \{\{ printf "%.2f" $value \}\}% available space left.
 
-紧急 · 60 分钟 · 触发条件:
-
-```promql
-(
-  node_filesystem_avail_bytes{job="node-exporter",fstype!=""} / node_filesystem_size_bytes{job="node-exporter",fstype!=""} * 100 < 3
-and
-  node_filesystem_readonly{job="node-exporter",fstype!=""} == 0
-)
-```
-
-处置步骤:
-
-1. 用 df -h 定位挂载点，用 du -x --max-depth=1 逐层找占用大的目录；
-1. 容器运行时目录（/var/lib/containerd 或 /var/lib/docker）用 crictl rmi --prune 清理无用镜像；
-1. 清理容器日志（/var/log/pods），并确认日志轮转配置生效；
-1. 用 lsof +L1 检查已删除但句柄未释放的文件。
+紧急 · 60 分钟 · PromQL、常见原因与处置步骤：[NodeFilesystemAlmostOutOfSpace](/alert-rules/linux/nodefilesystemalmostoutofspace)
 
 ### 节点磁盘快满了-S2-inodes-40
 

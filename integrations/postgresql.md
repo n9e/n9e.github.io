@@ -1,7 +1,7 @@
 ---
 title: "PostgreSQL Monitoring: Categraf Config, Dashboards & Alert Rules"
 sidebar_label: "PostgreSQL"
-description: "Collects connections, transactions, cache hit ratio, locks and replication state with a read-only pg_monitor account; custom queries against business tables are supported."
+description: "Collect PostgreSQL connections, transactions, cache hit ratio, locks and replication lag via a read-only pg_monitor role, plus custom SQL metrics."
 last_reviewed: 2026-10-13
 custom_edit_url: https://github.com/ccfos/nightingale/tree/main/integrations/PostgreSQL
 toc_max_heading_level: 2

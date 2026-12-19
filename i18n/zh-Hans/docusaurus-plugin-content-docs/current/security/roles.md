@@ -1,5 +1,5 @@
 ---
-title: "角色与权限矩阵"
+title: "夜莺监控角色体系与菜单接口权限矩阵"
 sidebar_label: "角色与权限矩阵"
 description: "内置角色、自定义角色，以及各自授予哪些菜单和 API 操作。"
 last_reviewed: 2026-10-10
