@@ -1,28 +1,28 @@
 {
-  "fetchedAt": "2026-12-19",
+  "fetchedAt": "2026-12-21",
   "nightingale": {
-    "tag": "v9.4.0",
-    "publishedAt": "2026-11-27",
-    "notesUrl": "https://github.com/ccfos/nightingale/releases/tag/v9.4.0",
-    "checksumsUrl": "https://github.com/ccfos/nightingale/releases/download/v9.4.0/checksums.txt",
+    "tag": "v9.4.1",
+    "publishedAt": "2026-12-21",
+    "notesUrl": "https://github.com/ccfos/nightingale/releases/tag/v9.4.1",
+    "checksumsUrl": "https://github.com/ccfos/nightingale/releases/download/v9.4.1/checksums.txt",
     "assets": [
       {
-        "name": "n9e-v9.4.0-linux-amd64.tar.gz",
+        "name": "n9e-v9.4.1-linux-amd64.tar.gz",
         "os": "linux",
         "arch": "amd64",
         "variant": "default",
-        "size": 305090468,
-        "url": "https://github.com/ccfos/nightingale/releases/download/v9.4.0/n9e-v9.4.0-linux-amd64.tar.gz",
-        "sha256": "185053ddc6f9be1ee4ca8afb4b0ad774b87b5c2e64ab4bfba4e2eaacc89816d7"
+        "size": 305992663,
+        "url": "https://github.com/ccfos/nightingale/releases/download/v9.4.1/n9e-v9.4.1-linux-amd64.tar.gz",
+        "sha256": "6c0c62448015b3466946c74162526d09d4e622149fc0dacde6da50abb0a477a5"
       },
       {
-        "name": "n9e-v9.4.0-linux-arm64.tar.gz",
+        "name": "n9e-v9.4.1-linux-arm64.tar.gz",
         "os": "linux",
         "arch": "arm64",
         "variant": "default",
-        "size": 298683713,
-        "url": "https://github.com/ccfos/nightingale/releases/download/v9.4.0/n9e-v9.4.0-linux-arm64.tar.gz",
-        "sha256": "d1c60150e9154e311db241f84e084f8dbd05a8daab169d6f677979330cd7737c"
+        "size": 299576837,
+        "url": "https://github.com/ccfos/nightingale/releases/download/v9.4.1/n9e-v9.4.1-linux-arm64.tar.gz",
+        "sha256": "eb840251e8612060a6d063c00d108e36c02874986056ef685003dc39bb5b9bbe"
       }
     ]
   },
