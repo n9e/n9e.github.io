@@ -4,7 +4,7 @@ DOWNLOAD
 
 Every package here is built from a tagged release and published on GitHub. Say what you are trying to do and the page shows only the commands for that path.
 
-**v9.4.0**released<!-- --> <!-- -->2026-11-27[Release notes<!-- --> →](https://github.com/ccfos/nightingale/releases/tag/v9.4.0)
+**v9.4.1**released<!-- --> <!-- -->2026-12-21[Release notes<!-- --> →](https://github.com/ccfos/nightingale/releases/tag/v9.4.1)
 
 ## What do you want to do?
 

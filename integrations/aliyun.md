@@ -2,7 +2,7 @@
 
 Pull Alibaba Cloud ECS, RDS, Redis, SLB, CDN and ARMS metrics via CloudMonitor OpenAPI, with dozens of per-service dashboards and alert rules.
 
-Last reviewed 2026-12-19
+Last reviewed 2026-12-21
 
 The `aliyun` input calls the CloudMonitor OpenAPI and pulls metrics per namespace: ECS, RDS, Redis, MongoDB, SLB/ALB, OSS, CDN, message queues, ARMS application monitoring and more. Metrics arrive named `aliyun_<namespace>_<metric>` with instance ID and region labels.
 

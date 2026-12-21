@@ -2,7 +2,7 @@
 
 Prometheus 告警 KubeJobFailed 是什么意思、常见原因有哪些、PromQL 规则怎么写、响了怎么处置，附可直接使用的规则 YAML。
 
-最后校对于 2026-12-19
+最后校对于 2026-12-21
 
 [↓ 下载 kubernetes.yml](https://n9e.io/zh/alert-rules/kubernetes.yml)[导入 YAML](https://n9e.io/zh/docs/alerting/import-export.md#导入-prometheus-原生告警规则)[使用内置模板](https://n9e.io/zh/docs/data/integrations/import.md)[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=zh%2Fkubernetes%2Fkubejobfailed)
 

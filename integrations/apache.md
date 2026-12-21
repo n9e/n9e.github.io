@@ -2,7 +2,7 @@
 
 Scrape Apache mod\_status (server-status?auto) for request rate, busy/idle workers, CPU and traffic, with rules for worker exhaustion and downtime.
 
-Last reviewed 2026-12-19
+Last reviewed 2026-12-21
 
 With `mod_status` enabled, Apache httpd serves a machine-readable status page at `/server-status?auto`. The input scrapes it for total accesses and traffic, requests per second, busy and idle workers, CPU load, uptime and the distribution of worker states.
 

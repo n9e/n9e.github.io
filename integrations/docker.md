@@ -2,7 +2,7 @@
 
 Collect per-container CPU, memory, disk and network I/O plus daemon state via the Docker API, with a prebuilt dashboard built on docker\_\* metrics.
 
-Last reviewed 2026-12-19
+Last reviewed 2026-12-21
 
 The Docker input is based on Telegraf's docker plugin. It connects to the Docker daemon socket (`unix:///var/run/docker.sock`) or a TCP endpoint and collects engine-level container counts and states, image count and storage driver information, plus CPU, memory, blkio and network IO for every container. Swarm services and extended memory statistics are optional.
 

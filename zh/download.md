@@ -4,7 +4,7 @@ DOWNLOAD
 
 这里的每个包都来自打了标签的正式发布，发布在 GitHub 上。先说你要做什么，页面只给这条路上用得到的命令。
 
-**v9.4.0**发布于<!-- --> <!-- -->2026-11-27[发布说明<!-- --> →](https://github.com/ccfos/nightingale/releases/tag/v9.4.0)
+**v9.4.1**发布于<!-- --> <!-- -->2026-12-21[发布说明<!-- --> →](https://github.com/ccfos/nightingale/releases/tag/v9.4.1)
 
 ## 你要做什么
 

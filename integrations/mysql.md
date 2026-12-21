@@ -2,7 +2,7 @@
 
 Collect MySQL SHOW STATUS, SHOW VARIABLES and replication metrics, with dashboards, PromQL alert rules and runbooks for slow queries, connections and lag.
 
-Last reviewed 2026-12-19
+Last reviewed 2026-12-21
 
 The MySQL input is straightforward: it connects to the instance, runs `SHOW GLOBAL STATUS`, `SHOW GLOBAL VARIABLES`, `SHOW SLAVE STATUS` and friends, and turns the results into metrics. Basic status and replication are collected by default; extended InnoDB metrics, the processlist and schema and table sizes are opt-in. Custom SQL can also be turned into metrics.
 

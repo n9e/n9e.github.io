@@ -2,7 +2,7 @@
 
 Scrape Tencent Cloud Monitor metrics via tencentcloud-exporter, with dashboards and alert rules for CVM, CKafka, PostgreSQL, Redis, TDSQL-C and CLB.
 
-Last reviewed 2026-12-19
+Last reviewed 2026-12-21
 
 Tencent Cloud metrics come from its Cloud Monitor service. The `tencentcloud-exporter` maintained by Tencent Cloud converts them per product into Prometheus metrics named `qce_<product>_<metric>`, which the Categraf `prometheus` input scrapes.
 

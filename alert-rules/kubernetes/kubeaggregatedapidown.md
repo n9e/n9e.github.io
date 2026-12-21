@@ -2,7 +2,7 @@
 
 What the KubeAggregatedAPIDown Prometheus alert means, common causes, PromQL rule, runbook steps to fix it and ready-to-use YAML.
 
-Last reviewed 2026-12-19
+Last reviewed 2026-12-21
 
 [↓ Download kubernetes.yml](https://n9e.io/alert-rules/kubernetes.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=en%2Fkubernetes%2Fkubeaggregatedapidown)
 
