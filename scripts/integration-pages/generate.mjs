@@ -234,6 +234,16 @@ function render(lang, item, data, intro, fetchedAt, lib, peers) {
   if (box.length) {
     out.push(`## ${t.inBox}`, '', ...box, '');
   }
+  if (lang === 'zh' && copy.shortcut) {
+    out.push(
+      '> **已经有指标了？**',
+      '>',
+      `> ${copy.shortcut}`,
+      '>',
+      '> [验证指标是否入库](/docs/data/integrations/verify#3-在夜莺里确认指标到了) [查看模板导入步骤](/docs/data/integrations/import)',
+      '',
+    );
+  }
 
   // ---------- 怎么接入 ----------
   out.push(`## ${t.connect}`, '');

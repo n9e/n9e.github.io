@@ -924,6 +924,47 @@ article > a.card.planned h2 {
   }
 }
 
+/* 集成页快捷入口保留普通 Markdown 链接，导出的纯文本也能用。 */
+.plugin-id-integrations .markdown > blockquote:has(a[href*="/docs/data/integrations/verify"]) {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--n9e-violet-wash);
+  border: 0;
+  border-inline-start: 3px solid var(--n9e-violet);
+  border-radius: 0 var(--n9e-radius) var(--n9e-radius) 0;
+  color: var(--n9e-ink);
+  overflow-wrap: anywhere;
+}
+
+.plugin-id-integrations .markdown > blockquote:has(a[href*="/docs/data/integrations/verify"]) p {
+  margin: 0 0 0.55rem;
+}
+
+.plugin-id-integrations .markdown > blockquote p:last-child:has(a[href*="/docs/data/integrations/verify"]) {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin: 0.9rem 0 0;
+}
+
+.plugin-id-integrations .markdown > blockquote p:last-child:has(a[href*="/docs/data/integrations/verify"]) a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--n9e-radius);
+  border: 1px solid var(--n9e-violet);
+  color: var(--n9e-violet);
+  background-color: var(--n9e-paper-raised);
+}
+
+.plugin-id-integrations .markdown > blockquote p:last-child a[href*="/docs/data/integrations/verify"] {
+  background-color: var(--n9e-violet);
+  color: var(--n9e-paper);
+}
+
 /* ---- 正文字号节奏 ----
    官方 H2 是 2rem，一页四五个 H2 就成了一面标题墙。 */
 .markdown h2 {

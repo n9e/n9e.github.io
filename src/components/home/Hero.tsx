@@ -2,6 +2,7 @@ import { measuredCopy } from '@site/src/lib/growth';
 import React, { useState } from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import { useCopy } from '@site/src/content';
 import { compact } from '@site/src/lib/format';
@@ -10,8 +11,58 @@ import { DEMO_URL, withDemoUtm } from '@site/src/data/site';
 import HeroShader from './HeroShader';
 import styles from './home.module.css';
 
+// Single column through 996px. At 1200px the right column stops growing.
+const shotSizes = '(max-width: 996px) 92vw, (max-width: 1200px) 44vw, 510px';
+
+function DashboardPreview({ alt }: { alt: string }): React.ReactElement {
+  const { withBaseUrl } = useBaseUrlUtils();
+  return (
+    <>
+      {(['light', 'dark'] as const).map((theme) => {
+        const base = withBaseUrl('img/hero-dashboard-' + theme);
+        return (
+          <img
+            key={theme}
+            data-dashboard-theme={theme}
+            className={clsx(styles.shot, theme === 'dark' ? styles.shotDark : styles.shotLight)}
+            src={base + '.webp'}
+            srcSet={`${base}-800.webp 800w, ${base}-1200.webp 1200w, ${base}.webp 1600w`}
+            sizes={shotSizes}
+            alt={alt}
+            width={1600}
+            height={1198}
+            loading="lazy"
+            {...{ fetchpriority: 'high' }}
+          />
+        );
+      })}
+      {/* Docusaurus selects the saved theme before parsing the hero. Start only
+          that screenshot early on desktop. Keep both lazy for the stacked layout. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `(function(){
+            if (!matchMedia('(min-width: 997px)').matches) return;
+            var theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+            var img = document.currentScript.parentElement.querySelector('[data-dashboard-theme="'+theme+'"]');
+            var link = document.createElement('link');
+            if (!img || !('imageSrcset' in link)) return;
+            link.rel = 'preload';
+            link.as = 'image';
+            link.fetchPriority = 'high';
+            link.imageSizes = img.sizes;
+            link.imageSrcset = img.srcset;
+            document.head.appendChild(link);
+          })();`,
+        }}
+      />
+    </>
+  );
+}
+
 export default function Hero(): React.ReactElement {
   const { hero } = useCopy();
+  const { i18n } = useDocusaurusContext();
+  const locale = i18n.currentLocale === 'zh-Hans' ? 'zh' : 'en';
   const { withBaseUrl } = useBaseUrlUtils();
   const [copied, setCopied] = useState(false);
   const hasDemo = DEMO_URL.length > 0;
@@ -66,7 +117,7 @@ export default function Hero(): React.ReactElement {
           <div className={styles.ctas}>
             {hasDemo && (
               <div className={styles.ctaCol}>
-                <Link className="n9e-btn n9e-btn--primary n9e-btn--lg" to={withDemoUtm('home-hero')}>
+                <Link className="n9e-btn n9e-btn--primary n9e-btn--lg" to={withDemoUtm('home-hero', locale)}>
                   {hero.demoLabel}
                 </Link>
                 <span className={styles.ctaNote}>{hero.demoNote}</span>
@@ -117,26 +168,7 @@ export default function Hero(): React.ReactElement {
               <span className={styles.browserDot} />
               <span className={styles.browserUrl}>n9e.example.com/dashboards</span>
             </div>
-            {/* 两张图都在 DOM 里、靠 CSS 按主题显示一张。默认主题是深色：深色版是首屏最大元素，
-                标成高优先级立即加载；浅色版 lazy，display:none 时浏览器根本不会去取，切到浅色才下载。
-                width/height 是原图像素，让布局在图到达前就占好位置。 */}
-            <img
-              className={clsx(styles.shot, styles.shotLight)}
-              src={withBaseUrl('img/hero-dashboard-light.webp')}
-              alt={hero.shotAlt}
-              width={1600}
-              height={1198}
-              loading="lazy"
-            />
-            <img
-              className={clsx(styles.shot, styles.shotDark)}
-              src={withBaseUrl('img/hero-dashboard-dark.webp')}
-              alt=""
-              aria-hidden="true"
-              width={1600}
-              height={1198}
-              {...{ fetchpriority: 'high' }}
-            />
+            <DashboardPreview alt={hero.shotAlt} />
           </div>
 
           {/* 一条真实形态的告警：级别色条、标签、触发时间、送达渠道 */}

@@ -101,10 +101,34 @@ function compile(gl: WebGLRenderingContext, type: number, source: string): WebGL
 export default function HeroShader(): React.ReactElement {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
+  const [canStart, setCanStart] = useState(false);
+
+  // Leave the static glow in place while the browser loads the page. Do not
+  // allocate a WebGL context or compile the shader during hydration.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let cancel = () => {};
+    const schedule = () => {
+      const start = () => setCanStart(true);
+      if (window.requestIdleCallback) {
+        const id = window.requestIdleCallback(start, { timeout: 2000 });
+        cancel = () => window.cancelIdleCallback(id);
+      } else {
+        const id = window.setTimeout(start, 250);
+        cancel = () => window.clearTimeout(id);
+      }
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+    return () => {
+      window.removeEventListener('load', schedule);
+      cancel();
+    };
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return undefined;
+    if (!canStart || !canvas) return undefined;
     const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false });
     if (!gl) return undefined;
 
@@ -227,7 +251,7 @@ export default function HeroShader(): React.ReactElement {
       motion.removeEventListener('change', sync);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, []);
+  }, [canStart]);
 
   return (
     <canvas

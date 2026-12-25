@@ -22,6 +22,12 @@ MySQL 插件的原理很直接：连到实例，执行 `SHOW GLOBAL STATUS`、`S
 - **31 条指标说明**
 - **Categraf 采集配置**：`input.mysql`
 
+> **已经有指标了？**
+>
+> 先查 `mysql_up`。返回 1 表示采集器可以连接 MySQL。确认数据已入库后，再按采集方式选择模板。
+>
+> [验证指标是否入库](/docs/data/integrations/verify#3-在夜莺里确认指标到了) [查看模板导入步骤](/docs/data/integrations/import)
+
 ## 怎么接入
 
 1. [安装 Categraf](/docs/data/categraf/install)，把下面的配置放到 `conf/input.mysql/mysql.toml`，按实际地址和凭据改好后重启 Categraf。启动日志里出现 `input: local.mysql started` 就说明插件已加载。

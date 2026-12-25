@@ -8,6 +8,7 @@
  *     subject?  标题主语覆盖（例如「阿里云」「LDAP（OpenLDAP、389ds）」「Spring Boot」），默认取目录展示名
  *     summary   一句话，进 <meta description> 和 H1 下的导语，150 字以内
  *     intro    Markdown，两三段：这是什么、监控它要盯什么、模板怎么覆盖
+ *     shortcut? 采集已完成时可直接查询的指标，放在模板清单和配置步骤之间
  *     connect? Markdown，接入说明；没有采集配置的集成在这里给出抓取方式和示例
  *   related?  额外的相关链接，[{ zh: '[文案](路径)', en: '...' }]
  *
@@ -26,6 +27,7 @@ export const INTROS = {
   Linux: {
     related: [practice('linux', '实践：监控 Linux 主机', 'Walkthrough: monitor Linux hosts')],
     zh: {
+      shortcut: '使用 Categraf 时可查 `cpu_usage_idle`，使用 node_exporter 时可查 `node_cpu_seconds_total`。导入时选择与采集器匹配的模板。',
       summary: 'CPU、内存、磁盘、网络、进程到内核参数，Categraf 装上就有数据，模板覆盖 Categraf、node_exporter 和 Telegraf 三种采集口径。',
       intro: `Linux 主机是绝大多数监控的起点。Categraf 自带的 cpu、mem、disk、diskio、net、netstat、kernel、processes 等插件默认开启，装好就上报，不用额外配置；下面列出的是那些有可调项的插件。
 
@@ -147,6 +149,7 @@ Use it for business metrics, health checks of legacy systems and one-off inspect
   MySQL: {
     related: [practice('mysql', '实践：监控 MySQL', 'Walkthrough: monitor MySQL')],
     zh: {
+      shortcut: '先查 `mysql_up`。返回 1 表示采集器可以连接 MySQL。确认数据已入库后，再按采集方式选择模板。',
       summary: '连上实例跑 SHOW STATUS、SHOW VARIABLES 和复制状态，慢查询堆积、连接数打满、主从中断与延迟都有现成规则和处置步骤。',
       intro: `MySQL 插件的原理很直接：连到实例，执行 \`SHOW GLOBAL STATUS\`、\`SHOW GLOBAL VARIABLES\`、\`SHOW SLAVE STATUS\` 等语句，把结果整理成指标。默认采集基础状态和复制状态，InnoDB 扩展指标、processlist、库表大小这些按需打开。还可以写自定义 SQL，把查询结果当指标上报。
 

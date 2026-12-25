@@ -64,3 +64,24 @@ test('an analytics failure cannot prevent a successful copy', async () => {
   });
   assert.equal(await measuredCopy(async () => true, 'install', {}), true);
 });
+
+test('integration steps, related links and shortcuts have separate placement and target labels', () => {
+  const { describe } = load({ location: new URL('https://n9e.io/zh/integrations/linux') });
+  for (const [selector, placement] of [
+    ['blockquote', 'integration-shortcut'],
+    ['.theme-doc-markdown > ul', 'related'],
+    ['ol', 'body'],
+  ]) {
+    for (const [slug, target] of [['verify', 'metrics-verify'], ['import', 'template-import']]) {
+      const el = {
+        getAttribute(name) {
+          return name === 'href' ? '/zh/docs/data/integrations/' + slug + '#steps' : null;
+        },
+        closest(s) {
+          return s === '.plugin-id-integrations' || s === selector ? this : null;
+        },
+      };
+      assert.deepEqual({ ...describe(el) }, { target, placement });
+    }
+  }
+});

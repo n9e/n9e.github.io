@@ -201,8 +201,18 @@ html[lang='en'] .title {
 
 .ctaNote {
   font-size: 0.72rem;
-  line-height: 1.2;
-  color: var(--n9e-ink-faint);
+  line-height: 1.45;
+  max-width: 14em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--n9e-ink-soft);
+}
+
+/* Keep the longer Chinese note within the button column on narrower screens. */
+@media (max-width: 1100px) {
+  html[lang='zh-CN'] .ctaNote {
+    max-width: 11.5em;
+  }
 }
 
 .ghostCount {

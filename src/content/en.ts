@@ -525,9 +525,9 @@ export const en: SiteCopy = {
       {
         slug: 'prometheus-alertmanager',
         verdictId: 'prometheus',
-        metaTitle: 'Nightingale (n9e) vs Prometheus + Alertmanager: the alerting layer compared',
+        metaTitle: 'Nightingale vs Prometheus Alertmanager',
         metaDescription:
-          'Compare Nightingale (n9e) with Prometheus + Alertmanager across UI rule editing, business-group RBAC, noise reduction, phone/SMS delivery and migration.',
+          'Keep Prometheus and compare YAML with UI-based alert rules. See how team permissions, routing, and silences change when you switch to Nightingale.',
         heading: 'Nightingale vs Prometheus + Alertmanager',
         lead: 'Prometheus stays. The exporters stay. The Grafana panels stay. Alertmanager is the only component this comparison actually replaces: rules move from YAML into the UI, the routing tree is flattened into notification rules, and silences become mute rules with a business-group boundary.',
         tldr: [
@@ -620,9 +620,9 @@ export const en: SiteCopy = {
       {
         slug: 'zabbix',
         verdictId: 'zabbix',
-        metaTitle: 'Nightingale (n9e) vs Zabbix: architecture, alerting and migration cost',
+        metaTitle: 'Nightingale vs Zabbix for Kubernetes and SNMP',
         metaDescription:
-          'Compare Nightingale (n9e) with Zabbix on collection, storage, PromQL rules vs triggers, Kubernetes, SNMP, phone/SMS alerts and side-by-side migration.',
+          'Compare Zabbix triggers with PromQL rules, check SNMP coverage, and see how to run both systems side by side during a migration.',
         heading: 'Nightingale vs Zabbix',
         lead: 'Zabbix is built around hosts and items: it collects, stores and alerts on its own. Nightingale is built around queries: it evaluates on the Prometheus, VictoriaMetrics or Elasticsearch you already run, and Categraf fills only the gaps. This is not one product beating another; two architectures fit two kinds of infrastructure.',
         tldr: [

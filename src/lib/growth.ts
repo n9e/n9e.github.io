@@ -97,11 +97,18 @@ export function describe(el: Element) {
     else if (path.startsWith('/docs/install/')) target = 'install';
     else if (path === '/docs/alerting/import-export') target = 'yaml-import';
     else if (path === '/docs/data/integrations/import') target = 'template-import';
+    else if (path === '/docs/data/integrations/verify') target = 'metrics-verify';
     else if (/^\/alert-rules\/[^/]+\.ya?ml$/.test(path)) target = 'yaml';
     else if (path === '/alert-rules') target = 'rules';
     else if (path === '/docs/notifications/flashduty') target = 'flashduty-guide';
     else if (el.matches('.n9e-btn')) target = section(path);
   }
   if (!target || el.closest('.theme-doc-sidebar-container,.pagination-nav,.table-of-contents')) return;
+  // Generated guides put the shortcut in a quote, setup steps in an ordered
+  // list, and the concluding references in a separate unordered list.
+  if ((target === 'metrics-verify' || target === 'template-import') && el.closest('.plugin-id-integrations')) {
+    if (el.closest('blockquote')) return { target, placement: 'integration-shortcut' };
+    if (el.closest('.theme-doc-markdown > ul')) return { target, placement: 'related' };
+  }
   return { target, placement: slot };
 }

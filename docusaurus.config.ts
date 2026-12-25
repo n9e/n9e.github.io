@@ -34,7 +34,8 @@ const RUM_INIT_CONFIG =
         clientToken: RUM_CLIENT_TOKEN,
         service: 'n9e-site',
         env: RUM_ENV,
-        version: '1.0.0',
+        // Distinguish cached pages from the current Pages release in RUM.
+        version: process.env.GITHUB_SHA?.slice(0, 12) || '1.0.0',
         sessionSampleRate: 100,
         sessionReplaySampleRate: 0,
         trackAnonymousUser: true,

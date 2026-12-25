@@ -13,8 +13,8 @@ export const zh: SiteCopy = {
     // 中文 H1 已经是「开源监控告警专家」，kicker 不再重复定位，改成指向 AI 区块的 v9 版本标签
     kicker: 'v9 · 内置 AI AGENT 与 MCP SERVER',
     kickerHref: '#ai',
-    demoLabel: '在线体验',
-    demoNote: '无需注册',
+    demoLabel: '在线体验夜莺',
+    demoNote: '免注册，查看实时告警和大盘',
     ctaPrimaryNote: '自托管部署',
     // 「夜莺监控」是中文搜索的品牌主词：H1 里保留「监控」二字，<title> 和首段写全称
     title: '开源监控告警专家',
