@@ -1,0 +1,35 @@
+# Only the disposable lab network. No published ports and no external receivers.
+services:
+  n9e:
+    image: flashcatcloud/nightingale:9.4.1
+    environment: [NO_PROXY=*, no_proxy=*]
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        sed -i -e '/^\[Ibex\]$/,+1s/Enable = true/Enable = false/' -e 's/^IP = ""/IP = "n9e"/' etc/config.toml
+        exec /app/n9e
+  prom:
+    image: prom/prometheus:v2.54.1
+    environment: [NO_PROXY=*, no_proxy=*]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ${LAB_RULE_DIR:?use run.py}:/rules:ro
+  am:
+    image: prom/alertmanager:v0.28.1
+    command: ["--config.file=/etc/alertmanager/alertmanager.yml", "--storage.path=/alertmanager", "--cluster.listen-address="]
+    environment: [NO_PROXY=*, no_proxy=*]
+    volumes:
+      - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+  lab:
+    image: python:3.13-alpine
+    environment: [NO_PROXY=*, no_proxy=*, PYTHONDONTWRITEBYTECODE=1]
+    working_dir: /lab
+    command: ["python", "-u", "fixture.py"]
+    volumes:
+      - ./fixture.py:/lab/fixture.py:ro
+      - ./experiment.py:/lab/experiment.py:ro
+      - ./configure.py:/lab/configure.py:ro
+      - ${LAB_RULE_DIR:?use run.py}:/rules:ro
+networks:
+  default:
+    internal: true

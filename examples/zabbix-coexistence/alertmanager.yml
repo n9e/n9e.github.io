@@ -1,0 +1,11 @@
+route:
+  receiver: production
+  group_by: [alertname, cluster, namespace, deployment]
+  group_wait: 1s
+  group_interval: 2s
+  repeat_interval: 2h
+receivers:
+  - name: production
+    webhook_configs:
+      - url: http://lab:8080/production
+        send_resolved: true

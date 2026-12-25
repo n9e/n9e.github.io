@@ -1,30 +1,115 @@
 ---
-title: "Migrate from Zabbix to Nightingale (Coexistence Guide)"
+title: "Migrate alerts to Nightingale while keeping Zabbix for network monitoring"
 sidebar_label: "From Zabbix"
-description: "Moving from Zabbix is a rebuild: hosts map to targets, templates to integrations, triggers to rules; some concepts have no equivalent, and Zabbix never has to stop."
-last_reviewed: 2026-10-10
+description: "Keep Zabbix for SNMP and Prometheus for Kubernetes. Import one rule into Nightingale, test team permissions, compare firing and recovery, then switch notifications and roll back."
+last_reviewed: 2026-12-25
 ---
 
 import { figures } from '@site/src/data/figures';
 
-Where this page ends: every Zabbix object placed on a Nightingale one, a clear list of what has
-**no equivalent at all**, and an order of work that never takes Zabbix down. Still deciding whether
-Nightingale or another tool fits your stack? Start with
-[7 open-source Zabbix alternatives](/comparisons/zabbix-alternatives) or
-[Nightingale vs Zabbix](/comparisons/zabbix).
+## How do I migrate alerts if Zabbix monitors the network and Kubernetes already uses Prometheus? {#keep-zabbix}
 
-## Accept this first: it is a rebuild, not a migration
+**Start with one Kubernetes alert for one team.** Keep your network monitoring and Prometheus
+storage in place. Send Nightingale notifications to a test receiver first. Compare firing and
+recovery on both sides before switching the on-call destination for that rule.
 
-**Nightingale has no importer for Zabbix templates or triggers**, and cannot read Zabbix XML or
-YAML exports. The two data models are far enough apart that no mechanical conversion exists.
+| Component | Responsibility |
+| --- | --- |
+| Zabbix | Monitor switches, routers and other SNMP devices. Keep their triggers, maintenance windows and notification actions |
+| Prometheus | Scrape and store Kubernetes metrics. Keep recording rules and alerts outside the migration |
+| Nightingale | Give each team write access to its own rules through business groups. Query Prometheus, evaluate the selected rules and send notifications |
 
-The good news is that the rebuild is smaller than it looks. A Zabbix template attached to 1000
-hosts materialises 1000 sets of triggers; in Nightingale that is usually **one rule** — the rule
-runs one query, and however many series come back is how many events you get. Hosts are never
-enumerated.
+If both systems just need to reach the same on-call team, keep both sets of rules and adjust routing.
+If teams need to manage thresholds, mutes or subscriptions themselves, try the steps below.
+Nightingale OSS v9.4.1 cannot ingest Alertmanager webhooks. See [what moves from Alertmanager](./from-alertmanager.md).
 
-Historical data does not move either. Zabbix's `history` and `trends` stay where they are; Zabbix
-keeps running and collecting throughout, and afterwards you demote it to a read-only archive.
+[Run the single-rule lab](#lab) · [Map objects when replacing Zabbix checks](#the-object-mapping)
+
+### Import and verify a rule for each business group {#ownership}
+
+1. [Connect your existing Prometheus](../data/prometheus.md) and query available replicas in both namespaces.
+   Verify that the expected Deployments appear. Check the `job` and `namespace` labels before adding any collectors.
+2. Create a [business group](../security/business-groups.md) per team. Grant each team write access only to its own group.
+   Verify with ordinary accounts that each can edit its own rules and cannot change the other team's.
+   [Rule ownership and query scope](../alerting/scope.md) are separate. Group permissions alone do not isolate metrics in a shared data source.
+3. [Import one Prometheus alerting rule](../alerting/import-export.md) per group and leave it disabled.
+   For a Kubernetes `PrometheusRule`, extract the contents of `spec` so that `groups:` is at the top level.
+   Check the expression, evaluation interval, `for` and severity. Leave recording rules in Prometheus and
+   check recovery separately if you use `keep_firing_for`.
+4. Attach a test receiver and enable the imported rule. Prometheus and Alertmanager still handle on-call notifications.
+   Match events by cluster, namespace and Deployment. Compare firing and recovery times and recipients.
+   If no incident occurs, reproduce one in an isolated environment.
+
+## Test a single-rule cutover and rollback with two teams {#lab}
+
+[Download the lab and two recorded runs](pathname:///labs/n9e-zabbix-coexistence-v9.4.1.zip).
+Unzip the archive and run these commands with Docker Compose v2+ and Python 3.9+. Allow about three minutes after pulling the images.
+
+```sh
+cd n9e-zabbix-coexistence-v9.4.1
+python3 run.py
+```
+
+The lab runs Nightingale v9.4.1, Prometheus v2.54.1 and Alertmanager v0.28.1.
+A fixture exposes three synthetic kube-state-metrics gauges for a `web` Deployment in each of two namespaces, `team-a` and `team-b`.
+Zabbix stays outside the test. Both the production and shadow receivers are local HTTP endpoints
+on an isolated network. Neither can page a real on-call team.
+
+Each team uses the Nightingale API to import the same YAML file that Prometheus reads. Both engines use the same [KubeDeploymentReplicasMismatch rule](/alert-rules/kubernetes/kubedeploymentreplicasmismatch)
+scoped to each namespace. Both evaluate every 5 seconds. The 10-minute window for changes in updated replicas
+stays intact. The default run shortens `for` from 15 minutes to 15 seconds. Run `python3 run.py --full`
+to restore the 15-minute hold.
+
+In each phase, available replicas drop from 3 to 1 in both namespaces and then return to 3.
+Desired and updated replicas stay at 3. Both engines keep evaluating throughout.
+
+| Phase | Team A production | Team B production | Nightingale shadow |
+| --- | --- | --- | --- |
+| Parallel | Alertmanager | Alertmanager | A and B |
+| Cutover | Nightingale | Alertmanager | B |
+| Rollback | Alertmanager | Alertmanager | A and B |
+
+**Team A in run 1**, December 25, 2026, UTC. Each pair is firing → recovery.
+The first two time columns come from the rule engines. The last records delivery at the production receiver.
+
+| Phase | Prometheus evaluation | Nightingale evaluation | Production delivery |
+| --- | --- | --- | --- |
+| Parallel | 15:00:39.975 → 15:00:44.975 | 15:00:37 → 15:00:47 | 15:00:41.002 → 15:00:44.997 |
+| Cutover | 15:01:24.975 → 15:01:29.975 | 15:01:22 → 15:01:32 | 15:01:22.129 → 15:01:32.114 |
+| Rollback | 15:02:09.975 → 15:02:14.975 | 15:02:07 → 15:02:17 | 15:02:10.989 → 15:02:14.990 |
+
+In both short runs, each team imported and enabled its own rule. Both attempts to disable
+the other team's rule returned HTTP 403. Each run delivered **12 production and 10 shadow notifications**.
+Each team received exactly one firing and one recovery on the production channel per phase.
+The receiver recorded every delivery without deduplication.
+
+The same `for: 15s` can yield different timestamps. The engines schedule evaluations independently,
+and Nightingale v9.4.1 [includes one evaluation interval](https://github.com/ccfos/nightingale/blob/v9.4.1/alert/process/process.go#L470-L486)
+in the hold calculation. Match each object's incident and recovery before comparing notification times.
+
+### Switch and roll back in your own environment {#cutover}
+
+- **Before switching**, save the original configuration and check for open incidents. The lab temporarily silences
+  the exact alert name, cluster, namespace and Deployment in Alertmanager, then moves team A's Nightingale rule
+  to the production receiver. A silence on the alert name alone would also mute team B.
+- **After switching**, verify that team A receives one firing and one resolved notification from Nightingale
+  and that team B still hears from Alertmanager. Silences expire. For a permanent cutover, change the old route
+  or remove only the migrated alert rule before expiry. Leave unrelated rules in place.
+- **To roll back**, restore the old rule and routing, remove the temporary silence, verify the old path and
+  return Nightingale to its test receiver. Trigger and resolve another test incident to confirm delivery by
+  Alertmanager. The two configuration changes are not atomic. Reconcile any incidents active during the switch.
+
+## Which Zabbix objects need rebuilding? {#rebuild}
+
+If Zabbix will keep monitoring your network, you can stop here. The rest of the guide covers only
+the checks you plan to retire from Zabbix.
+
+**Nightingale cannot directly import Zabbix XML or YAML templates or triggers.**
+Consolidate checks with the same intent. A single query can usually replace the same disk
+threshold applied to 1,000 hosts. Nightingale evaluates each returned series separately.
+
+Keep historical data in Zabbix's `history` and `trends` tables. Leave collection, writes and
+notifications enabled for any devices that still depend on Zabbix.
 
 ## The object mapping
 
@@ -95,7 +180,7 @@ Three points. Understand these and the rest of the mapping is a lookup table:
 
 ## The order to rebuild in
 
-Zabbix stays up throughout, and every step verifies on its own.
+Pick one batch of hosts to move. If Nightingale can already query their metrics, start at step 2.
 
 1. **Install Categraf.** Put the collector on a batch of machines with its write URL pointing at
    Nightingale. Leave the Zabbix Agent installed. *Verify*: those machines appear under
@@ -118,8 +203,10 @@ Zabbix stays up throughout, and every step verifies on its own.
 6. **Move maintenance windows.** Rebuild the long-lived Zabbix maintenance periods as mute rules.
    *Verify*: the **Test** button on the mute form runs the match against existing events.
 7. **Run both.** See the next section.
-8. **Decommission.** Once there is no divergence, disable Zabbix's Actions first (keep evaluating,
-   stop notifying), watch for a week, then stop the Zabbix Agents.
+8. **Retire only the migrated checks.** After reconciling the results, exclude these objects
+   from the old notification action but keep evaluating for rollback. Leave shared Actions enabled
+   for other devices. After a week, check that no remaining checks require the host's Zabbix Agent
+   before stopping it.
 
 ## Comparing during the parallel run
 
@@ -135,12 +222,13 @@ notifications to one dedicated room or mailbox** and do a daily diff:
   definition. Walk the mapping table above.
 
 The full parallel-run and rollback method is in
-[Coexistence and rollback plan](./coexistence.md). Rolling back is simple: **bulk-disable the
-Nightingale rules**; Zabbix was never touched.
+[Coexistence and rollback plan](./coexistence.md). While the original route is live, disable
+the trial rules in Nightingale to roll back. After cutover, restore the Zabbix checks and
+notifications first. Confirm delivery before withdrawing the corresponding Nightingale notifications.
 
 ## Next
 
-- Deciding whether to switch at all: [Nightingale vs Zabbix](/comparisons/zabbix)
+- Deciding whether to switch at all: [Nightingale vs Zabbix](/comparisons/zabbix) and [open-source alternatives](/comparisons/zabbix-alternatives)
 - Running both and cutting over: [Coexistence and rollback plan](./coexistence.md)
 - Which business group a rule belongs to: [Scope by business group and data source](../alerting/scope.md)
 - Configuring collector plugins: [Categraf plugins](../data/categraf/plugins.md)

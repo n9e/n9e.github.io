@@ -1,0 +1,23 @@
+# Adapted from kubernetes-mixin (Apache-2.0) via https://n9e.io/alert-rules/kubernetes.yml
+# Only the namespace selector and timing are specific to this exercise.
+groups:
+  - name: lab-TEAM
+    interval: 5s
+    rules:
+      - alert: KubeDeploymentReplicasMismatch
+        expr: |-
+          (
+            kube_deployment_spec_replicas{job="kube-state-metrics",namespace="TEAM"}
+              >
+            kube_deployment_status_replicas_available{job="kube-state-metrics",namespace="TEAM"}
+          ) and (
+            changes(kube_deployment_status_replicas_updated{job="kube-state-metrics",namespace="TEAM"}[10m])
+              ==
+            0
+          )
+        for: HOLD
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Deployment {{ $labels.namespace }}/{{ $labels.deployment }} has too few available replicas.'
+          runbook_url: https://n9e.io/alert-rules/kubernetes/kubedeploymentreplicasmismatch

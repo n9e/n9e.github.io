@@ -1,0 +1,66 @@
+Project n9e-migration-5d0001225a53, for=15s
+v9.4.1-d62bd97e68eaf0b1d9fcb4a7f6534d6340d79d4c
+Checking /rules/team-a.yml
+  SUCCESS: 1 rules found
+
+Checking /rules/team-b.yml
+  SUCCESS: 1 rules found
+
+14:59:36Z import team-a 1 KubeDeploymentReplicasMismatch @every 5s hold 15 disabled
+14:59:36Z import team-b 2 KubeDeploymentReplicasMismatch @every 5s hold 15 disabled
+14:59:36Z permissions team-a own import + update OK, cannot disable team-b HTTP 403
+14:59:36Z permissions team-b own import + update OK, cannot disable team-a HTTP 403
+14:59:36Z phase parallel
+15:00:23Z both engines ready, 3/3 replicas
+15:00:23Z both teams: available 3 -> 1
+15:00:41Z Alertmanager team-a active
+15:00:41Z Alertmanager team-b active
+15:00:42Z both teams: available 1 -> 3
+15:00:57Z receipt 2026-12-25T15:00:37.144+00:00 team-a n9e shadow firing
+15:00:57Z receipt 2026-12-25T15:00:37.145+00:00 team-b n9e shadow firing
+15:00:57Z receipt 2026-12-25T15:00:41.002+00:00 team-a am production firing
+15:00:57Z receipt 2026-12-25T15:00:41.791+00:00 team-b am production firing
+15:00:57Z receipt 2026-12-25T15:00:44.997+00:00 team-a am production resolved
+15:00:57Z receipt 2026-12-25T15:00:45.791+00:00 team-b am production resolved
+15:00:57Z receipt 2026-12-25T15:00:47.131+00:00 team-b n9e shadow resolved
+15:00:57Z receipt 2026-12-25T15:00:47.131+00:00 team-a n9e shadow resolved
+15:00:57Z evaluation team-a prom 2026-12-25T15:00:39.975324602Z 2026-12-25T15:00:44.975197771Z n9e 15:00:37Z 15:00:47Z
+15:00:57Z evaluation team-b prom 2026-12-25T15:00:40.7871843Z 2026-12-25T15:00:45.787379093Z n9e 15:00:37Z 15:00:47Z
+15:00:57Z verified parallel 8 receipts, exactly one firing + one recovery per production team
+15:00:57Z Alertmanager silence active {'alertname': 'KubeDeploymentReplicasMismatch', 'cluster': 'lab', 'namespace': 'team-a', 'deployment': 'web'}
+15:00:57Z team-a Nightingale -> production, team-b unchanged
+15:00:57Z phase cutover
+15:01:07Z both engines ready, 3/3 replicas
+15:01:07Z both teams: available 3 -> 1
+15:01:26Z Alertmanager team-a silenced
+15:01:26Z Alertmanager team-b active
+15:01:27Z both teams: available 1 -> 3
+15:01:42Z receipt 2026-12-25T15:01:22.129+00:00 team-a n9e production firing
+15:01:42Z receipt 2026-12-25T15:01:22.129+00:00 team-b n9e shadow firing
+15:01:42Z receipt 2026-12-25T15:01:26.792+00:00 team-b am production firing
+15:01:42Z receipt 2026-12-25T15:01:30.792+00:00 team-b am production resolved
+15:01:42Z receipt 2026-12-25T15:01:32.114+00:00 team-a n9e production resolved
+15:01:42Z receipt 2026-12-25T15:01:32.114+00:00 team-b n9e shadow resolved
+15:01:42Z evaluation team-a prom 2026-12-25T15:01:24.974721051Z 2026-12-25T15:01:29.975236418Z n9e 15:01:22Z 15:01:32Z
+15:01:42Z evaluation team-b prom 2026-12-25T15:01:25.787473547Z 2026-12-25T15:01:30.788065123Z n9e 15:01:22Z 15:01:32Z
+15:01:42Z verified cutover 6 receipts, exactly one firing + one recovery per production team
+15:01:42Z Alertmanager team-a silence expired
+15:01:42Z team-a Nightingale -> shadow, team-b unchanged
+15:01:42Z phase rollback
+15:01:52Z both engines ready, 3/3 replicas
+15:01:52Z both teams: available 3 -> 1
+15:02:11Z Alertmanager team-a active
+15:02:11Z Alertmanager team-b active
+15:02:12Z both teams: available 1 -> 3
+15:02:27Z receipt 2026-12-25T15:02:07.201+00:00 team-a n9e shadow firing
+15:02:27Z receipt 2026-12-25T15:02:07.202+00:00 team-b n9e shadow firing
+15:02:27Z receipt 2026-12-25T15:02:10.989+00:00 team-a am production firing
+15:02:27Z receipt 2026-12-25T15:02:11.791+00:00 team-b am production firing
+15:02:27Z receipt 2026-12-25T15:02:14.990+00:00 team-a am production resolved
+15:02:27Z receipt 2026-12-25T15:02:15.792+00:00 team-b am production resolved
+15:02:27Z receipt 2026-12-25T15:02:17.180+00:00 team-a n9e shadow resolved
+15:02:27Z receipt 2026-12-25T15:02:17.182+00:00 team-b n9e shadow resolved
+15:02:27Z evaluation team-a prom 2026-12-25T15:02:09.974973051Z 2026-12-25T15:02:14.975051334Z n9e 15:02:07Z 15:02:17Z
+15:02:27Z evaluation team-b prom 2026-12-25T15:02:10.786743045Z 2026-12-25T15:02:15.788238081Z n9e 15:02:07Z 15:02:17Z
+15:02:27Z verified rollback 8 receipts, exactly one firing + one recovery per production team
+15:02:27Z PASS: 12 production and 10 shadow receipts, zero missing or duplicate notifications
