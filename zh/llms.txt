@@ -5,9 +5,9 @@
 
 ## zh
 
-夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,607+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
+夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,608+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
 
-- [开源监控告警专家](https://n9e.io/zh/index.md): 夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,607+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
+- [开源监控告警专家](https://n9e.io/zh/index.md): 夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,608+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
 
 ### categraf
 
@@ -626,7 +626,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 - [并行运行与回退方案](https://n9e.io/zh/docs/migration/coexistence.md): 切换期间两套系统跑同一批数据、对比触发结果、按媒介逐个切。
 - [从 Prometheus + Alertmanager 迁移到夜莺监控](https://n9e.io/zh/docs/migration/from-alertmanager.md): Prometheus 继续负责存储和抓取；把规则、路由、静默、接收器搬成夜莺的对象。
 - [从 Grafana Alerting 迁移到夜莺监控](https://n9e.io/zh/docs/migration/from-grafana-alerting.md): Grafana 仪表盘留着；搬告警规则和联系点，以及统一告警的状态怎么处理。
-- [从 Zabbix 平滑迁移到夜莺监控（并行共存指南）](https://n9e.io/zh/docs/migration/from-zabbix.md): 从 Zabbix 迁移是重建而非搬迁：主机对应对象、模板对应集成、触发器对应规则，部分概念没有对应物，全程 Zabbix 不停机。
+- [从 Zabbix 迁移到夜莺，保留网络监控并分批切换告警](https://n9e.io/zh/docs/migration/from-zabbix.md): Zabbix 继续管交换机和路由器，夜莺直接查询已有 Prometheus。用一条 Kubernetes 告警验证业务组权限、双跑、通知切换与回退。
 - [夜莺监控 v8 升级 v9 迁移与配置补齐指南](https://n9e.io/zh/docs/migration/v8-to-v9.md): v8 升 v9 换二进制即可，表结构启动时自动迁移；但有几段新配置必须手工补上，否则新功能静默不生效，部分功能也改了位置。
 
 #### notifications

@@ -15,7 +15,7 @@ Coming from another alerting stack, or from Nightingale v8: what maps to what, a
 
 ## [From Zabbix](https://n9e.io/docs/migration/from-zabbix.md)
 
-[Moving from Zabbix is a rebuild: hosts map to targets, templates to integrations, triggers to rules; some concepts have no equivalent, and Zabbix never has to stop.](https://n9e.io/docs/migration/from-zabbix.md)
+[Keep Zabbix for SNMP and Prometheus for Kubernetes. Import one rule into Nightingale, test team permissions, compare firing and recovery, then switch notifications and roll back.](https://n9e.io/docs/migration/from-zabbix.md)
 
 ## [From Grafana Alerting](https://n9e.io/docs/migration/from-grafana-alerting.md)
 

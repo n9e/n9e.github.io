@@ -710,7 +710,7 @@ Coming from another alerting stack, or from Nightingale v8: what maps to what, a
 - [Coexistence and rollback plan](https://n9e.io/docs/migration/coexistence.md): Run both systems on the same data during the switch, compare what fires, and cut over channel by channel.
 - [Migrate from Prometheus Alertmanager to Nightingale](https://n9e.io/docs/migration/from-alertmanager.md): Keep Prometheus for storage and scraping; move rules, routes, silences and receivers into Nightingale objects.
 - [Migrate from Grafana Alerting to Nightingale](https://n9e.io/docs/migration/from-grafana-alerting.md): Keep Grafana dashboards; move alert rules and contact points, and what to do about unified alerting state.
-- [Migrate from Zabbix to Nightingale (Coexistence Guide)](https://n9e.io/docs/migration/from-zabbix.md): Moving from Zabbix is a rebuild: hosts map to targets, templates to integrations, triggers to rules; some concepts have no equivalent, and Zabbix never has to stop.
+- [Migrate alerts to Nightingale while keeping Zabbix for network monitoring](https://n9e.io/docs/migration/from-zabbix.md): Keep Zabbix for SNMP and Prometheus for Kubernetes. Import one rule into Nightingale, test team permissions, compare firing and recovery, then switch notifications and roll back.
 - [Upgrade Nightingale from v8 to v9: Migration Guide](https://n9e.io/docs/migration/v8-to-v9.md): v8 to v9 is a binary swap with the schema migrated on startup, but several new config sections must be added by hand or the new features stay silently off.
 
 ### notifications

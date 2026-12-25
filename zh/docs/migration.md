@@ -15,7 +15,7 @@
 
 ## [从 Zabbix 迁移](https://n9e.io/zh/docs/migration/from-zabbix.md)
 
-[从 Zabbix 迁移是重建而非搬迁：主机对应对象、模板对应集成、触发器对应规则，部分概念没有对应物，全程 Zabbix 不停机。](https://n9e.io/zh/docs/migration/from-zabbix.md)
+[Zabbix 继续管交换机和路由器，夜莺直接查询已有 Prometheus。用一条 Kubernetes 告警验证业务组权限、双跑、通知切换与回退。](https://n9e.io/zh/docs/migration/from-zabbix.md)
 
 ## [从 Grafana Alerting 迁移](https://n9e.io/zh/docs/migration/from-grafana-alerting.md)
 
