@@ -113,27 +113,27 @@ Compare Nightingale (n9e) with Grafana Alerting: rule scale, PromQL vs expressio
 
 ### open-source-alerting-platforms
 
-Compare 5 open-source alert management platforms and Alertmanager alternatives: Prometheus + Alertmanager, Grafana Alerting, Nightingale, Keep and Alerta.
+Compare five tools for rule editing, routing, and alert grouping. Decide whether to keep Alertmanager, add a UI, or move rule management to another platform.
 
-- [How to choose an open-source alerting platform](https://n9e.io/comparisons/open-source-alerting-platforms.md): Compare 5 open-source alert management platforms and Alertmanager alternatives: Prometheus + Alertmanager, Grafana Alerting, Nightingale, Keep and Alerta.
+- [How to choose an open-source alerting platform](https://n9e.io/comparisons/open-source-alerting-platforms.md): Compare five tools for rule editing, routing, and alert grouping. Decide whether to keep Alertmanager, add a UI, or move rule management to another platform.
 
 ### prometheus-alertmanager
 
-Compare Nightingale (n9e) with Prometheus + Alertmanager across UI rule editing, business-group RBAC, noise reduction, phone/SMS delivery and migration.
+Keep Prometheus and compare YAML with UI-based alert rules. See how team permissions, routing, and silences change when you switch to Nightingale.
 
-- [Nightingale vs Prometheus + Alertmanager](https://n9e.io/comparisons/prometheus-alertmanager.md): Compare Nightingale (n9e) with Prometheus + Alertmanager across UI rule editing, business-group RBAC, noise reduction, phone/SMS delivery and migration.
+- [Nightingale vs Prometheus + Alertmanager](https://n9e.io/comparisons/prometheus-alertmanager.md): Keep Prometheus and compare YAML with UI-based alert rules. See how team permissions, routing, and silences change when you switch to Nightingale.
 
 ### zabbix
 
-Compare Nightingale (n9e) with Zabbix on collection, storage, PromQL rules vs triggers, Kubernetes, SNMP, phone/SMS alerts and side-by-side migration.
+Compare Zabbix triggers with PromQL rules, check SNMP coverage, and see how to run both systems side by side during a migration.
 
-- [Nightingale vs Zabbix](https://n9e.io/comparisons/zabbix.md): Compare Nightingale (n9e) with Zabbix on collection, storage, PromQL rules vs triggers, Kubernetes, SNMP, phone/SMS alerts and side-by-side migration.
+- [Nightingale vs Zabbix](https://n9e.io/comparisons/zabbix.md): Compare Zabbix triggers with PromQL rules, check SNMP coverage, and see how to run both systems side by side during a migration.
 
 ### zabbix-alternatives
 
-Prometheus, Nightingale, Grafana, Checkmk, Netdata, LibreNMS and SigNoz compared on license, data collection, alerting and upkeep, plus when to keep Zabbix.
+Compare seven tools for SNMP, Linux hosts, and Kubernetes. See when to keep Zabbix and what to test in a 30-minute pilot before you switch.
 
-- [Open-source Zabbix alternatives: pick by scenario, not by ranking](https://n9e.io/comparisons/zabbix-alternatives.md): Prometheus, Nightingale, Grafana, Checkmk, Netdata, LibreNMS and SigNoz compared on license, data collection, alerting and upkeep, plus when to keep Zabbix.
+- [Open-source Zabbix alternatives: pick by scenario, not by ranking](https://n9e.io/comparisons/zabbix-alternatives.md): Compare seven tools for SNMP, Linux hosts, and Kubernetes. See when to keep Zabbix and what to test in a 30-minute pilot before you switch.
 
 ## download
 

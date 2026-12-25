@@ -15,6 +15,12 @@ Linux 主机是绝大多数监控的起点。Categraf 自带的 cpu、mem、disk
 * **132 条指标说明**
 * **Categraf 采集配置**：`input.arp_packet`、`input.kernel_vmstat`、`input.logs-agent`、`input.netstat`、`input.node_exporter`、`input.ntp`、`input.processes`、`input.sshd`、`input.supervisor`
 
+> **已经有指标了？**
+>
+> 使用 Categraf 时可查 `cpu_usage_idle`，使用 node\_exporter 时可查 `node_cpu_seconds_total`。导入时选择与采集器匹配的模板。
+>
+> [验证指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md#3-%E5%9C%A8%E5%A4%9C%E8%8E%BA%E9%87%8C%E7%A1%AE%E8%AE%A4%E6%8C%87%E6%A0%87%E5%88%B0%E4%BA%86) [查看模板导入步骤](https://n9e.io/zh/docs/data/integrations/import.md)
+
 ## 怎么接入[​](#怎么接入 "怎么接入的直接链接")
 
 1. [安装 Categraf](https://n9e.io/zh/docs/data/categraf/install.md)，按需启用下面的插件。每个配置放到对应的 `conf/input.<插件名>/` 目录，改好地址和凭据后重启 Categraf。

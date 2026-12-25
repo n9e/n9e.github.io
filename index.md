@@ -9,7 +9,7 @@ Nightingale (n9e) is an open-source alerting engine. Run alert rules across Prom
 * MCP & A2A
 * Bring your own model
 
-[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=home-hero)No sign-up
+[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=home-hero\&utm_content=en)No sign-up
 
 [Install in 5 minutes](https://n9e.io/docs/get-started/quick-start.md)Self-hosted
 
@@ -25,7 +25,7 @@ Run the whole stack locally
 
 n9e.example.com/dashboards
 
-![Nightingale monitoring dashboard](https://n9e.io/img/hero-dashboard-light.webp)![](https://n9e.io/img/hero-dashboard-dark.webp)
+![Nightingale monitoring dashboard](https://n9e.io/img/hero-dashboard-light.webp)![Nightingale monitoring dashboard](https://n9e.io/img/hero-dashboard-dark.webp)
 
 S1CPU usage above 90%
 

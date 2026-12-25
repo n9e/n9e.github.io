@@ -8,7 +8,7 @@
 * MCP / A2A 接口
 * 模型自选
 
-[在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=home-hero)无需注册
+[在线体验夜莺](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=home-hero\&utm_content=zh)免注册，查看实时告警和大盘
 
 [5 分钟安装](https://n9e.io/zh/docs/get-started/quick-start.md)自托管部署
 
@@ -24,7 +24,7 @@
 
 n9e.example.com/dashboards
 
-![夜莺监控仪表盘](https://n9e.io/zh/img/hero-dashboard-light.webp)![](https://n9e.io/zh/img/hero-dashboard-dark.webp)
+![夜莺监控仪表盘](https://n9e.io/zh/img/hero-dashboard-light.webp)![夜莺监控仪表盘](https://n9e.io/zh/img/hero-dashboard-dark.webp)
 
 S1CPU 使用率持续高于 90%
 

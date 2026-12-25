@@ -17,6 +17,12 @@ MySQL 插件的原理很直接：连到实例，执行 `SHOW GLOBAL STATUS`、`S
 * **31 条指标说明**
 * **Categraf 采集配置**：`input.mysql`
 
+> **已经有指标了？**
+>
+> 先查 `mysql_up`。返回 1 表示采集器可以连接 MySQL。确认数据已入库后，再按采集方式选择模板。
+>
+> [验证指标是否入库](https://n9e.io/zh/docs/data/integrations/verify.md#3-%E5%9C%A8%E5%A4%9C%E8%8E%BA%E9%87%8C%E7%A1%AE%E8%AE%A4%E6%8C%87%E6%A0%87%E5%88%B0%E4%BA%86) [查看模板导入步骤](https://n9e.io/zh/docs/data/integrations/import.md)
+
 ## 怎么接入[​](#怎么接入 "怎么接入的直接链接")
 
 1. [安装 Categraf](https://n9e.io/zh/docs/data/categraf/install.md)，把下面的配置放到 `conf/input.mysql/mysql.toml`，按实际地址和凭据改好后重启 Categraf。启动日志里出现 `input: local.mysql started` 就说明插件已加载。
@@ -167,7 +173,7 @@ MySQL 插件的原理很直接：连到实例，执行 `SHOW GLOBAL STATUS`、`S
 | MySQL Overview by categraf, group by instance                                        | 24     |
 | MySQL Overview by exporter                                                           | 24     |
 
-## 内置告警规则[​](#内置告警规则 "内置告警规则的直��接链接")
+## 内置告警规则[​](#内置告警规则 "内置告警规则的直接链接")
 
 共 20 条，导入后默认停用，按自己环境的阈值逐条启用。每条规则的触发条件（PromQL）和处置步骤收录在告警规则库：[MySQL 告警规则](https://n9e.io/zh/alert-rules/mysql.md)。
 

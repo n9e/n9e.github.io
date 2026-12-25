@@ -45,9 +45,9 @@
 </style>
 <script>!function(){try{var e=window.location,t=e.pathname;if(!!!document.querySelector('link[rel="canonical"][href$="/404.html"]')&&t.length>1&&"/"===t.charAt(t.length-1)&&"/zh/"!==t)return void e.replace(t.replace(/\/+$/,"")+e.search+e.hash);var n,a=new URLSearchParams(e.search),r=window.self!==window.top;try{n=window.sessionStorage}catch(s){}function o(e){try{return n&&n.getItem(e)}catch(e){return null}}function c(e,t){try{n&&n.setItem(e,t)}catch(e){}}if(!(a.has("onlyContent")||r&&"1"===o("n9e-embed")))return;var h=a.get("theme");if("dark"!==h&&"light"!==h&&(h=r?o("n9e-embed-theme"):null),r&&(c("n9e-embed","1"),h&&c("n9e-embed-theme",h)),document.documentElement.setAttribute("data-n9e-embed",""),e.hash){var i=decodeURIComponent(e.hash.slice(1));window.addEventListener("load",function(){setTimeout(function(){var e=document.getElementById(i);e&&e.scrollIntoView({behavior:"instant",block:"start"})},0)})}h&&!a.has("docusaurus-theme")&&(a.set("docusaurus-theme",h),history.replaceState(history.state,"",t+"?"+a.toString()+e.hash))}catch(d){}}()</script>
 <script>var _hmt=_hmt||[];!function(){var e=document.createElement("script");e.src="https://hm.baidu.com/hm.js?9d7cc507a7aae60b28b5e04bb995492a",e.async=!0;var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t)}()</script>
-<script>!function(e,n,t,s,a){e=e[a]=e[a]||{q:[],onReady:function(n){e.q.push(n)}},(a=n.createElement(t)).async=1,a.src=s,(s=n.getElementsByTagName(t)[0]).parentNode.insertBefore(a,s)}(window,document,"script","https://static.flashcat.cloud/browser-sdk/latest/flashcat-rum.js","FC_RUM"),window.FC_RUM.onReady(function(){window.FC_RUM.init({applicationId:"pLv2kwrFR3CRPDsytJacum",clientToken:"36992fb5787e5c70941e5d1d0f47032a973",service:"n9e-site",env:"prod",version:"1.0.0",sessionSampleRate:100,sessionReplaySampleRate:0,trackAnonymousUser:!0})})</script><link rel="stylesheet" href="/zh/assets/css/styles.904fc4d7.css">
-<script src="/zh/assets/js/runtime~main.9854d4d5.js" defer="defer"></script>
-<script src="/zh/assets/js/main.da3c63ec.js" defer="defer"></script>
+<script>!function(e,n,t,s,a){e=e[a]=e[a]||{q:[],onReady:function(n){e.q.push(n)}},(a=n.createElement(t)).async=1,a.src=s,(s=n.getElementsByTagName(t)[0]).parentNode.insertBefore(a,s)}(window,document,"script","https://static.flashcat.cloud/browser-sdk/latest/flashcat-rum.js","FC_RUM"),window.FC_RUM.onReady(function(){window.FC_RUM.init({applicationId:"pLv2kwrFR3CRPDsytJacum",clientToken:"36992fb5787e5c70941e5d1d0f47032a973",service:"n9e-site",env:"prod",version:"4d50a37f7b16",sessionSampleRate:100,sessionReplaySampleRate:0,trackAnonymousUser:!0})})</script><link rel="stylesheet" href="/zh/assets/css/styles.4e6d7c9e.css">
+<script src="/zh/assets/js/runtime~main.e09681ec.js" defer="defer"></script>
+<script src="/zh/assets/js/main.2a14d182.js" defer="defer"></script>
 <link rel="alternate" type="text/markdown" href="https://n9e.io/zh/integrations/linux.md"><link rel="describedby" href="https://n9e.io/zh/llms.txt"></head>
 <body>
 <svg style="display: none;"><defs>
@@ -62,6 +62,11 @@
 <li class=""><strong>132 条指标说明</strong></li>
 <li class=""><strong>Categraf 采集配置</strong>：<code>input.arp_packet</code>、<code>input.kernel_vmstat</code>、<code>input.logs-agent</code>、<code>input.netstat</code>、<code>input.node_exporter</code>、<code>input.ntp</code>、<code>input.processes</code>、<code>input.sshd</code>、<code>input.supervisor</code></li>
 </ul>
+<blockquote>
+<p><strong>已经有指标了？</strong></p>
+<p>使用 Categraf 时可查 <code>cpu_usage_idle</code>，使用 node_exporter 时可查 <code>node_cpu_seconds_total</code>。导入时选择与采集器匹配的模板。</p>
+<p><a class="" href="/zh/docs/data/integrations/verify#3-%E5%9C%A8%E5%A4%9C%E8%8E%BA%E9%87%8C%E7%A1%AE%E8%AE%A4%E6%8C%87%E6%A0%87%E5%88%B0%E4%BA%86">验证指标是否入库</a> <a class="" href="/zh/docs/data/integrations/import">查看模板导入步骤</a></p>
+</blockquote>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="怎么接入">怎么接入<a href="#怎么接入" class="hash-link" aria-label="怎么接入的直接链接" title="怎么接入的直接链接" translate="no">​</a></h2>
 <ol>
 <li class="">
