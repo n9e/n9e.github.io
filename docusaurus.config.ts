@@ -188,6 +188,7 @@ const config: Config = {
     require.resolve('./src/clientModules/baiduAnalytics.ts'),
     require.resolve('./src/clientModules/ymlDownloads.ts'),
     require.resolve('./src/clientModules/siteAnalytics.ts'),
+    require.resolve('./src/clientModules/growth.ts'),
   ],
 
   presets: [

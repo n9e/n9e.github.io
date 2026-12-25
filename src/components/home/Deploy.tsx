@@ -8,7 +8,7 @@ export default function Deploy(): React.ReactElement {
   const { deploy } = useCopy();
 
   return (
-    <section className="n9e-section" id="deploy">
+    <section className="n9e-section" id="deploy" data-growth-slot="deploy">
       <div className="n9e-container">
         <header>
           <p className="n9e-eyebrow">{deploy.eyebrow}</p>

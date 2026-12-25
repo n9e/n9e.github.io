@@ -1,3 +1,4 @@
+import { measuredCopy } from '@site/src/lib/growth';
 import React, { useState } from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
@@ -16,17 +17,17 @@ export default function Hero(): React.ReactElement {
   const hasDemo = DEMO_URL.length > 0;
 
   async function copyInstall() {
-    try {
-      await navigator.clipboard.writeText(hero.installLines.join('\n'));
+    const ok = await measuredCopy(() => navigator.clipboard.writeText(hero.installLines.join('\n')), 'install', {
+      placement: 'home-hero', install_method: 'docker-compose',
+    });
+    if (ok) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // 剪贴板不可用（非 HTTPS、权限被拒）时命令原样留在页面上，用户仍可手动选中
     }
   }
 
   return (
-    <section className={styles.hero}>
+    <section data-growth-slot="home-hero" className={styles.hero}>
       <HeroShader />
       <div className={clsx('n9e-container', styles.heroGrid)}>
         <div>
@@ -101,7 +102,7 @@ export default function Hero(): React.ReactElement {
                   </span>
                 ))}
               </code>
-              <button type="button" className={styles.copyBtn} onClick={copyInstall}>
+              <button type="button" className={styles.copyBtn} data-growth-cta="install-copy" onClick={copyInstall}>
                 {copied ? hero.copied : hero.copy}
               </button>
             </div>

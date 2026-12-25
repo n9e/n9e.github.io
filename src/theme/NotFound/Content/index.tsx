@@ -1,3 +1,4 @@
+import { emit, section } from '@site/src/lib/growth';
 import React, { type ReactNode } from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
@@ -18,10 +19,22 @@ import styles from './notFound.module.css';
  * 这页接的是映射之外的断链。
  */
 export default function NotFoundContent({ className }: Props): ReactNode {
+  React.useEffect(() => {
+    const ref = document.referrer ? new URL(document.referrer) : null;
+    emit('page_not_found', {
+      missing_kind: section(location.pathname),
+      referrer_kind: ref?.origin === location.origin ? section(ref.pathname) : ref ? 'external' : 'unknown',
+      page_location: location.origin + '/404',
+      page_referrer: ref?.origin === location.origin ? location.origin + '/' + section(ref.pathname) : '',
+    });
+  }, []);
   const searchPath = useBaseUrl('/search');
   const links = [
     { to: '/docs', label: translate({ id: 'theme.n9e.notFound.docs', message: 'Documentation' }) },
-    { to: '/docs/get-started/quick-start', label: translate({ id: 'theme.n9e.notFound.quickStart', message: 'Quick start' }) },
+    {
+      to: '/docs/get-started/quick-start',
+      label: translate({ id: 'theme.n9e.notFound.quickStart', message: 'Quick start' }),
+    },
     { to: '/download', label: translate({ id: 'theme.n9e.notFound.download', message: 'Download' }) },
     { to: '/integrations', label: translate({ id: 'theme.n9e.notFound.integrations', message: 'Integrations' }) },
   ];

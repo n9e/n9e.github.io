@@ -1,3 +1,4 @@
+import { measuredCopy, emit } from '@site/src/lib/growth';
 import React, { useState } from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
@@ -25,25 +26,25 @@ function fill(line: string, vars: Record<string, string>): string {
   return line.replace(/\{(\w+)\}/g, (_, key: string) => vars[key] ?? `{${key}}`);
 }
 
-function CopyButton({ text, label, doneLabel }: { text: string; label: string; doneLabel: string }): React.ReactElement {
+function CopyButton({ text, label, doneLabel, method }: { method: string; text: string; label: string; doneLabel: string }): React.ReactElement {
   const [done, setDone] = useState(false);
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(text);
+    const ok = await measuredCopy(() => navigator.clipboard.writeText(text), 'install', {
+      placement: 'download', install_method: method, package_version: releases.nightingale.tag,
+    });
+    if (ok) {
       setDone(true);
       window.setTimeout(() => setDone(false), 1800);
-    } catch {
-      // 剪贴板不可用时命令原样留在页面上，用户仍可手动选中
     }
   }
   return (
-    <button type="button" className={styles.copy} onClick={copy} aria-live="polite">
+    <button type="button" className={styles.copy} data-growth-cta={'copy-' + method} onClick={copy} aria-live="polite">
       {done ? doneLabel : label}
     </button>
   );
 }
 
-function Cmd({ lines, copyLabel, copiedLabel }: { lines: string[]; copyLabel: string; copiedLabel: string }): React.ReactElement {
+function Cmd({ lines, copyLabel, copiedLabel, method }: { method: string; lines: string[]; copyLabel: string; copiedLabel: string }): React.ReactElement {
   return (
     <div className={styles.cmdBox}>
       <code className={styles.cmd}>
@@ -51,7 +52,7 @@ function Cmd({ lines, copyLabel, copiedLabel }: { lines: string[]; copyLabel: st
           <span key={line}>{line}</span>
         ))}
       </code>
-      <CopyButton text={lines.join('\n')} label={copyLabel} doneLabel={copiedLabel} />
+      <CopyButton method={method} text={lines.join('\n')} label={copyLabel} doneLabel={copiedLabel} />
     </div>
   );
 }
@@ -76,7 +77,7 @@ export default function Download(): React.ReactElement {
     version: n9e.tag.replace(/^v/, ''),
     checksums: n9e.checksumsUrl,
   };
-  const copyProps = { copyLabel: page.copyLabel, copiedLabel: page.copiedLabel };
+  const copyProps = { method: path === 'production' ? platform : path, copyLabel: page.copyLabel, copiedLabel: page.copiedLabel };
 
   const linuxAsset: Asset | undefined = n9e.assets.find(
     (a) => a.os === 'linux' && a.arch === (platform === 'linux-arm64' ? 'arm64' : 'amd64'),
@@ -122,7 +123,7 @@ export default function Download(): React.ReactElement {
           </div>
         </header>
 
-        <section className={styles.chooser} aria-labelledby="chooser-title">
+        <section data-growth-slot="download" className={styles.chooser} aria-labelledby="chooser-title">
           <div className="n9e-container">
             <h2 id="chooser-title" className={styles.sectionTitle}>
               {page.chooserTitle}
@@ -140,7 +141,10 @@ export default function Download(): React.ReactElement {
                     aria-selected={active}
                     aria-controls="path-panel"
                     className={clsx(styles.tile, active && styles.tileActive)}
-                    onClick={() => setPath(p.id)}
+                    onClick={() => {
+                      if (!active) emit('install_option_select', { option_type: 'path', install_method: p.id });
+                      setPath(p.id);
+                    }}
                   >
                     <span className={styles.tileHead}>
                       {p.title}
@@ -194,7 +198,10 @@ export default function Download(): React.ReactElement {
                         role="tab"
                         aria-selected={pl.id === platform}
                         className={clsx(styles.tab, pl.id === platform && styles.tabActive)}
-                        onClick={() => setPlatform(pl.id)}
+                        onClick={() => {
+                          if (pl.id !== platform) emit('install_option_select', { option_type: 'platform', install_method: pl.id });
+                          setPlatform(pl.id);
+                        }}
                       >
                         {pl.label}
                       </button>

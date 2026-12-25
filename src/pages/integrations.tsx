@@ -1,3 +1,4 @@
+import { emit } from '@site/src/lib/growth';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
@@ -161,6 +162,10 @@ export default function IntegrationsPage(): React.ReactElement {
     return (
       <li key={item.ident} hidden={hidden}>
         <Link
+          onClick={() => {
+            if (q) emit('search_result_click', { placement: 'integrations' });
+            if (PAGE_SLUG.has(item.ident)) emit('integration_guide_click', { placement: 'card', target: PAGE_SLUG.get(item.ident)! });
+          }}
           className={styles.card}
           to={PAGE_SLUG.has(item.ident) ? `/integrations/${PAGE_SLUG.get(item.ident)}` : readmeUrl(item, i18n.currentLocale)}
         >
@@ -191,6 +196,13 @@ export default function IntegrationsPage(): React.ReactElement {
   const visibleSources = page.sources.items.filter((s) => matches(s.name, [page.sources.kinds[s.kind]]));
   const channelItems = home.groups.find((g) => g.label === 'NOTIFICATIONS')?.items ?? [];
   const visibleChannels = channelItems.filter((c) => matches(c.name));
+
+  const empty = !visibleSources.length && !visibleChannels.length && !visibleTemplates.length;
+  useEffect(() => {
+    if (!q || !empty) return;
+    const timer = window.setTimeout(() => emit('search_no_results', { placement: 'integrations' }), 650);
+    return () => window.clearTimeout(timer);
+  }, [q,empty]);
 
   const counts = [
     { value: String(catalog.items.length), label: page.counts.templates },
@@ -270,7 +282,7 @@ export default function IntegrationsPage(): React.ReactElement {
                     <ul className={styles.sourceGrid}>
                       {g.items.map((s) => (
                         <li key={s.name}>
-                          <Link className={styles.source} to={s.href}>
+                          <Link className={styles.source} onClick={() => { if (q) emit('search_result_click', { placement: 'integrations' }); }} to={s.href}>
                             <img src={withBaseUrl(s.logo)} alt={`${s.name} logo`} loading="lazy" />
                             <span className={styles.sourceName}>{s.name}</span>
                           </Link>
@@ -292,7 +304,9 @@ export default function IntegrationsPage(): React.ReactElement {
                 <h2 className={styles.sectionTitle}>{page.channels.title}</h2>
                 <p className={styles.sectionLead}>{page.channels.lead}</p>
               </div>
-              <ul className={clsx(homeStyles.intgGrid, styles.tiles)}>
+              <ul className={clsx(homeStyles.intgGrid, styles.tiles)} onClick={e => {
+                  if (q && (e.target as Element).closest('a')) emit('search_result_click', { placement: 'integrations' });
+                }}>
                 {visibleChannels.map((item) => (
                   <IntegrationTile
                     key={item.name}
@@ -386,7 +400,7 @@ export default function IntegrationsPage(): React.ReactElement {
                       <ul className={styles.guideLinks}>
                         {g.items.map((p) => (
                           <li key={p.ident}>
-                            <Link to={`/integrations/${p.slug}`}>{p.name}</Link>
+                            <Link onClick={() => emit('integration_guide_click', { placement: 'index', target: p.slug })} to={`/integrations/${p.slug}`}>{p.name}</Link>
                           </li>
                         ))}
                       </ul>

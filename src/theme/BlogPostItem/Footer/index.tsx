@@ -34,7 +34,7 @@ export default function BlogPostItemFooterWrapper(props: Props): ReactNode {
 
   return (
     <>
-      <aside className={styles.ctaCard} aria-label={isZh ? '体验与部署夜莺监控' : 'Try or deploy Nightingale'}>
+      <aside data-growth-slot="blog-footer" className={styles.ctaCard} aria-label={isZh ? '体验与部署夜莺监控' : 'Try or deploy Nightingale'}>
         <p className={styles.ctaLead}>
           {isZh ? (
             <>

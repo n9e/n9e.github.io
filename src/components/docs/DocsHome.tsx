@@ -124,7 +124,7 @@ export default function DocsHome(): ReactElement {
             {page.ctaPrimary.label}
           </Link>
           {DEMO_URL && (
-            <Link className="n9e-btn n9e-btn--ghost" to={withDemoUtm('docs-home')}>
+            <Link className="n9e-btn n9e-btn--ghost" data-growth-slot="docs-home" to={withDemoUtm('docs-home')}>
               {page.demoLabel}
             </Link>
           )}

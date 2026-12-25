@@ -5,7 +5,7 @@
  *    官网迁到 n9e.io 后，play.n9e.io 属于同主域子域名，GA4 不再把它当外链 click 自动上报。
  *    这里统一拦截指向 play.n9e.io 的链接点击，用 beacon 方式发出，避免同页跳转卸载丢包。
  *
- * 2. 站内搜索词（view_search_results）：
+ * 2. 站内搜索主题（view_search_results）：
  *    导航栏本地搜索（@easyops-cn/docusaurus-search-local）在下拉框里直接点结果跳转，
  *    集成页搜索框在页内即时过滤，两者都不会进入 /search?q=…，GA4 默认只靠 URL 参数采不到。
  *    这里在用户停顿输入（900ms）、回车或失焦/点选结果时上报标准 view_search_results（search_term），
@@ -22,6 +22,21 @@ declare global {
 
 const SEARCH_PAGE_RE = /(^|\/)search\/?$/;
 const DEBOUNCE_MS = 900;
+
+// Keep the original event and group names, never forward input text.
+function searchTopic(term: string) {
+  const topics: [RegExp, string][] = [
+    [/zabbix|迁移/i, 'zabbix'],
+    [/rbac|business group|product teams|业务组|权限/i, 'rbac'],
+    [/alertmanager|grafana alert|alerting platform|告警平台/i, 'alertmanager'],
+    [/kube|k8s|crashloop/i, 'kubernetes'],
+    [/prometheus|promql/i, 'prometheus'],
+    [/categraf|采集器/i, 'categraf'],
+    [/mcp|nightingale ai/i, 'mcp'],
+    [/docker|helm|安装|部署/i, '安装'],
+  ];
+  return topics.find(([pattern]) => pattern.test(term))?.[1] ?? 'other';
+}
 
 function isTrackableSearchInput(el: Element | null): el is HTMLInputElement {
   return (
@@ -49,7 +64,7 @@ if (ExecutionEnvironment.canUseDOM) {
     if (key === lastReportedKey) return;
     lastReportedKey = key;
     window.gtag('event', 'view_search_results', {
-      search_term: term,
+      search_term: searchTopic(term),
       page_path: window.location.pathname,
       transport_type: 'beacon',
     });

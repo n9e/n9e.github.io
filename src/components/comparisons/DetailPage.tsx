@@ -83,7 +83,7 @@ export default function DetailPage({ slug }: { slug: string }): React.ReactEleme
         <script type="application/ld+json">{JSON.stringify(faq)}</script>
       </Head>
       <main className={styles.page} lang={i18n.currentLocale === 'en' ? 'en' : undefined}>
-        <header className={styles.hero}>
+        <header data-growth-slot="hero" className={styles.hero}>
           <div className="n9e-container">
             <ol className={styles.crumbs}>
               <li>
@@ -295,7 +295,7 @@ export default function DetailPage({ slug }: { slug: string }): React.ReactEleme
           </div>
         </section>
 
-        <section className={styles.closing}>
+        <section data-growth-slot="closing" className={styles.closing}>
           <div className="n9e-container">
             <h2 className={styles.bigTitle}>{page.closing.title}</h2>
             <p className={styles.lead}>{page.closing.lead}</p>

@@ -8,7 +8,7 @@ export default function FinalCta(): React.ReactElement {
   const { finalCta } = useCopy();
 
   return (
-    <section className={clsx('n9e-section', styles.finalCta)} id="community">
+    <section className={clsx('n9e-section', styles.finalCta)} id="community" data-growth-slot="closing">
       <div className="n9e-container">
         <h2 className={styles.finalTitle}>{finalCta.title}</h2>
         <p className={styles.finalLead}>{finalCta.lead}</p>

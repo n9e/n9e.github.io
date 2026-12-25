@@ -74,7 +74,7 @@ export default function Comparisons(): React.ReactElement {
     <Layout description={page.meta.description}>
       <PageMeta meta={page.meta} />
       <main className={styles.page}>
-        <header className={styles.hero}>
+        <header data-growth-slot="hero" className={styles.hero}>
           <div className="n9e-container">
             <p className={styles.heroLabel}>
               <span>{page.label}</span>
@@ -303,7 +303,7 @@ export default function Comparisons(): React.ReactElement {
           </div>
         </section>
 
-        <section className={styles.closing}>
+        <section data-growth-slot="closing" className={styles.closing}>
           <div className="n9e-container">
             <h2 className={styles.bigTitle}>{page.closing.title}</h2>
             <p className={styles.lead}>{page.closing.lead}</p>
