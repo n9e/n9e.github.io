@@ -5,9 +5,9 @@
 
 ## zh
 
-夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,596+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
+夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,607+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
 
-- [开源监控告警专家](https://n9e.io/zh/index.md): 夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,596+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
+- [开源监控告警专家](https://n9e.io/zh/index.md): 夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,607+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
 
 ### categraf
 

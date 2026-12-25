@@ -2,7 +2,7 @@
 
 Probe domain resolution against local or specified DNS servers and report query latency, rcode and record count to catch slow or failing DNS fast.
 
-Last reviewed 2026-12-21
+Last reviewed 2026-12-25
 
 The dns\_query input resolves the names in `domains` against the configured DNS servers (the host's own resolver or external public ones), supporting A, AAAA, CNAME, MX, TXT and other record types. It reports query time, rcode, the number of records returned and the result values.
 

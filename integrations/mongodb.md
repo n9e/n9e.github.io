@@ -2,7 +2,7 @@
 
 Collect MongoDB connections, opcounters, replica set lag and sharding state via embedded mongodb\_exporter (enable compatible metric names for views).
 
-Last reviewed 2026-12-21
+Last reviewed 2026-12-25
 
 The MongoDB input wraps Percona's mongodb\_exporter and collects connections, op counters, queues, WiredTiger cache, replica set member state and oplog window via `serverStatus`, `replSetGetStatus` and related commands. For sharded clusters, the `mongodb_cluster` input collects from the mongos side.
 

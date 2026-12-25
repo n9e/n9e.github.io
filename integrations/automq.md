@@ -2,7 +2,7 @@
 
 Scrape AutoMQ via its Prometheus endpoint or OTel Collector, with dashboards covering cluster overview, brokers, topics and consumer group lag.
 
-Last reviewed 2026-12-21
+Last reviewed 2026-12-25
 
 AutoMQ is a Kafka-compatible messaging system with separated compute and storage. It sends metrics to an OTel Collector's Prometheus exporter or exposes Prometheus-format data on its own endpoint (8890 in the reference test). Scrape that with the Categraf `prometheus` input, using whatever port your deployment configures.
 

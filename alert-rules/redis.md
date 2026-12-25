@@ -2,7 +2,7 @@
 
 12 Redis Prometheus alert rules in PromQL (redis\_exporter, Categraf) with severity, duration, runbook steps and free YAML.
 
-Last reviewed 2026-12-21
+Last reviewed 2026-12-25
 
 [↓ Download redis.yml](https://n9e.io/alert-rules/redis.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=redis)
 

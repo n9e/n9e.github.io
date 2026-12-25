@@ -2,7 +2,7 @@
 
 Probe local or remote TCP/UDP ports for connectivity and payload match, reporting codes 0–4 for success, timeout, connection/read error and mismatch.
 
-Last reviewed 2026-12-21
+Last reviewed 2026-12-25
 
 The net\_response input opens a TCP connection or exchanges a UDP packet with each `host:port` in `targets`, optionally sending a payload and matching the reply against `expect`. The outcome is reported as `net_response_result_code`: 0 success, 1 timeout, 2 connection failed, 3 read failed, 4 response mismatch, along with the connect time.
 

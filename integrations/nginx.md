@@ -2,7 +2,7 @@
 
 Monitor NGINX connections and requests via stub\_status, per-vhost/upstream status codes and latency via VTS, plus upstream\_check health-check results.
 
-Last reviewed 2026-12-21
+Last reviewed 2026-12-25
 
 Nginx can be monitored at three levels. The built-in `stub_status` module reports active connections, accepts, handled, requests and reading/writing/waiting counts, enough for liveness and traffic trends. The VTS module (`nginx-module-vts`) breaks requests, status codes, response time and traffic down by server zone and upstream, which is the recommended path; scrape its `/status/format/prometheus` with the Categraf `prometheus` input. The third is the `nginx_upstream_check` input, which reads the results of the upstream\_check module.
 
