@@ -98,6 +98,24 @@ export function describe(el: Element) {
   else if (url.hostname === 'github.com' && /^\/ccfos\/nightingale(\/|$)/.test(path)) {
     target = path.includes('/releases/download/') ? 'package' : 'github';
   } else if (url.origin === window.location.origin) {
+    const current = window.location.pathname.replace(/\/$/, '');
+    if (slot === 'body') {
+      if (current === '/comparisons/open-source-alerting-platforms') {
+        if (path === '/docs/security/business-groups' && url.hash === '#team-check')
+          return { placement: 'alerting-comparison', target: 'team-check' };
+        if (path === '/docs/migration/from-zabbix' && url.hash === '#lab')
+          return { placement: 'alerting-comparison', target: 'team-lab' };
+        if (path === '/blog/prometheus-alert-rules-multiple-clusters' && url.hash === '#results')
+          return { placement: 'alerting-comparison', target: 'cluster-lab' };
+      }
+      if (current === '/comparisons/zabbix-alternatives' && path === '/docs/migration/from-zabbix') {
+        if (url.hash === '#lab') return { placement: 'zabbix-comparison', target: 'team-lab' };
+        if (url.hash === '#cutover') return { placement: 'zabbix-comparison', target: 'cutover' };
+      }
+      if (current === '/blog/prometheus-alert-rules-multiple-clusters' &&
+          /^\/labs\/prometheus-multi-cluster-v\d+\.\d+\.\d+\.zip$/.test(path))
+        return { placement: 'cluster-guide', target: 'lab-download' };
+    }
     if (zabbixGuideContent(window.location.pathname) && el.closest('.theme-doc-markdown')) {
       if (/^\/labs\/n9e-zabbix-coexistence-v\d+\.\d+\.\d+\.zip$/.test(path))
         return { placement: 'zabbix-guide', target: 'lab-download' };

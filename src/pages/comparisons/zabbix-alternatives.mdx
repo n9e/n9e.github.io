@@ -27,26 +27,37 @@ export const faq = [
 
 # Open-source Zabbix alternatives: pick by scenario, not by ranking
 
-Searching for "Zabbix alternatives" returns ten-item lists with two sentences per tool. This page goes the other way: start with the scenario that fits your stack, then check why you want to leave, where your data and objects would go, and where each candidate does not fit. Nightingale (n9e, 夜莺) is our own project; it appears only in the rows where it genuinely belongs.
+If Zabbix monitors switches and Prometheus already collects Kubernetes metrics, you can keep both. Start with the responsibility you want to move. We maintain Nightingale, one of the seven tools below.
 
 ## Choose by scenario
 
 | Your situation | Better fit | Why |
 |---|---|---|
 | Mostly network gear, SNMP, IPMI | Stay on Zabbix; LibreNMS for pure network | Discovery and device template libraries are their home ground |
-| Metrics already in Prometheus / VictoriaMetrics, lots of Kubernetes | Nightingale, or Prometheus + Alertmanager | Alert on the stores you have; no second collection stack |
+| Kubernetes metrics already in Prometheus or VictoriaMetrics | Nightingale for team-managed rules, Prometheus + Alertmanager for rules in Git | Keep your storage. [Try one alert and roll it back](/docs/migration/from-zabbix#lab) |
 | The team already lives in Grafana, modest alert volume | Grafana Alerting | One system fewer |
 | Product teams configure rules in a UI, permissions by business group, phone and SMS | Nightingale | Those are the things it is built around |
 | Unified APM with traces, metrics and logs | SigNoz | OpenTelemetry-native |
 | A few dozen hosts, want charts right after install | Netdata; or Nightingale with its embedded TSDB | Zero-config start |
 | Traditional IT, just want a nicer interface | Checkmk Community (formerly Checkmk Raw) | Same model family as Zabbix, lowest concept migration cost |
 
-## 30-minute pilot checklist before you switch
+## Keeping Prometheus? Test one alert before you switch {#30-minute-pilot-checklist-before-you-switch}
 
-Before committing to a full migration, run one parallel check that matches your workload while Zabbix stays untouched:
+**30-minute local pilot.** Keep Zabbix on SNMP devices. Use the [downloadable cutover lab](/docs/migration/from-zabbix#lab) to check one Kubernetes alert with two teams. Allow about three minutes for the automated run after pulling the images. Spend the rest of the pilot reviewing the results.
+
+1. **Compare.** Import the same Prometheus rule into Nightingale. Compare firing and recovery times while Nightingale sends only to a test receiver.
+2. **Switch Team A.** Check that Nightingale delivers A’s notifications and Alertmanager still delivers B’s. Each team should receive one firing and one recovery on its designated channel.
+3. **Roll back.** Restore A’s Alertmanager route and return Nightingale to the test receiver. Replay the fault and check both teams again.
+
+The lab uses simulated Kubernetes metrics and local receivers. It runs real Prometheus, Alertmanager and Nightingale instances. It leaves Zabbix out of the test. Zabbix templates and triggers require a separate review.
+
+## What to verify in your own environment {#production-checks}
+
+For a production pilot, set aside **48 hours of parallel observation** after the local test. Keep the existing notification path active and send the candidate rule to a test channel. Compare labels, firing times, recoveries and duplicate deliveries. If the rule never fires, reproduce a known fault in a test environment before switching. Follow the [single-rule cutover and rollback steps](/docs/migration/from-zabbix#cutover).
+
+For other workloads, check the features you depend on before moving them.
 
 - **Network gear & SNMP estate**: point the candidate at 5 representative switches or routers and verify SNMP discovery, interface naming, and trap/OID template coverage. If discovery or templates fall short, keep Zabbix or LibreNMS on network gear and split cloud workloads out.
-- **Prometheus & Kubernetes stack**: pick one noisy production rule from your Prometheus `rule_files`, run it in parallel in Nightingale or Grafana Alerting to a dedicated test channel for 48 hours, and compare firing timing, recovery behavior, and label payloads against Zabbix.
 - **Traditional hosts & maintenance windows**: install the new agent (such as Categraf or the Checkmk agent) alongside the existing Zabbix agent on 2–3 non-critical hosts, confirm core checks (disk, memory, process, port) plus one recurring mute window, and verify that rollback is a single bulk disable. See [From Zabbix](/docs/migration/from-zabbix) and [Coexistence and rollback plan](/docs/migration/coexistence).
 
 ## Why people leave Zabbix
@@ -69,7 +80,7 @@ The counter-example: **if the estate is mostly network gear, SNMP and IPMI, the 
 
 ### Prometheus + Alertmanager (Apache-2.0)
 
-The de facto standard for cloud-native metrics: pull model, exporter ecosystem, PromQL. Rules live in YAML and are evaluated by Prometheus; Alertmanager groups, inhibits, silences and routes. It shines exactly where Zabbix struggles: dynamic environments, service discovery, high-cardinality labels. The price is no UI for rules, no permission model, and webhook-first delivery with phone, SMS and most chat tools left to third parties. At moderate scale with a GitOps-comfortable team it is the leanest choice.
+Prometheus scrapes exporters and evaluates rules from YAML files. Alertmanager groups, inhibits, silences and routes alerts. Both support basic authentication and TLS. Teams usually control changes to rule files through their repository and deployment process. This is a good fit when teams already use GitOps.
 
 ### Nightingale (Apache-2.0)
 
@@ -97,7 +108,9 @@ An OpenTelemetry-native observability platform with traces, metrics and logs in 
 
 ## What moving from Zabbix to Nightingale involves
 
-It is a rebuild, not a move: Nightingale has no importer for Zabbix templates or triggers. The work is smaller than it looks, because one Nightingale rule covers every series its query returns; the thousand trigger sets a template generates on a thousand hosts are usually one rule. The order: install Categraf (the Zabbix agent stays), settle the storage, import built-in templates, translate the remaining triggers, build notifications, move maintenance windows, compare in parallel, then stop Zabbix actions first and agents a week later. Every step verifies on its own; rolling back is disabling the Nightingale rules in bulk. Step by step: [From Zabbix](/docs/migration/from-zabbix) and [Coexistence and rollback plan](/docs/migration/coexistence).
+Nightingale can import Prometheus rule YAML. It cannot import Zabbix templates or triggers. For checks you decide to move, map each trigger to a query, rebuild routing and maintenance windows, and compare results in parallel. For checks you keep, leave the Zabbix agent and actions in place.
+
+Before disabling the new rule during rollback, verify that the original notification path is active again. See [From Zabbix](/docs/migration/from-zabbix) and the [coexistence and rollback plan](/docs/migration/coexistence).
 
 ## Questions
 

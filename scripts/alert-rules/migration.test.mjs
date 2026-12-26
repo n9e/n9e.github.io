@@ -64,6 +64,29 @@ test('Zabbix guide tags are locale-specific and exact', () => {
     assert.equal(zabbixGuideContent(path), undefined);
 });
 
+test('English comparison and cluster lab clicks use separate labels and preserve no query data', () => {
+  const { navigate, click, ga, rum } = harness();
+  navigate('/comparisons/open-source-alerting-platforms');
+  click('/docs/security/business-groups#team-check');
+  click('/docs/migration/from-zabbix#lab');
+  click('/blog/prometheus-alert-rules-multiple-clusters#results');
+  navigate('/comparisons/zabbix-alternatives');
+  click('/docs/migration/from-zabbix?private=1#lab');
+  click('/docs/migration/from-zabbix#cutover');
+  click('https://other.example/docs/migration/from-zabbix#lab');
+  click('/docs/migration/from-zabbix');
+  navigate('/blog/prometheus-alert-rules-multiple-clusters?private=1');
+  click('/labs/prometheus-multi-cluster-v9.4.1.zip');
+  click('/labs/n9e-zabbix-coexistence-v9.4.1.zip');
+  const labels = ['alerting-comparison:team-check', 'alerting-comparison:team-lab',
+    'alerting-comparison:cluster-lab', 'zabbix-comparison:team-lab', 'zabbix-comparison:cutover',
+    'cluster-guide:lab-download'];
+  for (const signals of [ga, rum]) {
+    assert.deepEqual(signals.filter(([name]) => name === 'cta_click').map(([, e]) => e.link_id), labels);
+    assert(!JSON.stringify(signals).includes('private'));
+  }
+});
+
 test('one view per SPA route, scoped CTA labels and no duplicated download event', () => {
   const { ga, rum, click, navigate } = harness();
   const pack = '/zh/labs/n9e-zabbix-coexistence-v9.4.1.zip';

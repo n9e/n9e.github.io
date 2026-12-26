@@ -13,6 +13,7 @@ for (const prefix of ['', '/zh']) {
   assert.equal($('article h2#lab').length, 1);
   const sources = ['/docs/migration/coexistence', '/docs/migration/from-alertmanager'];
   if (prefix) sources.push('/comparisons/zabbix-alternatives', '/comparisons/zabbix', '/comparisons/prometheus-alertmanager');
+  else sources.push('/comparisons/zabbix-alternatives', '/comparisons/open-source-alerting-platforms');
   for (const page of sources)
     assert(links(get(prefix + page)).includes(guide + '#lab'), prefix + page);
   const demo = links($).filter((x) => x.startsWith('https://play.n9e.io/')).map((x) => new URL(x));
@@ -32,3 +33,31 @@ for (const prefix of ['', '/zh']) {
   assert.equal(get(tutorial)('h2[id]').filter((_, el) => el.attribs.id === id).length, 1, link);
   console.log('Verified incoming lab links, ZIP, import section and both demo entries for', guide);
 }
+
+const choose = get('/comparisons/open-source-alerting-platforms');
+const replace = get('/comparisons/zabbix-alternatives');
+for (const page of ['open-source-alerting-platforms', 'zabbix-alternatives']) {
+  const md = readFileSync(resolve(root, 'comparisons', page + '.md'), 'utf8');
+  assert(md.includes('https://n9e.io/docs/migration/from-zabbix.md#lab'), page);
+  assert(md.includes('basic authentication and TLS'), page);
+  if (page === 'open-source-alerting-platforms') {
+    assert(md.includes('business-groups.md#team-check') && md.includes('multiple-clusters.md#results'));
+  } else {
+    assert(md.includes('30-minute local pilot') && md.includes('48 hours of parallel observation'));
+  }
+}
+assert.equal(choose('main h2').first().attr('id'), 'team-permissions');
+assert.equal(choose('main table').first().text().match(/HTTP 403/g)?.length, 2);
+assert(!choose('main').text().includes('no authentication or permissions'));
+assert.equal(replace('#30-minute-pilot-checklist-before-you-switch').length, 1);
+assert.equal(replace('main table').first().find('a[href="/docs/migration/from-zabbix#lab"]').length, 1);
+for (const [$, path, id] of [
+  [choose, '/docs/security/business-groups', 'team-check'],
+  [choose, '/blog/prometheus-alert-rules-multiple-clusters', 'results'],
+  [choose, '/docs/migration/from-alertmanager', 'single-rule'],
+  [replace, '/docs/migration/from-zabbix', 'cutover'],
+]) {
+  assert(links($).includes(path + '#' + id), path);
+  assert.equal(get(path)('#' + id).length, 1, id);
+}
+console.log('Verified both English comparison pages and experiment anchors.');
