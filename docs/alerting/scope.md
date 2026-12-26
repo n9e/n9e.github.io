@@ -156,6 +156,9 @@ ones win:
 
 ## Next
 
+- [Apply one rule to two Prometheus clusters and verify the rollback](/blog/prometheus-alert-rules-multiple-clusters)
+- [Test which team can edit each rule](../security/business-groups.md#team-check)
+
 - What a rule does inside its scope: [Metric rules](./metric-rules.md)
 - Move a rule between environments: [Import, export and reuse](./import-export.md)
 - Silence without changing scope: [Mute rules](../events/mute-rules.md)

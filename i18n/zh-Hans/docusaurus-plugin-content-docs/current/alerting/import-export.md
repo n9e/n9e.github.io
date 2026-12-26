@@ -128,6 +128,8 @@ groups:
 
 ## 下一步
 
+- 导入后仍用 Alertmanager 发正式通知时，先看[同名规则只切换一个团队](../migration/from-alertmanager.md#single-rule)。
+
 - 干脆从随附的规则库开始：[规则模板与内置规则](./templates.md)
 - 给导入的规则重新指路：[按业务组与数据源划定范围](./scope.md)
 - 确认它们真的能发出通知：[通知规则](../notifications/rules.md)

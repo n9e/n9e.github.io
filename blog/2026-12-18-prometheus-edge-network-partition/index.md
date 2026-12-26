@@ -1,7 +1,7 @@
 ---
 slug: prometheus-edge-network-partition
-title: "Two Prometheus sites, one rule, and a broken link"
-description: "We cut one site's link to Nightingale, raised an alert threshold from 50 to 90, and compared PromQL queries, local webhooks and central event history."
+title: "Prometheus alerts during a network partition with Nightingale Edge"
+description: "What happens to local Prometheus alerts when a site loses its link to the center? Compare rule versions, four webhook receipts and missing history in a two-site lab."
 authors: [eric-qin]
 tags: [prometheus, alerting, high-availability]
 image: /img/blog/prometheus-edge-network-partition.jpg
@@ -17,6 +17,22 @@ They were running the same rule ID, edited once at the center. Only B had receiv
 The harder question came after we reconnected A. Could we reconstruct the incident from the
 central event list? We counted the notifications at each receiver first, then looked up the
 corresponding events at the center. The two records disagreed.
+
+## What survives a network partition? {#outcome}
+
+We disconnected the edge from the center only. The local Prometheus, Redis, rule engine and
+webhook receiver stayed reachable. These observations apply to an already running edge.
+
+| Question | Observed in two complete runs |
+| --- | --- |
+| Can the isolated site still evaluate alerts? | Yes. Its Prometheus query log still showed the last synced threshold, 50. |
+| Can it notify locally? | Yes. The local receiver recorded two firings and two recoveries per run. |
+| Does the central history catch up? | Neither run recovered those two offline incidents by the final check. A separate pilot produced duplicate history rows. |
+| When did the new rule take effect? | The first query using 90 appeared about 14–15 seconds after reconnecting in these runs. |
+
+If the center can reach all your Prometheus servers, start with the simpler
+[one-rule, two-cluster test](/blog/prometheus-alert-rules-multiple-clusters).
+For sites that must work offline, [reproduce the partition](#reproduce-the-test) below.
 
 ## What we disconnected
 

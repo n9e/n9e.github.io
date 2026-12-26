@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">One alert rule, two Prometheus clusters</title>
+  <desc id="desc">With a threshold above one missing replica, East fires and West is quiet. Lowering the threshold to zero makes both fire.</desc>
+  <defs>
+    <pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse">
+      <path d="M27 0H0V27" fill="none" stroke="#293752" opacity=".55"/>
+    </pattern>
+    <g id="on"><rect width="70" height="54" rx="9" fill="#113b40" stroke="#53cfbd" stroke-width="2"/><path d="m23 27 8 8 16-17" fill="none" stroke="#85efda" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g>
+    <g id="off"><rect width="70" height="54" rx="9" fill="#34253a" stroke="#e5899c" stroke-dasharray="6 4" stroke-width="2"/><path d="M26 27h18" stroke="#ff9fae" stroke-linecap="round" stroke-width="4"/></g>
+  </defs>
+  <rect width="1200" height="630" fill="#091324"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <g fill="#f5f8ff" text-anchor="middle">
+    <text class="mono-bold" x="600" y="75" font-size="44" text-anchor="middle">One rule, two Prometheus clusters</text>
+    <rect x="294" y="117" width="612" height="102" rx="14" fill="#192d42" stroke="#87d9ff" stroke-width="2"/>
+    <text class="mono-bold" x="600" y="153" fill="#89dbff" text-anchor="middle" font-size="19">NIGHTINGALE   /   RULE 01</text>
+    <text class="mono" x="600" y="194" font-size="29" text-anchor="middle">desired − available &gt; 1</text>
+    <path d="M600 219v34H320v37m280-37h280v37" fill="none" stroke="#8daec7" stroke-width="3"/>
+    <path d="M312 280l8 13 8-13m544 0 8 13 8-13" fill="#8daec7"/>
+    <g fill="#101d33" stroke="#465a7c" stroke-width="2"><rect x="72" y="297" width="496" height="230" rx="16"/><rect x="632" y="297" width="496" height="230" rx="16"/></g>
+    <text class="mono-bold" x="320" y="342" text-anchor="middle" font-size="25">EAST</text>
+    <text class="mono-bold" x="880" y="342" text-anchor="middle" font-size="25">WEST</text>
+    <g transform="translate(201 367)"><use href="#on"/><use href="#off" x="84"/><use href="#off" x="168"/></g>
+    <g transform="translate(761 367)"><use href="#on"/><use href="#on" x="84"/><use href="#off" x="168"/></g>
+    <text class="mono" x="320" y="464" text-anchor="middle" font-size="20" fill="#c1d0e6">2 missing replicas</text>
+    <text class="mono" x="880" y="464" text-anchor="middle" font-size="20" fill="#c1d0e6">1 missing replica</text>
+    <text class="mono-bold" x="320" y="501" text-anchor="middle" font-size="22" fill="#ffa5af">FIRING</text>
+    <text class="mono-bold" x="880" y="501" text-anchor="middle" font-size="22" fill="#85efda">QUIET</text>
+    <text class="mono" x="600" y="587" text-anchor="middle" font-size="23" fill="#94e3fe">Change the threshold to &gt; 0 and both clusters fire.</text>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+# The two Prometheus containers have no local rules and no reload endpoint.
+x-prom: &prom
+  image: prom/prometheus:v2.54.1
+  environment: [NO_PROXY=*, no_proxy=*]
+services:
+  n9e:
+    image: flashcatcloud/nightingale:9.4.1
+    environment: [NO_PROXY=*, no_proxy=*]
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        sed -i -e '/^\[Ibex\]$/,+1s/Enable = true/Enable = false/' -e 's/^IP = ""/IP = "n9e"/' etc/config.toml
+        exec /app/n9e
+  east:
+    <<: *prom
+    volumes: ["./east.yml:/etc/prometheus/prometheus.yml:ro"]
+  west:
+    <<: *prom
+    volumes: ["./west.yml:/etc/prometheus/prometheus.yml:ro"]
+  lab:
+    image: python:3.13-alpine
+    environment: [NO_PROXY=*, no_proxy=*, PYTHONDONTWRITEBYTECODE=1]
+    working_dir: /lab
+    command: ["python", "-u", "fixture.py"]
+    volumes:
+      - ./fixture.py:/lab/fixture.py:ro
+      - ./experiment.py:/lab/experiment.py:ro
+      - ./configure.py:/lab/configure.py:ro
+      - ./rule.yml:/lab/rule.yml:ro
+networks:
+  default:
+    internal: true

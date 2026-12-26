@@ -1,0 +1,29 @@
+Project n9e-multi-87a1da30a1c9
+v9.4.1-d62bd97e68eaf0b1d9fcb4a7f6534d6340d79d4c
+prometheus, version 2.54.1 (branch: HEAD, revision: e6cfa720fbe6280153fab13090a483dbd40bece3)
+05:08:45Z Prometheus data sources {'west': 3, 'east': 2}
+05:08:45Z one rule 1 both sources, owner=payments, inventory edit HTTP 403
+05:08:45Z initial rule 1 threshold > 1
+05:09:33Z same inputs every phase: payments east=1/3, west=2/3; inventory=0/3
+05:09:42Z evaluation west datasource 3 ts_ms 1798261781003 matches 0
+05:09:42Z evaluation east datasource 2 ts_ms 1798261781001 matches 1
+05:09:57Z delivery {'at': '2026-12-26T05:09:41.181+00:00', 'state': 'firing', 'namespace': 'payments', 'cluster': 'east', 'rule_id': '1', 'source_id': '2', 'alert': 'CheckoutReplicaDeficit'}
+05:09:57Z delivery {'at': '2026-12-26T05:09:46.121+00:00', 'state': 'resolved', 'namespace': 'payments', 'cluster': 'east', 'rule_id': '1', 'source_id': '2', 'alert': 'CheckoutReplicaDeficit'}
+05:09:57Z initial verified 2 receipts, matching event history
+05:09:57Z edit rule 1 threshold > 0
+05:10:18Z same inputs every phase: payments east=1/3, west=2/3; inventory=0/3
+05:10:27Z evaluation west datasource 3 ts_ms 1798261826004 matches 1
+05:10:27Z evaluation east datasource 2 ts_ms 1798261826001 matches 1
+05:10:42Z delivery {'at': '2026-12-26T05:10:26.093+00:00', 'state': 'firing', 'namespace': 'payments', 'cluster': 'west', 'rule_id': '1', 'source_id': '3', 'alert': 'CheckoutReplicaDeficit'}
+05:10:42Z delivery {'at': '2026-12-26T05:10:26.095+00:00', 'state': 'firing', 'namespace': 'payments', 'cluster': 'east', 'rule_id': '1', 'source_id': '2', 'alert': 'CheckoutReplicaDeficit'}
+05:10:42Z delivery {'at': '2026-12-26T05:10:31.135+00:00', 'state': 'resolved', 'namespace': 'payments', 'cluster': 'east', 'rule_id': '1', 'source_id': '2', 'alert': 'CheckoutReplicaDeficit'}
+05:10:42Z delivery {'at': '2026-12-26T05:10:31.192+00:00', 'state': 'resolved', 'namespace': 'payments', 'cluster': 'west', 'rule_id': '1', 'source_id': '3', 'alert': 'CheckoutReplicaDeficit'}
+05:10:42Z edit verified 4 receipts, matching event history
+05:10:42Z rollback rule 1 threshold > 1
+05:11:03Z same inputs every phase: payments east=1/3, west=2/3; inventory=0/3
+05:11:12Z evaluation west datasource 3 ts_ms 1798261871002 matches 0
+05:11:12Z evaluation east datasource 2 ts_ms 1798261871003 matches 1
+05:11:27Z delivery {'at': '2026-12-26T05:11:11.048+00:00', 'state': 'firing', 'namespace': 'payments', 'cluster': 'east', 'rule_id': '1', 'source_id': '2', 'alert': 'CheckoutReplicaDeficit'}
+05:11:27Z delivery {'at': '2026-12-26T05:11:16.091+00:00', 'state': 'resolved', 'namespace': 'payments', 'cluster': 'east', 'rule_id': '1', 'source_id': '2', 'alert': 'CheckoutReplicaDeficit'}
+05:11:27Z rollback verified 2 receipts, matching event history
+05:11:27Z PASS: one rule ID, two sources, 2 + 4 + 2 deliveries, no Prometheus rule groups

@@ -1,0 +1,16 @@
+# Imported once into Nightingale. Neither Prometheus instance loads this file.
+groups:
+  - name: payments
+    interval: 5s
+    rules:
+      - alert: CheckoutReplicaDeficit
+        expr: |-
+          (
+            kube_deployment_spec_replicas{namespace="payments",deployment="checkout"}
+            - kube_deployment_status_replicas_available{namespace="payments",deployment="checkout"}
+          ) > 1
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Replica deficit in {{ $labels.cluster }}'

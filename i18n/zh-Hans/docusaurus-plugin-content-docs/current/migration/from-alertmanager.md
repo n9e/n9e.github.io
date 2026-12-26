@@ -1,5 +1,5 @@
 ---
-title: "从 Prometheus + Alertmanager 迁移到夜莺监控"
+title: "从 Prometheus 和 Alertmanager 迁移到夜莺：如何只切一条告警"
 sidebar_label: "从 Prometheus + Alertmanager 迁移"
 description: "保留 Prometheus 采集和存储，按团队迁移告警规则。未迁出的规则可长期由 Alertmanager 分发通知。"
 last_reviewed: 2026-12-26
@@ -10,6 +10,22 @@ last_reviewed: 2026-12-26
 
 [单条告警切换与回退实验](./from-zabbix.md#lab)中，两组规则同名。切换 A 组时，B 组的告警和恢复仍由 Alertmanager 发送。
 下面只拆解准备迁出的那批规则用到的 `rules.yml` 和 `alertmanager.yml` 配置。
+
+## 同名规则只切一个团队，怎样避免重复通知？ {#single-rule}
+
+以 `KubeDeploymentReplicasMismatch` 为例。两个命名空间都有名为 `web` 的 Deployment。
+先在 Alertmanager 核对实际告警标签，再用下面四个精确条件一起匹配试点对象。
+
+```text
+alertname="KubeDeploymentReplicasMismatch"
+cluster="lab"
+namespace="team-a"
+deployment="web"
+```
+
+只按规则名静默会影响另一个团队。试点时让夜莺先发往测试通道，确认没有未恢复的告警，再对上面的对象临时静默并切换正式通知。
+[实测记录](../migration/from-zabbix.md#lab)中，A 组由夜莺发出一次触发和一次恢复，B 组仍由 Alertmanager 发出一对通知。
+回退时先解除这次静默并验证旧通道，再把夜莺切回测试通道。长期接管要在静默到期前处理旧路由。
 
 ## 什么留着，什么被替掉
 

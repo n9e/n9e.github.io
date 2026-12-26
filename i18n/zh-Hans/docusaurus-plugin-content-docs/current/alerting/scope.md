@@ -142,6 +142,8 @@ Prometheus 实例，评估负载就悄悄乘了一百。
 
 ## 下一步
 
+- [用两个普通账号验证业务组的告警规则编辑权限](../security/business-groups.md#team-check)
+
 - 规则在范围内到底做什么：[指标规则](./metric-rules.md)
 - 把规则搬到另一套环境：[导入、导出与复用](./import-export.md)
 - 不改范围也能静音：[屏蔽规则](../events/mute-rules.md)

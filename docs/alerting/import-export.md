@@ -132,6 +132,8 @@ On a rule with several severity tiers the request succeeds and changes nothing.
 
 ## Next
 
+- [Switch one team's notifications while keeping the other on Alertmanager](../migration/from-alertmanager.md#single-rule)
+
 - Start from the shipped library instead: [Rule templates and built-in rules](./templates.md)
 - Re-point imported rules: [Scope by business group and data source](./scope.md)
 - Make sure they can actually notify: [Notification rules](../notifications/rules.md)

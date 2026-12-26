@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 1s
+  scrape_timeout: 900ms
+scrape_configs:
+  - job_name: kube-state-metrics
+    metrics_path: /west
+    static_configs:
+      - targets: ['lab:8080']
+        labels: {cluster: west}

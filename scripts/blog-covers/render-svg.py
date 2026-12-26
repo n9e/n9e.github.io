@@ -22,7 +22,8 @@ from fontTools.varLib.instancer import instantiateVariableFont
 NS = "{http://www.w3.org/2000/svg}"
 ET.register_namespace("", NS[1:-1])
 ROOT = Path(__file__).resolve().parents[2]
-COVERS = ("grafana-alerting-vs-alertmanager", "sql-query-alerting-mysql", "prometheus-edge-network-partition")
+COVERS = ("grafana-alerting-vs-alertmanager", "sql-query-alerting-mysql", "prometheus-edge-network-partition",
+          "prometheus-alert-rules-multiple-clusters")
 
 
 def load_fonts(directory):

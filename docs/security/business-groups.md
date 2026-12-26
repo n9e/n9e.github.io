@@ -1,13 +1,32 @@
 ---
-title: "Business group authorization"
+title: "Let teams manage their own Prometheus alerts with Nightingale business groups"
 sidebar_label: "Business group authorization"
-description: "Add teams to a business group with read or write rights, and see the effect on rules and targets."
-last_reviewed: 2026-10-10
+description: "Test rule ownership with two ordinary accounts, diagnose denied edits and check the difference between write access and metric query scope."
+last_reviewed: 2026-12-26
 ---
 
-Where this page ends: one business group, plus a list of which teams may read it and which may
-write to it. This is layer two of the permission model — layer one is roles, covered in
-[Roles and permission matrix](./roles.md).
+Payments and inventory can share a Prometheus endpoint while maintaining separate alert rules.
+Give each team a business group. Grant the operations needed to view and edit alerts through
+[roles](./roles.md), then grant the team read-write access to its own group. An edit requires both.
+
+## How do you test rule ownership with two teams? {#team-check}
+
+Use two ordinary accounts with the same role. Put each in one team, give each team write access to
+its own group only and try these checks on disabled test rules.
+
+| Check | Payments member | Inventory member |
+| --- | --- | --- |
+| Edit a payments rule | Allowed | Denied |
+| Edit an inventory rule | Denied | Allowed |
+| Read another namespace in the shared Prometheus | Check data source access separately | Check data source access separately |
+
+In the [two-team lab](../migration/from-zabbix.md#lab) each account imported and enabled its own rule.
+Both attempts to disable the other team's rule returned HTTP 403. If both edits fail, check the
+`/alert-rules/put` role permission and the group's read-write grant. If both succeed, look for write
+access through another team.
+
+Business groups govern who edits a rule. [Source selectors and PromQL](../alerting/scope.md) determine
+what it queries. A namespace matcher alone cannot enforce tenant isolation at the data source.
 
 ## Where to find it
 
