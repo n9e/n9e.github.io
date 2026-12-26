@@ -35,7 +35,7 @@
 正式迁移前，保持 Zabbix 不停，按自己的场景挑一项做小范围并行验证：
 
 * **网络设备与 SNMP 为主**：选 5 台典型交换机或路由器实测 SNMP 自动发现、接口命名与 OID/Trap 模板覆盖率；一旦发现缺口，保留 Zabbix 或 LibreNMS 管网络设备，把云原生和应用层拆出来。
-* **已有 Prometheus 与 Kubernetes**：挑一条线上高频触发的 Prometheus 规则，在夜莺或 Grafana Alerting 里并行跑到独立测试通道 48 小时，对比触发时间、恢复表现和标签内容。
+* **已有 Prometheus 与 Kubernetes**：Zabbix 可以长期保留网络设备监控。让夜莺读取已有 Prometheus，只把一个团队的一条告警发到测试通道。核对触发和恢复后再切正式通知，其他团队继续用 Alertmanager。[复跑单条告警切换与回退实验](https://n9e.io/zh/docs/migration/from-zabbix.md#lab)。
 * **传统主机与维护窗口**：在 2–3 台非核心主机上与现有 Zabbix Agent 并存安装新采集器（如 Categraf 或 Checkmk Agent），核对磁盘、内存、进程、端口等核心检查项以及一条周期屏蔽窗口，确认回退只需批量禁用规则。逐步说明见[从 Zabbix 迁移](https://n9e.io/zh/docs/migration/from-zabbix.md)与[并行运行与回退方案](https://n9e.io/zh/docs/migration/coexistence.md)。
 
 ## 七个候选，逐个说清楚[​](#七个候选逐个说清楚 "七个候选，逐个说清楚的直接链接")
@@ -70,13 +70,13 @@ OpenTelemetry 原生的可观测平台，链路、指标、日志放在 ClickHou
 
 ## 从 Zabbix 迁到夜莺要做什么[​](#从-zabbix-迁到夜莺要做什么 "从 Zabbix 迁到夜莺要做什么的直接链接")
 
-迁移是重建，不是搬迁：夜莺没有 Zabbix 模板和触发器的导入器。但工作量比想象的小，因为一条夜莺规则覆盖查询返回的所有序列，一个模板挂一千台机器生成的一千组触发器在夜莺里通常是一条规则。顺序是：装 Categraf（Zabbix Agent 不用卸）、定存储、导内置模板、翻译剩余触发器、建通知、搬维护期、两套并行比对、最后先停 Action 再停 Agent。每一步都能单独验证，回退只需把夜莺这批规则批量禁用。逐步说明见[从 Zabbix 迁移](https://n9e.io/zh/docs/migration/from-zabbix.md)和[并行运行与回退方案](https://n9e.io/zh/docs/migration/coexistence.md)。
+先确定[哪些监控留在 Zabbix](https://n9e.io/zh/docs/migration/from-zabbix.md#keep-zabbix)。夜莺不能直接导入 Zabbix 模板和触发器。对准备迁出的对象，用已有指标或补齐采集后重建规则、通知和维护期。并行比对通过后，只停用对应的旧通知，保留其他设备共用的 Action 和 Agent。切换后需要回退时，先验证旧链路能送达，再撤回夜莺的正式通知。详见[并行运行与回退方案](https://n9e.io/zh/docs/migration/coexistence.md)。
 
 ## 常见问题[​](#常见问题 "常见问题的直接链接")
 
 **夜莺能直接读 Zabbix 的数据吗？**
 
-不能。夜莺的数据源是 Prometheus、VictoriaMetrics、Elasticsearch 这类查询后端，Zabbix 的 history / trends 表不在其中。历史数据留在 Zabbix 里当只读档案即可，不用搬。
+不能。夜莺可以查询已有 Prometheus、VictoriaMetrics 等数据源。历史数据留在 Zabbix，未迁出的设备照常采集、写入和告警。
 
 **从 Zabbix 迁出去要多久？**
 

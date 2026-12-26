@@ -1,28 +1,28 @@
 # Migrate from Prometheus Alertmanager to Nightingale
 
-Keep Prometheus for storage and scraping; move rules, routes, silences and receivers into Nightingale objects.
+Keep Prometheus for scraping and storage. Move selected rules to Nightingale while Alertmanager continues routing notifications for other teams.
 
-Last reviewed 2026-10-10
+Last reviewed 2026-12-26
 
-Where this page ends: you can take an `alertmanager.yml` and a `rules.yml` apart, place every entry on a Nightingale object, know which entries **have no equivalent**, and cut over in an order you can reverse at any point.
+**You can move one alert rule and keep Alertmanager indefinitely.** Let Nightingale query the existing Prometheus for that rule. Prometheus continues evaluating the other teams' rules and Alertmanager delivers their notifications. Zabbix can keep monitoring network devices with its existing triggers and notification actions.
 
-Alertmanager is the only component Nightingale actually replaces. Nothing else moves.
+In the [single-rule cutover and rollback lab](https://n9e.io/docs/migration/from-zabbix.md#lab), both teams use the same alert name. When team A switches, Alertmanager still delivers team B's firing and recovery notifications. The steps below cover only the entries in `rules.yml` and `alertmanager.yml` used by the selected rules.
 
 ## What stays, what gets replaced[​](#what-stays-what-gets-replaced "Direct link to What stays, what gets replaced")
 
-| What you run today                                           | After the migration                                                          |
-| ------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| Prometheus scraping (`scrape_configs`)                       | **Untouched**, not one line                                                  |
-| Prometheus storage, `remote_write`, Thanos / Mimir           | **Untouched**; registered as a data source and queried in place              |
-| Exporters, Grafana dashboards                                | **Untouched**                                                                |
-| **Recording rules** in `rule_files`                          | **Untouched**, Prometheus keeps computing them                               |
-| **Alerting rules** in `rule_files`                           | Moved into Nightingale; Prometheus stops evaluating them                     |
-| `alertmanager.yml` (routes, silences, receivers, inhibition) | Split into notification rules / mute rules / media types / message templates |
-| The Alertmanager process                                     | Retired last                                                                 |
+| What you run today                                 | After the migration                                                                                                        |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Prometheus scraping (`scrape_configs`)             | **Untouched**, not one line                                                                                                |
+| Prometheus storage, `remote_write`, Thanos / Mimir | **Untouched**; registered as a data source and queried in place                                                            |
+| Exporters, Grafana dashboards                      | **Untouched**                                                                                                              |
+| **Recording rules** in `rule_files`                | **Untouched**, Prometheus keeps computing them                                                                             |
+| **Alerting rules** in `rule_files`                 | Move only the selected alerts after parallel verification. Keep the remaining ones in Prometheus                           |
+| `alertmanager.yml` and active silences             | Recreate notification rules, mute rules, media types and templates for this batch. Review cross-rule inhibition separately |
+| The Alertmanager process                           | Keep running for other rules and sources. Consider retirement only after all dependencies are gone                         |
 
 Evaluation moves from Prometheus to Nightingale: the alerting engine sends instant queries to Prometheus on a schedule and treats each returned series as an anomaly point. As long as Prometheus is queryable, evaluation carries on.
 
-**Nightingale cannot receive an Alertmanager webhook.** The backend has no inbound alert endpoint of the `/api/v1/alerts` shape — only metric write endpoints (`prometheus/v1/write`, `opentsdb/put` and friends). So you cannot park Alertmanager in front of Nightingale as a forwarder during the transition; the rules have to be rebuilt.
+**Nightingale OSS cannot ingest Alertmanager webhooks.** To move evaluation, [import the selected Prometheus alert rules](https://n9e.io/docs/alerting/import-export.md#import-prometheus-alerting-rules) and configure notifications for them. To change only the recipients, edit the existing routes.
 
 ## The object mapping[​](#the-object-mapping "Direct link to The object mapping")
 
@@ -124,19 +124,17 @@ Four things to watch:
 Every step is verifiable on its own; if one fails, stop there.
 
 1. **Register the data source.** Integrations → Data sources → Add → Prometheus, with the Prometheus query URL. *Verify*: the health check passes on save. Field by field, see [Prometheus](https://n9e.io/docs/data/prometheus.md).
-2. **Create media types and message templates.** Move the address, token and secret of every entry in `receivers[]`. *Verify*: hit **Test** before saving and actually receive a message.
+2. **Create media types and message templates.** Set up only the receivers this batch uses. Start with a test destination. *Verify*: hit **Test** before saving and actually receive a message.
 3. **Create the notification rules, flattening the tree.** Work through the table above. *Verify*: **Run test** on each notification config — **Use mock event** first to prove the address works, then **Pick history events** to prove the filters let through what they should. See [Test a notification end to end](https://n9e.io/docs/notifications/test.md).
 4. **Import the alert rules, disabled.** Pick the business group → Import → Import Prometheus alert rules, paste `rules.yml`, leave **Enabled** off. *Verify*: an empty result cell on every row of the import table.
 5. **Attach notification rules and enable one group.** Bulk-attach, then enable a single business group as the canary. *Verify*: run [Test fire](https://n9e.io/docs/alerting/test-fire.md) on one rule and check every stage — query, threshold, event, notification.
-6. **Move the silences.** Rebuild the **unexpired** Alertmanager silences as mute rules; ignore the expired ones. *Verify*: the **Test** button on the mute form runs the match against existing events, showing exactly what it will swallow.
-7. **Run both for a while.** Both sides evaluate, both notify, and you compare what fires. See [Coexistence and rollback plan](https://n9e.io/docs/migration/coexistence.md).
-8. **Retire.** Once there is no divergence, drop the alerting rules from Prometheus' `rule_files` and reload (keeping the recording rules), then stop Alertmanager.
+6. **Move applicable silences.** Recreate unexpired silences for these rules. Test their match against existing events before switching.
+7. **Run in parallel.** Keep the existing on-call route. Send Nightingale notifications to a test receiver and compare firing, recovery and recipients. See [Coexistence and rollback](https://n9e.io/docs/migration/coexistence.md).
+8. **Switch the selected rules.** Check for active incidents, save the original configuration and scope the change by alert name, cluster and namespace. Confirm other teams still receive notifications. If using a temporary silence, update routing or remove only the migrated alert rules and reload before it expires. Keep recording rules, unrelated alerts in the same file and shared receivers.
 
 ## Rolling back[​](#rolling-back "Direct link to Rolling back")
 
-Before step 8 the rollback is always the same: **bulk-disable the Nightingale rules.** Keep the rest of the Nightingale configuration — a disabled rule does not evaluate and produces no events, and Prometheus was never touched.
-
-After step 8, roll back by putting the `rule_files` entries back, reloading Prometheus and restarting Alertmanager. Because scraping and storage were never modified, there is no gap in the historical data.
+While the original route is live, disable the trial rules in Nightingale. After cutover, restore the affected Prometheus rules and Alertmanager routes and receivers. Remove the temporary silence, verify delivery, then move Nightingale back to its test receiver. Reconcile any alerts and recoveries in flight while the two systems picked up the changes.
 
 ## Next[​](#next "Direct link to Next")
 

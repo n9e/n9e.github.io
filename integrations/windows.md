@@ -2,7 +2,7 @@
 
 Categraf shares host metric names across Windows and Linux so dashboards and rules carry over, plus AD, DNS and ADFS views via windows\_exporter.
 
-Last reviewed 2026-12-25
+Last reviewed 2026-12-26
 
 Categraf runs on Windows too, and the basic CPU, memory, disk and network metrics keep the same names as on Linux. Host-level alert rules and dashboards therefore do not need a separate Windows edition.
 

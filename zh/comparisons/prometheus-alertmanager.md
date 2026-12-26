@@ -3,7 +3,7 @@
 
 # 夜莺 vs Prometheus + Alertmanager
 
-Prometheus 不用换，exporter 不用换，Grafana 面板不用换。Alertmanager 是这组对比里唯一真正被替掉的组件：规则从 YAML 挪到页面上，路由树拍平成通知规则，静默变成带业务组边界的屏蔽规则。
+保留 Prometheus、exporter 和 Grafana 面板。需要团队自助管理的规则可以交给夜莺判定和通知，其余规则继续由 Prometheus 判定、Alertmanager 分发。两条链路可以长期并存。
 
 [在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=comparison-detail\&utm_content=prometheus-alertmanager-hero)[5 分钟安装](https://n9e.io/zh/docs/get-started/quick-start.md)
 
@@ -19,7 +19,7 @@ Prometheus 不用换，exporter 不用换，Grafana 面板不用换。Alertmanag
 
 * **两套并行，如果**
 
-  想先验证再决定。夜莺把 Prometheus 注册成数据源就能判定同一批规则，Alertmanager 继续发通知，按通知渠道逐个切换，任何一步都能在一分钟内回退。
+  只想迁一部分规则。先让夜莺把结果发到测试通道，Alertmanager 继续通知值班人，核对触发和恢复后再切换。[看单条规则切换与回退实验](https://n9e.io/zh/docs/migration/from-zabbix.md#lab)
 
 它的路子
 
@@ -147,7 +147,7 @@ alertmanager.yml 能自动转换吗？
 
 夜莺能接收 Alertmanager 发出的 webhook 吗？
 
-不能。夜莺没有入站告警接口，只有指标写入口，所以不能把 Alertmanager 挂在前面当转发器过渡，规则只能在夜莺里重建。
+不能。开源夜莺不直接接收 Alertmanager 的 Webhook。把已有 Prometheus 注册为数据源，导入选定的告警规则，再为它们配置通知。
 
 Alertmanager 的告警分组在夜莺里怎么办？
 
@@ -155,7 +155,7 @@ Alertmanager 的告警分组在夜莺里怎么办？
 
 切换要停 Alertmanager 吗？
 
-最后一步才停。前面所有步骤里 Prometheus 和 Alertmanager 都正常运行：夜莺的规则先禁用导入，挑一个业务组做金丝雀，并行比对，最后从 rule\_files 里摘掉告警规则，再停 Alertmanager。
+不用。只移除已经完成切换的告警规则，保留记录规则和其他团队的告警规则。只要还有告警源依赖 Alertmanager，就继续运行它。
 
 ## 其他对比
 

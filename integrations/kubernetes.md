@@ -2,7 +2,7 @@
 
 Scrape apiserver, kubelet, scheduler, CoreDNS, kube-state-metrics and node-exporter /metrics, with dashboards and alert rules from control plane to Pod.
 
-Last reviewed 2026-12-25
+Last reviewed 2026-12-26
 
 Every Kubernetes component exposes Prometheus-format `/metrics`. The recommended path is to scrape them directly with the Categraf `prometheus` input and deploy kube-state-metrics (workload state) and node-exporter (node resources). The old Categraf kubernetes input is deprecated, but the dashboards and rules in this template keep working.
 

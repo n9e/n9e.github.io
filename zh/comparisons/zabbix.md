@@ -17,9 +17,9 @@ Zabbix 以主机和监控项为中心，自己采、自己存、自己告警；�
 
   指标已经在 Prometheus 或 VictoriaMetrics 里，日志在 ES 或 Loki 里，Kubernetes 和云上服务比机房设备多，或者你正为了一条告警同时维护着 Zabbix Agent 和 exporter 两套采集。
 
-* **两套并行，如果**
+* **两套长期共存，如果**
 
-  想分批迁。Categraf 和 Zabbix Agent 可以装在同一台机器上，夜莺先只发到一个专用群，每天对一次两边的触发结果，Zabbix 全程不停。
+  Zabbix 管交换机和路由器，Kubernetes 已有 Prometheus。先让夜莺接手一个团队的一条告警，其他团队仍用 Alertmanager。[看单条告警切换和回退实验](https://n9e.io/zh/docs/migration/from-zabbix.md#lab)
 
 它的路子
 
@@ -93,7 +93,7 @@ Zabbix 二十多年的积累在传统 IT 一体化监控上非常成熟：网络
 
 ## 对象怎么对应
 
-Zabbix 的每类对象在夜莺里叫什么，哪些根本没有对应物。完整映射表和「全程 Zabbix 不停机」的重建顺序见迁移文档。
+只对准备迁出的监控项做下面的映射。保留在 Zabbix 的网络设备继续使用原有模板、触发器和通知动作。
 
 | Zabbix              | 夜莺                                                      |
 | ------------------- | --------------------------------------------------------- |
@@ -115,7 +115,7 @@ Zabbix 的每类对象在夜莺里叫什么，哪些根本没有对应物。完�
 
 夜莺能直接读 Zabbix 的数据吗？
 
-不能。夜莺的数据源是 Prometheus、VictoriaMetrics、ES 这类查询后端，Zabbix 的 history / trends 表不在其中。历史数据留在 Zabbix 里当只读查询系统即可，不用搬。
+不能。夜莺查询 Prometheus、VictoriaMetrics、ES 等数据源。历史数据留在 Zabbix，仍由它监控的设备继续采集、写入和通知。
 
 Zabbix 的模板能导入夜莺吗？
 
@@ -131,7 +131,7 @@ Zabbix 的六档严重性怎么对应？
 
 迁移期间 Zabbix 要停吗？
 
-全程不停。顺序是装 Categraf、定存储、导内置模板、翻译剩余触发器、建通知、搬维护期、并行比对，最后先停 Action 再停 Agent。回退只需把夜莺这批规则批量禁用。
+不用停。部分迁移时可以长期保留 Zabbix。只切换已验证的规则，保留其他设备依赖的 Action 和 Agent。回退时先恢复原通知并验证送达，再撤回夜莺对应的正式通知。
 
 ## 其他对比
 

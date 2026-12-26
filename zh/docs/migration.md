@@ -11,7 +11,7 @@
 
 ## [从 Prometheus + Alertmanager 迁移](https://n9e.io/zh/docs/migration/from-alertmanager.md)
 
-[Prometheus 继续负责存储和抓取；把规则、路由、静默、接收器搬成夜莺的对象。](https://n9e.io/zh/docs/migration/from-alertmanager.md)
+[保留 Prometheus 采集和存储，按团队迁移告警规则。未迁出的规则可长期由 Alertmanager 分发通知。](https://n9e.io/zh/docs/migration/from-alertmanager.md)
 
 ## [从 Zabbix 迁移](https://n9e.io/zh/docs/migration/from-zabbix.md)
 
@@ -23,7 +23,7 @@
 
 ## [并行运行与回退方案](https://n9e.io/zh/docs/migration/coexistence.md)
 
-[切换期间两套系统跑同一批数据、对比触发结果、按媒介逐个切。](https://n9e.io/zh/docs/migration/coexistence.md)
+[选定一批规则，对比触发和恢复，逐步切换通知。Zabbix 和 Alertmanager 可以继续服务未迁移的设备和团队。](https://n9e.io/zh/docs/migration/coexistence.md)
 
 [上一页](https://n9e.io/zh/docs/troubleshooting/performance.md)
 

@@ -2,7 +2,7 @@
 
 Collect cluster health, node JVM heap, thread pools, indices and shard state via Elasticsearch's HTTP API, with prebuilt dashboards and PromQL rules.
 
-Last reviewed 2026-12-25
+Last reviewed 2026-12-26
 
 Elasticsearch exposes its state over HTTP JSON. The input reads `_cluster/health`, `_cluster/stats`, `_nodes/stats` and index statistics: cluster colour, unassigned shards, node JVM heap and GC, circuit breakers, thread pool rejections, indexing and search latency, and disk watermarks.
 

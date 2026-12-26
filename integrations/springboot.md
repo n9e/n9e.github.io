@@ -2,7 +2,7 @@
 
 Expose /actuator/prometheus via Spring Boot Actuator and Micrometer, then import prebuilt JVM, thread, GC and HTTP dashboards grouped by app name.
 
-Last reviewed 2026-12-25
+Last reviewed 2026-12-26
 
 Spring Boot applications need no external agent. Add the `spring-boot-starter-actuator` and `micrometer-registry-prometheus` dependencies, expose the prometheus endpoint, and the application serves JVM, HTTP request, datasource pool, executor and custom metrics on `/actuator/prometheus`. Actuator is built on Micrometer underneath.
 

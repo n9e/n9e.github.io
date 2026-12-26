@@ -11,7 +11,7 @@ Coming from another alerting stack, or from Nightingale v8: what maps to what, a
 
 ## [From Prometheus + Alertmanager](https://n9e.io/docs/migration/from-alertmanager.md)
 
-[Keep Prometheus for storage and scraping; move rules, routes, silences and receivers into Nightingale objects.](https://n9e.io/docs/migration/from-alertmanager.md)
+[Keep Prometheus for scraping and storage. Move selected rules to Nightingale while Alertmanager continues routing notifications for other teams.](https://n9e.io/docs/migration/from-alertmanager.md)
 
 ## [From Zabbix](https://n9e.io/docs/migration/from-zabbix.md)
 
@@ -23,7 +23,7 @@ Coming from another alerting stack, or from Nightingale v8: what maps to what, a
 
 ## [Coexistence and rollback plan](https://n9e.io/docs/migration/coexistence.md)
 
-[Run both systems on the same data during the switch, compare what fires, and cut over channel by channel.](https://n9e.io/docs/migration/coexistence.md)
+[Compare firing and recovery for selected rules, switch notification channels and roll back. Keep Zabbix and Alertmanager for other devices and teams.](https://n9e.io/docs/migration/coexistence.md)
 
 [Previous](https://n9e.io/docs/troubleshooting/performance.md)
 

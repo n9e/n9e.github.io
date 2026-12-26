@@ -2,7 +2,7 @@
 
 238 Prometheus alert rules across 8 services (Kubernetes, Linux, MySQL, Redis & more) with PromQL, severity, for duration, runbooks and free YAML files.
 
-Last reviewed 2026-12-25
+Last reviewed 2026-12-26
 
 An alert rule is only half the job: when it fires at 3 a.m., someone needs to know what to check first. This library collects 238 PromQL alert rules from Nightingale's integration templates, and every one of them comes with runbook steps written for the person on call. The rules use standard exporter metric names (node\_exporter, kube-state-metrics, mysqld\_exporter and so on), so they work with plain Prometheus as well as with Nightingale.
 

@@ -4,6 +4,8 @@ Keep Zabbix for SNMP and Prometheus for Kubernetes. Import one rule into Nightin
 
 Last reviewed 2026-12-25
 
+[Explore the read-only demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=doc-header\&utm_content=zabbix-migration-en)
+
 ## How do I migrate alerts if Zabbix monitors the network and Kubernetes already uses Prometheus?[​](#keep-zabbix "Direct link to How do I migrate alerts if Zabbix monitors the network and Kubernetes already uses Prometheus?")
 
 **Start with one Kubernetes alert for one team.** Keep your network monitoring and Prometheus storage in place. Send Nightingale notifications to a test receiver first. Compare firing and recovery on both sides before switching the on-call destination for that rule.
@@ -22,7 +24,7 @@ If both systems just need to reach the same on-call team, keep both sets of rule
 
 1. [Connect your existing Prometheus](https://n9e.io/docs/data/prometheus.md) and query available replicas in both namespaces. Verify that the expected Deployments appear. Check the `job` and `namespace` labels before adding any collectors.
 2. Create a [business group](https://n9e.io/docs/security/business-groups.md) per team. Grant each team write access only to its own group. Verify with ordinary accounts that each can edit its own rules and cannot change the other team's. [Rule ownership and query scope](https://n9e.io/docs/alerting/scope.md) are separate. Group permissions alone do not isolate metrics in a shared data source.
-3. [Import one Prometheus alerting rule](https://n9e.io/docs/alerting/import-export.md) per group and leave it disabled. For a Kubernetes `PrometheusRule`, extract the contents of `spec` so that `groups:` is at the top level. Check the expression, evaluation interval, `for` and severity. Leave recording rules in Prometheus and check recovery separately if you use `keep_firing_for`.
+3. [Import one Prometheus alerting rule](https://n9e.io/docs/alerting/import-export.md#import-prometheus-alerting-rules) per group and leave it disabled. For a Kubernetes `PrometheusRule`, extract the contents of `spec` so that `groups:` is at the top level. Check the expression, evaluation interval, `for` and severity. Leave recording rules in Prometheus and check recovery separately if you use `keep_firing_for`.
 4. Attach a test receiver and enable the imported rule. Prometheus and Alertmanager still handle on-call notifications. Match events by cluster, namespace and Deployment. Compare firing and recovery times and recipients. If no incident occurs, reproduce one in an isolated environment.
 
 ## Test a single-rule cutover and rollback with two teams[​](#lab "Direct link to Test a single-rule cutover and rollback with two teams")

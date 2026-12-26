@@ -2,7 +2,7 @@
 
 Scrape RabbitMQ 3.8+ on port 15692 via its Prometheus plugin (or management API on 3.7), with dashboards and rules for queue backlog and unacked messages.
 
-Last reviewed 2026-12-25
+Last reviewed 2026-12-26
 
 RabbitMQ 3.8 and later ship the `rabbitmq_prometheus` plugin: run `rabbitmq-plugins enable rabbitmq_prometheus` and `/metrics` appears on port 15692, which the Categraf `prometheus` input scrapes. Versions below 3.8 enable `rabbitmq_management` instead and use the Categraf `rabbitmq` input against the management API on 15672.
 

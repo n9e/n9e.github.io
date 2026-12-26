@@ -2,7 +2,7 @@
 
 76 Linux Prometheus alert rules in PromQL (node\_exporter, Categraf, Telegraf) with severity, duration, runbook steps and free YAML.
 
-Last reviewed 2026-12-25
+Last reviewed 2026-12-26
 
 [↓ Download linux.yml](https://n9e.io/alert-rules/linux.yml)[Import in Nightingale](https://n9e.io/docs/data/integrations/import.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=alert-rules\&utm_content=linux)
 

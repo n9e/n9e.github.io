@@ -2,7 +2,7 @@
 
 Pull AWS CloudWatch metrics from any namespace (EC2, RDS, ELB, Lambda) via API, with a prebuilt RDS dashboard and ready-to-use PromQL alert rules.
 
-Last reviewed 2026-12-25
+Last reviewed 2026-12-26
 
 The CloudWatch input is ported from Telegraf. It calls the GetMetricData API to pull statistics per namespace (`AWS/EC2`, `AWS/RDS`, `AWS/ELB` and so on), with dimension filters to limit collection to the resources you care about. Authentication follows the standard credential chain: `role_arn`, explicit access keys, a named profile, environment variables, the shared credentials file and the EC2 instance profile, tried in that order.
 

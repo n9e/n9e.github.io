@@ -2,7 +2,7 @@
 
 Scrape kubelet-embedded or standalone cAdvisor for container CPU, memory, disk and network metrics, attaching Pod labels and annotations in kubelet mode.
 
-Last reviewed 2026-12-25
+Last reviewed 2026-12-26
 
 The cAdvisor input collects the `container_*` metrics that cAdvisor exposes: per-container CPU usage and throttling, memory working set and OOM events, filesystem reads and writes, network traffic and drops. Two ways to connect: `type = "kubelet"` scrapes the kubelet's `/metrics/cadvisor` (port 10250, authenticated) and can attach Pod labels and annotations to the metrics; `type = "cadvisor"` scrapes a standalone cAdvisor (port 8080 by default).
 
