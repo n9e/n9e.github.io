@@ -2,19 +2,20 @@
 
 The ways to run Nightingale — Compose, Docker image, binaries, Helm, n9e-edge — and which fits which situation.
 
-Last reviewed 2026-10-10
+Last reviewed 2026-12-26
 
 [Download & install](https://n9e.io/download.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=doc-header)
 
-| Method         | When to use it                                                          |
-| -------------- | ----------------------------------------------------------------------- |
-| Docker Compose | Evaluation and small production setups — brings up its own dependencies |
-| Docker image   | You already run MySQL and a time-series store                           |
-| Binary         | Linux amd64 / arm64 tarballs with checksums on every GitHub release     |
-| Helm           | Kubernetes                                                              |
-| `n9e-edge`     | Edge data centers whose link to the center is unreliable                |
+| Method                                                                       | When to use it                                                                       |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [Local Playground](https://n9e.io/docs/install/docker-compose.md#playground) | Edit rules on simulated data and check firing and recovery messages in a local inbox |
+| Docker Compose                                                               | Evaluation and small production setups — brings up its own dependencies              |
+| Docker image                                                                 | You already run MySQL and a time-series store                                        |
+| Binary                                                                       | Linux amd64 / arm64 tarballs with checksums on every GitHub release                  |
+| Helm                                                                         | Kubernetes                                                                           |
+| `n9e-edge`                                                                   | Edge data centers whose link to the center is unreliable                             |
 
-See the [download page](https://n9e.io/download.md) for the exact commands per method.
+See the [download page](https://n9e.io/download.md) for other installation commands and package checksums.
 
 ## [Docker Compose](https://n9e.io/docs/install/docker-compose.md)
 

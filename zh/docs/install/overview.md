@@ -2,19 +2,20 @@
 
 夜莺的几种跑法——Compose、Docker 镜像、二进制、Helm、n9e-edge——各自适合什么场景。
 
-最后校对于 2026-10-10
+最后校对于 2026-12-26
 
 [下载与安装](https://n9e.io/zh/download.md)[免登录在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=doc-header)
 
-| 方式           | 适用场景                                                  |
-| -------------- | --------------------------------------------------------- |
-| Docker Compose | 评估与中小生产环境——依赖组件一并拉起                      |
-| Docker 镜像    | 已有 MySQL 和时序库                                       |
-| 二进制         | Linux amd64 / arm64 的 tar.gz，随 GitHub Release 附校验值 |
-| Helm           | Kubernetes                                                |
-| `n9e-edge`     | 与中心网络链路不稳的边缘机房                              |
+| 方式                                                                           | 适用场景                                                  |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| [本地 Playground](https://n9e.io/zh/docs/install/docker-compose.md#playground) | 用模拟数据修改告警规则，在本地收件箱验证触发与恢复        |
+| Docker Compose                                                                 | 评估与中小生产环境——依赖组件一并拉起                      |
+| Docker 镜像                                                                    | 已有 MySQL 和时序库                                       |
+| 二进制                                                                         | Linux amd64 / arm64 的 tar.gz，随 GitHub Release 附校验值 |
+| Helm                                                                           | Kubernetes                                                |
+| `n9e-edge`                                                                     | 与中心网络链路不稳的边缘机房                              |
 
-各方式的具体命令见[下载页](https://n9e.io/zh/download.md)。
+其他安装命令和二进制包校验值见[下载页](https://n9e.io/zh/download.md)。
 
 ## [Docker Compose](https://n9e.io/zh/docs/install/docker-compose.md)
 

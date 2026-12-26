@@ -2,7 +2,7 @@
 
 Install on hosts without internet access: packages, images and integration templates to fetch in advance.
 
-Last reviewed 2026-10-10
+Last reviewed 2026-12-26
 
 Once installed, Nightingale needs no internet of its own — the release package is self-contained, carrying the integration templates, the built-in dashboards, even the collector installer. The only thing to plan is how to get the package inside.
 
@@ -17,17 +17,17 @@ Download these on a machine with internet access, then copy them across:
 | MySQL / Redis media                  | Your own channel | Not needed if you use instances you already run                        |
 | External TSDB                        | Your own channel | Not needed if you use the embedded store                               |
 
-For Docker, pull and `docker save` the images too:
+For Docker, use a connected machine with the same CPU architecture as the target. In your chosen Compose directory, replace any `latest` tags with verified, pinned image versions. Export the full image list from that Compose file.
 
 ```
-docker pull flashcatcloud/nightingale:9.1.1
+docker compose config --images
 
-docker pull flashcatcloud/categraf:latest
+docker compose pull
 
-docker save flashcatcloud/nightingale:9.1.1 flashcatcloud/categraf:latest -o n9e-images.tar
+docker compose config --images | sort -u | xargs docker image save -o n9e-images.tar
 ```
 
-The compose bundles also use `mysql:8`, `redis:6.2` and `victoriametrics/victoria-metrics` — pull whatever the bundle you picked lists.
+Check that `n9e-images.tar` exists. Transfer it with the same Compose file and all configuration and initialization files mounted by the stack.
 
 ## From the binary package[​](#from-the-binary-package "Direct link to From the binary package")
 
@@ -43,11 +43,17 @@ Three things are worth confirming, because they are the parts you never notice w
 
 ## From Docker[​](#from-docker "Direct link to From Docker")
 
+In the transferred Compose directory, load the images and start the stack with pulls disabled.
+
 ```
 docker load -i n9e-images.tar
+
+docker compose up -d --pull never
+
+docker compose ps
 ```
 
-Then follow [Docker Compose](https://n9e.io/docs/install/docker-compose.md), replacing every `image:` with the tags you loaded and dropping `:latest` — it means nothing offline and invites a pull failure on the next restart.
+Check the running services against the [selected stack](https://n9e.io/docs/install/docker-compose.md). If an image is missing, check its name, tag and target architecture.
 
 ## Building from source[​](#building-from-source "Direct link to Building from source")
 

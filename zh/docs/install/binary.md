@@ -2,30 +2,36 @@
 
 下载 GitHub Release 的 Linux amd64 / arm64 包，校验解压，接上已有的 MySQL 和 Redis，用 systemd 托管 n9e。
 
-最后校对于 2026-10-10
+最后校对于 2026-12-26
 
 这页做完，你会得到一个由 systemd 托管、连着你自己的 MySQL 和 Redis、监听 17000 的 `n9e` 进程。
 
 ## 下载与校验[​](#下载与校验 "下载与校验的直接链接")
 
-Release 页只发 Linux 的 amd64 和 arm64 两种包——夜莺是服务端程序，没有 Windows / macOS 的发布包 （真要在别的系统上跑，参照仓库里的 `Makefile` 自己编）。
+在 Linux 上选择与 CPU 架构对应的安装包。以下示例使用 amd64，ARM64 主机请将 `ARCH` 改为 `arm64`。在空目录中运行命令，版本和校验值可在[下载页](https://n9e.io/zh/download.md)核对。
 
 ```
-VERSION=9.1.1
+VERSION=9.4.1
 
-curl -LO https://github.com/ccfos/nightingale/releases/download/v${VERSION}/n9e-v${VERSION}-linux-amd64.tar.gz
+ARCH=amd64
 
-curl -LO https://github.com/ccfos/nightingale/releases/download/v${VERSION}/checksums.txt
+FILE="n9e-v${VERSION}-linux-${ARCH}.tar.gz"
 
-sha256sum -c checksums.txt --ignore-missing
+BASE="https://github.com/ccfos/nightingale/releases/download/v${VERSION}"
+
+curl -fLO "$BASE/$FILE"
+
+curl -fLO "$BASE/checksums.txt"
+
+awk -v file="$FILE" '$2 == file' checksums.txt | sha256sum -c -
 ```
 
-**预期结果**：`n9e-v9.1.1-linux-amd64.tar.gz: OK`。
+**预期结果** 为 `n9e-v9.4.1-linux-amd64.tar.gz: OK`。只校验本次下载的文件，校验失败请停止安装。
 
-压缩包**不带顶层目录**，解压前先把目录建好，否则会散落一地：
+压缩包内的文件直接放在根目录。首次安装时，在同一终端中将它解压到空的安装目录。
 
 ```
-mkdir -p /opt/n9e && tar zxf n9e-v${VERSION}-linux-amd64.tar.gz -C /opt/n9e
+mkdir -p /opt/n9e && tar zxf "$FILE" -C /opt/n9e
 ```
 
 ## 包里有什么[​](#包里有什么 "包里有什么的直接链接")

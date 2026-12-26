@@ -5,9 +5,9 @@
 
 ## zh
 
-夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,609+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
+夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,610+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
 
-- [开源监控告警专家](https://n9e.io/zh/index.md): 夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,609+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
+- [开源监控告警专家](https://n9e.io/zh/index.md): 夜莺监控（Nightingale，n9e）是开源监控告警引擎（13,610+ GitHub Stars，Apache-2.0）：对接 Prometheus、日志与 SQL 数据源，统一告警规则、降噪与通知，内置 AI Agent 与 MCP Server，支持免注册在线体验。
 
 ### categraf
 
@@ -1002,7 +1002,7 @@ Prometheus、Zabbix、Grafana 各有各的主场。夜莺只争一件事：告�
 
 基于各项目 2026 年 8 月开源版本的公开能力，只作选型参考。我们尽量把对方的长处写清楚——选型建议不老实，社区口碑也就没了。
 
-* **13,609**GitHub Stars
+* **13,610**GitHub Stars
 * **10+**&#x6570;据源类型
 * **20**通知媒介
 * **74**MCP 工具
@@ -19019,30 +19019,36 @@ GitHub 上每篇发布说明结构是固定的，升级前至少读这三段：
 
 下载 GitHub Release 的 Linux amd64 / arm64 包，校验解压，接上已有的 MySQL 和 Redis，用 systemd 托管 n9e。
 
-最后校对于 2026-10-10
+最后校对于 2026-12-26
 
 这页做完，你会得到一个由 systemd 托管、连着你自己的 MySQL 和 Redis、监听 17000 的 `n9e` 进程。
 
 ## 下载与校验[​](#下载与校验 "下载与校验的直接链接")
 
-Release 页只发 Linux 的 amd64 和 arm64 两种包——夜莺是服务端程序，没有 Windows / macOS 的发布包 （真要在别的系统上跑，参照仓库里的 `Makefile` 自己编）。
+在 Linux 上选择与 CPU 架构对应的安装包。以下示例使用 amd64，ARM64 主机请将 `ARCH` 改为 `arm64`。在空目录中运行命令，版本和校验值可在[下载页](https://n9e.io/zh/download.md)核对。
 
 ```
-VERSION=9.1.1
+VERSION=9.4.1
 
-curl -LO https://github.com/ccfos/nightingale/releases/download/v${VERSION}/n9e-v${VERSION}-linux-amd64.tar.gz
+ARCH=amd64
 
-curl -LO https://github.com/ccfos/nightingale/releases/download/v${VERSION}/checksums.txt
+FILE="n9e-v${VERSION}-linux-${ARCH}.tar.gz"
 
-sha256sum -c checksums.txt --ignore-missing
+BASE="https://github.com/ccfos/nightingale/releases/download/v${VERSION}"
+
+curl -fLO "$BASE/$FILE"
+
+curl -fLO "$BASE/checksums.txt"
+
+awk -v file="$FILE" '$2 == file' checksums.txt | sha256sum -c -
 ```
 
-**预期结果**：`n9e-v9.1.1-linux-amd64.tar.gz: OK`。
+**预期结果** 为 `n9e-v9.4.1-linux-amd64.tar.gz: OK`。只校验本次下载的文件，校验失败请停止安装。
 
-压缩包**不带顶层目录**，解压前先把目录建好，否则会散落一地：
+压缩包内的文件直接放在根目录。首次安装时，在同一终端中将它解压到空的安装目录。
 
 ```
-mkdir -p /opt/n9e && tar zxf n9e-v${VERSION}-linux-amd64.tar.gz -C /opt/n9e
+mkdir -p /opt/n9e && tar zxf "$FILE" -C /opt/n9e
 ```
 
 ## 包里有什么[​](#包里有什么 "包里有什么的直接链接")
@@ -19398,11 +19404,36 @@ Address = "redis:6379"
 
 一条命令把夜莺连同数据库、时序库一起拉起；编排里有什么、怎么改。
 
-最后校对于 2026-10-10
+最后校对于 2026-12-26
 
-仓库的 `docker/` 下有四套现成的编排，`docker compose up -d` 一条命令就能拿到一套 「夜莺 + MySQL + Redis + 时序库 + 采集器」的完整环境，不用自己准备依赖。
+想在本机修改规则、触发告警并查看恢复通知，可以先跑 Playground。 准备采集自己的主机指标时，直接从下面的常规编排开始。两种方式都需要 Git 和 Docker Compose v2。
 
-## 四套编排，先选一套[​](#四套编排先选一套 "四套编排，先选一套的直接链接")
+## 在本机体验 Playground[​](#playground "在本机体验 Playground的直接链接")
+
+从一个空目录开始。已有包含 `docker/compose-playground` 的源码时，直接进入该目录执行最后两条命令。
+
+```
+git clone --depth 1 https://github.com/ccfos/nightingale.git
+
+cd nightingale/docker/compose-playground
+
+docker compose up -d
+
+docker compose logs -f init
+```
+
+**预期结果** 是日志出现 `Playground ready`。初始化容器正常退出，另外三个服务继续运行。 等待约一分钟，让告警规则完成首次计算。
+
+1. 打开 `http://localhost:17000`，用本地示例账号 `root` / `root.2020` 登录，在活跃告警里查看 `Playground - HTTP checkout`。
+2. 打开 `http://localhost:17001`，点击 **Recover · HTTP checkout**。等下一轮计算后刷新本地收件箱，应能看到恢复通知。点击 **Trigger · HTTP checkout** 可再次触发。
+
+[Playground](https://github.com/ccfos/nightingale/tree/main/docker/compose-playground) 使用模拟数据和本地 Slack 兼容收件箱。 两个端口只绑定本机，无需连接真实 Slack 或 Prometheus。请将示例账号和数据留在本地。
+
+在 Playground 目录执行 `docker compose down` 停止服务，已保存的规则修改留在数据卷里。 下方常规编排也使用 17000 端口，切换前请先停止 Playground。
+
+## 选择常规编排[​](#四套编排先选一套 "选择常规编排的直接链接")
+
+以下四套编排包含独立的数据库、时序库和采集器。首次使用时运行以下命令。 如果已按上一步克隆仓库，在 `compose-playground` 目录执行 `cd ..` 即可。
 
 ```
 git clone https://github.com/ccfos/nightingale.git
@@ -20064,7 +20095,7 @@ Enable = false
 
 在没有外网的机器上安装：需要提前准备的包、镜像和集成模板。
 
-最后校对于 2026-10-10
+最后校对于 2026-12-26
 
 夜莺装完之后本身不需要外网——发布包是自包含的，集成模板、内置仪表盘、 甚至采集器安装包都在包里。要提前准备的只有「怎么把包搬进去」这件事。
 
@@ -20079,17 +20110,17 @@ Enable = false
 | MySQL / Redis 的安装介质          | 你自己的渠道   | 用内网已有的实例就不用准备                                  |
 | 外部时序库                        | 你自己的渠道   | 用内置时序库就不用准备                                      |
 
-用 Docker 的话，额外要提前拉镜像并 `docker save`：
+用 Docker 部署时，在与目标机架构相同的联网机器上，进入选定的编排目录。 先将 `image:` 中的 `latest` 换成已确认可用的固定版本，按这份编排的完整镜像清单打包。
 
 ```
-docker pull flashcatcloud/nightingale:9.1.1
+docker compose config --images
 
-docker pull flashcatcloud/categraf:latest
+docker compose pull
 
-docker save flashcatcloud/nightingale:9.1.1 flashcatcloud/categraf:latest -o n9e-images.tar
+docker compose config --images | sort -u | xargs docker image save -o n9e-images.tar
 ```
 
-compose 编排还会用到 `mysql:8`、`redis:6.2`、`victoriametrics/victoria-metrics`， 按你选的那套编排文件里的镜像清单一起拉。
+确认 `n9e-images.tar` 已生成。把镜像包、同一份编排文件及其挂载的配置和初始化文件一起带入内网。
 
 ## 二进制方式[​](#二进制方式 "二进制方式的直接链接")
 
@@ -20105,11 +20136,17 @@ compose 编排还会用到 `mysql:8`、`redis:6.2`、`victoriametrics/victoria-m
 
 ## Docker 方式[​](#docker-方式 "Docker 方式的直接链接")
 
+在内网进入同一套编排的目录，导入镜像并禁止启动时联网拉取。
+
 ```
 docker load -i n9e-images.tar
+
+docker compose up -d --pull never
+
+docker compose ps
 ```
 
-然后按[Docker Compose](https://n9e.io/zh/docs/install/docker-compose.md) 的做法起，只是把编排文件里的 `image:` 都换成你 load 进来的 tag，并去掉 `:latest`——离线环境里 `latest` 没有意义，而且容易在重启时触发拉取失败。
+按[对应编排](https://n9e.io/zh/docs/install/docker-compose.md)核对运行中的服务。若提示缺少镜像，核对镜像名称、标签和目标机架构。
 
 ## 从源码编译[​](#从源码编译 "从源码编译的直接链接")
 
@@ -20149,19 +20186,20 @@ Go 依赖同理，提前 `go mod download` 或者配好内网的 module proxy。
 
 夜莺的几种跑法——Compose、Docker 镜像、二进制、Helm、n9e-edge——各自适合什么场景。
 
-最后校对于 2026-10-10
+最后校对于 2026-12-26
 
 [下载与安装](https://n9e.io/zh/download.md)[免登录在线体验](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=doc-header)
 
-| 方式           | 适用场景                                                  |
-| -------------- | --------------------------------------------------------- |
-| Docker Compose | 评估与中小生产环境——依赖组件一并拉起                      |
-| Docker 镜像    | 已有 MySQL 和时序库                                       |
-| 二进制         | Linux amd64 / arm64 的 tar.gz，随 GitHub Release 附校验值 |
-| Helm           | Kubernetes                                                |
-| `n9e-edge`     | 与中心网络链路不稳的边缘机房                              |
+| 方式                                                                           | 适用场景                                                  |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| [本地 Playground](https://n9e.io/zh/docs/install/docker-compose.md#playground) | 用模拟数据修改告警规则，在本地收件箱验证触发与恢复        |
+| Docker Compose                                                                 | 评估与中小生产环境——依赖组件一并拉起                      |
+| Docker 镜像                                                                    | 已有 MySQL 和时序库                                       |
+| 二进制                                                                         | Linux amd64 / arm64 的 tar.gz，随 GitHub Release 附校验值 |
+| Helm                                                                           | Kubernetes                                                |
+| `n9e-edge`                                                                     | 与中心网络链路不稳的边缘机房                              |
 
-各方式的具体命令见[下载页](https://n9e.io/zh/download.md)。
+其他安装命令和二进制包校验值见[下载页](https://n9e.io/zh/download.md)。
 
 ## [Docker Compose](https://n9e.io/zh/docs/install/docker-compose.md)
 
@@ -48020,7 +48058,7 @@ S1CPU 使用率持续高于 90%
 
 已送达![钉钉](https://n9e.io/zh/img/logos/dingtalk.png)![飞书](https://n9e.io/zh/img/logos/feishu.png)![Slack](https://n9e.io/zh/img/logos/slack.png)
 
-13,609GitHub Stars
+13,610GitHub Stars
 
 10+数据源类型
 

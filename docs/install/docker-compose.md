@@ -2,11 +2,36 @@
 
 Bring up Nightingale with its database and time-series store in one command; what the bundle contains and how to change it.
 
-Last reviewed 2026-10-10
+Last reviewed 2026-12-26
 
-The repository ships four ready-made bundles under `docker/`. One `docker compose up -d` gives you Nightingale plus a database, a time-series store and a collector, with nothing to prepare first.
+Use the local Playground to edit rules, trigger alerts and see recovery notifications. For metrics from your own host, skip to the standard stacks below. Both paths require Git and Docker with Compose v2.
 
-## Four bundles, pick one[​](#four-bundles-pick-one "Direct link to Four bundles, pick one")
+## Try the local Playground[​](#playground "Direct link to Try the local Playground")
+
+Start in an empty directory. If your checkout already contains `docker/compose-playground`, enter that directory and run only the last two commands.
+
+```
+git clone --depth 1 https://github.com/ccfos/nightingale.git
+
+cd nightingale/docker/compose-playground
+
+docker compose up -d
+
+docker compose logs -f init
+```
+
+**Expected result** is `Playground ready` in the logs. The init container exits successfully and three services keep running. Allow about a minute for the first rule evaluations.
+
+1. Open `http://localhost:17000` and sign in with the local example account `root` / `root.2020`. Find `Playground - HTTP checkout` under **Active alerts**.
+2. Open `http://localhost:17001` and select **Recover · HTTP checkout**. After the next evaluation, refresh the local inbox to see the recovery notification. Select **Trigger · HTTP checkout** to repeat.
+
+The [Playground](https://github.com/ccfos/nightingale/tree/main/docker/compose-playground) uses synthetic data and a local Slack-compatible inbox. Both ports bind to loopback. You can run it without a Slack workspace or Prometheus server. Keep the example credentials local.
+
+Run `docker compose down` from the Playground directory to stop it. Saved rule edits persist in the data volume. Stop the Playground before switching to a standard stack, which also uses port 17000.
+
+## Choose a standard stack[​](#four-bundles-pick-one "Direct link to Choose a standard stack")
+
+These four stacks include a separate database, a time-series store and a collector. For a fresh checkout, run the commands below. If you cloned the repository above, run `cd ..` from `compose-playground` instead.
 
 ```
 git clone https://github.com/ccfos/nightingale.git

@@ -966,6 +966,21 @@ min read
 * [Prometheus](https://n9e.io/blog/tags/prometheus.md)
 * [Data](https://n9e.io/blog/tags/data.md)
 
+[![](https://n9e.io/img/blog/mcp-server-design.webp)](https://n9e.io/blog/mcp-server-for-alerting.md)
+
+## [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
+
+How Nightingale's built-in MCP server handles permissions, write access and audit: token RBAC, opt-in write tools, no delete tools, and one caveat.
+
+Nov 1, 2026·7
+
+<!-- -->
+
+min read
+
+* [AI and MCP](https://n9e.io/blog/tags/ai.md)
+* [Alerting](https://n9e.io/blog/tags/alerting.md)
+
 [![](https://n9e.io/img/blog/kubernetes-metrics-sources.webp)](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
 ## [kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
@@ -980,21 +995,6 @@ min read
 
 * [Kubernetes](https://n9e.io/blog/tags/kubernetes.md)
 * [Prometheus](https://n9e.io/blog/tags/prometheus.md)
-* [Alerting](https://n9e.io/blog/tags/alerting.md)
-
-[![](https://n9e.io/img/blog/mcp-server-design.webp)](https://n9e.io/blog/mcp-server-for-alerting.md)
-
-## [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
-
-How Nightingale's built-in MCP server handles permissions, write access and audit: token RBAC, opt-in write tools, no delete tools, and one caveat.
-
-Nov 1, 2026·7
-
-<!-- -->
-
-min read
-
-* [AI and MCP](https://n9e.io/blog/tags/ai.md)
 * [Alerting](https://n9e.io/blog/tags/alerting.md)
 
 [![](https://n9e.io/img/blog/prometheus-high-availability.webp)](https://n9e.io/blog/prometheus-high-availability.md)
@@ -1050,16 +1050,16 @@ min read
   [ - ](https://n9e.io/blog/prometheus-high-availability.md)
   <!-- -->
   [Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md)
-* [November 1](https://n9e.io/blog/mcp-server-for-alerting.md)
-  <!-- -->
-  [ - ](https://n9e.io/blog/mcp-server-for-alerting.md)
-  <!-- -->
-  [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
 * [November 1](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
   <!-- -->
   [ - ](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
   <!-- -->
   [kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
+* [November 1](https://n9e.io/blog/mcp-server-for-alerting.md)
+  <!-- -->
+  [ - ](https://n9e.io/blog/mcp-server-for-alerting.md)
+  <!-- -->
+  [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
 * [November 1](https://n9e.io/blog/prometheus-alert-for-duration.md)
   <!-- -->
   [ - ](https://n9e.io/blog/prometheus-alert-for-duration.md)
@@ -1488,13 +1488,13 @@ Nightingale does not replace any of these four components. It queries the store 
 
 [Edit this page](https://github.com/n9e/n9e.github.io/edit/main/blog/2026-11-01-kubernetes-metrics-sources/index.md)[Report a problem](https://github.com/n9e/n9e.github.io/issues/new?title=Docs%20feedback%3A%20%2Fblog%2Fkube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter\&body=Page%3A%20https%3A%2F%2Fn9e.io%2Fblog%2Fkube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter%0A%0A)
 
-[Newer post](https://n9e.io/blog/prometheus-alert-for-duration.md)
-
-[How long should a Prometheus alert wait? Data from 692 rules](https://n9e.io/blog/prometheus-alert-for-duration.md)
-
-[Older post](https://n9e.io/blog/mcp-server-for-alerting.md)
+[Newer post](https://n9e.io/blog/mcp-server-for-alerting.md)
 
 [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
+
+[Older post](https://n9e.io/blog/prometheus-high-availability.md)
+
+[Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md)
 
 
 ---
@@ -1653,13 +1653,13 @@ More detail is in the docs: [Enable the MCP endpoint](https://n9e.io/docs/ai/mcp
 
 [Edit this page](https://github.com/n9e/n9e.github.io/edit/main/blog/2026-11-01-mcp-server-design/index.md)[Report a problem](https://github.com/n9e/n9e.github.io/issues/new?title=Docs%20feedback%3A%20%2Fblog%2Fmcp-server-for-alerting\&body=Page%3A%20https%3A%2F%2Fn9e.io%2Fblog%2Fmcp-server-for-alerting%0A%0A)
 
-[Newer post](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
+[Newer post](https://n9e.io/blog/prometheus-alert-for-duration.md)
+
+[How long should a Prometheus alert wait? Data from 692 rules](https://n9e.io/blog/prometheus-alert-for-duration.md)
+
+[Older post](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
 [kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
-
-[Older post](https://n9e.io/blog/prometheus-high-availability.md)
-
-[Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md)
 
 
 ---
@@ -1992,9 +1992,9 @@ Every rule in the [alert rule library](https://n9e.io/alert-rules.md) shows its 
 
 [SQL query alerting: monitor failed orders in MySQL](https://n9e.io/blog/sql-query-alerting-mysql.md)
 
-[Older post](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
+[Older post](https://n9e.io/blog/mcp-server-for-alerting.md)
 
-[kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
+[MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
 
 
 ---
@@ -2427,9 +2427,9 @@ The last item is the one most often skipped. Every check above runs inside the s
 
 [Edit this page](https://github.com/n9e/n9e.github.io/edit/main/blog/2026-11-01-prometheus-high-availability/index.md)[Report a problem](https://github.com/n9e/n9e.github.io/issues/new?title=Docs%20feedback%3A%20%2Fblog%2Fprometheus-high-availability\&body=Page%3A%20https%3A%2F%2Fn9e.io%2Fblog%2Fprometheus-high-availability%0A%0A)
 
-[Newer post](https://n9e.io/blog/mcp-server-for-alerting.md)
+[Newer post](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
-[MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
+[kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
 [Older post](https://n9e.io/blog/symptom-based-alerting.md)
 
@@ -3008,6 +3008,29 @@ We wanted to know how often that happens, so we counted. Nightingale ships alert
 
 [**Read more**](https://n9e.io/blog/prometheus-alert-for-duration.md)
 
+## [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
+
+November 1, 2026 ·
+
+<!-- -->
+
+7 min read
+
+Eric Qin
+
+![An AI client asking which alerts are firing, connected with a user\&#39;s token to Nightingale\&#39;s MCP endpoint](https://n9e.io/assets/images/mcp-server-design-c8e30bb02b115a796a5092ccdd548d47.webp)
+
+Since v9, the Nightingale process is also an MCP server. Claude Code, Cursor or any other MCP client can connect to `/mcp` and ask which alerts are firing, which rules are noisiest, or what a metric did over the last hour.
+
+The tool list was the easy part. The hard questions were about trust. Whose permissions does the AI client have? What can it change? How do you find out afterwards what it did? This post walks through the six decisions we made, and one caveat we haven't solved.
+
+**Tags:**
+
+* [AI and MCP](https://n9e.io/blog/tags/ai.md "AI assistants, MCP servers and how they touch production systems.")
+* [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
+
+[**Read more**](https://n9e.io/blog/mcp-server-for-alerting.md)
+
 ## [kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
 November 1, 2026 ·
@@ -3031,29 +3054,6 @@ For a full monitoring setup, add the other two sources: cAdvisor for container r
 * [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
 
 [**Read more**](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
-
-## [MCP server for alerting: six design decisions](https://n9e.io/blog/mcp-server-for-alerting.md)
-
-November 1, 2026 ·
-
-<!-- -->
-
-7 min read
-
-Eric Qin
-
-![An AI client asking which alerts are firing, connected with a user\&#39;s token to Nightingale\&#39;s MCP endpoint](https://n9e.io/assets/images/mcp-server-design-c8e30bb02b115a796a5092ccdd548d47.webp)
-
-Since v9, the Nightingale process is also an MCP server. Claude Code, Cursor or any other MCP client can connect to `/mcp` and ask which alerts are firing, which rules are noisiest, or what a metric did over the last hour.
-
-The tool list was the easy part. The hard questions were about trust. Whose permissions does the AI client have? What can it change? How do you find out afterwards what it did? This post walks through the six decisions we made, and one caveat we haven't solved.
-
-**Tags:**
-
-* [AI and MCP](https://n9e.io/blog/tags/ai.md "AI assistants, MCP servers and how they touch production systems.")
-* [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
-
-[**Read more**](https://n9e.io/blog/mcp-server-for-alerting.md)
 
 ## [Prometheus high availability: storage vs alerting](https://n9e.io/blog/prometheus-high-availability.md)
 
@@ -3839,7 +3839,7 @@ Prometheus, Zabbix and Grafana each have their ground. Nightingale argues for on
 
 Based on the publicly documented capabilities of each project’s open-source edition as of August 2026. We try to state what the other tools are good at — advice you cannot trust is worth nothing to a community.
 
-* **13,609**GitHub stars
+* **13,610**GitHub stars
 * **10+**&#x44;ata source types
 * **20**Notification channels
 * **74**MCP tools
@@ -21902,30 +21902,36 @@ Every GitHub release follows the same shape. Before upgrading, read at least the
 
 Download the Linux amd64 / arm64 tarball from GitHub releases, verify the checksum, point it at your MySQL and Redis, and run n9e under systemd.
 
-Last reviewed 2026-10-10
+Last reviewed 2026-12-26
 
 By the end of this page you have an `n9e` process managed by systemd, talking to your own MySQL and Redis, listening on 17000.
 
 ## Download and verify[​](#download-and-verify "Direct link to Download and verify")
 
-Releases carry two Linux builds, amd64 and arm64. There is no Windows or macOS package — Nightingale is a server-side program. (If you really need one, the `Makefile` in the repository shows how to build it.)
+Use the Linux build for your CPU. The example uses amd64. On ARM64, set `ARCH` to `arm64`. Start in an empty directory. The [download page](https://n9e.io/download.md) lists the version and checksums for both builds.
 
 ```
-VERSION=9.1.1
+VERSION=9.4.1
 
-curl -LO https://github.com/ccfos/nightingale/releases/download/v${VERSION}/n9e-v${VERSION}-linux-amd64.tar.gz
+ARCH=amd64
 
-curl -LO https://github.com/ccfos/nightingale/releases/download/v${VERSION}/checksums.txt
+FILE="n9e-v${VERSION}-linux-${ARCH}.tar.gz"
 
-sha256sum -c checksums.txt --ignore-missing
+BASE="https://github.com/ccfos/nightingale/releases/download/v${VERSION}"
+
+curl -fLO "$BASE/$FILE"
+
+curl -fLO "$BASE/checksums.txt"
+
+awk -v file="$FILE" '$2 == file' checksums.txt | sha256sum -c -
 ```
 
-**Expected result**: `n9e-v9.1.1-linux-amd64.tar.gz: OK`.
+**Expected result** on amd64 is `n9e-v9.4.1-linux-amd64.tar.gz: OK`. The command verifies only the archive you selected. Stop if verification fails.
 
-The archive has **no top-level directory**, so create one before extracting or the files scatter into the current directory:
+The archive stores its files at the top level. For a new installation, use the same shell to extract it into an empty installation directory.
 
 ```
-mkdir -p /opt/n9e && tar zxf n9e-v${VERSION}-linux-amd64.tar.gz -C /opt/n9e
+mkdir -p /opt/n9e && tar zxf "$FILE" -C /opt/n9e
 ```
 
 ## What is in the package[​](#what-is-in-the-package "Direct link to What is in the package")
@@ -22281,11 +22287,36 @@ Address = "redis:6379"
 
 Bring up Nightingale with its database and time-series store in one command; what the bundle contains and how to change it.
 
-Last reviewed 2026-10-10
+Last reviewed 2026-12-26
 
-The repository ships four ready-made bundles under `docker/`. One `docker compose up -d` gives you Nightingale plus a database, a time-series store and a collector, with nothing to prepare first.
+Use the local Playground to edit rules, trigger alerts and see recovery notifications. For metrics from your own host, skip to the standard stacks below. Both paths require Git and Docker with Compose v2.
 
-## Four bundles, pick one[​](#four-bundles-pick-one "Direct link to Four bundles, pick one")
+## Try the local Playground[​](#playground "Direct link to Try the local Playground")
+
+Start in an empty directory. If your checkout already contains `docker/compose-playground`, enter that directory and run only the last two commands.
+
+```
+git clone --depth 1 https://github.com/ccfos/nightingale.git
+
+cd nightingale/docker/compose-playground
+
+docker compose up -d
+
+docker compose logs -f init
+```
+
+**Expected result** is `Playground ready` in the logs. The init container exits successfully and three services keep running. Allow about a minute for the first rule evaluations.
+
+1. Open `http://localhost:17000` and sign in with the local example account `root` / `root.2020`. Find `Playground - HTTP checkout` under **Active alerts**.
+2. Open `http://localhost:17001` and select **Recover · HTTP checkout**. After the next evaluation, refresh the local inbox to see the recovery notification. Select **Trigger · HTTP checkout** to repeat.
+
+The [Playground](https://github.com/ccfos/nightingale/tree/main/docker/compose-playground) uses synthetic data and a local Slack-compatible inbox. Both ports bind to loopback. You can run it without a Slack workspace or Prometheus server. Keep the example credentials local.
+
+Run `docker compose down` from the Playground directory to stop it. Saved rule edits persist in the data volume. Stop the Playground before switching to a standard stack, which also uses port 17000.
+
+## Choose a standard stack[​](#four-bundles-pick-one "Direct link to Choose a standard stack")
+
+These four stacks include a separate database, a time-series store and a collector. For a fresh checkout, run the commands below. If you cloned the repository above, run `cd ..` from `compose-playground` instead.
 
 ```
 git clone https://github.com/ccfos/nightingale.git
@@ -22948,7 +22979,7 @@ Rule evaluation and ingestion already live inside `n9e`, so scaling out means ru
 
 Install on hosts without internet access: packages, images and integration templates to fetch in advance.
 
-Last reviewed 2026-10-10
+Last reviewed 2026-12-26
 
 Once installed, Nightingale needs no internet of its own — the release package is self-contained, carrying the integration templates, the built-in dashboards, even the collector installer. The only thing to plan is how to get the package inside.
 
@@ -22963,17 +22994,17 @@ Download these on a machine with internet access, then copy them across:
 | MySQL / Redis media                  | Your own channel | Not needed if you use instances you already run                        |
 | External TSDB                        | Your own channel | Not needed if you use the embedded store                               |
 
-For Docker, pull and `docker save` the images too:
+For Docker, use a connected machine with the same CPU architecture as the target. In your chosen Compose directory, replace any `latest` tags with verified, pinned image versions. Export the full image list from that Compose file.
 
 ```
-docker pull flashcatcloud/nightingale:9.1.1
+docker compose config --images
 
-docker pull flashcatcloud/categraf:latest
+docker compose pull
 
-docker save flashcatcloud/nightingale:9.1.1 flashcatcloud/categraf:latest -o n9e-images.tar
+docker compose config --images | sort -u | xargs docker image save -o n9e-images.tar
 ```
 
-The compose bundles also use `mysql:8`, `redis:6.2` and `victoriametrics/victoria-metrics` — pull whatever the bundle you picked lists.
+Check that `n9e-images.tar` exists. Transfer it with the same Compose file and all configuration and initialization files mounted by the stack.
 
 ## From the binary package[​](#from-the-binary-package "Direct link to From the binary package")
 
@@ -22989,11 +23020,17 @@ Three things are worth confirming, because they are the parts you never notice w
 
 ## From Docker[​](#from-docker "Direct link to From Docker")
 
+In the transferred Compose directory, load the images and start the stack with pulls disabled.
+
 ```
 docker load -i n9e-images.tar
+
+docker compose up -d --pull never
+
+docker compose ps
 ```
 
-Then follow [Docker Compose](https://n9e.io/docs/install/docker-compose.md), replacing every `image:` with the tags you loaded and dropping `:latest` — it means nothing offline and invites a pull failure on the next restart.
+Check the running services against the [selected stack](https://n9e.io/docs/install/docker-compose.md). If an image is missing, check its name, tag and target architecture.
 
 ## Building from source[​](#building-from-source "Direct link to Building from source")
 
@@ -23033,19 +23070,20 @@ At startup the process also detects its outbound IP to build its instance identi
 
 The ways to run Nightingale — Compose, Docker image, binaries, Helm, n9e-edge — and which fits which situation.
 
-Last reviewed 2026-10-10
+Last reviewed 2026-12-26
 
 [Download & install](https://n9e.io/download.md)[Try live demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=doc-header)
 
-| Method         | When to use it                                                          |
-| -------------- | ----------------------------------------------------------------------- |
-| Docker Compose | Evaluation and small production setups — brings up its own dependencies |
-| Docker image   | You already run MySQL and a time-series store                           |
-| Binary         | Linux amd64 / arm64 tarballs with checksums on every GitHub release     |
-| Helm           | Kubernetes                                                              |
-| `n9e-edge`     | Edge data centers whose link to the center is unreliable                |
+| Method                                                                       | When to use it                                                                       |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [Local Playground](https://n9e.io/docs/install/docker-compose.md#playground) | Edit rules on simulated data and check firing and recovery messages in a local inbox |
+| Docker Compose                                                               | Evaluation and small production setups — brings up its own dependencies              |
+| Docker image                                                                 | You already run MySQL and a time-series store                                        |
+| Binary                                                                       | Linux amd64 / arm64 tarballs with checksums on every GitHub release                  |
+| Helm                                                                         | Kubernetes                                                                           |
+| `n9e-edge`                                                                   | Edge data centers whose link to the center is unreliable                             |
 
-See the [download page](https://n9e.io/download.md) for the exact commands per method.
+See the [download page](https://n9e.io/download.md) for other installation commands and package checksums.
 
 ## [Docker Compose](https://n9e.io/docs/install/docker-compose.md)
 
