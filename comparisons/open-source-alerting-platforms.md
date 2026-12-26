@@ -1,6 +1,19 @@
 # How to choose an open-source alerting platform
 
-IT alerting platforms — often searched as **open-source alert management** or **Alertmanager alternatives** — compare across three layers once telemetry exists: **rule evaluation** (querying metrics, logs and SQL with team RBAC), **alert aggregation** (deduplicating and correlating events across tools), and **on-call delivery** (schedules, escalations and voice/SMS wake-ups). Below, the leading open-source choices are grouped by layer and compared by deployment and operating requirements.
+Start with the job your team needs to do. Prometheus with Alertmanager works well for rules reviewed in Git. Grafana Alerting lets teams edit rules in folders. Nightingale lets teams own rules across multiple data sources through business groups.
+
+## Can two teams manage Prometheus alerts without editing each other’s rules?[​](#team-permissions "Direct link to Can two teams manage Prometheus alerts without editing each other’s rules?")
+
+**Yes.** In our [two-team lab](https://n9e.io/docs/migration/from-zabbix.md#lab), two teams shared a Prometheus server. Each imported the same alert into its own Nightingale business group, with a different namespace in the query.
+
+| Action in Nightingale v9.4.1          | Team A   | Team B   |
+| ------------------------------------- | -------- | -------- |
+| Import and update the team’s own rule | Allowed  | Allowed  |
+| Disable the other team’s rule         | HTTP 403 | HTTP 403 |
+
+The 403 responses confirm the rule ownership boundary. Check access to the underlying metrics separately. A namespace filter limits what a query selects. A user who can edit the query can also change that filter.
+
+[Check permissions with two accounts](https://n9e.io/docs/security/business-groups.md#team-check) or [run one rule against two Prometheus clusters](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md#results).
 
 ## Three kinds of tool[​](#three-kinds-of-tool "Direct link to Three kinds of tool")
 
@@ -14,7 +27,9 @@ Step one is deciding which layer you lack. Data with no alerts yet: an engine. T
 
 ## Do rules live in files or in a UI?[​](#do-rules-live-in-files-or-in-a-ui "Direct link to Do rules live in files or in a UI?")
 
-In the Alertmanager world, rules are Prometheus YAML managed by reload and GitOps, with no UI editing and no permission model. Grafana Alerting and Nightingale both configure in the UI and both export and import. Ownership differs: Grafana uses folders and org roles, with fine-grained RBAC in Enterprise; Nightingale uses business groups, which are also the permission boundary and decide who can see, who can edit and where mutes apply. If only SREs maintain rules, files plus GitOps are the leanest option; if product teams configure their own, a UI and a permission boundary are hard requirements.
+Prometheus evaluates rules from files. Teams can manage who approves changes through repository permissions and GitOps. Alertmanager handles notifications and silences after evaluation.
+
+For UI editing, [Grafana OSS uses roles and folder permissions](https://grafana.com/docs/grafana/latest/alerting/set-up/configure-roles/). Nightingale checks both the user’s role and the team’s write access to the business group that owns the rule.
 
 ## Alertmanager alternatives: UI add-on vs replacing the alerting layer[​](#alertmanager-alternatives-ui-add-on-vs-replacing-the-alerting-layer "Direct link to Alertmanager alternatives: UI add-on vs replacing the alerting layer")
 
@@ -22,12 +37,12 @@ Most people searching for an Alertmanager UI or an Alertmanager alternative want
 
 * **A better view of firing alerts (keep Alertmanager).** Alertmanager's built-in web UI (port 9093) lists alerts and lets you create silences. [karma](https://github.com/prymitive/karma) adds grouping and a dashboard across several Alertmanagers, and Grafana can add Alertmanager as a data source to browse alerts and manage silences. All of these sit on top of Alertmanager and keep your existing YAML files, `group_by` rules and `inhibit_rules` intact.
 
-* **Editing rules, routing and mutes in a UI with team permissions (replace Alertmanager).** None of the dashboards above edit Prometheus rule files or `alertmanager.yml`. To move authoring and access control into a UI, replace the alerting layer itself:
+* **Letting teams edit rules and notifications in a UI.** Choose which rules to move. Keep the existing Prometheus and Alertmanager path for the rest.
 
   <!-- -->
 
   * **Grafana Alerting** works well as an Alertmanager alternative if your team already lives in Grafana, needs multi-source rules, and org/folder permissions plus standard chat contact points are enough.
-  * **Nightingale (n9e)** fits when multiple product teams need business-group RBAC, rules across Prometheus, logs and SQL databases, built-in phone/SMS/IM delivery, or AI-assisted investigation. It queries Prometheus directly and replaces Alertmanager rather than receiving alerts from it — see [Nightingale vs Prometheus + Alertmanager](https://n9e.io/comparisons/prometheus-alertmanager.md) and [Migrating from Prometheus + Alertmanager](https://n9e.io/docs/migration/from-alertmanager.md).
+  * **Nightingale (n9e)** queries Prometheus directly, evaluates the rules you move, and delivers their notifications. It cannot receive Alertmanager webhooks. [Switch one rule for one team](https://n9e.io/docs/migration/from-alertmanager.md#single-rule) and keep Alertmanager for other teams as long as needed. See [Nightingale vs Prometheus + Alertmanager](https://n9e.io/comparisons/prometheus-alertmanager.md).
 
 ## Is the data in one place or several?[​](#is-the-data-in-one-place-or-several "Direct link to Is the data in one place or several?")
 
@@ -66,9 +81,9 @@ Among the open-source engines only Nightingale ships phone and SMS media types, 
 
 ## Who can change a rule, and where is the boundary?[​](#who-can-change-a-rule-and-where-is-the-boundary "Direct link to Who can change a rule, and where is the boundary?")
 
-Alertmanager and Prometheus have no authentication or permissions; isolation happens at the deployment level. Grafana OSS has org roles and folder permissions. Nightingale has users, teams and business groups; rules, mutes, subscriptions and targets belong to a business group, and data sources can be granted per group. When several product teams share one alerting platform, this question usually decides.
+[Prometheus](https://prometheus.io/docs/prometheus/latest/configuration/https/) and [Alertmanager](https://prometheus.io/docs/alerting/latest/https/) both support basic authentication and TLS. These protect access to the server. They do not assign individual rule files to teams. Control rule edits through your repository and deployment process.
 
-For example, a payments team and a checkout team each hold write permission on their own business group so neither can edit or silence the other's rules, while a shared SRE or on-call team gets cross-group read-only access to review firing alerts and runbooks. See [Business group authorization](https://n9e.io/docs/security/business-groups.md) for the setup steps.
+In Grafana, test folder permissions with a regular account. In Nightingale, give each product team write access to its own business group and give the shared SRE team read access where needed. Verify both an allowed edit and a denied edit before enabling notifications.
 
 ## What can AI do here?[​](#what-can-ai-do-here "Direct link to What can AI do here?")
 
@@ -76,17 +91,17 @@ Alertmanager has no built-in AI. Grafana Assistant is Cloud-only; OSS relies on 
 
 ## One table[​](#one-table "Direct link to One table")
 
-| Dimension                 | Prometheus + Alertmanager                                               | Grafana Alerting            | Nightingale                           | Keep                                   | Alerta            |
-| ------------------------- | ----------------------------------------------------------------------- | --------------------------- | ------------------------------------- | -------------------------------------- | ----------------- |
-| Kind                      | Engine                                                                  | Engine                      | Engine                                | Aggregation                            | Aggregation       |
-| Where rules live          | YAML files                                                              | UI + provisioning           | UI + import/export                    | Does not evaluate                      | Does not evaluate |
-| Data sources              | Prometheus (external Alertmanager can also receive from Grafana / Loki) | Any alerting-capable source | 10+<!-- --> types: metrics, logs, SQL | Receives alerts                        | Receives alerts   |
-| Grouping into one message | Yes                                                                     | Yes                         | No                                    | Correlation                            | Correlation       |
-| Cross-rule inhibition     | Yes                                                                     | No                          | Pipeline rewrite                      | Correlation rules                      | Correlation rules |
-| Phone and SMS             | Third party                                                             | Third party                 | Built in                              | Third party                            | Third party       |
-| Permission model          | None                                                                    | Roles + folders             | Business-group RBAC                   | Yes                                    | Yes               |
-| Built-in AI               | None                                                                    | Cloud only                  | Assistant + MCP                       | Alert correlation                      | None              |
-| License                   | Apache-2.0                                                              | AGPL-3.0                    | Apache-2.0                            | Open core with an enterprise directory | Apache-2.0        |
+| Dimension                 | Prometheus + Alertmanager                                               | Grafana Alerting            | Nightingale                           | Keep                                   | Alerta                   |
+| ------------------------- | ----------------------------------------------------------------------- | --------------------------- | ------------------------------------- | -------------------------------------- | ------------------------ |
+| Kind                      | Engine                                                                  | Engine                      | Engine                                | Aggregation                            | Aggregation              |
+| Where rules live          | YAML files                                                              | UI + provisioning           | UI + import/export                    | Does not evaluate                      | Does not evaluate        |
+| Data sources              | Prometheus (external Alertmanager can also receive from Grafana / Loki) | Any alerting-capable source | 10+<!-- --> types: metrics, logs, SQL | Receives alerts                        | Receives alerts          |
+| Grouping into one message | Yes                                                                     | Yes                         | No                                    | Correlation                            | Correlation              |
+| Cross-rule inhibition     | Yes                                                                     | No                          | Pipeline rewrite                      | Correlation rules                      | Correlation rules        |
+| Phone and SMS             | Third party                                                             | Third party                 | Built in                              | Third party                            | Third party              |
+| Who controls rule edits?  | File or repository owners                                               | Roles and folders           | Roles and business groups             | Rules evaluated upstream               | Rules evaluated upstream |
+| Built-in AI               | None                                                                    | Cloud only                  | Assistant + MCP                       | Alert correlation                      | None                     |
+| License                   | Apache-2.0                                                              | AGPL-3.0                    | Apache-2.0                            | Open core with an enterprise directory | Apache-2.0               |
 
 ## Recommendations by team profile[​](#recommendations-by-team-profile "Direct link to Recommendations by team profile")
 
@@ -108,7 +123,7 @@ No. Nightingale is an alerting engine that runs its own queries; it has no inbou
 
 **Is there a UI for Alertmanager?**
 
-Alertmanager ships a web UI for viewing alerts and creating silences, and karma or Grafana add richer alert dashboards on top. None of them edit alert rules or routing; those stay in YAML files. If you want rules, routing and mutes managed in a UI with permissions, the alerting layer itself has to change, for example to Grafana Alerting or Nightingale.
+Yes. Use it to view alerts and create silences. Prometheus rule files and Alertmanager routing configuration stay in your deployment workflow. To let teams edit selected rules in a UI, try Grafana-managed rules or Nightingale business groups. Other rules can keep using Alertmanager.
 
 **Do the open-source editions have phone and SMS?**
 
@@ -120,6 +135,7 @@ Based on each project's public documentation and open-source edition as of Octob
 
 On this page
 
+* [Can two teams manage Prometheus alerts without editing each other’s rules?](#team-permissions)
 * [Three kinds of tool](#three-kinds-of-tool)
 * [Do rules live in files or in a UI?](#do-rules-live-in-files-or-in-a-ui)
 * [Alertmanager alternatives: UI add-on vs replacing the alerting layer](#alertmanager-alternatives-ui-add-on-vs-replacing-the-alerting-layer)

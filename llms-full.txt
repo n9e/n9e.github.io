@@ -4191,7 +4191,20 @@ Nightingale reads the storage you already have. Installing it changes nothing ab
 
 # How to choose an open-source alerting platform
 
-IT alerting platforms — often searched as **open-source alert management** or **Alertmanager alternatives** — compare across three layers once telemetry exists: **rule evaluation** (querying metrics, logs and SQL with team RBAC), **alert aggregation** (deduplicating and correlating events across tools), and **on-call delivery** (schedules, escalations and voice/SMS wake-ups). Below, the leading open-source choices are grouped by layer and compared by deployment and operating requirements.
+Start with the job your team needs to do. Prometheus with Alertmanager works well for rules reviewed in Git. Grafana Alerting lets teams edit rules in folders. Nightingale lets teams own rules across multiple data sources through business groups.
+
+## Can two teams manage Prometheus alerts without editing each other’s rules?[​](#team-permissions "Direct link to Can two teams manage Prometheus alerts without editing each other’s rules?")
+
+**Yes.** In our [two-team lab](https://n9e.io/docs/migration/from-zabbix.md#lab), two teams shared a Prometheus server. Each imported the same alert into its own Nightingale business group, with a different namespace in the query.
+
+| Action in Nightingale v9.4.1          | Team A   | Team B   |
+| ------------------------------------- | -------- | -------- |
+| Import and update the team’s own rule | Allowed  | Allowed  |
+| Disable the other team’s rule         | HTTP 403 | HTTP 403 |
+
+The 403 responses confirm the rule ownership boundary. Check access to the underlying metrics separately. A namespace filter limits what a query selects. A user who can edit the query can also change that filter.
+
+[Check permissions with two accounts](https://n9e.io/docs/security/business-groups.md#team-check) or [run one rule against two Prometheus clusters](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md#results).
 
 ## Three kinds of tool[​](#three-kinds-of-tool "Direct link to Three kinds of tool")
 
@@ -4205,7 +4218,9 @@ Step one is deciding which layer you lack. Data with no alerts yet: an engine. T
 
 ## Do rules live in files or in a UI?[​](#do-rules-live-in-files-or-in-a-ui "Direct link to Do rules live in files or in a UI?")
 
-In the Alertmanager world, rules are Prometheus YAML managed by reload and GitOps, with no UI editing and no permission model. Grafana Alerting and Nightingale both configure in the UI and both export and import. Ownership differs: Grafana uses folders and org roles, with fine-grained RBAC in Enterprise; Nightingale uses business groups, which are also the permission boundary and decide who can see, who can edit and where mutes apply. If only SREs maintain rules, files plus GitOps are the leanest option; if product teams configure their own, a UI and a permission boundary are hard requirements.
+Prometheus evaluates rules from files. Teams can manage who approves changes through repository permissions and GitOps. Alertmanager handles notifications and silences after evaluation.
+
+For UI editing, [Grafana OSS uses roles and folder permissions](https://grafana.com/docs/grafana/latest/alerting/set-up/configure-roles/). Nightingale checks both the user’s role and the team’s write access to the business group that owns the rule.
 
 ## Alertmanager alternatives: UI add-on vs replacing the alerting layer[​](#alertmanager-alternatives-ui-add-on-vs-replacing-the-alerting-layer "Direct link to Alertmanager alternatives: UI add-on vs replacing the alerting layer")
 
@@ -4213,12 +4228,12 @@ Most people searching for an Alertmanager UI or an Alertmanager alternative want
 
 * **A better view of firing alerts (keep Alertmanager).** Alertmanager's built-in web UI (port 9093) lists alerts and lets you create silences. [karma](https://github.com/prymitive/karma) adds grouping and a dashboard across several Alertmanagers, and Grafana can add Alertmanager as a data source to browse alerts and manage silences. All of these sit on top of Alertmanager and keep your existing YAML files, `group_by` rules and `inhibit_rules` intact.
 
-* **Editing rules, routing and mutes in a UI with team permissions (replace Alertmanager).** None of the dashboards above edit Prometheus rule files or `alertmanager.yml`. To move authoring and access control into a UI, replace the alerting layer itself:
+* **Letting teams edit rules and notifications in a UI.** Choose which rules to move. Keep the existing Prometheus and Alertmanager path for the rest.
 
   <!-- -->
 
   * **Grafana Alerting** works well as an Alertmanager alternative if your team already lives in Grafana, needs multi-source rules, and org/folder permissions plus standard chat contact points are enough.
-  * **Nightingale (n9e)** fits when multiple product teams need business-group RBAC, rules across Prometheus, logs and SQL databases, built-in phone/SMS/IM delivery, or AI-assisted investigation. It queries Prometheus directly and replaces Alertmanager rather than receiving alerts from it — see [Nightingale vs Prometheus + Alertmanager](https://n9e.io/comparisons/prometheus-alertmanager.md) and [Migrating from Prometheus + Alertmanager](https://n9e.io/docs/migration/from-alertmanager.md).
+  * **Nightingale (n9e)** queries Prometheus directly, evaluates the rules you move, and delivers their notifications. It cannot receive Alertmanager webhooks. [Switch one rule for one team](https://n9e.io/docs/migration/from-alertmanager.md#single-rule) and keep Alertmanager for other teams as long as needed. See [Nightingale vs Prometheus + Alertmanager](https://n9e.io/comparisons/prometheus-alertmanager.md).
 
 ## Is the data in one place or several?[​](#is-the-data-in-one-place-or-several "Direct link to Is the data in one place or several?")
 
@@ -4257,9 +4272,9 @@ Among the open-source engines only Nightingale ships phone and SMS media types, 
 
 ## Who can change a rule, and where is the boundary?[​](#who-can-change-a-rule-and-where-is-the-boundary "Direct link to Who can change a rule, and where is the boundary?")
 
-Alertmanager and Prometheus have no authentication or permissions; isolation happens at the deployment level. Grafana OSS has org roles and folder permissions. Nightingale has users, teams and business groups; rules, mutes, subscriptions and targets belong to a business group, and data sources can be granted per group. When several product teams share one alerting platform, this question usually decides.
+[Prometheus](https://prometheus.io/docs/prometheus/latest/configuration/https/) and [Alertmanager](https://prometheus.io/docs/alerting/latest/https/) both support basic authentication and TLS. These protect access to the server. They do not assign individual rule files to teams. Control rule edits through your repository and deployment process.
 
-For example, a payments team and a checkout team each hold write permission on their own business group so neither can edit or silence the other's rules, while a shared SRE or on-call team gets cross-group read-only access to review firing alerts and runbooks. See [Business group authorization](https://n9e.io/docs/security/business-groups.md) for the setup steps.
+In Grafana, test folder permissions with a regular account. In Nightingale, give each product team write access to its own business group and give the shared SRE team read access where needed. Verify both an allowed edit and a denied edit before enabling notifications.
 
 ## What can AI do here?[​](#what-can-ai-do-here "Direct link to What can AI do here?")
 
@@ -4267,17 +4282,17 @@ Alertmanager has no built-in AI. Grafana Assistant is Cloud-only; OSS relies on 
 
 ## One table[​](#one-table "Direct link to One table")
 
-| Dimension                 | Prometheus + Alertmanager                                               | Grafana Alerting            | Nightingale                           | Keep                                   | Alerta            |
-| ------------------------- | ----------------------------------------------------------------------- | --------------------------- | ------------------------------------- | -------------------------------------- | ----------------- |
-| Kind                      | Engine                                                                  | Engine                      | Engine                                | Aggregation                            | Aggregation       |
-| Where rules live          | YAML files                                                              | UI + provisioning           | UI + import/export                    | Does not evaluate                      | Does not evaluate |
-| Data sources              | Prometheus (external Alertmanager can also receive from Grafana / Loki) | Any alerting-capable source | 10+<!-- --> types: metrics, logs, SQL | Receives alerts                        | Receives alerts   |
-| Grouping into one message | Yes                                                                     | Yes                         | No                                    | Correlation                            | Correlation       |
-| Cross-rule inhibition     | Yes                                                                     | No                          | Pipeline rewrite                      | Correlation rules                      | Correlation rules |
-| Phone and SMS             | Third party                                                             | Third party                 | Built in                              | Third party                            | Third party       |
-| Permission model          | None                                                                    | Roles + folders             | Business-group RBAC                   | Yes                                    | Yes               |
-| Built-in AI               | None                                                                    | Cloud only                  | Assistant + MCP                       | Alert correlation                      | None              |
-| License                   | Apache-2.0                                                              | AGPL-3.0                    | Apache-2.0                            | Open core with an enterprise directory | Apache-2.0        |
+| Dimension                 | Prometheus + Alertmanager                                               | Grafana Alerting            | Nightingale                           | Keep                                   | Alerta                   |
+| ------------------------- | ----------------------------------------------------------------------- | --------------------------- | ------------------------------------- | -------------------------------------- | ------------------------ |
+| Kind                      | Engine                                                                  | Engine                      | Engine                                | Aggregation                            | Aggregation              |
+| Where rules live          | YAML files                                                              | UI + provisioning           | UI + import/export                    | Does not evaluate                      | Does not evaluate        |
+| Data sources              | Prometheus (external Alertmanager can also receive from Grafana / Loki) | Any alerting-capable source | 10+<!-- --> types: metrics, logs, SQL | Receives alerts                        | Receives alerts          |
+| Grouping into one message | Yes                                                                     | Yes                         | No                                    | Correlation                            | Correlation              |
+| Cross-rule inhibition     | Yes                                                                     | No                          | Pipeline rewrite                      | Correlation rules                      | Correlation rules        |
+| Phone and SMS             | Third party                                                             | Third party                 | Built in                              | Third party                            | Third party              |
+| Who controls rule edits?  | File or repository owners                                               | Roles and folders           | Roles and business groups             | Rules evaluated upstream               | Rules evaluated upstream |
+| Built-in AI               | None                                                                    | Cloud only                  | Assistant + MCP                       | Alert correlation                      | None                     |
+| License                   | Apache-2.0                                                              | AGPL-3.0                    | Apache-2.0                            | Open core with an enterprise directory | Apache-2.0               |
 
 ## Recommendations by team profile[​](#recommendations-by-team-profile "Direct link to Recommendations by team profile")
 
@@ -4299,7 +4314,7 @@ No. Nightingale is an alerting engine that runs its own queries; it has no inbou
 
 **Is there a UI for Alertmanager?**
 
-Alertmanager ships a web UI for viewing alerts and creating silences, and karma or Grafana add richer alert dashboards on top. None of them edit alert rules or routing; those stay in YAML files. If you want rules, routing and mutes managed in a UI with permissions, the alerting layer itself has to change, for example to Grafana Alerting or Nightingale.
+Yes. Use it to view alerts and create silences. Prometheus rule files and Alertmanager routing configuration stay in your deployment workflow. To let teams edit selected rules in a UI, try Grafana-managed rules or Nightingale business groups. Other rules can keep using Alertmanager.
 
 **Do the open-source editions have phone and SMS?**
 
@@ -4311,6 +4326,7 @@ Based on each project's public documentation and open-source edition as of Octob
 
 On this page
 
+* [Can two teams manage Prometheus alerts without editing each other’s rules?](#team-permissions)
 * [Three kinds of tool](#three-kinds-of-tool)
 * [Do rules live in files or in a UI?](#do-rules-live-in-files-or-in-a-ui)
 * [Alertmanager alternatives: UI add-on vs replacing the alerting layer](#alertmanager-alternatives-ui-add-on-vs-replacing-the-alerting-layer)
@@ -4679,26 +4695,37 @@ Nightingale reads the storage you already have. Installing it changes nothing ab
 
 # Open-source Zabbix alternatives: pick by scenario, not by ranking
 
-Searching for "Zabbix alternatives" returns ten-item lists with two sentences per tool. This page goes the other way: start with the scenario that fits your stack, then check why you want to leave, where your data and objects would go, and where each candidate does not fit. Nightingale (n9e, 夜莺) is our own project; it appears only in the rows where it genuinely belongs.
+If Zabbix monitors switches and Prometheus already collects Kubernetes metrics, you can keep both. Start with the responsibility you want to move. We maintain Nightingale, one of the seven tools below.
 
 ## Choose by scenario[​](#choose-by-scenario "Direct link to Choose by scenario")
 
-| Your situation                                                                      | Better fit                                     | Why                                                           |
-| ----------------------------------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------- |
-| Mostly network gear, SNMP, IPMI                                                     | Stay on Zabbix; LibreNMS for pure network      | Discovery and device template libraries are their home ground |
-| Metrics already in Prometheus / VictoriaMetrics, lots of Kubernetes                 | Nightingale, or Prometheus + Alertmanager      | Alert on the stores you have; no second collection stack      |
-| The team already lives in Grafana, modest alert volume                              | Grafana Alerting                               | One system fewer                                              |
-| Product teams configure rules in a UI, permissions by business group, phone and SMS | Nightingale                                    | Those are the things it is built around                       |
-| Unified APM with traces, metrics and logs                                           | SigNoz                                         | OpenTelemetry-native                                          |
-| A few dozen hosts, want charts right after install                                  | Netdata; or Nightingale with its embedded TSDB | Zero-config start                                             |
-| Traditional IT, just want a nicer interface                                         | Checkmk Community (formerly Checkmk Raw)       | Same model family as Zabbix, lowest concept migration cost    |
+| Your situation                                                                      | Better fit                                                                     | Why                                                                                                   |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Mostly network gear, SNMP, IPMI                                                     | Stay on Zabbix; LibreNMS for pure network                                      | Discovery and device template libraries are their home ground                                         |
+| Kubernetes metrics already in Prometheus or VictoriaMetrics                         | Nightingale for team-managed rules, Prometheus + Alertmanager for rules in Git | Keep your storage. [Try one alert and roll it back](https://n9e.io/docs/migration/from-zabbix.md#lab) |
+| The team already lives in Grafana, modest alert volume                              | Grafana Alerting                                                               | One system fewer                                                                                      |
+| Product teams configure rules in a UI, permissions by business group, phone and SMS | Nightingale                                                                    | Those are the things it is built around                                                               |
+| Unified APM with traces, metrics and logs                                           | SigNoz                                                                         | OpenTelemetry-native                                                                                  |
+| A few dozen hosts, want charts right after install                                  | Netdata; or Nightingale with its embedded TSDB                                 | Zero-config start                                                                                     |
+| Traditional IT, just want a nicer interface                                         | Checkmk Community (formerly Checkmk Raw)                                       | Same model family as Zabbix, lowest concept migration cost                                            |
 
-## 30-minute pilot checklist before you switch[​](#30-minute-pilot-checklist-before-you-switch "Direct link to 30-minute pilot checklist before you switch")
+## Keeping Prometheus? Test one alert before you switch[​](#30-minute-pilot-checklist-before-you-switch "Direct link to Keeping Prometheus? Test one alert before you switch")
 
-Before committing to a full migration, run one parallel check that matches your workload while Zabbix stays untouched:
+**30-minute local pilot.** Keep Zabbix on SNMP devices. Use the [downloadable cutover lab](https://n9e.io/docs/migration/from-zabbix.md#lab) to check one Kubernetes alert with two teams. Allow about three minutes for the automated run after pulling the images. Spend the rest of the pilot reviewing the results.
+
+1. **Compare.** Import the same Prometheus rule into Nightingale. Compare firing and recovery times while Nightingale sends only to a test receiver.
+2. **Switch Team A.** Check that Nightingale delivers A’s notifications and Alertmanager still delivers B’s. Each team should receive one firing and one recovery on its designated channel.
+3. **Roll back.** Restore A’s Alertmanager route and return Nightingale to the test receiver. Replay the fault and check both teams again.
+
+The lab uses simulated Kubernetes metrics and local receivers. It runs real Prometheus, Alertmanager and Nightingale instances. It leaves Zabbix out of the test. Zabbix templates and triggers require a separate review.
+
+## What to verify in your own environment[​](#production-checks "Direct link to What to verify in your own environment")
+
+For a production pilot, set aside **48 hours of parallel observation** after the local test. Keep the existing notification path active and send the candidate rule to a test channel. Compare labels, firing times, recoveries and duplicate deliveries. If the rule never fires, reproduce a known fault in a test environment before switching. Follow the [single-rule cutover and rollback steps](https://n9e.io/docs/migration/from-zabbix.md#cutover).
+
+For other workloads, check the features you depend on before moving them.
 
 * **Network gear & SNMP estate**: point the candidate at 5 representative switches or routers and verify SNMP discovery, interface naming, and trap/OID template coverage. If discovery or templates fall short, keep Zabbix or LibreNMS on network gear and split cloud workloads out.
-* **Prometheus & Kubernetes stack**: pick one noisy production rule from your Prometheus `rule_files`, run it in parallel in Nightingale or Grafana Alerting to a dedicated test channel for 48 hours, and compare firing timing, recovery behavior, and label payloads against Zabbix.
 * **Traditional hosts & maintenance windows**: install the new agent (such as Categraf or the Checkmk agent) alongside the existing Zabbix agent on 2–3 non-critical hosts, confirm core checks (disk, memory, process, port) plus one recurring mute window, and verify that rollback is a single bulk disable. See [From Zabbix](https://n9e.io/docs/migration/from-zabbix.md) and [Coexistence and rollback plan](https://n9e.io/docs/migration/coexistence.md).
 
 ## Why people leave Zabbix[​](#why-people-leave-zabbix "Direct link to Why people leave Zabbix")
@@ -4721,7 +4748,7 @@ The counter-example: **if the estate is mostly network gear, SNMP and IPMI, the 
 
 ### Prometheus + Alertmanager (Apache-2.0)[​](#prometheus--alertmanager-apache-20 "Direct link to Prometheus + Alertmanager (Apache-2.0)")
 
-The de facto standard for cloud-native metrics: pull model, exporter ecosystem, PromQL. Rules live in YAML and are evaluated by Prometheus; Alertmanager groups, inhibits, silences and routes. It shines exactly where Zabbix struggles: dynamic environments, service discovery, high-cardinality labels. The price is no UI for rules, no permission model, and webhook-first delivery with phone, SMS and most chat tools left to third parties. At moderate scale with a GitOps-comfortable team it is the leanest choice.
+Prometheus scrapes exporters and evaluates rules from YAML files. Alertmanager groups, inhibits, silences and routes alerts. Both support basic authentication and TLS. Teams usually control changes to rule files through their repository and deployment process. This is a good fit when teams already use GitOps.
 
 ### Nightingale (Apache-2.0)[​](#nightingale-apache-20 "Direct link to Nightingale (Apache-2.0)")
 
@@ -4749,7 +4776,9 @@ An OpenTelemetry-native observability platform with traces, metrics and logs in 
 
 ## What moving from Zabbix to Nightingale involves[​](#what-moving-from-zabbix-to-nightingale-involves "Direct link to What moving from Zabbix to Nightingale involves")
 
-It is a rebuild, not a move: Nightingale has no importer for Zabbix templates or triggers. The work is smaller than it looks, because one Nightingale rule covers every series its query returns; the thousand trigger sets a template generates on a thousand hosts are usually one rule. The order: install Categraf (the Zabbix agent stays), settle the storage, import built-in templates, translate the remaining triggers, build notifications, move maintenance windows, compare in parallel, then stop Zabbix actions first and agents a week later. Every step verifies on its own; rolling back is disabling the Nightingale rules in bulk. Step by step: [From Zabbix](https://n9e.io/docs/migration/from-zabbix.md) and [Coexistence and rollback plan](https://n9e.io/docs/migration/coexistence.md).
+Nightingale can import Prometheus rule YAML. It cannot import Zabbix templates or triggers. For checks you decide to move, map each trigger to a query, rebuild routing and maintenance windows, and compare results in parallel. For checks you keep, leave the Zabbix agent and actions in place.
+
+Before disabling the new rule during rollback, verify that the original notification path is active again. See [From Zabbix](https://n9e.io/docs/migration/from-zabbix.md) and the [coexistence and rollback plan](https://n9e.io/docs/migration/coexistence.md).
 
 ## Questions[​](#questions "Direct link to Questions")
 
@@ -4777,7 +4806,9 @@ On this page
 
 * [Choose by scenario](#choose-by-scenario)
 
-* [30-minute pilot checklist before you switch](#30-minute-pilot-checklist-before-you-switch)
+* [Keeping Prometheus? Test one alert before you switch](#30-minute-pilot-checklist-before-you-switch)
+
+* [What to verify in your own environment](#production-checks)
 
 * [Why people leave Zabbix](#why-people-leave-zabbix)
 
