@@ -1,16 +1,40 @@
-# 8 posts tagged with "Prometheus"
+# 9 posts tagged with "Prometheus"
 
 Prometheus metrics, rules and operations.
 
 [View all tags](https://n9e.io/blog/tags.md)
 
-## [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
+## [How to manage Prometheus alert rules across multiple Kubernetes clusters](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+
+December 26, 2026 ·
+
+<!-- -->
+
+7 min read
+
+Eric Qin
+
+We wanted the payments team to change a threshold once, without editing a YAML file in every cluster. We registered two Prometheus servers in Nightingale and selected both as data sources for **one rule**. Each server answered its own PromQL query.
+
+East was missing two replicas and West was missing one. We changed the threshold from **more than one missing replica** to **any missing replica**. West started alerting. We reverted the edit and replayed the same fault. West stayed quiet again.
+
+![One Nightingale rule checks a replica deficit above one. East has two missing replicas and fires. West has one and stays quiet.](https://n9e.io/assets/images/prometheus-alert-rules-multiple-clusters-d60ff4ea105111e662e2943a1d93bbaf.webp)
+
+**Tags:**
+
+* [Prometheus](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")
+* [Kubernetes](https://n9e.io/blog/tags/kubernetes.md "Monitoring and alerting on Kubernetes clusters.")
+* [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
+
+[**Read more**](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+
+## [Prometheus alerts during a network partition with Nightingale Edge](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
 December 18, 2026 ·
 
 <!-- -->
 
-6 min read
+7 min read
 
 Eric Qin
 

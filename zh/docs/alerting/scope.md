@@ -119,7 +119,12 @@
 
 ## 下一步[​](#下一步 "下一步的直接链接")
 
+* [用两个普通账号验证业务组的告警规则编辑权限](https://n9e.io/zh/docs/security/business-groups.md#team-check)
+
 * 规则在范围内到底做什么：[指标规则](https://n9e.io/zh/docs/alerting/metric-rules.md)
+
 * 把规则搬到另一套环境：[导入、导出与复用](https://n9e.io/zh/docs/alerting/import-export.md)
+
 * 不改范围也能静音：[屏蔽规则](https://n9e.io/zh/docs/events/mute-rules.md)
+
 * 业务组本身怎么回事：[业务组](https://n9e.io/zh/docs/concepts/business-groups.md)

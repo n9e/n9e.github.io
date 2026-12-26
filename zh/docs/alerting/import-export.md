@@ -112,6 +112,10 @@ groups:
 
 ## 下一步[​](#下一步 "下一步的直接链接")
 
+* 导入后仍用 Alertmanager 发正式通知时，先看[同名规则只切换一个团队](https://n9e.io/zh/docs/migration/from-alertmanager.md#single-rule)。
+
 * 干脆从随附的规则库开始：[规则模板与内置规则](https://n9e.io/zh/docs/alerting/templates.md)
+
 * 给导入的规则重新指路：[按业务组与数据源划定范围](https://n9e.io/zh/docs/alerting/scope.md)
+
 * 确认它们真的能发出通知：[通知规则](https://n9e.io/zh/docs/notifications/rules.md)

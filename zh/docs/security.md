@@ -19,7 +19,7 @@
 
 ## [业务组授权](https://n9e.io/zh/docs/security/business-groups.md)
 
-[以读或写权限把团队加进业务组，看它对规则和对象的影响。](https://n9e.io/zh/docs/security/business-groups.md)
+[用两个普通账号验证告警规则的读写范围，排查跨团队修改被拒绝的原因，区分规则编辑权限和指标查询范围。](https://n9e.io/zh/docs/security/business-groups.md)
 
 ## [Token 与凭据轮换](https://n9e.io/zh/docs/security/tokens.md)
 

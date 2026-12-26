@@ -4,15 +4,31 @@ BLOG
 
 Notes on alerting, Prometheus and Kubernetes monitoring from the Nightingale maintainers: data from our rule library, migration guides and design write-ups.
 
-[Alerting](https://n9e.io/blog/tags/alerting.md)[Prometheus](https://n9e.io/blog/tags/prometheus.md)[High availability](https://n9e.io/blog/tags/high-availability.md)[Grafana](https://n9e.io/blog/tags/grafana.md)[SQL](https://n9e.io/blog/tags/sql.md)[Data](https://n9e.io/blog/tags/data.md)[Kubernetes](https://n9e.io/blog/tags/kubernetes.md)[AI and MCP](https://n9e.io/blog/tags/ai.md)[Migration](https://n9e.io/blog/tags/migration.md)
+[Alerting](https://n9e.io/blog/tags/alerting.md)[Prometheus](https://n9e.io/blog/tags/prometheus.md)[Kubernetes](https://n9e.io/blog/tags/kubernetes.md)[High availability](https://n9e.io/blog/tags/high-availability.md)[Grafana](https://n9e.io/blog/tags/grafana.md)[SQL](https://n9e.io/blog/tags/sql.md)[Data](https://n9e.io/blog/tags/data.md)[AI and MCP](https://n9e.io/blog/tags/ai.md)
+
+[![](https://n9e.io/img/blog/prometheus-alert-rules-multiple-clusters.webp)](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+
+## [How to manage Prometheus alert rules across multiple Kubernetes clusters](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+
+Apply one PromQL alert to two Prometheus servers, change its threshold once and roll it back. Compare GitOps, Grafana Alerting, Thanos Ruler and Nightingale.
+
+Dec 26, 2026·7
+
+<!-- -->
+
+min read
+
+* [Prometheus](https://n9e.io/blog/tags/prometheus.md)
+* [Kubernetes](https://n9e.io/blog/tags/kubernetes.md)
+* [Alerting](https://n9e.io/blog/tags/alerting.md)
 
 [![](https://n9e.io/img/blog/prometheus-edge-network-partition.webp)](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
-## [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
+## [Prometheus alerts during a network partition with Nightingale Edge](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
-We cut one site's link to Nightingale, raised an alert threshold from 50 to 90, and compared PromQL queries, local webhooks and central event history.
+What happens to local Prometheus alerts when a site loses its link to the center? Compare rule versions, four webhook receipts and missing history in a two-site lab.
 
-Dec 18, 2026·6
+Dec 18, 2026·7
 
 <!-- -->
 
@@ -146,18 +162,4 @@ min read
 * [Alerting](https://n9e.io/blog/tags/alerting.md)
 * [Prometheus](https://n9e.io/blog/tags/prometheus.md)
 
-[![](https://n9e.io/img/blog/zabbix-to-prometheus.webp)](https://n9e.io/blog/migrate-zabbix-to-prometheus.md)
-
-## [Migrating from Zabbix to Prometheus](https://n9e.io/blog/migrate-zabbix-to-prometheus.md)
-
-Concept-by-concept Zabbix to Prometheus migration map: hosts, items, triggers, LLD and maintenance, plus key gaps and a rollout order without downtime.
-
-Nov 1, 2026·7
-
-<!-- -->
-
-min read
-
-* [Migration](https://n9e.io/blog/tags/migration.md)
-* [Prometheus](https://n9e.io/blog/tags/prometheus.md)
-* [Alerting](https://n9e.io/blog/tags/alerting.md)
+[Older entries](https://n9e.io/blog/page/2.md)

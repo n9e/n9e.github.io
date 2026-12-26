@@ -19,7 +19,7 @@ Who can see and change what, and how to harden a deployment that faces more than
 
 ## [Business group authorization](https://n9e.io/docs/security/business-groups.md)
 
-[Add teams to a business group with read or write rights, and see the effect on rules and targets.](https://n9e.io/docs/security/business-groups.md)
+[Test rule ownership with two ordinary accounts, diagnose denied edits and check the difference between write access and metric query scope.](https://n9e.io/docs/security/business-groups.md)
 
 ## [Tokens and credential rotation](https://n9e.io/docs/security/tokens.md)
 

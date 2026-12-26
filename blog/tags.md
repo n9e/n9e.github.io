@@ -3,7 +3,7 @@
 ## A[​](#A "Direct link to A")
 
 * [AI and MCP1](https://n9e.io/blog/tags/ai.md "AI assistants, MCP servers and how they touch production systems.")
-* [Alerting10](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
+* [Alerting11](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
 
 ***
 
@@ -27,7 +27,7 @@
 
 ## K[​](#K "Direct link to K")
 
-* [Kubernetes1](https://n9e.io/blog/tags/kubernetes.md "Monitoring and alerting on Kubernetes clusters.")
+* [Kubernetes2](https://n9e.io/blog/tags/kubernetes.md "Monitoring and alerting on Kubernetes clusters.")
 
 ***
 
@@ -39,7 +39,7 @@
 
 ## P[​](#P "Direct link to P")
 
-* [Prometheus8](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")
+* [Prometheus9](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")
 
 ***
 

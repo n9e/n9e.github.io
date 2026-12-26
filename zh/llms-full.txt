@@ -624,7 +624,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 
 - [迁移与对比](https://n9e.io/zh/docs/migration.md): 从别的告警栈或从夜莺 v8 过来：什么对应什么，切换期间怎么两边并行。
 - [并行运行与回退方案](https://n9e.io/zh/docs/migration/coexistence.md): 选定一批规则，对比触发和恢复，逐步切换通知。Zabbix 和 Alertmanager 可以继续服务未迁移的设备和团队。
-- [从 Prometheus + Alertmanager 迁移到夜莺监控](https://n9e.io/zh/docs/migration/from-alertmanager.md): 保留 Prometheus 采集和存储，按团队迁移告警规则。未迁出的规则可长期由 Alertmanager 分发通知。
+- [从 Prometheus 和 Alertmanager 迁移到夜莺：如何只切一条告警](https://n9e.io/zh/docs/migration/from-alertmanager.md): 保留 Prometheus 采集和存储，按团队迁移告警规则。未迁出的规则可长期由 Alertmanager 分发通知。
 - [从 Grafana Alerting 迁移到夜莺监控](https://n9e.io/zh/docs/migration/from-grafana-alerting.md): Grafana 仪表盘留着；搬告警规则和联系点，以及统一告警的状态怎么处理。
 - [从 Zabbix 迁移到夜莺，保留网络监控并分批切换告警](https://n9e.io/zh/docs/migration/from-zabbix.md): Zabbix 继续管交换机和路由器，夜莺直接查询已有 Prometheus。用一条 Kubernetes 告警验证业务组权限、双跑、通知切换与回退。
 - [夜莺监控 v8 升级 v9 迁移与配置补齐指南](https://n9e.io/zh/docs/migration/v8-to-v9.md): v8 升 v9 换二进制即可，表结构启动时自动迁移；但有几段新配置必须手工补上，否则新功能静默不生效，部分功能也改了位置。
@@ -720,7 +720,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 谁能看、谁能改，以及面向多个团队的部署该怎么加固。
 
 - [用户、团队与安全](https://n9e.io/zh/docs/security.md): 谁能看、谁能改，以及面向多个团队的部署该怎么加固。
-- [业务组授权](https://n9e.io/zh/docs/security/business-groups.md): 以读或写权限把团队加进业务组，看它对规则和对象的影响。
+- [夜莺业务组授权：让不同团队独立管理 Prometheus 告警规则](https://n9e.io/zh/docs/security/business-groups.md): 用两个普通账号验证告警规则的读写范围，排查跨团队修改被拒绝的原因，区分规则编辑权限和指标查询范围。
 - [安全检查清单](https://n9e.io/zh/docs/security/checklist.md): 把夜莺开放给更多人之前要过一遍的清单。
 - [联系方式](https://n9e.io/zh/docs/security/contacts.md): 定义用户可以填写的联系方式字段，以及媒介如何从中选一个，决定每个人的通知发到哪里。
 - [夜莺监控网络安全与 HTTPS / TLS 加固指南](https://n9e.io/zh/docs/security/network-tls.md): 终结 TLS、限制写入端点、哪些端口绝不能暴露到公网。
@@ -13139,8 +13139,12 @@ groups:
 
 ## 下一步[​](#下一步 "下一步的直接链接")
 
+* 导入后仍用 Alertmanager 发正式通知时，先看[同名规则只切换一个团队](https://n9e.io/zh/docs/migration/from-alertmanager.md#single-rule)。
+
 * 干脆从随附的规则库开始：[规则模板与内置规则](https://n9e.io/zh/docs/alerting/templates.md)
+
 * 给导入的规则重新指路：[按业务组与数据源划定范围](https://n9e.io/zh/docs/alerting/scope.md)
+
 * 确认它们真的能发出通知：[通知规则](https://n9e.io/zh/docs/notifications/rules.md)
 
 
@@ -13706,9 +13710,14 @@ mem_used_percent{ident="$hosts"} > $threshold
 
 ## 下一步[​](#下一步 "下一步的直接链接")
 
+* [用两个普通账号验证业务组的告警规则编辑权限](https://n9e.io/zh/docs/security/business-groups.md#team-check)
+
 * 规则在范围内到底做什么：[指标规则](https://n9e.io/zh/docs/alerting/metric-rules.md)
+
 * 把规则搬到另一套环境：[导入、导出与复用](https://n9e.io/zh/docs/alerting/import-export.md)
+
 * 不改范围也能静音：[屏蔽规则](https://n9e.io/zh/docs/events/mute-rules.md)
+
 * 业务组本身怎么回事：[业务组](https://n9e.io/zh/docs/concepts/business-groups.md)
 
 
@@ -20630,7 +20639,7 @@ grep -i "failed to migrate table" /opt/n9e/logs/*.log
 
 ---
 
-# 从 Prometheus + Alertmanager 迁移到夜莺监控
+# 从 Prometheus 和 Alertmanager 迁移到夜莺：如何只切一条告警
 
 保留 Prometheus 采集和存储，按团队迁移告警规则。未迁出的规则可长期由 Alertmanager 分发通知。
 
@@ -20639,6 +20648,22 @@ grep -i "failed to migrate table" /opt/n9e/logs/*.log
 **可以只迁一条规则，长期保留 Alertmanager。** 先把一个团队的规则导入夜莺，由夜莺查询现有 Prometheus。 其他团队仍由 Prometheus 判定、Alertmanager 通知。Zabbix 可以继续管理网络设备，原有触发器和通知动作保持不变。
 
 [单条告警切换与回退实验](https://n9e.io/zh/docs/migration/from-zabbix.md#lab)中，两组规则同名。切换 A 组时，B 组的告警和恢复仍由 Alertmanager 发送。 下面只拆解准备迁出的那批规则用到的 `rules.yml` 和 `alertmanager.yml` 配置。
+
+## 同名规则只切一个团队，怎样避免重复通知？[​](#single-rule "同名规则只切一个团队，怎样避免重复通知？的直接链接")
+
+以 `KubeDeploymentReplicasMismatch` 为例。两个命名空间都有名为 `web` 的 Deployment。 先在 Alertmanager 核对实际告警标签，再用下面四个精确条件一起匹配试点对象。
+
+```
+alertname="KubeDeploymentReplicasMismatch"
+
+cluster="lab"
+
+namespace="team-a"
+
+deployment="web"
+```
+
+只按规则名静默会影响另一个团队。试点时让夜莺先发往测试通道，确认没有未恢复的告警，再对上面的对象临时静默并切换正式通知。 [实测记录](https://n9e.io/zh/docs/migration/from-zabbix.md#lab)中，A 组由夜莺发出一次触发和一次恢复，B 组仍由 Alertmanager 发出一对通知。 回退时先解除这次静默并验证旧通道，再把夜莺切回测试通道。长期接管要在静默到期前处理旧路由。
 
 ## 什么留着，什么被替掉[​](#什么留着什么被替掉 "什么留着，什么被替掉的直接链接")
 
@@ -27687,7 +27712,7 @@ Url = "http://prometheus:9090/api/v1/write"
 
 ## [业务组授权](https://n9e.io/zh/docs/security/business-groups.md)
 
-[以读或写权限把团队加进业务组，看它对规则和对象的影响。](https://n9e.io/zh/docs/security/business-groups.md)
+[用两个普通账号验证告警规则的读写范围，排查跨团队修改被拒绝的原因，区分规则编辑权限和指标查询范围。](https://n9e.io/zh/docs/security/business-groups.md)
 
 ## [Token 与凭据轮换](https://n9e.io/zh/docs/security/tokens.md)
 
@@ -27728,13 +27753,27 @@ Url = "http://prometheus:9090/api/v1/write"
 
 ---
 
-# 业务组授权
+# 夜莺业务组授权：让不同团队独立管理 Prometheus 告警规则
 
-以读或写权限把团队加进业务组，看它对规则和对象的影响。
+用两个普通账号验证告警规则的读写范围，排查跨团队修改被拒绝的原因，区分规则编辑权限和指标查询范围。
 
-最后校对于 2026-10-10
+最后校对于 2026-12-26
 
-这页办完你会得到：一个业务组，以及一份「哪些团队能读、哪些团队能写」的授权清单。 这是权限模型的第二层——第一层是角色，见[角色与权限矩阵](https://n9e.io/zh/docs/security/roles.md)。
+让支付和库存两个团队共用 Prometheus，又能各自维护规则，可以为每个团队建一个业务组。 先用[角色](https://n9e.io/zh/docs/security/roles.md)授予查看和编辑告警规则的操作权限，再给团队分配本组的读写权限。 两项都满足，成员才能修改这组规则。
+
+## 两个团队如何验证规则权限？[​](#team-check "两个团队如何验证规则权限？的直接链接")
+
+给两个普通账号相同的规则操作权限，各加入一个团队，分别授权自己的业务组。先用停用的测试规则验证下表。
+
+| 验证动作                           | 支付团队成员       | 库存团队成员       |
+| ---------------------------------- | ------------------ | ------------------ |
+| 编辑支付组的规则                   | 允许               | 拒绝               |
+| 编辑库存组的规则                   | 拒绝               | 允许               |
+| 读取共享 Prometheus 的其他命名空间 | 另查数据源访问控制 | 另查数据源访问控制 |
+
+[双团队迁移实验](https://n9e.io/zh/docs/migration/from-zabbix.md#lab)里，两个账号都能导入并启用本组规则，尝试禁用对方的规则都返回 HTTP 403。 若本组也无法修改，先核对角色是否包含 `/alert-rules/put`，再检查账号所属团队在目标组是否只有只读权限。 若对方能改，检查该账号是否还通过其他团队获授读写权限。
+
+业务组控制谁能改规则。规则查询哪些集群由[数据源筛选和 PromQL](https://n9e.io/zh/docs/alerting/scope.md)决定。 命名空间标签用于限定查询，不能替代数据源侧的访问控制。
 
 ## 入口在哪[​](#入口在哪 "入口在哪的直接链接")
 

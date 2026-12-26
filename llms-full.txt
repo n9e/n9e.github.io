@@ -50,17 +50,27 @@ Concept-by-concept Zabbix to Prometheus migration map: hosts, items, triggers, L
 
 - [Migrating from Zabbix to Prometheus](https://n9e.io/blog/migrate-zabbix-to-prometheus.md): Concept-by-concept Zabbix to Prometheus migration map: hosts, items, triggers, LLD and maintenance, plus key gaps and a rollout order without downtime.
 
+### page
+
+- [Nightingale Blog](https://n9e.io/blog/page/2.md): Notes on alerting, Prometheus and Kubernetes monitoring from the Nightingale maintainers: data from our rule library, migration guides and design write-ups.
+
 ### prometheus-alert-for-duration
 
 We counted the for duration and severity of 692 alert rule templates. 44% use the 60s default. Here is when for: 0, 60s, 15m and 1h are the right choice.
 
 - [How long should a Prometheus alert wait? Data from 692 rules](https://n9e.io/blog/prometheus-alert-for-duration.md): We counted the for duration and severity of 692 alert rule templates. 44% use the 60s default. Here is when for: 0, 60s, 15m and 1h are the right choice.
 
+### prometheus-alert-rules-multiple-clusters
+
+Apply one PromQL alert to two Prometheus servers, change its threshold once and roll it back. Compare GitOps, Grafana Alerting, Thanos Ruler and Nightingale.
+
+- [How to manage Prometheus alert rules across multiple Kubernetes clusters](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md): Apply one PromQL alert to two Prometheus servers, change its threshold once and roll it back. Compare GitOps, Grafana Alerting, Thanos Ruler and Nightingale.
+
 ### prometheus-edge-network-partition
 
-We cut one site's link to Nightingale, raised an alert threshold from 50 to 90, and compared PromQL queries, local webhooks and central event history.
+What happens to local Prometheus alerts when a site loses its link to the center? Compare rule versions, four webhook receipts and missing history in a two-site lab.
 
-- [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md): We cut one site's link to Nightingale, raised an alert threshold from 50 to 90, and compared PromQL queries, local webhooks and central event history.
+- [Prometheus alerts during a network partition with Nightingale Edge](https://n9e.io/blog/prometheus-edge-network-partition.md): What happens to local Prometheus alerts when a site loses its link to the center? Compare rule versions, four webhook receipts and missing history in a two-site lab.
 
 ### prometheus-high-availability
 
@@ -84,13 +94,14 @@ Symptom-based vs cause-based alerting with PromQL examples: error ratio, latency
 
 - [Tags](https://n9e.io/blog/tags.md)
 - [One post tagged with "AI and MCP"](https://n9e.io/blog/tags/ai.md): AI assistants, MCP servers and how they touch production systems.
-- [10 posts tagged with "Alerting"](https://n9e.io/blog/tags/alerting.md): Designing alert rules that page for the right reasons.
+- [11 posts tagged with "Alerting"](https://n9e.io/blog/tags/alerting.md): Designing alert rules that page for the right reasons.
+- [11 posts tagged with "Alerting"](https://n9e.io/blog/tags/alerting/page/2.md): Designing alert rules that page for the right reasons.
 - [One post tagged with "Data"](https://n9e.io/blog/tags/data.md): Posts built on numbers from Nightingale's own templates and rule library.
 - [One post tagged with "Grafana"](https://n9e.io/blog/tags/grafana.md): Grafana Alerting, data sources and notification workflows.
 - [2 posts tagged with "High availability"](https://n9e.io/blog/tags/high-availability.md): Keeping monitoring and alerting up when parts of it fail.
-- [One post tagged with "Kubernetes"](https://n9e.io/blog/tags/kubernetes.md): Monitoring and alerting on Kubernetes clusters.
+- [2 posts tagged with "Kubernetes"](https://n9e.io/blog/tags/kubernetes.md): Monitoring and alerting on Kubernetes clusters.
 - [One post tagged with "Migration"](https://n9e.io/blog/tags/migration.md): Moving between monitoring and alerting systems.
-- [8 posts tagged with "Prometheus"](https://n9e.io/blog/tags/prometheus.md): Prometheus metrics, rules and operations.
+- [9 posts tagged with "Prometheus"](https://n9e.io/blog/tags/prometheus.md): Prometheus metrics, rules and operations.
 - [One post tagged with "SQL"](https://n9e.io/blog/tags/sql.md): Alerting on business data with SQL queries.
 
 ## categraf
@@ -708,7 +719,7 @@ Coming from another alerting stack, or from Nightingale v8: what maps to what, a
 
 - [Migration and comparison](https://n9e.io/docs/migration.md): Coming from another alerting stack, or from Nightingale v8: what maps to what, and how to run both during the switch.
 - [Coexistence and rollback plan](https://n9e.io/docs/migration/coexistence.md): Compare firing and recovery for selected rules, switch notification channels and roll back. Keep Zabbix and Alertmanager for other devices and teams.
-- [Migrate from Prometheus Alertmanager to Nightingale](https://n9e.io/docs/migration/from-alertmanager.md): Keep Prometheus for scraping and storage. Move selected rules to Nightingale while Alertmanager continues routing notifications for other teams.
+- [Migrate one Prometheus alert from Alertmanager to Nightingale](https://n9e.io/docs/migration/from-alertmanager.md): Keep Prometheus for scraping and storage. Move selected rules to Nightingale while Alertmanager continues routing notifications for other teams.
 - [Migrate from Grafana Alerting to Nightingale](https://n9e.io/docs/migration/from-grafana-alerting.md): Keep Grafana dashboards; move alert rules and contact points, and what to do about unified alerting state.
 - [Migrate alerts to Nightingale while keeping Zabbix for network monitoring](https://n9e.io/docs/migration/from-zabbix.md): Keep Zabbix for SNMP and Prometheus for Kubernetes. Import one rule into Nightingale, test team permissions, compare firing and recovery, then switch notifications and roll back.
 - [Upgrade Nightingale from v8 to v9: Migration Guide](https://n9e.io/docs/migration/v8-to-v9.md): v8 to v9 is a binary swap with the schema migrated on startup, but several new config sections must be added by hand or the new features stay silently off.
@@ -804,7 +815,7 @@ Look at the data before you alert on it: the metrics and log explorers, built-in
 Who can see and change what, and how to harden a deployment that faces more than one team.
 
 - [Users, teams and security](https://n9e.io/docs/security.md): Who can see and change what, and how to harden a deployment that faces more than one team.
-- [Business group authorization](https://n9e.io/docs/security/business-groups.md): Add teams to a business group with read or write rights, and see the effect on rules and targets.
+- [Let teams manage their own Prometheus alerts with Nightingale business groups](https://n9e.io/docs/security/business-groups.md): Test rule ownership with two ordinary accounts, diagnose denied edits and check the difference between write access and metric query scope.
 - [Security checklist](https://n9e.io/docs/security/checklist.md): The short list to run before exposing Nightingale to a wider audience.
 - [Contact methods](https://n9e.io/docs/security/contacts.md): Define the contact fields users can fill in, and how a media type picks one of them to decide where each person's notification goes.
 - [Nightingale Network Security & HTTPS/TLS Setup](https://n9e.io/docs/security/network-tls.md): Terminate TLS, restrict the write endpoints, and which ports must not face the internet.
@@ -859,15 +870,31 @@ BLOG
 
 Notes on alerting, Prometheus and Kubernetes monitoring from the Nightingale maintainers: data from our rule library, migration guides and design write-ups.
 
-[Alerting](https://n9e.io/blog/tags/alerting.md)[Prometheus](https://n9e.io/blog/tags/prometheus.md)[High availability](https://n9e.io/blog/tags/high-availability.md)[Grafana](https://n9e.io/blog/tags/grafana.md)[SQL](https://n9e.io/blog/tags/sql.md)[Data](https://n9e.io/blog/tags/data.md)[Kubernetes](https://n9e.io/blog/tags/kubernetes.md)[AI and MCP](https://n9e.io/blog/tags/ai.md)[Migration](https://n9e.io/blog/tags/migration.md)
+[Alerting](https://n9e.io/blog/tags/alerting.md)[Prometheus](https://n9e.io/blog/tags/prometheus.md)[Kubernetes](https://n9e.io/blog/tags/kubernetes.md)[High availability](https://n9e.io/blog/tags/high-availability.md)[Grafana](https://n9e.io/blog/tags/grafana.md)[SQL](https://n9e.io/blog/tags/sql.md)[Data](https://n9e.io/blog/tags/data.md)[AI and MCP](https://n9e.io/blog/tags/ai.md)
+
+[![](https://n9e.io/img/blog/prometheus-alert-rules-multiple-clusters.webp)](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+
+## [How to manage Prometheus alert rules across multiple Kubernetes clusters](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+
+Apply one PromQL alert to two Prometheus servers, change its threshold once and roll it back. Compare GitOps, Grafana Alerting, Thanos Ruler and Nightingale.
+
+Dec 26, 2026·7
+
+<!-- -->
+
+min read
+
+* [Prometheus](https://n9e.io/blog/tags/prometheus.md)
+* [Kubernetes](https://n9e.io/blog/tags/kubernetes.md)
+* [Alerting](https://n9e.io/blog/tags/alerting.md)
 
 [![](https://n9e.io/img/blog/prometheus-edge-network-partition.webp)](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
-## [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
+## [Prometheus alerts during a network partition with Nightingale Edge](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
-We cut one site's link to Nightingale, raised an alert threshold from 50 to 90, and compared PromQL queries, local webhooks and central event history.
+What happens to local Prometheus alerts when a site loses its link to the center? Compare rule versions, four webhook receipts and missing history in a two-site lab.
 
-Dec 18, 2026·6
+Dec 18, 2026·7
 
 <!-- -->
 
@@ -1001,21 +1028,7 @@ min read
 * [Alerting](https://n9e.io/blog/tags/alerting.md)
 * [Prometheus](https://n9e.io/blog/tags/prometheus.md)
 
-[![](https://n9e.io/img/blog/zabbix-to-prometheus.webp)](https://n9e.io/blog/migrate-zabbix-to-prometheus.md)
-
-## [Migrating from Zabbix to Prometheus](https://n9e.io/blog/migrate-zabbix-to-prometheus.md)
-
-Concept-by-concept Zabbix to Prometheus migration map: hosts, items, triggers, LLD and maintenance, plus key gaps and a rollout order without downtime.
-
-Nov 1, 2026·7
-
-<!-- -->
-
-min read
-
-* [Migration](https://n9e.io/blog/tags/migration.md)
-* [Prometheus](https://n9e.io/blog/tags/prometheus.md)
-* [Alerting](https://n9e.io/blog/tags/alerting.md)
+[Older entries](https://n9e.io/blog/page/2.md)
 
 
 ---
@@ -1071,7 +1084,12 @@ min read
   <!-- -->
   [ - ](https://n9e.io/blog/prometheus-edge-network-partition.md)
   <!-- -->
-  [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
+  [Prometheus alerts during a network partition with Nightingale Edge](https://n9e.io/blog/prometheus-edge-network-partition.md)
+* [December 26](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+  <!-- -->
+  [ - ](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+  <!-- -->
+  [How to manage Prometheus alert rules across multiple Kubernetes clusters](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
 
 
 ---
@@ -1080,7 +1098,7 @@ min read
 
 * ## Eric Qin
 
-  10
+  11
 
 
 ---
@@ -1127,7 +1145,7 @@ If you see a Nightingale event but no incident in Flashduty, check the notificat
 
 [Newer post](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
-[Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
+[Prometheus alerts during a network partition with Nightingale Edge](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
 [Older post](https://n9e.io/blog/grafana-alerting-vs-alertmanager.md)
 
@@ -1786,6 +1804,33 @@ If you are still choosing whether Prometheus is the right destination, compare [
 
 ---
 
+BLOG
+
+# Nightingale Blog
+
+Notes on alerting, Prometheus and Kubernetes monitoring from the Nightingale maintainers: data from our rule library, migration guides and design write-ups.
+
+[![](https://n9e.io/img/blog/zabbix-to-prometheus.webp)](https://n9e.io/blog/migrate-zabbix-to-prometheus.md)
+
+## [Migrating from Zabbix to Prometheus](https://n9e.io/blog/migrate-zabbix-to-prometheus.md)
+
+Concept-by-concept Zabbix to Prometheus migration map: hosts, items, triggers, LLD and maintenance, plus key gaps and a rollout order without downtime.
+
+Nov 1, 2026·7
+
+<!-- -->
+
+min read
+
+* [Migration](https://n9e.io/blog/tags/migration.md)
+* [Prometheus](https://n9e.io/blog/tags/prometheus.md)
+* [Alerting](https://n9e.io/blog/tags/alerting.md)
+
+[Newer entries](https://n9e.io/blog.md)
+
+
+---
+
 # How long should a Prometheus alert wait? Data from 692 rules
 
 November 1, 2026 ·
@@ -1954,13 +1999,129 @@ Every rule in the [alert rule library](https://n9e.io/alert-rules.md) shows its 
 
 ---
 
-# Two Prometheus sites, one rule, and a broken link
+# How to manage Prometheus alert rules across multiple Kubernetes clusters
+
+December 26, 2026 ·
+
+<!-- -->
+
+7 min read
+
+Eric Qin
+
+We wanted the payments team to change a threshold once, without editing a YAML file in every cluster. We registered two Prometheus servers in Nightingale and selected both as data sources for **one rule**. Each server answered its own PromQL query.
+
+East was missing two replicas and West was missing one. We changed the threshold from **more than one missing replica** to **any missing replica**. West started alerting. We reverted the edit and replayed the same fault. West stayed quiet again.
+
+![One Nightingale rule checks a replica deficit above one. East has two missing replicas and fires. West has one and stays quiet.](https://n9e.io/assets/images/prometheus-alert-rules-multiple-clusters-d60ff4ea105111e662e2943a1d93bbaf.webp)
+
+[Download the lab with two recorded runs](https://n9e.io/labs/prometheus-multi-cluster-v9.4.1.zip) or [jump to the results](#results).
+
+## Who should own the rule, and where should it run?[​](#choose "Direct link to Who should own the rule, and where should it run?")
+
+If the team is happy reviewing changes in Git, a shared rule definition with an automated rollout may solve the entire problem. If teams need to edit thresholds themselves, the choice also depends on who can change a rule and which servers it should query.
+
+| Approach                                                                                                  | Where you change the rule                                                | Where evaluation happens                                       | What to check before choosing                                                                                                                                                                                 |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [GitOps with Prometheus Operator](https://prometheus-operator.dev/docs/getting-started/design/)           | A shared template in Git, deployed as a `PrometheusRule` in each cluster | Each Prometheus instance that selects those rules              | Confirm each target selects the intended namespace and rule labels. Check rollout status in every cluster.                                                                                                    |
+| [Grafana-managed alert rules](https://grafana.com/docs/grafana/latest/alerting/fundamentals/alert-rules/) | Grafana UI or provisioning                                               | Grafana queries the configured backends                        | A good starting point for teams already working in Grafana. Verify [folder access](https://grafana.com/docs/grafana/latest/alerting/set-up/configure-rbac/access-folders/) and data source access separately. |
+| [Thanos Ruler](https://thanos.io/tip/components/rule.md/)                                                 | Rule files supplied to the Ruler                                         | Ruler runs queries through the configured Query API            | Useful when a rule needs a global view. Check how partial results and a lost query path affect the decision.                                                                                                  |
+| [Nightingale with multiple data sources](https://n9e.io/docs/alerting/scope.md)                           | One business group's rule in the UI or API                               | A separate evaluation for every matched Prometheus data source | Use this when each cluster should have its own incident. Start with an explicit list of sources.                                                                                                              |
+
+Suppose East is missing two replicas and West is missing one. A rule that fires when **a cluster** is missing more than one should fire only in East. A rule about **the total deficit across the fleet** needs a query path that can see both clusters together. Selecting two data sources in Nightingale does not add their results together.
+
+## Set up one rule for two clusters[​](#setup "Direct link to Set up one rule for two clusters")
+
+1. [Register both Prometheus query endpoints](https://n9e.io/docs/data/prometheus.md). Call them `east` and `west`. Keep their scrapes and storage in place. Check the same query against each endpoint.
+2. [Give the payments team write access](https://n9e.io/docs/security/business-groups.md#team-check) to its own business group. Give the inventory team its own group. Use an ordinary account to verify each boundary. Rule ownership alone does not restrict which time series a shared data source can return.
+3. Create a Prometheus alert in the payments group. Select **Exact match → In** and put both sources **in one selector**. Separate selector rows are intersected. Two rows that each select a different single source would match neither.
+4. Attach a test receiver and include the cluster, namespace and deployment in the message. If Prometheus already evaluates this rule, leave the existing on-call path in place while you [compare both systems](https://n9e.io/docs/migration/from-zabbix.md#lab).
+
+Here is the expression from the experiment. It checks the `checkout` Deployment in the `payments` namespace.
+
+```
+(
+
+  kube_deployment_spec_replicas{namespace="payments",deployment="checkout"}
+
+  - kube_deployment_status_replicas_available{namespace="payments",deployment="checkout"}
+
+) > 1
+```
+
+The lab attaches the `cluster` label at scrape time. Check that it exists on the series returned by each endpoint. A cluster name in a dashboard or a remote-write configuration alone does not verify that.
+
+This small rule deliberately ignores rollout state. For an alert that accounts for an update in progress, see [KubeDeploymentReplicasMismatch](https://n9e.io/alert-rules/kubernetes/kubedeploymentreplicasmismatch.md). If either input series disappears, subtraction can produce no result. Check scrape health and absent metrics separately.
+
+## Reproduce the test[​](#run "Direct link to Reproduce the test")
+
+Unzip the [experiment bundle](https://n9e.io/labs/prometheus-multi-cluster-v9.4.1.zip) and run these commands with Python 3.9+ and Docker Compose v2+.
+
+```
+cd prometheus-multi-cluster-v9.4.1
+
+python3 run.py
+```
+
+The runner creates a private network with Nightingale v9.4.1, two independent Prometheus v2.54.1 servers and a Python fixture. The fixture supplies synthetic kube-state-metrics gauges and records every webhook. You do not need a Kubernetes cluster, credentials for your production systems or a real notification channel.
+
+The script [imports a Prometheus rule](https://n9e.io/docs/alerting/import-export.md#import-prometheus-alerting-rules) **once** into Nightingale. Neither Prometheus server loads a rule file. Both scrape every second. Nightingale evaluates every five seconds with a ten-second hold. The runner waits for two evaluations of the expected expression on **each** source before introducing the fault.
+
+We kept a second `checkout` Deployment in the `inventory` namespace at zero available replicas throughout the experiment. If the rule lost its namespace filter, that Deployment would also match. We also tried to disable the payments rule using the inventory account. The API returned HTTP 403 and the rule remained enabled.
+
+## What actually fired?[​](#results "Direct link to What actually fired?")
+
+Each phase started with three available replicas in each cluster. We dropped East to one and West to two, then restored both to three. These are the receiver timestamps from the first run on December 26, 2026 (UTC). Each pair shows firing → recovery.
+
+| Rule ID | Threshold   | East                | West                | Webhooks |
+| ------- | ----------- | ------------------- | ------------------- | -------- |
+| 1       | Deficit > 1 | 05:09:41 → 05:09:46 | Quiet               | 2        |
+| 1       | Deficit > 0 | 05:10:26 → 05:10:31 | 05:10:26 → 05:10:31 | 4        |
+| 1       | Back to > 1 | 05:11:11 → 05:11:16 | Quiet               | 2        |
+
+The important check was **why West stayed quiet**. Its evaluation records showed the updated expression running against its own data source, with zero matches in the first and last phases. During the middle phase the same source produced an alert and a recovery. That positive check ruled out a broken receiver as the explanation.
+
+Both runs produced eight webhooks and matching event history. No notification came from the inventory namespace. See the `evaluation` and `delivery` lines in the bundled logs. The times will differ on your machine.
+
+## What changes if a cluster loses connectivity?[​](#partition "Direct link to What changes if a cluster loses connectivity?")
+
+In this experiment the central engine could reach both Prometheus servers. If you need a site to keep evaluating during a network partition, put a running [Nightingale edge engine](https://n9e.io/docs/install/edge.md) near its data source and give it a reachable local notification path.
+
+In our [separate network partition test](https://n9e.io/blog/prometheus-edge-network-partition.md), an isolated site kept its previous threshold while the connected site received a new one. The local receiver saw events that were missing from the center's history. Verify both paths before promising a complete incident timeline.
+
+## Roll out one team at a time[​](#rollout "Direct link to Roll out one team at a time")
+
+* Compare both the expression and the data source ID in [evaluation records](https://n9e.io/docs/alerting/execution-records.md). Check a cluster that should fire and one that should stay quiet.
+* Keep a copy of the previous rule and its selector. Revert the threshold and replay the same inputs before widening the scope.
+* Estimate query load per data source. A rule covering 20 sources causes 20 independent evaluations per interval. An expensive query will run on every matched source.
+* If two endpoints are replicas of the same Prometheus deployment, [check the HA and deduplication design](https://n9e.io/blog/prometheus-high-availability.md) before selecting both. Two data sources can create two incidents for the same series.
+
+**Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.
+
+[Try Live Demo](https://play.n9e.io/api/n9e/auth/demo-login?utm_source=n9e.io\&utm_medium=blog\&utm_content=prometheus-alert-rules-multiple-clusters)[5-min Quick Start](https://n9e.io/download.md)[238 Alert Rules](https://n9e.io/alert-rules.md)
+
+**Tags:**
+
+* [Prometheus](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")
+* [Kubernetes](https://n9e.io/blog/tags/kubernetes.md "Monitoring and alerting on Kubernetes clusters.")
+* [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
+
+[Edit this page](https://github.com/n9e/n9e.github.io/edit/main/blog/2026-12-26-prometheus-alert-rules-multiple-clusters/index.md)[Report a problem](https://github.com/n9e/n9e.github.io/issues/new?title=Docs%20feedback%3A%20%2Fblog%2Fprometheus-alert-rules-multiple-clusters\&body=Page%3A%20https%3A%2F%2Fn9e.io%2Fblog%2Fprometheus-alert-rules-multiple-clusters%0A%0A)
+
+[Older post](https://n9e.io/blog/prometheus-edge-network-partition.md)
+
+[Prometheus alerts during a network partition with Nightingale Edge](https://n9e.io/blog/prometheus-edge-network-partition.md)
+
+
+---
+
+# Prometheus alerts during a network partition with Nightingale Edge
 
 December 18, 2026 ·
 
 <!-- -->
 
-6 min read
+7 min read
 
 Eric Qin
 
@@ -1969,6 +2130,19 @@ Both Prometheus servers had a reading of **75**. Site A sent an alert. Site B st
 ![Nightingale updates the threshold to 90. The isolated site still evaluates 75 against 50, while the connected site evaluates it against 90.](https://n9e.io/assets/images/prometheus-edge-network-partition-0a3f96e7327e7f1d2f675c0bf912e6e4.webp)
 
 The harder question came after we reconnected A. Could we reconstruct the incident from the central event list? We counted the notifications at each receiver first, then looked up the corresponding events at the center. The two records disagreed.
+
+## What survives a network partition?[​](#outcome "Direct link to What survives a network partition?")
+
+We disconnected the edge from the center only. The local Prometheus, Redis, rule engine and webhook receiver stayed reachable. These observations apply to an already running edge.
+
+| Question                                     | Observed in two complete runs                                                                                           |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Can the isolated site still evaluate alerts? | Yes. Its Prometheus query log still showed the last synced threshold, 50.                                               |
+| Can it notify locally?                       | Yes. The local receiver recorded two firings and two recoveries per run.                                                |
+| Does the central history catch up?           | Neither run recovered those two offline incidents by the final check. A separate pilot produced duplicate history rows. |
+| When did the new rule take effect?           | The first query using 90 appeared about 14–15 seconds after reconnecting in these runs.                                 |
+
+If the center can reach all your Prometheus servers, start with the simpler [one-rule, two-cluster test](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md). For sites that must work offline, [reproduce the partition](#reproduce-the-test) below.
 
 ## What we disconnected[​](#what-we-disconnected "Direct link to What we disconnected")
 
@@ -2089,6 +2263,10 @@ For the deployment steps and the trade-offs with GitOps, see [managing Prometheu
 * [High availability](https://n9e.io/blog/tags/high-availability.md "Keeping monitoring and alerting up when parts of it fail.")
 
 [Edit this page](https://github.com/n9e/n9e.github.io/edit/main/blog/2026-12-18-prometheus-edge-network-partition/index.md)[Report a problem](https://github.com/n9e/n9e.github.io/issues/new?title=Docs%20feedback%3A%20%2Fblog%2Fprometheus-edge-network-partition\&body=Page%3A%20https%3A%2F%2Fn9e.io%2Fblog%2Fprometheus-edge-network-partition%0A%0A)
+
+[Newer post](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+
+[How to manage Prometheus alert rules across multiple Kubernetes clusters](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
 
 [Older post](https://n9e.io/blog/categraf-nightingale-flashduty.md)
 
@@ -2232,6 +2410,8 @@ Neither design is better in general. Duplicate evaluation with downstream dedupl
 
 * <!-- -->
   The monitoring system is monitored from outside itself. A dead-man's-switch alert that always fires, and pages when it *stops* arriving, catches the case where the whole alerting path is down.
+
+If a whole site loses its route to the center, check local delivery and central history separately. In our [two-site partition test](https://n9e.io/blog/prometheus-edge-network-partition.md#outcome), all four local notifications reached the receiver while two offline incidents were absent from central history.
 
 The last item is the one most often skipped. Every check above runs inside the system it is checking.
 
@@ -2605,7 +2785,7 @@ For the rules that stay, the [rule design best practices](https://n9e.io/docs/al
 ## A[​](#A "Direct link to A")
 
 * [AI and MCP1](https://n9e.io/blog/tags/ai.md "AI assistants, MCP servers and how they touch production systems.")
-* [Alerting10](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
+* [Alerting11](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
 
 ***
 
@@ -2629,7 +2809,7 @@ For the rules that stay, the [rule design best practices](https://n9e.io/docs/al
 
 ## K[​](#K "Direct link to K")
 
-* [Kubernetes1](https://n9e.io/blog/tags/kubernetes.md "Monitoring and alerting on Kubernetes clusters.")
+* [Kubernetes2](https://n9e.io/blog/tags/kubernetes.md "Monitoring and alerting on Kubernetes clusters.")
 
 ***
 
@@ -2641,7 +2821,7 @@ For the rules that stay, the [rule design best practices](https://n9e.io/docs/al
 
 ## P[​](#P "Direct link to P")
 
-* [Prometheus8](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")
+* [Prometheus9](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")
 
 ***
 
@@ -2686,19 +2866,43 @@ The tool list was the easy part. The hard questions were about trust. Whose perm
 
 ---
 
-# 10 posts tagged with "Alerting"
+# 11 posts tagged with "Alerting"
 
 Designing alert rules that page for the right reasons.
 
 [View all tags](https://n9e.io/blog/tags.md)
 
-## [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
+## [How to manage Prometheus alert rules across multiple Kubernetes clusters](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+
+December 26, 2026 ·
+
+<!-- -->
+
+7 min read
+
+Eric Qin
+
+We wanted the payments team to change a threshold once, without editing a YAML file in every cluster. We registered two Prometheus servers in Nightingale and selected both as data sources for **one rule**. Each server answered its own PromQL query.
+
+East was missing two replicas and West was missing one. We changed the threshold from **more than one missing replica** to **any missing replica**. West started alerting. We reverted the edit and replayed the same fault. West stayed quiet again.
+
+![One Nightingale rule checks a replica deficit above one. East has two missing replicas and fires. West has one and stays quiet.](https://n9e.io/assets/images/prometheus-alert-rules-multiple-clusters-d60ff4ea105111e662e2943a1d93bbaf.webp)
+
+**Tags:**
+
+* [Prometheus](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")
+* [Kubernetes](https://n9e.io/blog/tags/kubernetes.md "Monitoring and alerting on Kubernetes clusters.")
+* [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
+
+[**Read more**](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+
+## [Prometheus alerts during a network partition with Nightingale Edge](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
 December 18, 2026 ·
 
 <!-- -->
 
-6 min read
+7 min read
 
 Eric Qin
 
@@ -2900,6 +3104,17 @@ Both failures have the same root cause: the rules watch *causes*, not *symptoms*
 
 [**Read more**](https://n9e.io/blog/symptom-based-alerting.md)
 
+[Older entries](https://n9e.io/blog/tags/alerting/page/2.md)
+
+
+---
+
+# 11 posts tagged with "Alerting"
+
+Designing alert rules that page for the right reasons.
+
+[View all tags](https://n9e.io/blog/tags.md)
+
 ## [Migrating from Zabbix to Prometheus](https://n9e.io/blog/migrate-zabbix-to-prometheus.md)
 
 November 1, 2026 ·
@@ -2923,6 +3138,8 @@ This post maps each Zabbix concept to its Prometheus counterpart, lists the part
 * [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
 
 [**Read more**](https://n9e.io/blog/migrate-zabbix-to-prometheus.md)
+
+[Newer entries](https://n9e.io/blog/tags/alerting.md)
 
 
 ---
@@ -2999,13 +3216,13 @@ Keeping monitoring and alerting up when parts of it fail.
 
 [View all tags](https://n9e.io/blog/tags.md)
 
-## [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
+## [Prometheus alerts during a network partition with Nightingale Edge](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
 December 18, 2026 ·
 
 <!-- -->
 
-6 min read
+7 min read
 
 Eric Qin
 
@@ -3048,11 +3265,35 @@ This post separates the two problems: keeping alerts flowing exactly once, and k
 
 ---
 
-# One post tagged with "Kubernetes"
+# 2 posts tagged with "Kubernetes"
 
 Monitoring and alerting on Kubernetes clusters.
 
 [View all tags](https://n9e.io/blog/tags.md)
+
+## [How to manage Prometheus alert rules across multiple Kubernetes clusters](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+
+December 26, 2026 ·
+
+<!-- -->
+
+7 min read
+
+Eric Qin
+
+We wanted the payments team to change a threshold once, without editing a YAML file in every cluster. We registered two Prometheus servers in Nightingale and selected both as data sources for **one rule**. Each server answered its own PromQL query.
+
+East was missing two replicas and West was missing one. We changed the threshold from **more than one missing replica** to **any missing replica**. West started alerting. We reverted the edit and replayed the same fault. West stayed quiet again.
+
+![One Nightingale rule checks a replica deficit above one. East has two missing replicas and fires. West has one and stays quiet.](https://n9e.io/assets/images/prometheus-alert-rules-multiple-clusters-d60ff4ea105111e662e2943a1d93bbaf.webp)
+
+**Tags:**
+
+* [Prometheus](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")
+* [Kubernetes](https://n9e.io/blog/tags/kubernetes.md "Monitoring and alerting on Kubernetes clusters.")
+* [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
+
+[**Read more**](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
 
 ## [kube-state-metrics vs metrics-server: which should you use?](https://n9e.io/blog/kube-state-metrics-vs-metrics-server-vs-cadvisor-vs-node-exporter.md)
 
@@ -3114,19 +3355,43 @@ This post maps each Zabbix concept to its Prometheus counterpart, lists the part
 
 ---
 
-# 8 posts tagged with "Prometheus"
+# 9 posts tagged with "Prometheus"
 
 Prometheus metrics, rules and operations.
 
 [View all tags](https://n9e.io/blog/tags.md)
 
-## [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
+## [How to manage Prometheus alert rules across multiple Kubernetes clusters](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+
+December 26, 2026 ·
+
+<!-- -->
+
+7 min read
+
+Eric Qin
+
+We wanted the payments team to change a threshold once, without editing a YAML file in every cluster. We registered two Prometheus servers in Nightingale and selected both as data sources for **one rule**. Each server answered its own PromQL query.
+
+East was missing two replicas and West was missing one. We changed the threshold from **more than one missing replica** to **any missing replica**. West started alerting. We reverted the edit and replayed the same fault. West stayed quiet again.
+
+![One Nightingale rule checks a replica deficit above one. East has two missing replicas and fires. West has one and stays quiet.](https://n9e.io/assets/images/prometheus-alert-rules-multiple-clusters-d60ff4ea105111e662e2943a1d93bbaf.webp)
+
+**Tags:**
+
+* [Prometheus](https://n9e.io/blog/tags/prometheus.md "Prometheus metrics, rules and operations.")
+* [Kubernetes](https://n9e.io/blog/tags/kubernetes.md "Monitoring and alerting on Kubernetes clusters.")
+* [Alerting](https://n9e.io/blog/tags/alerting.md "Designing alert rules that page for the right reasons.")
+
+[**Read more**](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+
+## [Prometheus alerts during a network partition with Nightingale Edge](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
 December 18, 2026 ·
 
 <!-- -->
 
-6 min read
+7 min read
 
 Eric Qin
 
@@ -15725,8 +15990,12 @@ One caveat on batch edit: changing **Severity** only works on rules that have ex
 
 ## Next[​](#next "Direct link to Next")
 
+* [Switch one team's notifications while keeping the other on Alertmanager](https://n9e.io/docs/migration/from-alertmanager.md#single-rule)
+
 * Start from the shipped library instead: [Rule templates and built-in rules](https://n9e.io/docs/alerting/templates.md)
+
 * Re-point imported rules: [Scope by business group and data source](https://n9e.io/docs/alerting/scope.md)
+
 * Make sure they can actually notify: [Notification rules](https://n9e.io/docs/notifications/rules.md)
 
 
@@ -16292,9 +16561,16 @@ To pin a rule to one instance by id:
 
 ## Next[​](#next "Direct link to Next")
 
+* [Apply one rule to two Prometheus clusters and verify the rollback](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+
+* [Test which team can edit each rule](https://n9e.io/docs/security/business-groups.md#team-check)
+
 * What a rule does inside its scope: [Metric rules](https://n9e.io/docs/alerting/metric-rules.md)
+
 * Move a rule between environments: [Import, export and reuse](https://n9e.io/docs/alerting/import-export.md)
+
 * Silence without changing scope: [Mute rules](https://n9e.io/docs/events/mute-rules.md)
+
 * How groups work in general: [Business groups](https://n9e.io/docs/concepts/business-groups.md)
 
 
@@ -23216,7 +23492,7 @@ With all four true, go to tier 4, then walk the [production checklist](https://n
 
 ---
 
-# Migrate from Prometheus Alertmanager to Nightingale
+# Migrate one Prometheus alert from Alertmanager to Nightingale
 
 Keep Prometheus for scraping and storage. Move selected rules to Nightingale while Alertmanager continues routing notifications for other teams.
 
@@ -23225,6 +23501,22 @@ Last reviewed 2026-12-26
 **You can move one alert rule and keep Alertmanager indefinitely.** Let Nightingale query the existing Prometheus for that rule. Prometheus continues evaluating the other teams' rules and Alertmanager delivers their notifications. Zabbix can keep monitoring network devices with its existing triggers and notification actions.
 
 In the [single-rule cutover and rollback lab](https://n9e.io/docs/migration/from-zabbix.md#lab), both teams use the same alert name. When team A switches, Alertmanager still delivers team B's firing and recovery notifications. The steps below cover only the entries in `rules.yml` and `alertmanager.yml` used by the selected rules.
+
+## How do you switch one team when two rules share a name?[​](#single-rule "Direct link to How do you switch one team when two rules share a name?")
+
+Both namespaces in the lab have a Deployment named `web`. Check the actual labels in Alertmanager, then match all four values together to select just the pilot.
+
+```
+alertname="KubeDeploymentReplicasMismatch"
+
+cluster="lab"
+
+namespace="team-a"
+
+deployment="web"
+```
+
+Matching only the alert name would silence both teams. Test the Nightingale receiver first. With no outstanding incident, temporarily silence the selected target and switch its notifications. In the [recorded run](https://n9e.io/docs/migration/from-zabbix.md#lab), Nightingale delivered one firing and one recovery to A, while Alertmanager still delivered both notifications to B. To roll back, remove the silence, verify the old route and move Nightingale back to test delivery. Update the old route before the silence expires if you intend to keep the new route.
 
 ## What stays, what gets replaced[​](#what-stays-what-gets-replaced "Direct link to What stays, what gets replaced")
 
@@ -30199,7 +30491,7 @@ Who can see and change what, and how to harden a deployment that faces more than
 
 ## [Business group authorization](https://n9e.io/docs/security/business-groups.md)
 
-[Add teams to a business group with read or write rights, and see the effect on rules and targets.](https://n9e.io/docs/security/business-groups.md)
+[Test rule ownership with two ordinary accounts, diagnose denied edits and check the difference between write access and metric query scope.](https://n9e.io/docs/security/business-groups.md)
 
 ## [Tokens and credential rotation](https://n9e.io/docs/security/tokens.md)
 
@@ -30240,13 +30532,27 @@ Who can see and change what, and how to harden a deployment that faces more than
 
 ---
 
-# Business group authorization
+# Let teams manage their own Prometheus alerts with Nightingale business groups
 
-Add teams to a business group with read or write rights, and see the effect on rules and targets.
+Test rule ownership with two ordinary accounts, diagnose denied edits and check the difference between write access and metric query scope.
 
-Last reviewed 2026-10-10
+Last reviewed 2026-12-26
 
-Where this page ends: one business group, plus a list of which teams may read it and which may write to it. This is layer two of the permission model — layer one is roles, covered in [Roles and permission matrix](https://n9e.io/docs/security/roles.md).
+Payments and inventory can share a Prometheus endpoint while maintaining separate alert rules. Give each team a business group. Grant the operations needed to view and edit alerts through [roles](https://n9e.io/docs/security/roles.md), then grant the team read-write access to its own group. An edit requires both.
+
+## How do you test rule ownership with two teams?[​](#team-check "Direct link to How do you test rule ownership with two teams?")
+
+Use two ordinary accounts with the same role. Put each in one team, give each team write access to its own group only and try these checks on disabled test rules.
+
+| Check                                           | Payments member                     | Inventory member                    |
+| ----------------------------------------------- | ----------------------------------- | ----------------------------------- |
+| Edit a payments rule                            | Allowed                             | Denied                              |
+| Edit an inventory rule                          | Denied                              | Allowed                             |
+| Read another namespace in the shared Prometheus | Check data source access separately | Check data source access separately |
+
+In the [two-team lab](https://n9e.io/docs/migration/from-zabbix.md#lab) each account imported and enabled its own rule. Both attempts to disable the other team's rule returned HTTP 403. If both edits fail, check the `/alert-rules/put` role permission and the group's read-write grant. If both succeed, look for write access through another team.
+
+Business groups govern who edits a rule. [Source selectors and PromQL](https://n9e.io/docs/alerting/scope.md) determine what it queries. A namespace matcher alone cannot enforce tenant isolation at the data source.
 
 ## Where to find it[​](#where-to-find-it "Direct link to Where to find it")
 

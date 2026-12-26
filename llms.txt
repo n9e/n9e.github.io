@@ -50,17 +50,27 @@ Concept-by-concept Zabbix to Prometheus migration map: hosts, items, triggers, L
 
 - [Migrating from Zabbix to Prometheus](https://n9e.io/blog/migrate-zabbix-to-prometheus.md): Concept-by-concept Zabbix to Prometheus migration map: hosts, items, triggers, LLD and maintenance, plus key gaps and a rollout order without downtime.
 
+### page
+
+- [Nightingale Blog](https://n9e.io/blog/page/2.md): Notes on alerting, Prometheus and Kubernetes monitoring from the Nightingale maintainers: data from our rule library, migration guides and design write-ups.
+
 ### prometheus-alert-for-duration
 
 We counted the for duration and severity of 692 alert rule templates. 44% use the 60s default. Here is when for: 0, 60s, 15m and 1h are the right choice.
 
 - [How long should a Prometheus alert wait? Data from 692 rules](https://n9e.io/blog/prometheus-alert-for-duration.md): We counted the for duration and severity of 692 alert rule templates. 44% use the 60s default. Here is when for: 0, 60s, 15m and 1h are the right choice.
 
+### prometheus-alert-rules-multiple-clusters
+
+Apply one PromQL alert to two Prometheus servers, change its threshold once and roll it back. Compare GitOps, Grafana Alerting, Thanos Ruler and Nightingale.
+
+- [How to manage Prometheus alert rules across multiple Kubernetes clusters](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md): Apply one PromQL alert to two Prometheus servers, change its threshold once and roll it back. Compare GitOps, Grafana Alerting, Thanos Ruler and Nightingale.
+
 ### prometheus-edge-network-partition
 
-We cut one site's link to Nightingale, raised an alert threshold from 50 to 90, and compared PromQL queries, local webhooks and central event history.
+What happens to local Prometheus alerts when a site loses its link to the center? Compare rule versions, four webhook receipts and missing history in a two-site lab.
 
-- [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md): We cut one site's link to Nightingale, raised an alert threshold from 50 to 90, and compared PromQL queries, local webhooks and central event history.
+- [Prometheus alerts during a network partition with Nightingale Edge](https://n9e.io/blog/prometheus-edge-network-partition.md): What happens to local Prometheus alerts when a site loses its link to the center? Compare rule versions, four webhook receipts and missing history in a two-site lab.
 
 ### prometheus-high-availability
 
@@ -84,13 +94,14 @@ Symptom-based vs cause-based alerting with PromQL examples: error ratio, latency
 
 - [Tags](https://n9e.io/blog/tags.md)
 - [One post tagged with "AI and MCP"](https://n9e.io/blog/tags/ai.md): AI assistants, MCP servers and how they touch production systems.
-- [10 posts tagged with "Alerting"](https://n9e.io/blog/tags/alerting.md): Designing alert rules that page for the right reasons.
+- [11 posts tagged with "Alerting"](https://n9e.io/blog/tags/alerting.md): Designing alert rules that page for the right reasons.
+- [11 posts tagged with "Alerting"](https://n9e.io/blog/tags/alerting/page/2.md): Designing alert rules that page for the right reasons.
 - [One post tagged with "Data"](https://n9e.io/blog/tags/data.md): Posts built on numbers from Nightingale's own templates and rule library.
 - [One post tagged with "Grafana"](https://n9e.io/blog/tags/grafana.md): Grafana Alerting, data sources and notification workflows.
 - [2 posts tagged with "High availability"](https://n9e.io/blog/tags/high-availability.md): Keeping monitoring and alerting up when parts of it fail.
-- [One post tagged with "Kubernetes"](https://n9e.io/blog/tags/kubernetes.md): Monitoring and alerting on Kubernetes clusters.
+- [2 posts tagged with "Kubernetes"](https://n9e.io/blog/tags/kubernetes.md): Monitoring and alerting on Kubernetes clusters.
 - [One post tagged with "Migration"](https://n9e.io/blog/tags/migration.md): Moving between monitoring and alerting systems.
-- [8 posts tagged with "Prometheus"](https://n9e.io/blog/tags/prometheus.md): Prometheus metrics, rules and operations.
+- [9 posts tagged with "Prometheus"](https://n9e.io/blog/tags/prometheus.md): Prometheus metrics, rules and operations.
 - [One post tagged with "SQL"](https://n9e.io/blog/tags/sql.md): Alerting on business data with SQL queries.
 
 ## categraf
@@ -708,7 +719,7 @@ Coming from another alerting stack, or from Nightingale v8: what maps to what, a
 
 - [Migration and comparison](https://n9e.io/docs/migration.md): Coming from another alerting stack, or from Nightingale v8: what maps to what, and how to run both during the switch.
 - [Coexistence and rollback plan](https://n9e.io/docs/migration/coexistence.md): Compare firing and recovery for selected rules, switch notification channels and roll back. Keep Zabbix and Alertmanager for other devices and teams.
-- [Migrate from Prometheus Alertmanager to Nightingale](https://n9e.io/docs/migration/from-alertmanager.md): Keep Prometheus for scraping and storage. Move selected rules to Nightingale while Alertmanager continues routing notifications for other teams.
+- [Migrate one Prometheus alert from Alertmanager to Nightingale](https://n9e.io/docs/migration/from-alertmanager.md): Keep Prometheus for scraping and storage. Move selected rules to Nightingale while Alertmanager continues routing notifications for other teams.
 - [Migrate from Grafana Alerting to Nightingale](https://n9e.io/docs/migration/from-grafana-alerting.md): Keep Grafana dashboards; move alert rules and contact points, and what to do about unified alerting state.
 - [Migrate alerts to Nightingale while keeping Zabbix for network monitoring](https://n9e.io/docs/migration/from-zabbix.md): Keep Zabbix for SNMP and Prometheus for Kubernetes. Import one rule into Nightingale, test team permissions, compare firing and recovery, then switch notifications and roll back.
 - [Upgrade Nightingale from v8 to v9: Migration Guide](https://n9e.io/docs/migration/v8-to-v9.md): v8 to v9 is a binary swap with the schema migrated on startup, but several new config sections must be added by hand or the new features stay silently off.
@@ -804,7 +815,7 @@ Look at the data before you alert on it: the metrics and log explorers, built-in
 Who can see and change what, and how to harden a deployment that faces more than one team.
 
 - [Users, teams and security](https://n9e.io/docs/security.md): Who can see and change what, and how to harden a deployment that faces more than one team.
-- [Business group authorization](https://n9e.io/docs/security/business-groups.md): Add teams to a business group with read or write rights, and see the effect on rules and targets.
+- [Let teams manage their own Prometheus alerts with Nightingale business groups](https://n9e.io/docs/security/business-groups.md): Test rule ownership with two ordinary accounts, diagnose denied edits and check the difference between write access and metric query scope.
 - [Security checklist](https://n9e.io/docs/security/checklist.md): The short list to run before exposing Nightingale to a wider audience.
 - [Contact methods](https://n9e.io/docs/security/contacts.md): Define the contact fields users can fill in, and how a media type picks one of them to decide where each person's notification goes.
 - [Nightingale Network Security & HTTPS/TLS Setup](https://n9e.io/docs/security/network-tls.md): Terminate TLS, restrict the write endpoints, and which ports must not face the internet.

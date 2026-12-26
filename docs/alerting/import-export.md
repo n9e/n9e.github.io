@@ -112,6 +112,10 @@ One caveat on batch edit: changing **Severity** only works on rules that have ex
 
 ## Next[​](#next "Direct link to Next")
 
+* [Switch one team's notifications while keeping the other on Alertmanager](https://n9e.io/docs/migration/from-alertmanager.md#single-rule)
+
 * Start from the shipped library instead: [Rule templates and built-in rules](https://n9e.io/docs/alerting/templates.md)
+
 * Re-point imported rules: [Scope by business group and data source](https://n9e.io/docs/alerting/scope.md)
+
 * Make sure they can actually notify: [Notification rules](https://n9e.io/docs/notifications/rules.md)

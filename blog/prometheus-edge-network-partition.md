@@ -1,10 +1,10 @@
-# Two Prometheus sites, one rule, and a broken link
+# Prometheus alerts during a network partition with Nightingale Edge
 
 December 18, 2026 ·
 
 <!-- -->
 
-6 min read
+7 min read
 
 Eric Qin
 
@@ -13,6 +13,19 @@ Both Prometheus servers had a reading of **75**. Site A sent an alert. Site B st
 ![Nightingale updates the threshold to 90. The isolated site still evaluates 75 against 50, while the connected site evaluates it against 90.](https://n9e.io/assets/images/prometheus-edge-network-partition-0a3f96e7327e7f1d2f675c0bf912e6e4.webp)
 
 The harder question came after we reconnected A. Could we reconstruct the incident from the central event list? We counted the notifications at each receiver first, then looked up the corresponding events at the center. The two records disagreed.
+
+## What survives a network partition?[​](#outcome "Direct link to What survives a network partition?")
+
+We disconnected the edge from the center only. The local Prometheus, Redis, rule engine and webhook receiver stayed reachable. These observations apply to an already running edge.
+
+| Question                                     | Observed in two complete runs                                                                                           |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Can the isolated site still evaluate alerts? | Yes. Its Prometheus query log still showed the last synced threshold, 50.                                               |
+| Can it notify locally?                       | Yes. The local receiver recorded two firings and two recoveries per run.                                                |
+| Does the central history catch up?           | Neither run recovered those two offline incidents by the final check. A separate pilot produced duplicate history rows. |
+| When did the new rule take effect?           | The first query using 90 appeared about 14–15 seconds after reconnecting in these runs.                                 |
+
+If the center can reach all your Prometheus servers, start with the simpler [one-rule, two-cluster test](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md). For sites that must work offline, [reproduce the partition](#reproduce-the-test) below.
 
 ## What we disconnected[​](#what-we-disconnected "Direct link to What we disconnected")
 
@@ -133,6 +146,10 @@ For the deployment steps and the trade-offs with GitOps, see [managing Prometheu
 * [High availability](https://n9e.io/blog/tags/high-availability.md "Keeping monitoring and alerting up when parts of it fail.")
 
 [Edit this page](https://github.com/n9e/n9e.github.io/edit/main/blog/2026-12-18-prometheus-edge-network-partition/index.md)[Report a problem](https://github.com/n9e/n9e.github.io/issues/new?title=Docs%20feedback%3A%20%2Fblog%2Fprometheus-edge-network-partition\&body=Page%3A%20https%3A%2F%2Fn9e.io%2Fblog%2Fprometheus-edge-network-partition%0A%0A)
+
+[Newer post](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+
+[How to manage Prometheus alert rules across multiple Kubernetes clusters](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
 
 [Older post](https://n9e.io/blog/categraf-nightingale-flashduty.md)
 

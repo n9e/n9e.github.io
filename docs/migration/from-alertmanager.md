@@ -1,4 +1,4 @@
-# Migrate from Prometheus Alertmanager to Nightingale
+# Migrate one Prometheus alert from Alertmanager to Nightingale
 
 Keep Prometheus for scraping and storage. Move selected rules to Nightingale while Alertmanager continues routing notifications for other teams.
 
@@ -7,6 +7,22 @@ Last reviewed 2026-12-26
 **You can move one alert rule and keep Alertmanager indefinitely.** Let Nightingale query the existing Prometheus for that rule. Prometheus continues evaluating the other teams' rules and Alertmanager delivers their notifications. Zabbix can keep monitoring network devices with its existing triggers and notification actions.
 
 In the [single-rule cutover and rollback lab](https://n9e.io/docs/migration/from-zabbix.md#lab), both teams use the same alert name. When team A switches, Alertmanager still delivers team B's firing and recovery notifications. The steps below cover only the entries in `rules.yml` and `alertmanager.yml` used by the selected rules.
+
+## How do you switch one team when two rules share a name?[​](#single-rule "Direct link to How do you switch one team when two rules share a name?")
+
+Both namespaces in the lab have a Deployment named `web`. Check the actual labels in Alertmanager, then match all four values together to select just the pilot.
+
+```
+alertname="KubeDeploymentReplicasMismatch"
+
+cluster="lab"
+
+namespace="team-a"
+
+deployment="web"
+```
+
+Matching only the alert name would silence both teams. Test the Nightingale receiver first. With no outstanding incident, temporarily silence the selected target and switch its notifications. In the [recorded run](https://n9e.io/docs/migration/from-zabbix.md#lab), Nightingale delivered one firing and one recovery to A, while Alertmanager still delivered both notifications to B. To roll back, remove the silence, verify the old route and move Nightingale back to test delivery. Update the old route before the silence expires if you intend to keep the new route.
 
 ## What stays, what gets replaced[​](#what-stays-what-gets-replaced "Direct link to What stays, what gets replaced")
 

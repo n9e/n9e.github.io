@@ -119,7 +119,14 @@ To pin a rule to one instance by id:
 
 ## Next[​](#next "Direct link to Next")
 
+* [Apply one rule to two Prometheus clusters and verify the rollback](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+
+* [Test which team can edit each rule](https://n9e.io/docs/security/business-groups.md#team-check)
+
 * What a rule does inside its scope: [Metric rules](https://n9e.io/docs/alerting/metric-rules.md)
+
 * Move a rule between environments: [Import, export and reuse](https://n9e.io/docs/alerting/import-export.md)
+
 * Silence without changing scope: [Mute rules](https://n9e.io/docs/events/mute-rules.md)
+
 * How groups work in general: [Business groups](https://n9e.io/docs/concepts/business-groups.md)

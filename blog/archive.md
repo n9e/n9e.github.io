@@ -49,4 +49,9 @@
   <!-- -->
   [ - ](https://n9e.io/blog/prometheus-edge-network-partition.md)
   <!-- -->
-  [Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
+  [Prometheus alerts during a network partition with Nightingale Edge](https://n9e.io/blog/prometheus-edge-network-partition.md)
+* [December 26](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+  <!-- -->
+  [ - ](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)
+  <!-- -->
+  [How to manage Prometheus alert rules across multiple Kubernetes clusters](https://n9e.io/blog/prometheus-alert-rules-multiple-clusters.md)

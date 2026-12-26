@@ -40,7 +40,7 @@ If you see a Nightingale event but no incident in Flashduty, check the notificat
 
 [Newer post](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
-[Two Prometheus sites, one rule, and a broken link](https://n9e.io/blog/prometheus-edge-network-partition.md)
+[Prometheus alerts during a network partition with Nightingale Edge](https://n9e.io/blog/prometheus-edge-network-partition.md)
 
 [Older post](https://n9e.io/blog/grafana-alerting-vs-alertmanager.md)
 

@@ -134,6 +134,8 @@ Neither design is better in general. Duplicate evaluation with downstream dedupl
 * <!-- -->
   The monitoring system is monitored from outside itself. A dead-man's-switch alert that always fires, and pages when it *stops* arriving, catches the case where the whole alerting path is down.
 
+If a whole site loses its route to the center, check local delivery and central history separately. In our [two-site partition test](https://n9e.io/blog/prometheus-edge-network-partition.md#outcome), all four local notifications reached the receiver while two offline incidents were absent from central history.
+
 The last item is the one most often skipped. Every check above runs inside the system it is checking.
 
 **Nightingale (n9e)** is an Apache-2.0 open-source alerting engine — evaluate and route alert rules across Prometheus, VictoriaMetrics, Loki, Elasticsearch and SQL stores in one web UI.

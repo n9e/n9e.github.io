@@ -624,7 +624,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 
 - [迁移与对比](https://n9e.io/zh/docs/migration.md): 从别的告警栈或从夜莺 v8 过来：什么对应什么，切换期间怎么两边并行。
 - [并行运行与回退方案](https://n9e.io/zh/docs/migration/coexistence.md): 选定一批规则，对比触发和恢复，逐步切换通知。Zabbix 和 Alertmanager 可以继续服务未迁移的设备和团队。
-- [从 Prometheus + Alertmanager 迁移到夜莺监控](https://n9e.io/zh/docs/migration/from-alertmanager.md): 保留 Prometheus 采集和存储，按团队迁移告警规则。未迁出的规则可长期由 Alertmanager 分发通知。
+- [从 Prometheus 和 Alertmanager 迁移到夜莺：如何只切一条告警](https://n9e.io/zh/docs/migration/from-alertmanager.md): 保留 Prometheus 采集和存储，按团队迁移告警规则。未迁出的规则可长期由 Alertmanager 分发通知。
 - [从 Grafana Alerting 迁移到夜莺监控](https://n9e.io/zh/docs/migration/from-grafana-alerting.md): Grafana 仪表盘留着；搬告警规则和联系点，以及统一告警的状态怎么处理。
 - [从 Zabbix 迁移到夜莺，保留网络监控并分批切换告警](https://n9e.io/zh/docs/migration/from-zabbix.md): Zabbix 继续管交换机和路由器，夜莺直接查询已有 Prometheus。用一条 Kubernetes 告警验证业务组权限、双跑、通知切换与回退。
 - [夜莺监控 v8 升级 v9 迁移与配置补齐指南](https://n9e.io/zh/docs/migration/v8-to-v9.md): v8 升 v9 换二进制即可，表结构启动时自动迁移；但有几段新配置必须手工补上，否则新功能静默不生效，部分功能也改了位置。
@@ -720,7 +720,7 @@ Categraf 在 Windows 上采集的指标和 Linux 同名，主机仪表盘与规�
 谁能看、谁能改，以及面向多个团队的部署该怎么加固。
 
 - [用户、团队与安全](https://n9e.io/zh/docs/security.md): 谁能看、谁能改，以及面向多个团队的部署该怎么加固。
-- [业务组授权](https://n9e.io/zh/docs/security/business-groups.md): 以读或写权限把团队加进业务组，看它对规则和对象的影响。
+- [夜莺业务组授权：让不同团队独立管理 Prometheus 告警规则](https://n9e.io/zh/docs/security/business-groups.md): 用两个普通账号验证告警规则的读写范围，排查跨团队修改被拒绝的原因，区分规则编辑权限和指标查询范围。
 - [安全检查清单](https://n9e.io/zh/docs/security/checklist.md): 把夜莺开放给更多人之前要过一遍的清单。
 - [联系方式](https://n9e.io/zh/docs/security/contacts.md): 定义用户可以填写的联系方式字段，以及媒介如何从中选一个，决定每个人的通知发到哪里。
 - [夜莺监控网络安全与 HTTPS / TLS 加固指南](https://n9e.io/zh/docs/security/network-tls.md): 终结 TLS、限制写入端点、哪些端口绝不能暴露到公网。
