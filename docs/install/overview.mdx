@@ -2,19 +2,20 @@
 title: "Install Nightingale: Docker, Binary, Helm & Edge Options"
 sidebar_label: Overview
 description: The ways to run Nightingale — Compose, Docker image, binaries, Helm, n9e-edge — and which fits which situation.
-last_reviewed: 2026-10-10
+last_reviewed: 2026-12-26
 ---
 
 import DocCardList from '@theme/DocCardList';
 
 | Method | When to use it |
 |---|---|
+| [Local Playground](./docker-compose.md#playground) | Edit rules on simulated data and check firing and recovery messages in a local inbox |
 | Docker Compose | Evaluation and small production setups — brings up its own dependencies |
 | Docker image | You already run MySQL and a time-series store |
 | Binary | Linux amd64 / arm64 tarballs with checksums on every GitHub release |
 | Helm | Kubernetes |
 | `n9e-edge` | Edge data centers whose link to the center is unreliable |
 
-See the [download page](/download) for the exact commands per method.
+See the [download page](/download) for other installation commands and package checksums.
 
 <DocCardList />

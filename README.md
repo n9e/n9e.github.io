@@ -264,7 +264,7 @@ The homepage numbers, the download page and the integrations catalog come from f
 
 ```bash
 npm run stats          # GitHub stars / forks / latest release
-npm run releases       # release packages and checksums for the download page
+npm run releases       # download data and both Linux binary installation examples
 npm run integrations   # template catalog; icons are re-downloaded only when their blob sha changes
 ```
 

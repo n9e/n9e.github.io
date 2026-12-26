@@ -2,7 +2,7 @@
 title: "夜莺监控内网离线部署指南"
 sidebar_label: "离线部署"
 description: "在没有外网的机器上安装：需要提前准备的包、镜像和集成模板。"
-last_reviewed: 2026-10-10
+last_reviewed: 2026-12-26
 ---
 
 夜莺装完之后本身不需要外网——发布包是自包含的，集成模板、内置仪表盘、
@@ -19,16 +19,16 @@ last_reviewed: 2026-10-10
 | MySQL / Redis 的安装介质 | 你自己的渠道 | 用内网已有的实例就不用准备 |
 | 外部时序库 | 你自己的渠道 | 用内置时序库就不用准备 |
 
-用 Docker 的话，额外要提前拉镜像并 `docker save`：
+用 Docker 部署时，在与目标机架构相同的联网机器上，进入选定的编排目录。
+先将 `image:` 中的 `latest` 换成已确认可用的固定版本，按这份编排的完整镜像清单打包。
 
 ```bash
-docker pull flashcatcloud/nightingale:9.1.1
-docker pull flashcatcloud/categraf:latest
-docker save flashcatcloud/nightingale:9.1.1 flashcatcloud/categraf:latest -o n9e-images.tar
+docker compose config --images
+docker compose pull
+docker compose config --images | sort -u | xargs docker image save -o n9e-images.tar
 ```
 
-compose 编排还会用到 `mysql:8`、`redis:6.2`、`victoriametrics/victoria-metrics`，
-按你选的那套编排文件里的镜像清单一起拉。
+确认 `n9e-images.tar` 已生成。把镜像包、同一份编排文件及其挂载的配置和初始化文件一起带入内网。
 
 ## 二进制方式
 
@@ -48,13 +48,15 @@ compose 编排还会用到 `mysql:8`、`redis:6.2`、`victoriametrics/victoria-m
 
 ## Docker 方式
 
+在内网进入同一套编排的目录，导入镜像并禁止启动时联网拉取。
+
 ```bash
 docker load -i n9e-images.tar
+docker compose up -d --pull never
+docker compose ps
 ```
 
-然后按[Docker Compose](./docker-compose.md) 的做法起，只是把编排文件里的
-`image:` 都换成你 load 进来的 tag，并去掉 `:latest`——离线环境里 `latest`
-没有意义，而且容易在重启时触发拉取失败。
+按[对应编排](./docker-compose.md)核对运行中的服务。若提示缺少镜像，核对镜像名称、标签和目标机架构。
 
 ## 从源码编译
 

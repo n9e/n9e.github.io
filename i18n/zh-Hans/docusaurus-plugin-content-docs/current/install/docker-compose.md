@@ -2,13 +2,39 @@
 title: "夜莺监控 Docker Compose 一键安装部署"
 sidebar_label: "Docker Compose"
 description: "一条命令把夜莺连同数据库、时序库一起拉起；编排里有什么、怎么改。"
-last_reviewed: 2026-10-10
+last_reviewed: 2026-12-26
 ---
 
-仓库的 `docker/` 下有四套现成的编排，`docker compose up -d` 一条命令就能拿到一套
-「夜莺 + MySQL + Redis + 时序库 + 采集器」的完整环境，不用自己准备依赖。
+想在本机修改规则、触发告警并查看恢复通知，可以先跑 Playground。
+准备采集自己的主机指标时，直接从下面的常规编排开始。两种方式都需要 Git 和 Docker Compose v2。
 
-## 四套编排，先选一套
+## 在本机体验 Playground {#playground}
+
+从一个空目录开始。已有包含 `docker/compose-playground` 的源码时，直接进入该目录执行最后两条命令。
+
+```bash
+git clone --depth 1 https://github.com/ccfos/nightingale.git
+cd nightingale/docker/compose-playground
+docker compose up -d
+docker compose logs -f init
+```
+
+**预期结果** 是日志出现 `Playground ready`。初始化容器正常退出，另外三个服务继续运行。
+等待约一分钟，让告警规则完成首次计算。
+
+1. 打开 `http://localhost:17000`，用本地示例账号 `root` / `root.2020` 登录，在活跃告警里查看 `Playground - HTTP checkout`。
+2. 打开 `http://localhost:17001`，点击 **Recover · HTTP checkout**。等下一轮计算后刷新本地收件箱，应能看到恢复通知。点击 **Trigger · HTTP checkout** 可再次触发。
+
+[Playground](https://github.com/ccfos/nightingale/tree/main/docker/compose-playground) 使用模拟数据和本地 Slack 兼容收件箱。
+两个端口只绑定本机，无需连接真实 Slack 或 Prometheus。请将示例账号和数据留在本地。
+
+在 Playground 目录执行 `docker compose down` 停止服务，已保存的规则修改留在数据卷里。
+下方常规编排也使用 17000 端口，切换前请先停止 Playground。
+
+## 选择常规编排 {#四套编排先选一套}
+
+以下四套编排包含独立的数据库、时序库和采集器。首次使用时运行以下命令。
+如果已按上一步克隆仓库，在 `compose-playground` 目录执行 `cd ..` 即可。
 
 ```bash
 git clone https://github.com/ccfos/nightingale.git

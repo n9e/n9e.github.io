@@ -2,7 +2,7 @@
 title: "Install Nightingale from Linux Binary Packages (systemd)"
 sidebar_label: "Binary packages"
 description: "Download the Linux amd64 / arm64 tarball from GitHub releases, verify the checksum, point it at your MySQL and Redis, and run n9e under systemd."
-last_reviewed: 2026-10-10
+last_reviewed: 2026-12-26
 ---
 
 By the end of this page you have an `n9e` process managed by systemd, talking to your own MySQL and
@@ -10,24 +10,28 @@ Redis, listening on 17000.
 
 ## Download and verify
 
-Releases carry two Linux builds, amd64 and arm64. There is no Windows or macOS package —
-Nightingale is a server-side program. (If you really need one, the `Makefile` in the repository
-shows how to build it.)
+Use the Linux build for your CPU. The example uses amd64. On ARM64, set `ARCH` to
+`arm64`. Start in an empty directory. The [download page](/download) lists the version
+and checksums for both builds.
 
 ```bash
-VERSION=9.1.1
-curl -LO https://github.com/ccfos/nightingale/releases/download/v${VERSION}/n9e-v${VERSION}-linux-amd64.tar.gz
-curl -LO https://github.com/ccfos/nightingale/releases/download/v${VERSION}/checksums.txt
-sha256sum -c checksums.txt --ignore-missing
+VERSION=9.4.1
+ARCH=amd64
+FILE="n9e-v${VERSION}-linux-${ARCH}.tar.gz"
+BASE="https://github.com/ccfos/nightingale/releases/download/v${VERSION}"
+curl -fLO "$BASE/$FILE"
+curl -fLO "$BASE/checksums.txt"
+awk -v file="$FILE" '$2 == file' checksums.txt | sha256sum -c -
 ```
 
-**Expected result**: `n9e-v9.1.1-linux-amd64.tar.gz: OK`.
+**Expected result** on amd64 is `n9e-v9.4.1-linux-amd64.tar.gz: OK`. The command verifies
+only the archive you selected. Stop if verification fails.
 
-The archive has **no top-level directory**, so create one before extracting or the files scatter
-into the current directory:
+The archive stores its files at the top level. For a new installation, use the same shell
+to extract it into an empty installation directory.
 
 ```bash
-mkdir -p /opt/n9e && tar zxf n9e-v${VERSION}-linux-amd64.tar.gz -C /opt/n9e
+mkdir -p /opt/n9e && tar zxf "$FILE" -C /opt/n9e
 ```
 
 ## What is in the package
