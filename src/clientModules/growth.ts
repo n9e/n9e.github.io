@@ -1,12 +1,15 @@
 import type { ClientModule } from '@docusaurus/types';
-import { describe, emit, section } from '../lib/growth';
+import { describe, emit, section, zabbixGuideContent } from '../lib/growth';
 import { observeContent } from '../lib/observeContent';
 
 let dispose: (() => void) | undefined;
 function setup() {
-  const path = location.pathname;
+  const guide = zabbixGuideContent(location.pathname);
+  const path = guide ? location.pathname.replace(/\/$/, '') : location.pathname;
   const article = document.querySelector('.theme-doc-markdown,article [itemprop="articleBody"]');
   const send = (name: string, fields: Record<string, string | number>) => emit(name, fields, path);
+  // Mark only instrumented guide visits, including those reached from other docs.
+  if (guide && article) send('zabbix_guide_view', { placement: 'zabbix-guide', target: 'guide' });
   const stop = observeContent(describe, send, article);
   const events = new AbortController();
   const options = { capture: true, signal: events.signal };

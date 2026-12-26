@@ -115,7 +115,10 @@ export default function DetailPage({ slug }: { slug: string }): React.ReactEleme
               {detail.tldr.map((item) => (
                 <li key={item.label}>
                   <b>{item.label}</b>
-                  <p>{item.text}</p>
+                  <p>
+                    {item.text}
+                    {item.link && <Link to={item.link.href}>{item.link.label}</Link>}
+                  </p>
                 </li>
               ))}
             </ul>

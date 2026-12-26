@@ -338,7 +338,7 @@ export interface ComparisonDetail {
   heading: string;
   lead: string;
   /** 30 秒结论：谁该选谁 */
-  tldr: { label: string; text: string }[];
+  tldr: { label: string; text: string; link?: LinkItem }[];
   /** 对手列的列头；夜莺列头用 detailLabels.usColumn */
   themColumn: string;
   rows: DetailRow[];

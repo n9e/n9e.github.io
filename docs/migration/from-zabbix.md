@@ -32,7 +32,7 @@ Nightingale OSS v9.4.1 cannot ingest Alertmanager webhooks. See [what moves from
 2. Create a [business group](../security/business-groups.md) per team. Grant each team write access only to its own group.
    Verify with ordinary accounts that each can edit its own rules and cannot change the other team's.
    [Rule ownership and query scope](../alerting/scope.md) are separate. Group permissions alone do not isolate metrics in a shared data source.
-3. [Import one Prometheus alerting rule](../alerting/import-export.md) per group and leave it disabled.
+3. [Import one Prometheus alerting rule](../alerting/import-export.md#import-prometheus-alerting-rules) per group and leave it disabled.
    For a Kubernetes `PrometheusRule`, extract the contents of `spec` so that `groups:` is at the top level.
    Check the expression, evaluation interval, `for` and severity. Leave recording rules in Prometheus and
    check recovery separately if you use `keep_firing_for`.

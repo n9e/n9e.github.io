@@ -1,17 +1,17 @@
 ---
 title: "Coexistence and rollback plan"
 sidebar_label: "Coexistence and rollback plan"
-description: "Run both systems on the same data during the switch, compare what fires, and cut over channel by channel."
-last_reviewed: 2026-10-10
+description: "Compare firing and recovery for selected rules, switch notification channels and roll back. Keep Zabbix and Alertmanager for other devices and teams."
+last_reviewed: 2026-12-26
 ---
 
-Where this page ends: a working method for running two alerting systems side by side, reconciling
-them daily, and backing out of any stage in about a minute. It applies equally whether you are
-coming from Alertmanager, Zabbix or Grafana Alerting.
+**Select a team or rule before switching notifications.** Network devices can stay in Zabbix
+indefinitely. Other teams can keep their Prometheus rules and Alertmanager routes.
+[Run the two-team lab to switch one rule and roll back](./from-zabbix.md#lab).
 
 ## What is actually running in parallel
 
-Only **evaluation** and **notification** are duplicated. The data is not:
+For rules using existing Prometheus metrics, both engines can query the same data. Zabbix continues monitoring and notifying independently for network devices.
 
 ```
 collection and storage (one copy, shared by both)
@@ -21,13 +21,9 @@ collection and storage (one copy, shared by both)
         └──> Nightingale evaluates ──> Nightingale notifies ──> a shadow channel (nobody paged)
 ```
 
-Nightingale **queries your existing stores in place**, so nothing is copied and nothing is
-dual-written. The only extra cost of the parallel period is query load: two systems polling the
-same backend on their own schedules. With a lot of rules, glance at the store's load first.
-
-The one case that does need dual writes is if you are **also** changing stores (Prometheus to
-VictoriaMetrics, say). That is a separate project — do not put it in the same window as the
-alerting migration.
+Budget for the extra queries from both engines. If a metric exists only in Zabbix,
+[plan collection and rebuild the check](./from-zabbix.md#rebuild) first.
+Verify storage changes separately from the alert cutover.
 
 ## Step 1: keep Nightingale away from people
 
@@ -75,8 +71,8 @@ Run for a full business cycle before moving on — at least a week, covering a w
 
 ## Step 3: cut over channel by channel
 
-The unit of cutover is a **channel tier**, not a rule. The risk is not in the rules; it is in
-whether the phone rings at 3am.
+Apply each tier only to the selected rules. You can start with one rule for one team.
+For each channel, decide which system will notify the on-call team.
 
 | Tier | Nightingale sends to | Old system sends to | Watch |
 |---|---|---|---|
@@ -84,41 +80,41 @@ whether the phone rings at 3am.
 | 1 | Group bot / chat (low intrusion) | Phone, SMS, email | On-call starts actually reading Nightingale's messages |
 | 2 | Chat + email | Phone and SMS only | One week |
 | 3 | Everything | **Evaluates but does not notify** | One week |
-| 4 | Everything | Stopped evaluating | Migration complete |
+| 4 | Everything | Stop evaluating this batch only | Batch complete |
 
 Leave at least a week between tiers. Moving from tier 1 to tier 2 is a **notification rule**
 change, not an alert rule change: use **Alert rules → More → Update alert rules** to swap the
 attached notification rule across the whole batch in one operation. See
 [Notification rules](../notifications/rules.md).
 
-How to do tier 3 depends on the old system: point Alertmanager's receivers at a blackhole, disable
-Zabbix's Actions, pause Grafana's rules. What they have in common is **keeping evaluation on**, so
-the step 2 reconciliation can continue.
+At tier 3, keep evaluation running for comparison. Limit the old notifications by the exact
+Alertmanager label set or exclude just the migrated objects from a Zabbix action. Leave shared
+receivers and actions enabled. Temporary silences expire, so adjust routing for a permanent cutover.
 
 ## Two things that must never run in parallel
 
 - **Anything that acts on its own.** [Self-healing](../events/self-healing.md) scripts, callbacks
   in event pipelines, automatic ticket creation — only one side may have these on. With both on
-  they run twice: the service restarts twice, two duplicate tickets get filed. **Turn Nightingale's
-  self-healing and callbacks off for the whole parallel period** and enable them at tier 4.
+  they can cause duplicate restarts or tickets. **Keep Nightingale's automated actions off for the trial rules**
+  until tier 4. Check that the old executor has stopped before enabling its replacement.
 - **The same phone or SMS channel.** Phone and SMS are usually billed per message and they wake
   people up. Two systems dialling the same number costs real money and real credibility. From tier
   0 to tier 2, do **not** put phone or SMS media on the Nightingale notification rules.
 
 ## The rollback for each tier
 
-Rollback has the same granularity as cutover — one tier:
+Roll back only this batch. Reconcile any active alerts and recoveries during the change.
 
-| Where you are | How to back out | How long it takes |
+| Tier | Restore the old path first | Then change Nightingale |
 |---|---|---|
-| Tiers 0–2 | Re-attach the batch to the shadow notification rule, or just bulk-disable the rules | One bulk operation |
-| Tier 3 | Turn notification back on in the old system (Action / receiver / rule) | One config change |
-| Tier 4 | Turn evaluation back on in the old system | Depends on the old system |
+| 0 | Confirm delivery still works | Disable the trial rules or keep them on the shadow channel |
+| 1–3 | Restore the affected channels, remove temporary silences and verify delivery | Return those notifications to the shadow receiver |
+| 4 | Restore evaluation and notification for this batch and verify delivery | Withdraw production notifications for this batch |
 
 Three disciplines:
 
-1. **Delete nothing in the old system before tier 4.** Disabled, paused, pointed at a blackhole —
-   all fine. Deleted means rollback becomes a rebuild.
+1. **Keep a snapshot of the old configuration and routes.** Limit changes to this batch.
+   Retain shared routes for all other teams.
 2. **Export a snapshot of the Nightingale rules as JSON before each tier.** **Alert rules → More →
    Export rules JSON**, into version control. Note that the export drops the effective time
    window — see [Import, export and reuse](../alerting/import-export.md).
@@ -127,13 +123,12 @@ Three disciplines:
 
 ## When it counts as done
 
-All four have to hold at once:
+Apply these checks to this batch only. Other devices and teams can continue using the old system.
 
 - two consecutive weeks with nothing actionable in any of step 2's three buckets;
 - on-call responds to Nightingale's messages **only**, with nobody double-checking the old UI;
-- the old system has had notifications off at tier 3 for over a week, with no complaints of a
-  missed alert;
-- Nightingale's self-healing and callbacks are back on and verified.
+- old notifications for this batch have been off for at least a week with no missed alerts.
+- If using automated remediation or callbacks, verify them in a test environment and assign one executor.
 
 With all four true, go to tier 4, then walk the
 [production checklist](../get-started/production-checklist.md) over the new system's own

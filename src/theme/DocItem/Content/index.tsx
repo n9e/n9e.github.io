@@ -12,6 +12,7 @@ import type { Props } from '@theme/DocItem/Content';
 import Planned from '@site/src/components/docs/Planned';
 import { DEMO_URL, withDemoUtm } from '@site/src/data/site';
 import { rulePage } from '@site/src/data/ruleAttribution';
+import { zabbixGuideContent } from '@site/src/lib/growth';
 
 /**
  * 覆盖官方 DocItem/Content（升级时对照 theme-classic/lib/theme/DocItem/Content 同步）。
@@ -58,6 +59,7 @@ export default function DocItemContent({ children }: Props): ReactNode {
   const reviewed = planned ? undefined : isoDate(last_reviewed);
   const rule = !planned ? rulePage(metadata.permalink) : null;
   const isEntryDoc = !planned && ENTRY_DOC_RE.test(metadata.permalink);
+  const migration = !planned && zabbixGuideContent(metadata.permalink);
   const article = reviewed && {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
@@ -121,6 +123,13 @@ export default function DocItemContent({ children }: Props): ReactNode {
                     {isZh ? '在线体验' : 'Try live demo'}
                   </Link>
                 )}
+              </div>
+            )}
+            {migration && DEMO_URL && (
+              <div className="n9e-doc-actions">
+                <Link className="n9e-btn n9e-btn--ghost n9e-btn--sm" to={withDemoUtm('doc-header', migration)}>
+                  {isZh ? '在线体验夜莺（只读）' : 'Explore the read-only demo'}
+                </Link>
               </div>
             )}
             {isEntryDoc && (

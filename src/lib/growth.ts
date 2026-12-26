@@ -1,6 +1,12 @@
 type Fields = Record<string, string | number>;
 type Rum = { onReady(cb: () => void): void; addAction?(name: string, data: Fields): void };
 
+// Public, fixed labels only. Both the document header and the global navbar use them.
+export function zabbixGuideContent(path: string): string | undefined {
+  const match = /^\/(zh\/)?docs\/migration\/from-zabbix\/?$/.exec(path);
+  return match ? (match[1] ? 'zabbix-migration-zh' : 'zabbix-migration-en') : undefined;
+}
+
 export function section(path: string) {
   const root = path.replace(/^\/zh(?=\/|$)/, '').split('/')[1];
   if (!root) return 'home';
@@ -92,6 +98,12 @@ export function describe(el: Element) {
   else if (url.hostname === 'github.com' && /^\/ccfos\/nightingale(\/|$)/.test(path)) {
     target = path.includes('/releases/download/') ? 'package' : 'github';
   } else if (url.origin === window.location.origin) {
+    if (zabbixGuideContent(window.location.pathname) && el.closest('.theme-doc-markdown')) {
+      if (/^\/labs\/n9e-zabbix-coexistence-v\d+\.\d+\.\d+\.zip$/.test(path))
+        return { placement: 'zabbix-guide', target: 'lab-download' };
+      if (path === '/docs/alerting/import-export')
+        return { placement: 'zabbix-guide', target: 'yaml-import' };
+    }
     if (path === '/download') target = 'download';
     else if (path === '/docs/get-started/quick-start') target = 'quick-start';
     else if (path.startsWith('/docs/install/')) target = 'install';

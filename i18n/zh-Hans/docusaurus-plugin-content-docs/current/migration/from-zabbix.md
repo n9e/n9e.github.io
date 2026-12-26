@@ -30,7 +30,7 @@ import { figures } from '@site/src/data/figures';
    应该能查到目标 Deployment 的指标。先核对 `job` 和 `namespace` 标签，不用为这条规则另装采集器。
 2. 为两个团队各建一个[业务组](../security/business-groups.md)，只给本组读写权限。用普通账号验证能改自己的规则，不能改另一组的规则。
    [业务组决定谁能改，数据源和 PromQL 决定查什么](../alerting/scope.md)。共享数据源时，业务组权限不保证底层指标隔离。
-3. 每组先[导入一条 Prometheus 告警规则](../alerting/import-export.md)，保持停用。如果手上是 Kubernetes 的 `PrometheusRule`，取出 `spec` 的内容，让 `groups:` 位于顶层。
+3. 每组先[导入一条 Prometheus 告警规则](../alerting/import-export.md#导入-prometheus-原生告警规则)，保持停用。如果手上是 Kubernetes 的 `PrometheusRule`，取出 `spec` 的内容，让 `groups:` 位于顶层。
    核对表达式、判定周期、`for` 和级别。记录规则留在 Prometheus，`keep_firing_for` 需要另行核对恢复行为。
 4. 给新规则绑定测试通知并启用。原 Prometheus 和 Alertmanager 继续负责正式通知。按集群、命名空间、Deployment 核对两边的触发、恢复时间和收件人。没有发生过故障时，应在隔离环境中演练一次。
 

@@ -3,6 +3,7 @@ import { useLocation } from '@docusaurus/router';
 import DefaultNavbarItem from '@theme-original/NavbarItem/DefaultNavbarItem';
 import type { Props } from '@theme/NavbarItem/DefaultNavbarItem';
 import { rulePage } from '@site/src/data/ruleAttribution';
+import { zabbixGuideContent } from '@site/src/lib/growth';
 import { withDemoUtm } from '@site/src/data/site';
 
 const navbarDemo = withDemoUtm('navbar');
@@ -11,8 +12,9 @@ const navbarDemo = withDemoUtm('navbar');
 export default function NavbarItem(props: Props): ReactNode {
   const { pathname } = useLocation();
   const rule = rulePage(pathname);
-  if (rule?.slug && navbarDemo && props.href === navbarDemo) {
-    return <DefaultNavbarItem {...props} href={withDemoUtm('navbar', rule.content)} />;
+  const content = rule?.slug ? rule.content : zabbixGuideContent(pathname);
+  if (content && navbarDemo && props.href === navbarDemo) {
+    return <DefaultNavbarItem {...props} href={withDemoUtm('navbar', content)} />;
   }
   return <DefaultNavbarItem {...props} />;
 }

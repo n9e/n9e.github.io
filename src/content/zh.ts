@@ -485,7 +485,7 @@ export const zh: SiteCopy = {
         metaDescription:
           '夜莺监控（Nightingale，n9e）与 Prometheus + Alertmanager 的告警能力对比：规则在哪配、降噪怎么做、通知媒介、权限、AI，以及 alertmanager.yml 如何对应到夜莺的对象。Prometheus 继续存数据，只换告警这一层。',
         heading: '夜莺 vs Prometheus + Alertmanager',
-        lead: 'Prometheus 不用换，exporter 不用换，Grafana 面板不用换。Alertmanager 是这组对比里唯一真正被替掉的组件：规则从 YAML 挪到页面上，路由树拍平成通知规则，静默变成带业务组边界的屏蔽规则。',
+        lead: '保留 Prometheus、exporter 和 Grafana 面板。需要团队自助管理的规则可以交给夜莺判定和通知，其余规则继续由 Prometheus 判定、Alertmanager 分发。两条链路可以长期并存。',
         tldr: [
           {
             label: '继续用 Prometheus + Alertmanager，如果',
@@ -497,7 +497,8 @@ export const zh: SiteCopy = {
           },
           {
             label: '两套并行，如果',
-            text: '想先验证再决定。夜莺把 Prometheus 注册成数据源就能判定同一批规则，Alertmanager 继续发通知，按通知渠道逐个切换，任何一步都能在一分钟内回退。',
+            text: '只想迁一部分规则。先让夜莺把结果发到测试通道，Alertmanager 继续通知值班人，核对触发和恢复后再切换。',
+            link: { label: '看单条规则切换与回退实验', href: '/docs/migration/from-zabbix#lab' },
           },
         ],
         themColumn: 'Prometheus + Alertmanager',
@@ -556,7 +557,7 @@ export const zh: SiteCopy = {
           },
           {
             q: '夜莺能接收 Alertmanager 发出的 webhook 吗？',
-            a: '不能。夜莺没有入站告警接口，只有指标写入口，所以不能把 Alertmanager 挂在前面当转发器过渡，规则只能在夜莺里重建。',
+            a: '不能。开源夜莺不直接接收 Alertmanager 的 Webhook。把已有 Prometheus 注册为数据源，导入选定的告警规则，再为它们配置通知。',
           },
           {
             q: 'Alertmanager 的告警分组在夜莺里怎么办？',
@@ -564,7 +565,7 @@ export const zh: SiteCopy = {
           },
           {
             q: '切换要停 Alertmanager 吗？',
-            a: '最后一步才停。前面所有步骤里 Prometheus 和 Alertmanager 都正常运行：夜莺的规则先禁用导入，挑一个业务组做金丝雀，并行比对，最后从 rule_files 里摘掉告警规则，再停 Alertmanager。',
+            a: '不用。只移除已经完成切换的告警规则，保留记录规则和其他团队的告警规则。只要还有告警源依赖 Alertmanager，就继续运行它。',
           },
         ],
       },
@@ -586,8 +587,9 @@ export const zh: SiteCopy = {
             text: '指标已经在 Prometheus 或 VictoriaMetrics 里，日志在 ES 或 Loki 里，Kubernetes 和云上服务比机房设备多，或者你正为了一条告警同时维护着 Zabbix Agent 和 exporter 两套采集。',
           },
           {
-            label: '两套并行，如果',
-            text: '想分批迁。Categraf 和 Zabbix Agent 可以装在同一台机器上，夜莺先只发到一个专用群，每天对一次两边的触发结果，Zabbix 全程不停。',
+            label: '两套长期共存，如果',
+            text: 'Zabbix 管交换机和路由器，Kubernetes 已有 Prometheus。先让夜莺接手一个团队的一条告警，其他团队仍用 Alertmanager。',
+            link: { label: '看单条告警切换和回退实验', href: '/docs/migration/from-zabbix#lab' },
           },
         ],
         themColumn: 'Zabbix',
@@ -614,7 +616,7 @@ export const zh: SiteCopy = {
           after: '（含许可证、采集模型、告警与维护成本对比）。',
         },
         migration: {
-          lead: 'Zabbix 的每类对象在夜莺里叫什么，哪些根本没有对应物。完整映射表和「全程 Zabbix 不停机」的重建顺序见迁移文档。',
+          lead: '只对准备迁出的监控项做下面的映射。保留在 Zabbix 的网络设备继续使用原有模板、触发器和通知动作。',
           fromLabel: 'Zabbix',
           toLabel: '夜莺',
           rows: [
@@ -633,7 +635,7 @@ export const zh: SiteCopy = {
         faq: [
           {
             q: '夜莺能直接读 Zabbix 的数据吗？',
-            a: '不能。夜莺的数据源是 Prometheus、VictoriaMetrics、ES 这类查询后端，Zabbix 的 history / trends 表不在其中。历史数据留在 Zabbix 里当只读查询系统即可，不用搬。',
+            a: '不能。夜莺查询 Prometheus、VictoriaMetrics、ES 等数据源。历史数据留在 Zabbix，仍由它监控的设备继续采集、写入和通知。',
           },
           {
             q: 'Zabbix 的模板能导入夜莺吗？',
@@ -649,7 +651,7 @@ export const zh: SiteCopy = {
           },
           {
             q: '迁移期间 Zabbix 要停吗？',
-            a: '全程不停。顺序是装 Categraf、定存储、导内置模板、翻译剩余触发器、建通知、搬维护期、并行比对，最后先停 Action 再停 Agent。回退只需把夜莺这批规则批量禁用。',
+            a: '不用停。部分迁移时可以长期保留 Zabbix。只切换已验证的规则，保留其他设备依赖的 Action 和 Agent。回退时先恢复原通知并验证送达，再撤回夜莺对应的正式通知。',
           },
         ],
       },
@@ -823,7 +825,7 @@ export const zh: SiteCopy = {
         },
         {
           title: '两套并行，按通道切换',
-          body: '每天对一次两边都触发了什么，通知渠道一个一个切，任何一步都能在一分钟内回退。',
+          body: '对照同一批规则的触发和恢复时间，逐个切换通知渠道。需要回退时，先恢复旧链路并验证送达，再撤回对应的新通知。',
         },
       ],
       link: { label: '并存与回滚方案', href: '/docs/migration/coexistence' },
